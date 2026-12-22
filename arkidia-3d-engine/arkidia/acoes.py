@@ -100,6 +100,12 @@ def g_psiu(t):
     return {"R": (rz(34) @ rx(-92), rz(28) @ rx(-74), rx(-6))}
 
 
+def g_telefone(t):
+    """Mao direita erguida ao lado do rosto, com o celular."""
+    q = 2 * math.sin(t * 6)
+    return {"R": (rx(-62 + q) @ ry(34), rz(6) @ rx(-88), rx(-6))}
+
+
 def g_cabeca(t):
     """Maos na cabeca, desespero."""
     q = 3 * math.sin(t * 30)

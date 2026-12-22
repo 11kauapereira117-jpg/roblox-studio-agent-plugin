@@ -4,6 +4,7 @@ Os planos que dividem cenario e hora formam um grupo e saem numa exportacao so. 
 Trecho de cena_aprovacao, entao serve para o Godot e para o Blender."""
 import math
 import random
+import zlib
 
 import bpy
 from mathutils import Matrix, Vector
@@ -263,7 +264,7 @@ class Grupo:
         self._luz(f0, f1, p)
 
     def _poeira(self, f0, f1, c, esc):
-        rnd = random.Random(f0)
+        rnd = random.Random(zlib.crc32(repr([round(x, 2) for x in c]).encode()))
         for i in range(7):
             a, v, r = rnd.uniform(0, 6.28), rnd.uniform(.5, 1.1), rnd.uniform(.10, .2)
             for f in range(f0, min(f1, f0 + 20) + 1):
@@ -280,13 +281,13 @@ class Grupo:
         al, al2 = Vector(c["alvo"]), Vector(c.get("alvo2", c["alvo"]))
         l0, l1 = l if isinstance(l, list) else (l, l)
         i0, i1 = c.get("de_u", 0), c.get("ate_u", 1)
-        seg, foco, fase = c.get("segue"), c.get("foco"), f0 * .7
+        seg, foco, fase = c.get("segue"), c.get("foco"), zlib.crc32(p["id"].encode()) % 1000 - f0
         for f in range(f0, f1 + 1):
             u = (f - f0) / max(1, f1 - f0)
             e = smooth(i0, i1, u) if c.get("curva", "suave") == "suave" else min(1, max(0, (u - i0) / (i1 - i0)))
             d = self.pos[seg, f] - self.pos[seg, f0] if seg else Vector()
             abalo = c.get("tremor", 0) + sum(.030 * k * math.exp(-(f - q) / 4) for q, k in self.passos.items() if f0 <= q <= f < q + 14)
-            j = lambda s, w: math.sin(f * w + fase + s) * .5 + math.sin(f * w * 2.37 + s * 3) * .5
+            j = lambda s, w: math.sin((f + fase) * w + s) * .5 + math.sin((f + fase) * w * 2.37 + s * 3) * .5
             mao = Vector((j(1, .11), j(2, .09), j(3, .13))) * .008 + Vector((j(4, 1.9), 0, j(5, 2.3))) * abalo
             loc, alvo = de.lerp(ate, e) + d + mao, al.lerp(al2, e) + d + mao * .4
             cam.location = loc

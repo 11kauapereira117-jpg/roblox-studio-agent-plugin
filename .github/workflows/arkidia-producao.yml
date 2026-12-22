@@ -1,7 +1,7 @@
 name: ARKIDIA - Producao
 
-# Disparo: mudar arkidia-3d-engine/pedidos/producao.json. Cada plano roda numa maquina e fica em cache:
-# repetir o pedido so renderiza o que mudou ou falhou.
+# Disparo: mudar arkidia-3d-engine/pedidos/producao.json. Os planos sao repartidos entre as maquinas e cada
+# um que termina fica guardado: repetir o pedido so renderiza o que mudou ou falhou.
 on:
   push:
     branches: [claude/clever-curie-sh23fc]
@@ -24,11 +24,12 @@ jobs:
   preparar:
     runs-on: ubuntu-26.04
     timeout-minutes: 25
+    permissions:
+      contents: write                 # cria o rascunho de release onde ficam os planos prontos
     outputs:
-      planos: ${{ steps.p.outputs.planos }}
+      lotes: ${{ steps.p.outputs.lotes }}
       episodio: ${{ steps.q.outputs.episodio }}
       tamanho: ${{ steps.q.outputs.tamanho }}
-      sonda: ${{ steps.q.outputs.sonda }}
     steps:
       - uses: actions/checkout@v4
       - id: q
@@ -37,8 +38,8 @@ jobs:
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, os, re
           p = json.load(open(os.environ["MOTOR"] + "/pedidos/producao.json"))
-          assert re.fullmatch(r"[a-z0-9_]{1,40}", p["episodio"]) and p["tamanho"] in ("720x1280", "1080x1920") and re.fullmatch(r"[0-9a-z]{0,6}", p.get("sonda", ""))
-          for k in ("episodio", "tamanho", "sonda"):
+          assert re.fullmatch(r"[a-z0-9_]{1,40}", p["episodio"]) and p["tamanho"] in ("720x1280", "1080x1920")
+          for k in ("episodio", "tamanho"):
               print(f"{k}={p.get(k, '')}")
           P
       - uses: actions/cache@v4
@@ -49,9 +50,11 @@ jobs:
           key: arkidia-ferramentas-blender501-kokoro10-ouvido1
       - id: p
         name: Narracao e cenarios
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           sudo mkdir -p "$ARKIDIA_PASTA"
-          sudo env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 GITHUB_OUTPUT="$GITHUB_OUTPUT" GITHUB_STEP_SUMMARY="$GITHUB_STEP_SUMMARY" python3 -u "$MOTOR/producao/github.py" preparar "${{ steps.q.outputs.episodio }}" "${{ steps.q.outputs.tamanho }}"
+          sudo -E env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 python3 -u "$MOTOR/producao/github.py" preparar "${{ steps.q.outputs.episodio }}" "${{ steps.q.outputs.tamanho }}"
           sudo chmod -R a+rX "$ARKIDIA_PASTA"
       - uses: actions/upload-artifact@v4
         with:
@@ -59,37 +62,47 @@ jobs:
           path: /tmp/arkidia/obra
           retention-days: 3
 
-  plano:
+  lote:
     needs: preparar
     runs-on: ubuntu-26.04
-    timeout-minutes: 60
+    timeout-minutes: 90
+    permissions:
+      contents: write                 # guarda cada plano pronto num rascunho de release
     strategy:
       fail-fast: false
       max-parallel: 18
       matrix:
-        p: ${{ fromJSON(needs.preparar.outputs.planos) }}
-    name: plano ${{ matrix.p.id }} (${{ matrix.p.quadros }} quadros)
+        l: ${{ fromJSON(needs.preparar.outputs.lotes) }}
+    name: lote ${{ matrix.l.n }} ${{ matrix.l.cena }} (${{ matrix.l.quadros }} quadros)
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
-          path: /tmp/arkidia/plano
-          key: arkidia-plano-${{ matrix.p.id }}-${{ matrix.p.chave }}
+          path: |
+            /tmp/arkidia/blender
+            /tmp/arkidia/voz
+          key: arkidia-ferramentas-blender501-kokoro10-ouvido1
       - uses: actions/download-artifact@v4
         with: {name: obra, path: /tmp/arkidia/obra}
-      - run: |
-          sudo env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 GITHUB_OUTPUT="$GITHUB_OUTPUT" GITHUB_STEP_SUMMARY="$GITHUB_STEP_SUMMARY" python3 -u "$MOTOR/producao/github.py" plano "${{ matrix.p.id }}" "${{ needs.preparar.outputs.tamanho }}"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          EP: ${{ needs.preparar.outputs.episodio }}
+          TAM: ${{ needs.preparar.outputs.tamanho }}
+          IDS: ${{ matrix.l.ids }}
+          N: ${{ matrix.l.n }}
+        run: |
+          sudo -E env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 python3 -u "$MOTOR/producao/github.py" lote "$EP" "$TAM" "$IDS" "$N"
           sudo chmod -R a+rX "$ARKIDIA_PASTA"
       - uses: actions/upload-artifact@v4
         with:
-          name: plano-${{ matrix.p.id }}
-          path: /tmp/arkidia/plano
-          compression-level: 0
+          name: chaves-${{ matrix.l.n }}
+          path: /tmp/arkidia/chaves
           retention-days: 3
           overwrite: true
 
   montar:
-    needs: [preparar, plano]
+    needs: [preparar, lote]
+    if: ${{ !cancelled() && needs.preparar.result == 'success' && needs.lote.result != 'failure' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:
@@ -105,10 +118,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: obra, path: /tmp/arkidia/obra}
       - uses: actions/download-artifact@v4
-        with: {pattern: plano-*, path: /tmp/arkidia/prontos}
-      - run: |
+        with: {pattern: chaves-*, path: /tmp/arkidia/chaves, merge-multiple: true}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           sudo sh -c 'apt-get update -qq && apt-get install -y -qq ffmpeg' >/dev/null
-          sudo env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 GITHUB_OUTPUT="$GITHUB_OUTPUT" GITHUB_STEP_SUMMARY="$GITHUB_STEP_SUMMARY" python3 -u "$MOTOR/producao/github.py" montar "${{ needs.preparar.outputs.episodio }}" "${{ needs.preparar.outputs.tamanho }}"
+          sudo -E env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 python3 -u "$MOTOR/producao/github.py" montar "${{ needs.preparar.outputs.episodio }}" "${{ needs.preparar.outputs.tamanho }}"
           sudo chmod -R a+rX "$ARKIDIA_PASTA"
       - uses: actions/upload-artifact@v4
         with:
@@ -124,26 +139,3 @@ jobs:
         run: |
           gh release view "video-$EP" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "video-$EP" --repo "$GITHUB_REPOSITORY" --draft --title "Video: $EP" --notes "Gerado por ARKIDIA - Producao"
           gh release upload "video-$EP" /tmp/arkidia/final/*.mp4 --clobber --repo "$GITHUB_REPOSITORY"
-
-  sonda:
-    needs: preparar
-    if: needs.preparar.outputs.sonda != ''
-    continue-on-error: true
-    strategy:
-      fail-fast: false
-      matrix:
-        maquina: [macos-15]
-    runs-on: ${{ matrix.maquina }}
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: {name: obra, path: /tmp/arkidia/obra}
-      - if: runner.os == 'Linux'
-        run: sudo sh -c 'apt-get update -qq && apt-get install -y -qq xvfb xauth mesa-vulkan-drivers libxcursor1 libxinerama1 libxrandr2 libxi6 libxkbcommon0 libfontconfig1 libgl1' >/dev/null
-      - run: python3 -u "$MOTOR/producao/github.py" sonda "${{ needs.preparar.outputs.sonda }}" "${{ needs.preparar.outputs.tamanho }}" 12
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sonda-${{ matrix.maquina }}
-          path: /tmp/arkidia/sonda
-          retention-days: 7

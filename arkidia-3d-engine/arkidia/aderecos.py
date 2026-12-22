@@ -46,3 +46,12 @@ def sacola(k):
 
 
 PECAS["SACOLA"] = sacola
+
+
+def fone(k):
+    """Celular na mao, tela virada para o rosto (-Y)."""
+    k.caixa((0, 0, .06), (.16, .026, .32), mat("liso", "15171C", .25), .008)
+    k.caixa((0, -.0145, .06), (.142, .002, .29), mat("luz", "4C9BE8", forca=1.4), 0)
+
+
+PECAS["FONE"] = fone

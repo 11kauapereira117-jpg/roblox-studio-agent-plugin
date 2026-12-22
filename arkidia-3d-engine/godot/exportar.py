@@ -3,6 +3,7 @@
 blender -b -P exportar.py -- --trecho corredor --saida /abs/cena [--inicio 1 --fim 120]
 Gera cena.glb (cenario, esqueletos e animacao), rosto.glb (um rosto por quadro), shaders/ e cena.json (camera, luzes, nevoa)."""
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -147,6 +148,81 @@ def paineis(alvo, minimo=10):
     return r
 
 
+class Digital:
+    """Impressao digital da IMAGEM de cada quadro: so entra o que aparece nele. Mexer no motor ou noutro personagem nao invalida um plano pronto."""
+
+    def __init__(self, soltos):
+        self.objs, self.malhas, self.mats = [o for o in soltos if o.type != 'EMPTY'], {}, {}
+
+    def material(self, m):
+        if m is None:
+            return "-"
+        if m.name not in self.mats:
+            x = [materiais.traduzir(m) or ""]
+            if not x[0]:
+                for n in sorted(m.node_tree.nodes, key=lambda n: n.name):
+                    x += [n.type, *(repr([round(v, 5) for v in i.default_value] if hasattr(i.default_value, "__len__") and not isinstance(i.default_value, str) else i.default_value)
+                                    for i in n.inputs if hasattr(i, "default_value"))]
+                    if n.type == 'TEX_IMAGE' and n.image:
+                        v = np.empty(len(n.image.pixels), np.float32)
+                        n.image.pixels.foreach_get(v)
+                        x.append(hashlib.sha256(v.tobytes()).hexdigest())
+                x += sorted(f"{q.from_node.name}.{q.from_socket.name}>{q.to_node.name}.{q.to_socket.name}" for q in m.node_tree.links)
+            self.mats[m.name] = hashlib.sha256("|".join(x).encode()).hexdigest()
+        return self.mats[m.name]
+
+    def malha(self, o, dg=None):
+        """Forma e materiais de um objeto."""
+        if o.type == 'ARMATURE':
+            return "osso"
+        k = o.name if dg or o.modifiers else o.data.name
+        if k not in self.malhas:
+            h, ev = hashlib.sha256(), o.evaluated_get(dg) if dg and o.type != 'MESH' else o
+            me = ev.to_mesh() if ev is not o else o.data
+            for col, campo, n, tipo in ((me.vertices, "co", 3, np.float32), (me.loops, "vertex_index", 1, np.int32), (me.polygons, "loop_total", 1, np.int32),
+                                        (me.polygons, "material_index", 1, np.int32), (me.polygons, "use_smooth", 1, bool), *((u.data, "uv", 2, np.float32) for u in me.uv_layers)):
+                v = np.empty(len(col) * n, tipo)
+                col.foreach_get(campo, v)
+                h.update((np.round(v, 4) + 0.0 if tipo is np.float32 else v).tobytes())
+            for g in me.vertices if o.vertex_groups else ():
+                h.update(repr([(o.vertex_groups[w.group].name, round(w.weight, 3)) for w in g.groups]).encode())
+            h.update(repr([(q.type, round(getattr(q, "width", 0), 4), getattr(q, "segments", 0), getattr(q, "levels", 0)) for q in o.modifiers]).encode())
+            for m in me.materials:
+                h.update(self.material(m).encode())
+            if ev is not o:
+                ev.to_mesh_clear()
+            self.malhas[k] = h.hexdigest()
+        return self.malhas[k]
+
+    def fixa(self, juntos, *resto):
+        """O que vale para todos os quadros: cenario parado, projeto Godot, nevoa, ceu e cores."""
+        h = hashlib.sha256(json.dumps(resto, sort_keys=True).encode())
+        for x in sorted(self.malha(o) for o in juntos):
+            h.update(x.encode())
+        cor = f"cor_{resto[0].split('_')[0]}.json"
+        for n in sorted(os.listdir(AQUI + "/projeto")):
+            if os.path.isfile(f"{AQUI}/projeto/{n}") and (not n.startswith("cor_") or n == cor):
+                h.update(n.encode() + open(f"{AQUI}/projeto/{n}", "rb").read())
+        h.update(open(AQUI + "/ruido.py", "rb").read())
+        return h.hexdigest()
+
+    def quadro(self, q, luzes, rostos):
+        dg, x = bpy.context.evaluated_depsgraph_get(), []
+        for o in self.objs:
+            M = o.matrix_world
+            if M.translation.z < -50:
+                continue
+            m = [v for c in M.col for v in c]
+            if o.type == 'ARMATURE':
+                m += [v for b in o.pose.bones for c in b.matrix.col for v in c]
+            x.append(self.malha(o, dg) + (np.round(np.array(m), 3) + 0.0).astype(np.float32).tobytes().hex())
+        d = {k: v for k, v in q.items() if k not in ("f", "plano", "luzes", "watts", "rostos")}
+        lz = [[{k: v for k, v in l.items() if k != "nome"}, [round(v, 3) + 0.0 for v in m], w] for l, m, w in zip(luzes, q["luzes"], q["watts"]) if w > 0]
+        rs = [[rostos[i], [round(v, 3) + 0.0 for v in m]] for i, m in q["rostos"]]
+        d["camera"] = [round(v, 4) + 0.0 for v in d["camera"]]
+        return hashlib.sha256((json.dumps([d, lz, rs], sort_keys=True) + "".join(sorted(x))).encode()).digest()
+
+
 def glb(arq, objs, **k):
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs:
@@ -191,7 +267,9 @@ def exportar(t, nome, saida, inicio, fim):
     for o in set(fixos) - set(soltos):
         if not o.children:
             bpy.data.objects.remove(o)
-    quadros, rostos = [], Rostos()
+    quadros, rostos, dig, marcas = [], Rostos(), Digital(soltos), []
+    dl = [dict(nome=o.name, tipo=o.data.type, cor=list(o.data.color), tamanho=tamanho(o.data), sombra=o.data.use_shadow,
+               abertura=math.degrees(o.data.spot_size) / 2 if o.data.type == 'SPOT' else 0) for o in luzes] + [dict(e, sombra=True) for e, _ in extras]
     for f in range(inicio, fim + 1):
         t.preparar(f)
         bpy.context.view_layer.update()
@@ -204,10 +282,10 @@ def exportar(t, nome, saida, inicio, fim):
         if hasattr(t, "extra"):
             q.update(t.extra(f))
         quadros.append(q)
-    json.dump(dict(trecho=nome, fps=FPS, ajustes=t.ajustes, nevoa=nevoa, quadros=quadros, ceu=json.loads(c.world["ceu"]) if c.world and "ceu" in c.world else None,
-                   luzes=[dict(nome=o.name, tipo=o.data.type, cor=list(o.data.color), tamanho=tamanho(o.data), sombra=o.data.use_shadow,
-                               abertura=math.degrees(o.data.spot_size) / 2 if o.data.type == 'SPOT' else 0) for o in luzes] + [dict(e, sombra=True) for e, _ in extras]),
-              open(os.path.join(saida, "cena.json"), "w"))
+        marcas.append(dig.quadro(q, dl, {i: dig.malha(rostos.objs[i]) for i, _ in q["rostos"]}))
+    ceu = json.loads(c.world["ceu"]) if c.world and "ceu" in c.world else None
+    json.dump(dict(trecho=nome, fps=FPS, ajustes=t.ajustes, nevoa=nevoa, quadros=quadros, ceu=ceu, luzes=dl), open(os.path.join(saida, "cena.json"), "w"))
+    fixa = dig.fixa(juntos, nome, FPS, t.ajustes, nevoa, ceu)
     usados |= {m for o in rostos.objs for m in o.data.materials if m}
     familias, tabela = {}, {}
     for m in sorted(usados, key=lambda q: q.name):
@@ -233,6 +311,7 @@ def exportar(t, nome, saida, inicio, fim):
         export_force_sampling=True, export_frame_range=True, export_anim_slide_to_zero=True, export_optimize_animation_size=False)
     print(f"[ARKIDIA] exportado {nome}: {total} objetos em {len(juntos) + len(soltos)}, {len(tabela)} de {len(usados)} materiais traduzidos em {len(familias)} shaders "
           f"(os demais usam imagens), {len(luzes)} luzes + {len(extras)} paineis acesos, {len(quadros)} quadros, {len(rostos.ids)} rostos, {time.time() - t0:.0f} s")
+    return fixa, marcas
 
 
 def main():

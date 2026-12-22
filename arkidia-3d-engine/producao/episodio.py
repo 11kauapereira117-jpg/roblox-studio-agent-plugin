@@ -161,20 +161,21 @@ def recuperar(a, nome, tamanho, planos):
     return falta
 
 
-def exportar(a, tempo, cenas):
+def exportar(a, tempo, cenas, ids=None):
+    """ids: so estes planos (cada maquina exporta apenas os seus)."""
     ps = []
     for g in cenas:
         d = f"{a.pasta}/cenas/{g}"
         rot = json.load(open(a.roteiro))
         t = {p["id"]: p["quadros"] for p in tempo["planos"]}
-        k = sha(json.dumps([[{x: y for x, y in p.items() if x != "falas"}, t[p["id"]]] for p in rot["planos"] if p["cena"] == g], sort_keys=True), codigo(g.split("_")[0]))
+        k = sha(json.dumps([[{x: y for x, y in p.items() if x != "falas"}, t[p["id"]]] for p in rot["planos"] if p["cena"] == g and (not ids or p["id"] in ids)], sort_keys=True), codigo(g.split("_")[0]))
         if os.path.isfile(d + "/chave") and open(d + "/chave").read() == k:
             continue
         shutil.rmtree(d, ignore_errors=True)
         os.makedirs(d)
         with open(d + "/log", "w") as log:
             ps.append((g, d, k, subprocess.Popen([a.blender, "-b", "--python-exit-code", "1", "-P", MOTOR + "/godot/exportar_episodio.py", "--", "--roteiro", a.roteiro, "--tempo", a.pasta + "/tempo.json",
-                                                  "--grupo", g, "--saida", d], stdout=log, stderr=subprocess.STDOUT)))
+                                                  "--grupo", g, "--saida", d, *(["--planos", ",".join(ids)] if ids else [])], stdout=log, stderr=subprocess.STDOUT)))
     ruins = []
     for g, d, k, p in ps:
         if p.wait():
@@ -194,6 +195,34 @@ def lotes(planos):
             else:
                 r.append([p])
     return r
+
+
+PESO = {"sala_noite": .75, "quarto_noite": .7, "cozinha_noite": .65}      # custo de um quadro perto do da rua, medido no GitHub
+ABRIR, CORTE = 14, 3                          # custo, em quadros, de abrir o Godot e de cada corte
+
+
+def dividir(planos, maquinas):
+    """Reparte os planos entre maquinas, um cenario por maquina, para todas terminarem quase juntas."""
+    def custo(ps):
+        return sum((p["quadros"] + CORTE) * PESO.get(p["cena"], 1) for p in ps) + ABRIR
+
+    def partir(ps, n):
+        r = [[] for _ in range(min(n, len(ps)))]
+        for p in sorted(ps, key=lambda p: -p["quadros"]):
+            min(r, key=lambda x: custo(x) if x else 0).append(p)
+        return r
+    cenas = {}
+    for p in planos:
+        cenas.setdefault(p["cena"], []).append(p)
+    n = {c: 1 for c in cenas}
+    while sum(n.values()) < maquinas:
+        pior = {c: max(map(custo, partir(ps, n[c]))) for c, ps in cenas.items()}
+        c = max((c for c in cenas if n[c] < len(cenas[c])), key=pior.get, default=None)
+        if c is None:
+            break
+        n[c] += 1
+    ordem = {p["id"]: i for i, p in enumerate(planos)}
+    return sorted((sorted(x, key=lambda p: ordem[p["id"]]) for c, ps in cenas.items() for x in partir(ps, n[c])), key=custo, reverse=True)
 
 
 def de_verdade(placa):
@@ -247,6 +276,8 @@ def renderizar(a, nome, tamanho, falta, dia, estado):
                 os.replace(f"{tmp}/{val[k]:05d}.jpg", f"{q}/{n:05d}.jpg")
                 k += 1
             json.dump(passos.get(p["id"], []), open(q + "/passos.json", "w"))
+            if getattr(a, "entregar", None):
+                a.entregar(p, q)
             if a.guarda:
                 motor.rodar(["tar", "-cf", a.pasta + "/plano.tar", "-C", q, "."], 300)
                 pt = f"{a.guarda}/{nome}/planos/{tamanho}"

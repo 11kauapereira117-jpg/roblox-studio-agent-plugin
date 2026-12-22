@@ -38,10 +38,9 @@ def instanciar():
         k = hashlib.sha1((np.round(v, 5) + 0.0).tobytes() + i.tobytes() + repr([m and m.name for m in me.materials]).encode()).digest()
         if k in vistos and vistos[k] != me:
             o.data = vistos[k]
-            if me.users == 0:
-                bpy.data.meshes.remove(me)
         else:
             vistos[k] = me
+    bpy.data.batch_remove([m for m in bpy.data.meshes if m.users == 0 and m.name in antes])      # de uma vez: um a um custa meio minuto
     return n, len(antes), len(vistos)
 
 

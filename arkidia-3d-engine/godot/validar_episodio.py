@@ -17,10 +17,12 @@ ap.add_argument("--planos")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 rot = json.load(open(a.roteiro))
+if a.planos:                                       # monta so o que vai conferir
+    rot["planos"] = [p for p in rot["planos"] if p["id"] in a.planos.split(",")]
 t = episodio.Grupo(rot, {p["id"]: p["quadros"] for p in json.load(open(a.tempo))["planos"]}, a.grupo)
 ruim = False
 for x, y, p in t.lista:
-    if not p.get("atores") or a.planos and p["id"] not in a.planos.split(","):
+    if not p.get("atores"):
         continue
     t.nome = f"{a.grupo} plano {p['id']}"
     try:

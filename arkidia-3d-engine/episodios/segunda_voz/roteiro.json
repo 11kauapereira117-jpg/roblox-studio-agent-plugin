@@ -859,61 +859,7 @@
   },
   {
    "id": "04",
-   "cena": "rua_dia",
-   "cam": {
-    "de": [
-     -0.25,
-     -3.55,
-     0.95
-    ],
-    "ate": [
-     -0.35,
-     -2.6,
-     1.2
-    ],
-    "alvo": [
-     -0.62,
-     0,
-     1.12
-    ],
-    "alvo2": [
-     -0.68,
-     0,
-     1.32
-    ],
-    "lente": [
-     26,
-     31
-    ],
-    "foco": "LEO",
-    "abertura": 2.4,
-    "segue": "LEO"
-   },
-   "atores": {
-    "LEO": {
-     "em": [
-      -0.7,
-      3.3
-     ],
-     "giro": 0,
-     "acao": "andar",
-     "rosto": "duvida",
-     "vira": [
-      [
-       0,
-       20
-      ],
-      [
-       0.5,
-       -10
-      ],
-      [
-       1,
-       0
-      ]
-     ]
-    }
-   },
+   "cena": "cidade_dia",
    "falas": [
     {
      "quem": "narrador",
@@ -921,6 +867,72 @@
      "vel": 1.13
     }
    ],
+   "atores": {
+    "LEO": {
+     "em": [
+      0,
+      1.5
+     ],
+     "giro": 0,
+     "acao": "dancar",
+     "rosto": "alegre",
+     "estilo": "animado",
+     "bpm": 112
+    },
+    "BIA": {
+     "em": [
+      -1.25,
+      2.9
+     ],
+     "giro": 10,
+     "acao": "ponta_pes",
+     "rosto": "atento",
+     "gesto": "psiu",
+     "escala": 0.84
+    },
+    "CHICO": {
+     "em": [
+      1.25,
+      3.1
+     ],
+     "giro": -10,
+     "acao": "ponta_pes",
+     "rosto": "atento",
+     "gesto": "psiu",
+     "escala": 0.88
+    },
+    "ROSA": {
+     "em": [
+      0.1,
+      5.2
+     ],
+     "giro": 0,
+     "acao": "ponta_pes",
+     "rosto": "atento",
+     "gesto": "psiu"
+    }
+   },
+   "cam": {
+    "de": [
+     0.35,
+     -2.2,
+     0.7
+    ],
+    "ate": [
+     0.15,
+     -1.7,
+     0.85
+    ],
+    "alvo": [
+     0,
+     1.6,
+     1.15
+    ],
+    "lente": 23,
+    "abertura": 6,
+    "giro": 4,
+    "foco": "LEO"
+   },
    "sons": [
     [
      "passaros",
@@ -930,58 +942,7 @@
   },
   {
    "id": "05",
-   "cena": "rua_dia",
-   "cam": {
-    "de": [
-     0.55,
-     -1.5,
-     1.05
-    ],
-    "ate": [
-     0.25,
-     -0.9,
-     1.22
-    ],
-    "alvo": [
-     -0.72,
-     2,
-     1.05
-    ],
-    "alvo2": [
-     -0.78,
-     2,
-     1.15
-    ],
-    "lente": [
-     19,
-     22
-    ],
-    "foco": "NINO",
-    "abertura": 3.2
-   },
-   "atores": {
-    "NINO": {
-     "em": [
-      -1.05,
-      2.05
-     ],
-     "giro": 38,
-     "acao": "parado",
-     "rosto": "atento",
-     "gesto": "abertos",
-     "vira": -14
-    },
-    "BIA": {
-     "em": [
-      -0.35,
-      3.15
-     ],
-     "giro": 12,
-     "acao": "parado",
-     "rosto": "atento",
-     "vira": 22
-    }
-   },
+   "cena": "cidade_dia",
    "falas": [
     {
      "quem": "narrador",
@@ -989,12 +950,126 @@
      "vel": 1.18
     }
    ],
+   "atores": {
+    "NINO": {
+     "em": [
+      -0.74,
+      2.1
+     ],
+     "giro": 28,
+     "acao": "parado",
+     "rosto": "pavor",
+     "gesto": "abertos",
+     "inclina": 8
+    },
+    "LEO": {
+     "em": [
+      0.78,
+      2.0
+     ],
+     "giro": -28,
+     "acao": "parado",
+     "rosto": "duvida",
+     "cabeca": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       -8
+      ]
+     ]
+    }
+   },
+   "cam": {
+    "de": [
+     0.1,
+     -1.7,
+     1.0
+    ],
+    "ate": [
+     0.05,
+     -1.45,
+     1.05
+    ],
+    "alvo": [
+     0,
+     2.0,
+     1.2
+    ],
+    "lente": 19,
+    "abertura": 5,
+    "giro": -3,
+    "foco": "NINO"
+   },
    "sons": [
     [
      "passaros",
      0
     ]
    ]
+  },
+  {
+   "id": "05b",
+   "cena": "cidade_dia",
+   "junto": "inventada",
+   "falas": [],
+   "atores": {
+    "LEO": {
+     "em": [
+      0.1,
+      1.2
+     ],
+     "giro": 0,
+     "acao": "dancar",
+     "rosto": "alegre",
+     "estilo": "mola",
+     "bpm": 150
+    },
+    "NINO": {
+     "em": [
+      -1.0,
+      4.1
+     ],
+     "giro": 12,
+     "acao": "parado",
+     "rosto": "pavor",
+     "gesto": "cabeca"
+    },
+    "BIA": {
+     "em": [
+      1.25,
+      3.9
+     ],
+     "giro": -14,
+     "acao": "parado",
+     "rosto": "pavor",
+     "gesto": "psiu",
+     "escala": 0.84
+    }
+   },
+   "cam": {
+    "de": [
+     0.1,
+     -1.6,
+     0.9
+    ],
+    "ate": [
+     0.05,
+     -1.15,
+     1.1
+    ],
+    "alvo": [
+     0.05,
+     1.3,
+     1.25
+    ],
+    "lente": 22,
+    "abertura": 5,
+    "giro": 5,
+    "foco": "LEO"
+   }
   },
   {
    "id": "06",
@@ -1016,8 +1091,8 @@
      1.27
     ],
     "lente": [
-     28,
-     29
+     23,
+     24
     ],
     "foco": "HELENA",
     "abertura": 3.5,
@@ -1065,6 +1140,79 @@
    }
   },
   {
+   "id": "06b",
+   "cena": "sala_noite",
+   "junto": "precisou",
+   "falas": [],
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.715,
+      -1.98
+     ],
+     "giro": 58,
+     "acao": "parado",
+     "rosto": "atento",
+     "cabeca": -8
+    },
+    "HELENA": {
+     "em": [
+      0.615,
+      -1.98
+     ],
+     "giro": -58,
+     "acao": "parado",
+     "rosto": [
+      [
+       0,
+       "atento"
+      ],
+      [
+       0.6,
+       "triste"
+      ]
+     ],
+     "cabeca": 9
+    }
+   },
+   "cam": {
+    "de": [
+     -0.35,
+     -3.6,
+     1.38
+    ],
+    "ate": [
+     -0.25,
+     -3.3,
+     1.42
+    ],
+    "alvo": [
+     0.45,
+     -1.95,
+     1.4
+    ],
+    "lente": [
+     27,
+     31
+    ],
+    "abertura": 2.4,
+    "giro": 3,
+    "ilumina": [
+     -0.15,
+     -1.98,
+     1.3
+    ],
+    "foco": "HELENA"
+   },
+   "luz": {
+    "watts": [
+     34,
+     0
+    ],
+    "lado": -1
+   }
+  },
+  {
    "id": "07",
    "cena": "sala_noite",
    "cam": {
@@ -1089,8 +1237,8 @@
      1.2
     ],
     "lente": [
-     28,
-     28.5
+     22.5,
+     22
     ],
     "foco": "HELENA",
     "abertura": 2.8,
@@ -1135,6 +1283,76 @@
    "luz": {
     "watts": [
      34,
+     0
+    ],
+    "lado": -1
+   }
+  },
+  {
+   "id": "07b",
+   "cena": "sala_noite",
+   "junto": "segurou",
+   "falas": [],
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.715,
+      -1.98
+     ],
+     "giro": 58,
+     "acao": "parado",
+     "rosto": "atento",
+     "cabeca": -8,
+     "gesto": "dar_esq"
+    },
+    "HELENA": {
+     "em": [
+      0.615,
+      -1.98
+     ],
+     "giro": -58,
+     "acao": "parado",
+     "rosto": "atento",
+     "cabeca": 9,
+     "gesto": "dar"
+    }
+   },
+   "cam": {
+    "de": [
+     -0.35,
+     -3.05,
+     1.05
+    ],
+    "ate": [
+     -0.2,
+     -2.85,
+     1.02
+    ],
+    "alvo": [
+     -0.05,
+     -1.98,
+     0.92
+    ],
+    "lente": [
+     30,
+     33
+    ],
+    "abertura": 3.2,
+    "giro": -4,
+    "ilumina": [
+     -0.15,
+     -1.98,
+     1.1
+    ],
+    "foco": [
+     -0.05,
+     -1.98,
+     0.95
+    ]
+   },
+   "luz": {
+    "watts": [
+     26,
      0
     ],
     "lado": -1
@@ -1220,6 +1438,82 @@
    ]
   },
   {
+   "id": "08b",
+   "cena": "sala_noite",
+   "junto": "não",
+   "falas": [],
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.715,
+      -1.98
+     ],
+     "giro": 58,
+     "acao": "parado",
+     "rosto": "atento",
+     "cabeca": -8,
+     "gesto": "dar_esq"
+    },
+    "HELENA": {
+     "em": [
+      0.615,
+      -1.98
+     ],
+     "giro": -58,
+     "acao": "parado",
+     "rosto": "pavor",
+     "cabeca": 4,
+     "gesto": "dar"
+    }
+   },
+   "cam": {
+    "de": [
+     -0.1,
+     -3.0,
+     1.44
+    ],
+    "ate": [
+     0.05,
+     -2.75,
+     1.46
+    ],
+    "alvo": [
+     0.55,
+     -1.97,
+     1.44
+    ],
+    "lente": [
+     30,
+     35
+    ],
+    "abertura": 2,
+    "giro": 5,
+    "ilumina": [
+     0.3,
+     -1.98,
+     1.4
+    ],
+    "foco": "HELENA"
+   },
+   "falando": [
+    "HELENA"
+   ],
+   "sons": [
+    [
+     "susto",
+     0
+    ]
+   ],
+   "luz": {
+    "watts": [
+     24,
+     0
+    ],
+    "lado": -1,
+    "base": 0.55
+   }
+  },
+  {
    "id": "09",
    "cena": "sala_noite",
    "cam": {
@@ -1259,30 +1553,8 @@
      "z": -0.08,
      "giro": 8,
      "acao": "sentado",
-     "rosto": [
-      [
-       0,
-       "alegre"
-      ],
-      [
-       0.62,
-       "atento"
-      ]
-     ],
-     "vira": [
-      [
-       0,
-       2
-      ],
-      [
-       0.6,
-       2
-      ],
-      [
-       0.78,
-       46
-      ]
-     ]
+     "rosto": "alegre",
+     "vira": 2
     }
    },
    "falas": [
@@ -1291,12 +1563,6 @@
      "texto": "Às onze da noite, enquanto assistia à televisão, Léo ouviu a voz da mãe vindo da cozinha.",
      "vel": 1.18
     }
-   ],
-   "pisca": [
-    0.5,
-    1.3,
-    1.55,
-    2.6
    ],
    "sons": [
     [
@@ -1307,7 +1573,126 @@
    "luz": {
     "base": 0.62,
     "abajur": 0.8
-   }
+   },
+   "pisca": [
+    0.5,
+    1.3
+   ]
+  },
+  {
+   "id": "09b",
+   "cena": "sala_noite",
+   "junto": "Léo",
+   "falas": [],
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.56,
+      -0.04
+     ],
+     "z": -0.08,
+     "giro": 8,
+     "acao": "sentado",
+     "rosto": [
+      [
+       0,
+       "atento"
+      ],
+      [
+       0.5,
+       "pavor"
+      ]
+     ],
+     "vira": [
+      [
+       0,
+       2
+      ],
+      [
+       0.45,
+       46
+      ]
+     ]
+    }
+   },
+   "cam": {
+    "de": [
+     -0.35,
+     -1.75,
+     1.25
+    ],
+    "ate": [
+     -0.45,
+     -1.4,
+     1.3
+    ],
+    "alvo": [
+     -0.54,
+     -0.1,
+     1.28
+    ],
+    "lente": [
+     26,
+     30
+    ],
+    "abertura": 2.4,
+    "giro": -4,
+    "foco": "LEO"
+   },
+   "luz": {
+    "base": 0.6,
+    "abajur": 0.8
+   },
+   "pisca": [
+    0.35
+   ]
+  },
+  {
+   "id": "09c",
+   "cena": "cozinha_noite",
+   "junto": "vindo",
+   "falas": [],
+   "atores": {},
+   "cam": {
+    "de": [
+     -3.4,
+     -2.7,
+     1.2
+    ],
+    "ate": [
+     -2.2,
+     -2.65,
+     1.25
+    ],
+    "alvo": [
+     0.4,
+     -2.2,
+     1.2
+    ],
+    "lente": 20,
+    "abertura": 6,
+    "giro": -6,
+    "alvo2": [
+     0.6,
+     -1.7,
+     1.25
+    ],
+    "foco": [
+     0.2,
+     -2,
+     1.2
+    ]
+   },
+   "luz": {
+    "chave": 0,
+    "contra": 0
+   },
+   "sons": [
+    [
+     "grave",
+     0
+    ]
+   ]
   },
   {
    "id": "10",
@@ -1342,7 +1727,8 @@
      0.6,
      1.2
     ],
-    "abertura": 4
+    "abertura": 4,
+    "giro": 6
    },
    "atores": {},
    "falas": [
@@ -1457,6 +1843,60 @@
    ]
   },
   {
+   "id": "11b",
+   "cena": "rua_noite",
+   "junto": "Afinal,",
+   "falas": [],
+   "atores": {
+    "HELENA": {
+     "em": [
+      1.4,
+      1.9
+     ],
+     "giro": 0,
+     "acao": "andar",
+     "rosto": "alivio",
+     "gesto": "sacola"
+    }
+   },
+   "cam": {
+    "de": [
+     0.8,
+     -2.0,
+     0.85
+    ],
+    "ate": [
+     1.0,
+     -1.7,
+     0.95
+    ],
+    "alvo": [
+     1.4,
+     1.5,
+     1.25
+    ],
+    "lente": 24,
+    "abertura": 5,
+    "giro": 3,
+    "foco": "HELENA"
+   },
+   "objetos": {
+    "SACOLA": {
+     "mao": [
+      "HELENA",
+      "R"
+     ],
+     "gira": 0
+    }
+   },
+   "luz": {
+    "watts": [
+     34,
+     90
+    ]
+   }
+  },
+  {
    "id": "12",
    "cena": "cozinha_noite",
    "cam": {
@@ -1513,6 +1953,73 @@
     [
      "grave",
      1.5
+    ]
+   ]
+  },
+  {
+   "id": "12b",
+   "cena": "sala_noite",
+   "junto": "Léo,",
+   "falas": [],
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.56,
+      -0.04
+     ],
+     "z": -0.08,
+     "giro": 8,
+     "acao": "sentado",
+     "rosto": "pavor",
+     "vira": [
+      [
+       0,
+       46
+      ],
+      [
+       0.5,
+       46
+      ],
+      [
+       0.62,
+       0
+      ]
+     ],
+     "treme": 0.8
+    }
+   },
+   "cam": {
+    "de": [
+     -0.75,
+     -1.55,
+     1.3
+    ],
+    "ate": [
+     -0.62,
+     -1.15,
+     1.34
+    ],
+    "alvo": [
+     -0.54,
+     -0.1,
+     1.32
+    ],
+    "lente": [
+     28,
+     33
+    ],
+    "abertura": 2,
+    "giro": 6,
+    "foco": "LEO"
+   },
+   "luz": {
+    "base": 0.5,
+    "abajur": 0.8
+   },
+   "sons": [
+    [
+     "coracao",
+     0
     ]
    ]
   },
@@ -1889,6 +2396,58 @@
    ]
   },
   {
+   "id": "16b",
+   "cena": "quarto_noite",
+   "junto": "pegou",
+   "falas": [],
+   "atores": {
+    "LEO": {
+     "em": [
+      1.215,
+      0.72
+     ],
+     "z": -0.335,
+     "giro": 0,
+     "acao": "deitado",
+     "rosto": "pavor",
+     "treme": 0.4
+    }
+   },
+   "cam": {
+    "de": [
+     0.95,
+     -1.55,
+     0.3
+    ],
+    "ate": [
+     1.05,
+     -1.35,
+     0.36
+    ],
+    "alvo": [
+     1.2,
+     -0.1,
+     0.5
+    ],
+    "lente": [
+     25,
+     29
+    ],
+    "abertura": 2.4,
+    "giro": -7,
+    "ilumina": [
+     1.2,
+     -0.5,
+     0.4
+    ],
+    "foco": "LEO"
+   },
+   "luz": {
+    "chave": 0.6,
+    "contra": 0
+   }
+  },
+  {
    "id": "17",
    "cena": "quarto_noite",
    "cam": {
@@ -1953,8 +2512,172 @@
    ]
   },
   {
+   "id": "17b",
+   "cena": "rua_noite",
+   "junto": "Ela",
+   "falas": [],
+   "atores": {
+    "HELENA": {
+     "em": [
+      1.4,
+      1.2
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": "pavor",
+     "gesto": "telefone",
+     "inclina": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       8
+      ]
+     ]
+    }
+   },
+   "cam": {
+    "de": [
+     1.0,
+     -1.25,
+     1.2
+    ],
+    "ate": [
+     1.2,
+     -0.9,
+     1.3
+    ],
+    "alvo": [
+     1.28,
+     1.2,
+     1.32
+    ],
+    "lente": [
+     25,
+     28
+    ],
+    "abertura": 3,
+    "giro": -4,
+    "foco": "HELENA"
+   },
+   "objetos": {
+    "FONE": {
+     "mao": [
+      "HELENA",
+      "R"
+     ],
+     "desvio": [
+      0,
+      -0.03,
+      0.02
+     ],
+     "gira": 0
+    }
+   },
+   "luz": {
+    "watts": [
+     34,
+     90
+    ]
+   }
+  },
+  {
    "id": "18",
+   "cena": "rua_noite",
+   "falas": [
+    {
+     "quem": "mae_tel",
+     "texto": "Filho, escuta com atenção.",
+     "vel": 1.08
+    },
+    {
+     "quem": "mae_tel",
+     "texto": "Não deixe aquilo descobrir onde você está.",
+     "vel": 1.05
+    }
+   ],
+   "atores": {
+    "HELENA": {
+     "em": [
+      1.4,
+      1.2
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": "pavor",
+     "gesto": "telefone",
+     "treme": 0.4
+    }
+   },
+   "cam": {
+    "de": [
+     1.0,
+     -1.25,
+     1.2
+    ],
+    "ate": [
+     1.2,
+     -0.9,
+     1.3
+    ],
+    "alvo": [
+     1.28,
+     1.2,
+     1.32
+    ],
+    "lente": [
+     25,
+     28
+    ],
+    "abertura": 3,
+    "giro": 3,
+    "foco": "HELENA"
+   },
+   "objetos": {
+    "FONE": {
+     "mao": [
+      "HELENA",
+      "R"
+     ],
+     "desvio": [
+      0,
+      -0.03,
+      0.02
+     ],
+     "gira": 0
+    }
+   },
+   "luz": {
+    "watts": [
+     34,
+     90
+    ]
+   },
+   "falando": [
+    "HELENA"
+   ]
+  },
+  {
+   "id": "18b",
    "cena": "quarto_noite",
+   "junto": "Não",
+   "falas": [],
+   "atores": {
+    "LEO": {
+     "em": [
+      1.215,
+      0.72
+     ],
+     "z": -0.335,
+     "giro": 0,
+     "acao": "deitado",
+     "rosto": "pavor",
+     "boca": 0.1,
+     "treme": 0.3
+    }
+   },
    "cam": {
     "de": [
      0.98,
@@ -1988,36 +2711,16 @@
      0.4
     ]
    },
-   "atores": {
-    "LEO": {
-     "em": [
-      1.215,
-      0.72
-     ],
-     "z": -0.335,
-     "giro": 0,
-     "acao": "deitado",
-     "rosto": "atento",
-     "boca": 0.1,
-     "treme": 0.3
-    }
-   },
-   "falas": [
-    {
-     "quem": "mae_tel",
-     "texto": "Filho, escuta com atenção.",
-     "vel": 1.08
-    },
-    {
-     "quem": "mae_tel",
-     "texto": "Não deixe aquilo descobrir onde você está.",
-     "vel": 1.05
-    }
-   ],
    "luz": {
     "chave": 0.6,
     "contra": 0
-   }
+   },
+   "sons": [
+    [
+     "coracao",
+     0
+    ]
+   ]
   },
   {
    "id": "19",
@@ -2077,54 +2780,96 @@
     [
      "batida",
      0
+    ]
+   ]
+  },
+  {
+   "id": "19b",
+   "cena": "cozinha_noite",
+   "junto": "bater",
+   "falas": [],
+   "atores": {
+    "MONSTRO": {
+     "em": [
+      3.0,
+      -2.72
+     ],
+     "giro": 90,
+     "escala": 0.56,
+     "acao": "encarar",
+     "ergue": [
+      [
+       0,
+       0.3
+      ],
+      [
+       0.3,
+       1
+      ],
+      [
+       0.55,
+       0.5
+      ],
+      [
+       0.8,
+       1
+      ]
+     ],
+     "inclina": 22,
+     "tique": 1
+    }
+   },
+   "cam": {
+    "de": [
+     1.2,
+     -3.1,
+     0.5
     ],
+    "ate": [
+     1.5,
+     -3.05,
+     0.55
+    ],
+    "alvo": [
+     3.4,
+     -2.6,
+     1.35
+    ],
+    "lente": 22,
+    "abertura": 5,
+    "giro": -7,
+    "ilumina": [
+     3,
+     -2.6,
+     1.3
+    ],
+    "tremor": 0.4,
+    "foco": [
+     3.0,
+     -2.6,
+     1.2
+    ]
+   },
+   "luz": {
+    "watts": [
+     26,
+     60
+    ]
+   },
+   "sons": [
     [
      "batida",
-     1.5
+     0.05
+    ],
+    [
+     "rosnado",
+     0.2
     ]
    ]
   },
   {
    "id": "20",
-   "cena": "quarto_noite",
-   "cam": {
-    "de": [
-     0.25,
-     -0.95,
-     0.75
-    ],
-    "ate": [
-     0.05,
-     -0.9,
-     0.85
-    ],
-    "alvo": [
-     -2.1,
-     -0.6,
-     0.95
-    ],
-    "alvo2": [
-     -2.1,
-     -0.6,
-     1.05
-    ],
-    "lente": [
-     22,
-     24
-    ],
-    "foco": [
-     -2.1,
-     -0.6,
-     1
-    ],
-    "abertura": 4,
-    "ilumina": [
-     -2,
-     -0.6,
-     1
-    ]
-   },
-   "atores": {},
+   "cena": "cozinha_noite",
    "falas": [
     {
      "quem": "narrador",
@@ -2132,60 +2877,105 @@
      "vel": 1.08
     }
    ],
-   "luz": {
-    "watts": [
-     7,
-     0
-    ]
+   "atores": {
+    "HELENA": {
+     "em": [
+      3.2,
+      -2.62
+     ],
+     "giro": 90,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.3,
+       0.9
+      ],
+      [
+       0.6,
+       0.3
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "cabeca": [
+      [
+       0,
+       8
+      ],
+      [
+       1,
+       -2
+      ]
+     ]
+    },
+    "MONSTRO": {
+     "em": [
+      0.9,
+      -2.62
+     ],
+     "giro": 90,
+     "escala": 0.62,
+     "acao": "encarar",
+     "ergue": 0.2,
+     "inclina": 20,
+     "tique": 0.8
+    }
+   },
+   "cam": {
+    "de": [
+     4.35,
+     -2.62,
+     1.34
+    ],
+    "ate": [
+     4.2,
+     -2.62,
+     1.38
+    ],
+    "alvo": [
+     3.2,
+     -2.62,
+     1.36
+    ],
+    "lente": [
+     19,
+     22
+    ],
+    "abertura": 4,
+    "giro": 4,
+    "ilumina": [
+     3.2,
+     -2.62,
+     1.4
+    ],
+    "foco": "HELENA"
    },
    "sons": [
     [
      "batida",
      0
     ]
+   ],
+   "luz": {
+    "watts": [
+     20,
+     50
+    ]
+   },
+   "falando": [
+    "HELENA"
    ]
   },
   {
    "id": "21",
-   "cena": "quarto_noite",
-   "cam": {
-    "de": [
-     -0.05,
-     -0.25,
-     1.0
-    ],
-    "ate": [
-     -0.25,
-     -0.3,
-     1.05
-    ],
-    "alvo": [
-     -2.1,
-     -0.6,
-     0.95
-    ],
-    "alvo2": [
-     -2.1,
-     -0.6,
-     1.05
-    ],
-    "lente": [
-     23,
-     25
-    ],
-    "foco": [
-     -2.1,
-     -0.6,
-     1
-    ],
-    "abertura": 4,
-    "ilumina": [
-     -2,
-     -0.6,
-     1
-    ]
-   },
-   "atores": {},
+   "cena": "cozinha_noite",
    "falas": [
     {
      "quem": "narrador",
@@ -2193,61 +2983,105 @@
      "vel": 1.08
     }
    ],
-   "luz": {
-    "watts": [
-     6,
-     0
+   "atores": {
+    "PAI": {
+     "em": [
+      3.2,
+      -2.62
+     ],
+     "giro": 90,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.3,
+       0.9
+      ],
+      [
+       0.6,
+       0.3
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "cabeca": [
+      [
+       0,
+       8
+      ],
+      [
+       1,
+       -2
+      ]
+     ]
+    },
+    "MONSTRO": {
+     "em": [
+      0.9,
+      -2.62
+     ],
+     "giro": 90,
+     "escala": 0.62,
+     "acao": "encarar",
+     "ergue": 0.2,
+     "inclina": 20,
+     "tique": 0.8
+    }
+   },
+   "cam": {
+    "de": [
+     4.35,
+     -2.62,
+     1.34
     ],
-    "lado": -1
+    "ate": [
+     4.2,
+     -2.62,
+     1.38
+    ],
+    "alvo": [
+     3.2,
+     -2.62,
+     1.36
+    ],
+    "lente": [
+     19,
+     22
+    ],
+    "abertura": 4,
+    "giro": -4,
+    "ilumina": [
+     3.2,
+     -2.62,
+     1.4
+    ],
+    "foco": "PAI"
    },
    "sons": [
     [
      "batida",
      0
     ]
+   ],
+   "luz": {
+    "watts": [
+     20,
+     50
+    ]
+   },
+   "falando": [
+    "PAI"
    ]
   },
   {
    "id": "22",
-   "cena": "quarto_noite",
-   "cam": {
-    "de": [
-     -0.35,
-     -0.85,
-     1.2
-    ],
-    "ate": [
-     -0.65,
-     -0.75,
-     1.15
-    ],
-    "alvo": [
-     -2.1,
-     -0.6,
-     0.95
-    ],
-    "alvo2": [
-     -2.1,
-     -0.6,
-     1.05
-    ],
-    "lente": [
-     23,
-     26
-    ],
-    "foco": [
-     -2.1,
-     -0.6,
-     1
-    ],
-    "abertura": 4,
-    "ilumina": [
-     -2,
-     -0.6,
-     1
-    ]
-   },
-   "atores": {},
+   "cena": "cozinha_noite",
    "falas": [
     {
      "quem": "narrador",
@@ -2255,21 +3089,101 @@
      "vel": 1.1
     }
    ],
-   "luz": {
-    "watts": [
-     5,
-     0
-    ]
+   "atores": {
+    "CHICO": {
+     "em": [
+      3.2,
+      -2.62
+     ],
+     "giro": 90,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.3,
+       0.9
+      ],
+      [
+       0.6,
+       0.3
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "cabeca": [
+      [
+       0,
+       8
+      ],
+      [
+       1,
+       -2
+      ]
+     ],
+     "escala": 0.92
+    },
+    "MONSTRO": {
+     "em": [
+      0.9,
+      -2.62
+     ],
+     "giro": 90,
+     "escala": 0.62,
+     "acao": "encarar",
+     "ergue": 0.2,
+     "inclina": 20,
+     "tique": 0.8
+    }
+   },
+   "cam": {
+    "de": [
+     4.35,
+     -2.62,
+     1.34
+    ],
+    "ate": [
+     4.2,
+     -2.62,
+     1.38
+    ],
+    "alvo": [
+     3.2,
+     -2.62,
+     1.36
+    ],
+    "lente": [
+     19,
+     22
+    ],
+    "abertura": 4,
+    "giro": 4,
+    "ilumina": [
+     3.2,
+     -2.62,
+     1.4
+    ],
+    "foco": "CHICO"
    },
    "sons": [
     [
      "batida",
      0
-    ],
-    [
-     "batida",
-     1.0
     ]
+   ],
+   "luz": {
+    "watts": [
+     20,
+     50
+    ]
+   },
+   "falando": [
+    "CHICO"
    ]
   },
   {
@@ -2345,6 +3259,103 @@
    "sons": [
     [
      "coracao",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "23b",
+   "cena": "cozinha_noite",
+   "junto": "todas",
+   "falas": [],
+   "atores": {
+    "HELENA": {
+     "em": [
+      2.75,
+      -2.45
+     ],
+     "giro": 90,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8
+    },
+    "PAI": {
+     "em": [
+      2.0,
+      -2.95
+     ],
+     "giro": 90,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8
+    },
+    "CHICO": {
+     "em": [
+      3.1,
+      -3.02
+     ],
+     "giro": 90,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8,
+     "escala": 0.74
+    },
+    "MONSTRO": {
+     "em": [
+      -0.4,
+      -2.62
+     ],
+     "giro": 90,
+     "escala": 0.62,
+     "acao": "encarar",
+     "ergue": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "inclina": 20
+    }
+   },
+   "cam": {
+    "de": [
+     4.45,
+     -2.8,
+     1.2
+    ],
+    "ate": [
+     4.25,
+     -2.78,
+     1.25
+    ],
+    "alvo": [
+     1.5,
+     -2.72,
+     1.3
+    ],
+    "lente": 18,
+    "abertura": 7,
+    "giro": -5,
+    "ilumina": [
+     2.6,
+     -2.62,
+     1.4
+    ],
+    "foco": "HELENA"
+   },
+   "luz": {
+    "watts": [
+     26,
+     70
+    ]
+   },
+   "sons": [
+    [
+     "susto",
      0
     ]
    ]
@@ -2477,6 +3488,110 @@
    }
   },
   {
+   "id": "25b",
+   "cena": "rua_noite",
+   "junto": "estava",
+   "falas": [],
+   "atores": {
+    "HELENA": {
+     "em": [
+      1.4,
+      3.2
+     ],
+     "giro": 0,
+     "acao": "correr",
+     "rosto": "pavor",
+     "vel": 0.05
+    }
+   },
+   "cam": {
+    "de": [
+     1.0,
+     -1.6,
+     0.8
+    ],
+    "ate": [
+     1.1,
+     -1.5,
+     0.9
+    ],
+    "alvo": [
+     1.4,
+     1.6,
+     1.2
+    ],
+    "lente": 24,
+    "abertura": 5,
+    "giro": 4,
+    "foco": "HELENA"
+   },
+   "luz": {
+    "watts": [
+     34,
+     90
+    ]
+   },
+   "sons": [
+    [
+     "passos_rapidos",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "25c",
+   "cena": "quarto_noite",
+   "junto": "pediu",
+   "falas": [],
+   "atores": {
+    "LEO": {
+     "em": [
+      1.215,
+      0.72
+     ],
+     "z": -0.335,
+     "giro": 0,
+     "acao": "deitado",
+     "rosto": "alivio",
+     "treme": 0.2,
+     "cabeca": 8
+    }
+   },
+   "cam": {
+    "de": [
+     1.42,
+     -1.6,
+     0.36
+    ],
+    "ate": [
+     1.36,
+     -1.4,
+     0.42
+    ],
+    "alvo": [
+     1.2,
+     -0.1,
+     0.5
+    ],
+    "lente": [
+     26,
+     32
+    ],
+    "abertura": 2.4,
+    "giro": 5,
+    "ilumina": [
+     1.2,
+     -0.5,
+     0.4
+    ],
+    "foco": "LEO"
+   },
+   "luz": {
+    "chave": 0.6,
+    "contra": 0
+   }
+  },
+  {
    "id": "26",
    "cena": "cozinha_noite",
    "cam": {
@@ -2559,8 +3674,8 @@
      1.08
     ],
     "lente": [
-     16,
-     17.5
+     13.5,
+     15
     ],
     "foco": "HELENA",
     "abertura": 4
@@ -2675,8 +3790,8 @@
      1.15
     ],
     "lente": [
-     18,
-     19
+     15.5,
+     16.5
     ],
     "foco": "LEO",
     "abertura": 3
@@ -2750,11 +3865,57 @@
    "luz": {
     "chave": 1.8,
     "lado": -1
+   }
+  },
+  {
+   "id": "29b",
+   "cena": "rua_noite",
+   "junto": "celular",
+   "falas": [],
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.8,
+      1.02
+     ],
+     "giro": 180,
+     "acao": "parado",
+     "rosto": "duvida",
+     "vira": -35,
+     "cabeca": 14
+    }
+   },
+   "cam": {
+    "de": [
+     -0.35,
+     2.3,
+     1.35
+    ],
+    "ate": [
+     -0.5,
+     2.1,
+     1.38
+    ],
+    "alvo": [
+     -0.8,
+     1.0,
+     1.33
+    ],
+    "lente": [
+     25,
+     29
+    ],
+    "abertura": 2.2,
+    "giro": -5,
+    "foco": "LEO"
+   },
+   "luz": {
+    "chave": 1.5
    },
    "sons": [
     [
      "toque",
-     1.7
+     0.2
     ]
    ]
   },
@@ -2815,6 +3976,80 @@
      "toque",
      0
     ]
+   ],
+   "sobra": 0.35
+  },
+  {
+   "id": "30b",
+   "cena": "rua_noite",
+   "junto": "chamada",
+   "falas": [],
+   "atores": {
+    "HELENA": {
+     "em": [
+      1.4,
+      1.2
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": "pavor",
+     "gesto": "telefone",
+     "treme": 1,
+     "inclina": 10
+    }
+   },
+   "cam": {
+    "de": [
+     0.95,
+     -1.0,
+     1.25
+    ],
+    "ate": [
+     1.25,
+     -0.55,
+     1.34
+    ],
+    "alvo": [
+     1.28,
+     1.2,
+     1.34
+    ],
+    "lente": [
+     25,
+     28
+    ],
+    "abertura": 2.6,
+    "giro": 6,
+    "foco": "HELENA"
+   },
+   "objetos": {
+    "FONE": {
+     "mao": [
+      "HELENA",
+      "R"
+     ],
+     "desvio": [
+      0,
+      -0.03,
+      0.02
+     ],
+     "gira": 0
+    }
+   },
+   "luz": {
+    "watts": [
+     34,
+     90
+    ]
+   },
+   "sons": [
+    [
+     "susto",
+     0
+    ]
+   ],
+   "falando": [
+    "HELENA"
    ]
   },
   {
@@ -2986,45 +4221,7 @@
   },
   {
    "id": "33",
-   "cena": "quarto_noite",
-   "cam": {
-    "de": [
-     1.115,
-     -1.1,
-     0.5
-    ],
-    "ate": [
-     1.105,
-     -0.98,
-     0.36
-    ],
-    "alvo": [
-     1.1,
-     -0.79,
-     0.0
-    ],
-    "alvo2": [
-     1.1,
-     -0.77,
-     0.0
-    ],
-    "lente": [
-     34,
-     40
-    ],
-    "foco": [
-     1.1,
-     -0.75,
-     0.02
-    ],
-    "abertura": 4,
-    "ilumina": [
-     1.1,
-     -0.8,
-     0.3
-    ]
-   },
-   "atores": {},
+   "cena": "rua_noite",
    "falas": [
     {
      "quem": "narrador",
@@ -3032,16 +4229,66 @@
      "vel": 1.08
     }
    ],
-   "luz": {
-    "chave": 0,
-    "contra": 0
+   "atores": {
+    "HELENA": {
+     "em": [
+      1.4,
+      3.4
+     ],
+     "giro": 0,
+     "acao": "correr",
+     "rosto": "pavor",
+     "vel": 0.075,
+     "gesto": "telefone"
+    }
+   },
+   "cam": {
+    "de": [
+     1.0,
+     -1.8,
+     0.75
+    ],
+    "ate": [
+     1.1,
+     -1.7,
+     0.85
+    ],
+    "alvo": [
+     1.4,
+     1.5,
+     1.2
+    ],
+    "lente": 23,
+    "abertura": 5,
+    "giro": -5,
+    "foco": "HELENA"
    },
    "sons": [
     [
      "toque",
      0
     ]
-   ]
+   ],
+   "objetos": {
+    "FONE": {
+     "mao": [
+      "HELENA",
+      "R"
+     ],
+     "desvio": [
+      0,
+      -0.03,
+      0.02
+     ],
+     "gira": 0
+    }
+   },
+   "luz": {
+    "watts": [
+     34,
+     90
+    ]
+   }
   },
   {
    "id": "34",
@@ -3205,6 +4452,89 @@
    ]
   },
   {
+   "id": "35b",
+   "cena": "rua_noite",
+   "junto": "Ela",
+   "falas": [],
+   "atores": {
+    "MONSTRO": {
+     "em": [
+      1.8,
+      3.4
+     ],
+     "giro": 0,
+     "acao": "encarar",
+     "escala": 1.8,
+     "ergue": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "inclina": [
+      [
+       0,
+       14
+      ],
+      [
+       1,
+       38
+      ]
+     ],
+     "tique": 0.8
+    }
+   },
+   "cam": {
+    "de": [
+     1.2,
+     -1.9,
+     0.9
+    ],
+    "ate": [
+     1.5,
+     -1.3,
+     1.1
+    ],
+    "alvo": [
+     1.8,
+     3.2,
+     3.6
+    ],
+    "lente": [
+     36,
+     41
+    ],
+    "abertura": 6,
+    "giro": 5,
+    "alvo2": [
+     1.8,
+     2.7,
+     3.6
+    ],
+    "foco": "MONSTRO"
+   },
+   "luz": {
+    "watts": [
+     70,
+     190
+    ]
+   },
+   "sons": [
+    [
+     "toque",
+     0.2
+    ],
+    [
+     "rosnado",
+     0.9
+    ]
+   ]
+  },
+  {
    "id": "36",
    "cena": "rua_noite",
    "cam": {
@@ -3272,24 +4602,24 @@
    "cena": "rua_noite",
    "cam": {
     "de": [
-     3.0,
-     -3.6,
-     1.2
+     1.6,
+     -4.3,
+     1.0
     ],
     "ate": [
-     2.7,
-     -2.8,
-     1.8
+     1.4,
+     -3.7,
+     1.25
     ],
     "alvo": [
-     -0.4,
+     0.1,
      8,
-     3.4
+     3.2
     ],
     "alvo2": [
-     -0.2,
+     0.1,
      8,
-     4.0
+     3.9
     ],
     "lente": [
      19,
@@ -3305,9 +4635,22 @@
      1,
      3,
      1
-    ]
+    ],
+    "giro": 4
    },
-   "atores": {},
+   "atores": {
+    "LEO": {
+     "em": [
+      0.9,
+      -0.9
+     ],
+     "giro": 180,
+     "acao": "parado",
+     "rosto": "pavor",
+     "gesto": "cabeca",
+     "treme": 0.5
+    }
+   },
    "falas": [
     {
      "quem": "narrador",
@@ -3447,6 +4790,50 @@
      "acao": "parado",
      "rosto": "vazio",
      "boca": 0.8
+    },
+    "PAI": {
+     "em": [
+      2.3,
+      3.3
+     ],
+     "giro": -14,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8,
+     "escala": 1
+    },
+    "ROSA": {
+     "em": [
+      -0.2,
+      3.9
+     ],
+     "giro": 8,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8,
+     "escala": 1
+    },
+    "TUTA": {
+     "em": [
+      1.6,
+      4.3
+     ],
+     "giro": -6,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8,
+     "escala": 1
+    },
+    "CHICO": {
+     "em": [
+      2.6,
+      1.5
+     ],
+     "giro": -26,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8,
+     "escala": 0.88
     }
    },
    "falas": [
@@ -3469,10 +4856,114 @@
     ]
    },
    "sobra": 0.9,
+   "sons": []
+  },
+  {
+   "id": "39b",
+   "cena": "rua_noite",
+   "junto": "nome.",
+   "falas": [],
+   "atores": {
+    "NINO": {
+     "em": [
+      -0.55,
+      2.0
+     ],
+     "giro": 22,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8,
+     "escala": 1
+    },
+    "BIA": {
+     "em": [
+      1.65,
+      2.1
+     ],
+     "giro": -16,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8,
+     "escala": 0.84
+    },
+    "PAI": {
+     "em": [
+      2.3,
+      3.3
+     ],
+     "giro": -14,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8,
+     "escala": 1
+    },
+    "ROSA": {
+     "em": [
+      -0.2,
+      3.9
+     ],
+     "giro": 8,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8,
+     "escala": 1
+    },
+    "TUTA": {
+     "em": [
+      1.6,
+      4.3
+     ],
+     "giro": -6,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8,
+     "escala": 1
+    },
+    "HELENA": {
+     "em": [
+      0.72,
+      2.7
+     ],
+     "giro": 4,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 1
+    }
+   },
+   "cam": {
+    "de": [
+     0.75,
+     -0.6,
+     1.2
+    ],
+    "ate": [
+     0.72,
+     0.2,
+     1.3
+    ],
+    "alvo": [
+     0.72,
+     2.6,
+     1.35
+    ],
+    "lente": [
+     19,
+     22
+    ],
+    "abertura": 6,
+    "giro": -5,
+    "foco": "HELENA"
+   },
+   "luz": {
+    "watts": [
+     60,
+     120
+    ]
+   },
    "sons": [
     [
      "susto",
-     3.15
+     0.35
     ]
    ]
   },
@@ -3536,6 +5027,84 @@
      0
     ]
    ]
+  },
+  {
+   "id": "40b",
+   "cena": "rua_noite",
+   "junto": "ninguém",
+   "falas": [],
+   "atores": {
+    "LEO": {
+     "em": [
+      2.0,
+      0.9
+     ],
+     "giro": 180,
+     "acao": "parado",
+     "rosto": "pavor",
+     "treme": 0.6
+    },
+    "NINO": {
+     "em": [
+      0.2,
+      3.4
+     ],
+     "giro": 14,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.7
+    },
+    "HELENA": {
+     "em": [
+      1.4,
+      3.7
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8
+    },
+    "PAI": {
+     "em": [
+      2.5,
+      3.3
+     ],
+     "giro": -14,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.7
+    }
+   },
+   "cam": {
+    "de": [
+     1.0,
+     -1.9,
+     1.7
+    ],
+    "ate": [
+     1.05,
+     -1.5,
+     1.75
+    ],
+    "alvo": [
+     1.25,
+     2.6,
+     1.2
+    ],
+    "lente": [
+     20,
+     22
+    ],
+    "abertura": 7,
+    "giro": 4,
+    "foco": "HELENA"
+   },
+   "luz": {
+    "watts": [
+     50,
+     120
+    ]
+   }
   },
   {
    "id": "41",
@@ -3726,6 +5295,46 @@
      "escala": 1.8,
      "inclina": 12,
      "tique": 0.4
+    },
+    "ROSA": {
+     "em": [
+      -1.3,
+      3.6
+     ],
+     "giro": 14,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8
+    },
+    "PAI": {
+     "em": [
+      2.9,
+      3.5
+     ],
+     "giro": -16,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8
+    },
+    "TUTA": {
+     "em": [
+      1.1,
+      4.4
+     ],
+     "giro": -4,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8
+    },
+    "CHICO": {
+     "em": [
+      2.75,
+      1.4
+     ],
+     "giro": -22,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8
     }
    },
    "falas": [
@@ -3828,7 +5437,7 @@
    0.5
   ],
   [
-   "39",
+   "39b",
    null,
    0
   ],
