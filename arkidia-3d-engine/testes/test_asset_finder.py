@@ -73,6 +73,11 @@ class Testes(unittest.TestCase):
             AssetFinder(Falso([modelo(1, license={"label": "CC Attribution-NonCommercial"})])) \
                 .aprovar_e_baixar("0" * 32, "zumbi", "/nada")
 
+    def test_download_sem_tamanho_no_detalhe(self):
+        falso = Falso([modelo(1, archives=None)])
+        falso.baixar = lambda uid, pasta, mb: "ok.glb"
+        self.assertEqual(AssetFinder(falso).aprovar_e_baixar("0" * 32, "zumbi", "/nada")[0], "ok.glb")
+
     def test_token_obrigatorio_e_uid(self):
         with self.assertRaisesRegex(ErroSketchfab, "SKETCHFAB_API_TOKEN"):
             Cliente(token="").baixar("0" * 32, "/nada")

@@ -28,7 +28,7 @@ class AssetFinder:
         arq = m.get("archives") or {}
         return min([a["size"] for a in (arq.get("glb"), arq.get("gltf")) if a and a.get("size")], default=None)
 
-    def rejeicao(self, m):
+    def rejeicao(self, m, no_download=False):
         """Motivo para descartar o modelo, ou None."""
         if not m.get("isDownloadable"):
             return "sem download"
@@ -40,6 +40,8 @@ class AssetFinder:
             return f"franquia de terceiros ({f})"
         if not 0 < (m.get("faceCount") or 0) <= self.max_faces:
             return "pesado demais"
+        if no_download:            # /v3/models nao informa tamanhos; Cliente.baixar aplica o limite
+            return None
         tam = self._tamanho(m)
         if tam is None or tam > self.max_mb * 1e6:
             return "arquivo grande ou sem glTF"
@@ -163,7 +165,7 @@ class AssetFinder:
         """Reconfere licenca no momento do download, baixa e devolve (arquivo, ficha)."""
         self.cliente.autenticar()
         m = self.cliente.modelo(uid)
-        if (motivo := self.rejeicao(m)):
+        if (motivo := self.rejeicao(m, no_download=True)):
             raise RuntimeError(f"Modelo recusado: {motivo}")
         m["_articulado"] = None
         return self.cliente.baixar(uid, pasta, self.max_mb + 20), self.ficha(m, categoria)
