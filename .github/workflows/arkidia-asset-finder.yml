@@ -1,0 +1,152 @@
+name: ARKIDIA - AssetFinder
+
+on:
+  # Push so testa e pesquisa (publico, sem token). Download so acontece manualmente.
+  push:
+    branches: [claude/clever-curie-sh23fc]
+    paths: ["arkidia-3d-engine/**", ".github/workflows/arkidia-asset-finder.yml"]
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: "pesquisar (sem token) ou importar um modelo aprovado"
+        type: choice
+        options: [pesquisar, importar]
+        default: pesquisar
+      roteiro:
+        description: "pesquisar: trecho do roteiro"
+        default: "personagem Roblox R15 e monstro de terror"
+      quantidade:
+        description: "pesquisar: opcoes por item"
+        type: choice
+        options: ["3", "5"]
+        default: "5"
+      uid:
+        description: "importar: UID do modelo que voce aprovou"
+        default: ""
+      categoria:
+        description: "importar: categoria na biblioteca"
+        type: choice
+        options: [personagem, zumbi, monstro, criatura, cenario, veiculo, objeto, acessorio]
+        default: monstro
+      autenticacao:
+        description: "importar: token (chave pessoal) ou oauth (access token OAuth)"
+        type: choice
+        options: [token, oauth]
+        default: token
+      animacao:
+        description: "importar: nome da animacao no video (vazio = automatica)"
+        default: ""
+      salvar:
+        description: "importar: salvar na biblioteca do repositorio"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arkidia-asset-finder
+  cancel-in-progress: false
+
+env:
+  MOTOR: ${{ github.workspace }}/arkidia-3d-engine
+
+jobs:
+  pesquisar:
+    if: github.event_name == 'push' || inputs.acao == 'pesquisar'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testes automaticos
+        run: python3 -m unittest discover -s "$MOTOR/testes"
+      - name: Pesquisar no Sketchfab
+        env:
+          ROTEIRO: ${{ inputs.roteiro || 'personagem Roblox R15 e monstro de terror' }}
+          QUANTIDADE: ${{ inputs.quantidade || '5' }}
+        run: |
+          set -euo pipefail
+          python3 "$MOTOR/scripts/asset_finder.py" pesquisar --saida "$RUNNER_TEMP/opcoes" \
+            --roteiro "$ROTEIRO" --quantidade "$QUANTIDADE"
+          cat "$RUNNER_TEMP/opcoes/opcoes.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arkidia-opcoes
+          path: ${{ runner.temp }}/opcoes
+          if-no-files-found: error
+          retention-days: 3
+
+  importar:
+    if: github.event_name == 'workflow_dispatch' && inputs.acao == 'importar'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar pela API oficial
+        env:
+          SKETCHFAB_API_TOKEN: ${{ secrets.SKETCHFAB_API_TOKEN }}
+          SKETCHFAB_AUTH: ${{ inputs.autenticacao }}
+          MODELO: ${{ inputs.uid }}
+          CATEGORIA: ${{ inputs.categoria }}
+        run: |
+          python3 "$MOTOR/scripts/asset_finder.py" baixar --saida "$RUNNER_TEMP/modelo" \
+            --uid "$MODELO" --categoria "$CATEGORIA"
+      # O importador glTF precisa de numpy, que o pacote do Blender no Ubuntu nao instala.
+      - name: Instalar Blender e FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg python3-numpy
+      - name: Importar, verificar e gerar previas
+        run: |
+          blender -b --python-exit-code 1 -P "$MOTOR/scripts/importar_modelo.py" -- --saida "$RUNNER_TEMP/modelo"
+      - name: Renderizar 120 frames (5 s)
+        env:
+          ANIMACAO: ${{ inputs.animacao }}
+        run: |
+          blender -b "$RUNNER_TEMP/modelo/modelo.blend" --python-exit-code 1 \
+            -P "$MOTOR/scripts/renderizar_modelo.py" -- --frames "$RUNNER_TEMP/frames" --animacao "$ANIMACAO"
+      - name: Validar frames e exportar MP4
+        run: |
+          "$MOTOR/scripts/exportar_mp4.sh" "$RUNNER_TEMP/frames" "$RUNNER_TEMP/modelo/video.mp4"
+      - name: Resumo
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/modelo/relatorio.json" ]; then
+            { echo '```json'; cat "$RUNNER_TEMP/modelo/relatorio.json"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arkidia-modelo
+          path: |
+            ${{ runner.temp }}/modelo/*.json
+            ${{ runner.temp }}/modelo/*.png
+            ${{ runner.temp }}/modelo/*.blend
+            ${{ runner.temp }}/modelo/*.mp4
+          retention-days: 3
+
+  # Trabalho separado: so este pode escrever no repositorio, e ele nao recebe o token do Sketchfab.
+  salvar:
+    if: github.event_name == 'workflow_dispatch' && inputs.acao == 'importar' && inputs.salvar
+    needs: importar
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: arkidia-modelo
+          path: ${{ runner.temp }}/modelo
+      - name: Registrar na biblioteca
+        run: |
+          set -euo pipefail
+          python3 "$MOTOR/scripts/asset_finder.py" registrar --saida "$RUNNER_TEMP/modelo" --biblioteca "$MOTOR/biblioteca"
+          grandes=$(find "$MOTOR/biblioteca" -size +90M)
+          [ -z "$grandes" ] || { echo "Arquivo acima do limite do GitHub: $grandes" >&2; exit 1; }
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add arkidia-3d-engine/biblioteca
+          git diff --cached --quiet || { git commit -m "Biblioteca: adiciona modelo aprovado"; git push; }
