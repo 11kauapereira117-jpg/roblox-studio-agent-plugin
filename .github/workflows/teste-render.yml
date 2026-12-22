@@ -1,0 +1,29 @@
+name: Teste de Renderizacao
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Instalar FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Gerar video de teste
+        run: |
+          ffmpeg -f lavfi -i testsrc2=size=720x1280:rate=30 -t 5 -c:v libx264 -pix_fmt yuv420p teste.mp4
+
+      - name: Disponibilizar video
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-teste
+          path: teste.mp4
+          retention-days: 1
