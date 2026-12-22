@@ -3,7 +3,7 @@ import math
 import random
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 from . import figurino, pecas, recursos
 from .estudio import apontar, cor
@@ -117,7 +117,7 @@ def predio(k, loc, giro, larg, alt_terreo, andares, parede, moldura, toldo, plac
     return g
 
 
-def rua():
+def rua(atores=True):
     k = Kit("RUA")
     # chao
     k.caixa((2.55, 14, -.10), (4.3, 44, .06), mat("asfalto", "57504C", .9), 0)
@@ -181,23 +181,24 @@ def rua():
             a2, b2 = a.lerp(b, .08), a.lerp(b, .92)
             k.folha([[a2, a.lerp(b, .5), b2], [(a2 + b2) / 2 + Vector((-.03, .03, -.26)), (a2 + b2) / 2 + Vector((0, .05, -.28)), (a2 + b2) / 2 + Vector((.03, .03, -.26))]],
                     cores[(i + q) % 5], .003)
-    # personagem
-    p = figurino.Personagem(dict(figurino.LEO, mochila="B5562F")).rosto("alegre")
-    p.posar({"LowerTorso": rz(-4) @ rx(3), "UpperTorso": rz(7) @ rx(1), "Head": rz(-9) @ ry(-6) @ rx(-3),
-             "LeftUpperArm": rx(24) @ ry(-7), "LeftLowerArm": rx(-22),
-             "RightUpperArm": ry(142) @ rx(-12), "RightLowerArm": ry(28), "RightHand": ry(10),
-             "LeftUpperLeg": rx(-25), "LeftLowerLeg": rx(8), "LeftFoot": rx(5),
-             "RightUpperLeg": rx(17), "RightLowerLeg": rx(20), "RightFoot": rx(-8)}, (-.26, .10, -.022), 14)
+    if atores:
+        p = figurino.Personagem(dict(figurino.LEO, mochila="B5562F")).rosto("alegre")
+        p.posar({"LowerTorso": rz(-4) @ rx(3), "UpperTorso": rz(7) @ rx(1), "Head": rz(-9) @ ry(-6) @ rx(-3),
+                 "LeftUpperArm": rx(24) @ ry(-7), "LeftLowerArm": rx(-22),
+                 "RightUpperArm": ry(142) @ rx(-12), "RightLowerArm": ry(28), "RightHand": ry(10),
+                 "LeftUpperLeg": rx(-25), "LeftLowerLeg": rx(8), "LeftFoot": rx(5),
+                 "RightUpperLeg": rx(17), "RightLowerLeg": rx(20), "RightFoot": rx(-8)}, (-.26, .10, -.022), 14)
     pecas.ceu([(0, "F6D9AE"), (.18, "BFDCE6"), (.45, "5FA6DC"), (1, "2F74BE")], "FFF6E6", 1.0, .75)
     k.luz('SUN', 4.3, "FFD9A6", (6.5, -3.6, 6.0), (0, 0, 0), angle=.02)
     k.luz('AREA', 22, "FFD9B0", (-1.9, -3.4, 2.4), (-.5, 0, 1.1), shape='DISK', size=2.4)
-    camera((.62, -4.05, .92), (.08, 0, 1.27), 26, (-.26, -.1, 1.4), 2.4)
+    if atores:
+        camera((.62, -4.05, .92), (.08, 0, 1.27), 26, (-.26, -.1, 1.4), 2.4)
     return dict(exposicao=.0, look="AgX - Medium High Contrast", acab=dict(brilho=.06, limiar=2.0, vinheta=.22, sat=1.16))
 
 
 # ---- 2. Corredor ---------------------------------------------------------------------------------
 
-def corredor():
+def corredor(atores=True):
     k = Kit("CORREDOR")
     L, H, X = 13.0, 2.95, 1.55
     y0, ym = -4.5, 2.0
@@ -277,30 +278,31 @@ def corredor():
         g.caixa((a * .18, .19, .46), (.04, .04, .50), t, .01)
     for i in range(3):
         g.caixa((0, .19, .42 + .13 * i), (.36, .025, .07), t, .01)
-    # personagem recuando
-    p = figurino.Personagem(figurino.LEO).rosto("pavor")
-    p.posar({"LowerTorso": rx(-9), "UpperTorso": rx(-8) @ rz(-6), "Head": rz(-16) @ rx(-9) @ ry(-5),
-             "LeftUpperArm": rx(-62) @ ry(-22), "LeftLowerArm": rx(-62), "LeftHand": rx(20),
-             "RightUpperArm": rx(-50) @ ry(26), "RightLowerArm": rx(-78), "RightHand": rx(22),
-             "LeftUpperLeg": rx(-22), "LeftLowerLeg": rx(16), "LeftFoot": rx(8),
-             "RightUpperLeg": rx(24), "RightLowerLeg": rx(12), "RightFoot": rx(-24)}, (-.50, -.40, -.03), 40)
-    monstro(k, (.58, .85, 0), -40)
-    # lanterna caida: luz quente de baixo para cima
-    g = k.dentro(k.grupo((-.02, -1.15, .055), 0))
-    g.cilindro((0, 0, 0), .035, .20, mat("liso", "C8372B", .35), rot=(90, 0, 0))
-    g.cilindro((0, .13, 0), .055, .08, mat("metal", "3A3A3C", .4), .04, rot=(90, 0, 0))
-    g.cilindro((0, .172, 0), .046, .006, mat("luz", "FFE0A8", forca=22), ch=0, rot=(90, 0, 0))
-    g.pai.rotation_euler = (math.radians(20), 0, math.radians(-14))
-    k.luz('SPOT', 420, "FFC68A", (.05, -1.3, .10), (.52, .72, 1.75), spot_size=1.75, spot_blend=.7, shadow_soft_size=.05)
-    k.luz('AREA', 30, "FFCB96", (.75, -2.3, 1.15), (-.45, -.4, 1.35), shape='DISK', size=.8)
-    k.luz('AREA', 60, "8CF0E4", (1.35, 1.7, 2.7), (.45, .8, 1.9), shape='DISK', size=.5)
+    if atores:
+        p = figurino.Personagem(figurino.LEO).rosto("pavor")
+        p.posar({"LowerTorso": rx(-9), "UpperTorso": rx(-8) @ rz(-6), "Head": rz(-16) @ rx(-9) @ ry(-5),
+                 "LeftUpperArm": rx(-62) @ ry(-22), "LeftLowerArm": rx(-62), "LeftHand": rx(20),
+                 "RightUpperArm": rx(-50) @ ry(26), "RightLowerArm": rx(-78), "RightHand": rx(22),
+                 "LeftUpperLeg": rx(-22), "LeftLowerLeg": rx(16), "LeftFoot": rx(8),
+                 "RightUpperLeg": rx(24), "RightLowerLeg": rx(12), "RightFoot": rx(-24)}, (-.50, -.40, -.03), 40)
+        monstro(k, (.58, .85, 0), -40)
+        # lanterna caida: luz quente de baixo para cima
+        g = k.dentro(k.grupo((-.02, -1.15, .055), 0))
+        g.cilindro((0, 0, 0), .035, .20, mat("liso", "C8372B", .35), rot=(90, 0, 0))
+        g.cilindro((0, .13, 0), .055, .08, mat("metal", "3A3A3C", .4), .04, rot=(90, 0, 0))
+        g.cilindro((0, .172, 0), .046, .006, mat("luz", "FFE0A8", forca=22), ch=0, rot=(90, 0, 0))
+        g.pai.rotation_euler = (math.radians(20), 0, math.radians(-14))
+        k.luz('SPOT', 420, "FFC68A", (.05, -1.3, .10), (.52, .72, 1.75), spot_size=1.75, spot_blend=.7, shadow_soft_size=.05)
+        k.luz('AREA', 30, "FFCB96", (.75, -2.3, 1.15), (-.45, -.4, 1.35), shape='DISK', size=.8)
+        k.luz('AREA', 60, "8CF0E4", (1.35, 1.7, 2.7), (.45, .8, 1.9), shape='DISK', size=.5)
     k.luz('AREA', 45, "6FE3DA", (0, 5.0, 2.5), (0, .4, 1.4), shape='RECTANGLE', size=1.6, size_y=1.2)
     k.luz('AREA', 24, "9FF0DE", (-.30, 1.9, H - .62), (-.35, .3, .9), shape='RECTANGLE', size=.25, size_y=1.0)
     k.luz('AREA', 16, "FF4A2C", (.62, 3.4, H - .5), (.5, .9, 1.6), shape='RECTANGLE', size=.6, size_y=.2)
     k.luz('AREA', 14, "5FB8C8", (-1.2, -3.6, 2.4), (0, 0, 1.0), shape='DISK', size=1.6)
     neblina(k, (0, ym + .2, H / 2), (2 * X + .1, L - .6, H - .02), .026, "BFE4DC", .35)
     pecas.ceu([(0, "05090A"), (1, "05090A")])
-    camera((.0, -4.45, .80), (-.03, .3, 1.30), 24, (-.45, -.4, 1.35), 3.4, 3)
+    if atores:
+        camera((.0, -4.45, .80), (-.03, .3, 1.30), 24, (-.45, -.4, 1.35), 3.4, 3)
     return dict(exposicao=.08, look="AgX - Medium High Contrast", acab=dict(brilho=.12, limiar=1.2, vinheta=.38, sat=1.14))
 
 
@@ -353,6 +355,11 @@ def monstro(k, loc, giro, altura=2.62):
         cu.materials.append(osso)
         o = bpy.data.objects.new("Espinho", cu)
         k.col.objects.link(o)
+        gs = malhas[0].data.vertices[i].groups
+        b = malhas[0].vertex_groups[max(gs, key=lambda q: q.weight).group].name
+        pb = rig.pose.bones[b]
+        o.parent, o.parent_type, o.parent_bone = rig, 'BONE', b
+        o.matrix_parent_inverse = (rig.matrix_world @ pb.matrix @ Matrix.Translation((0, pb.length, 0))).inverted()
     ossos = {n: rig.matrix_world @ rig.pose.bones[h.o[n]].head for n in ("bracoL", "bracoR", "antebracoL", "antebracoR", "cabeca", "quadril")}
     tr = [rig.matrix_world @ rig.pose.bones[b].head for b in h.o["tronco"]]
     costas = sum((nor[i] for i in range(len(v)) if (v[i] - tr[-1]).length < .25), Vector()).normalized()
@@ -406,7 +413,7 @@ def sofa(k, loc, giro, larg, hexa, almofadas):
     return g
 
 
-def sala():
+def sala(atores=True):
     k = Kit("SALA")
     par = mat("reboco", "4E7A72", .9, .7, "41665F")
     k.caixa((0, 1.0, -.05), (6.4, 6.5, .10), mat("tabua", "A5683C", .38, 1, "3B2212"), 0)
@@ -500,26 +507,27 @@ def sala():
         g.cilindro((x, .02, .435), .044, .008, mat("liso", "4A2313", .15), ch=0)
         g.tubo([(x + q * .048, .02, .415), (x + q * .088, .02, .41), (x + q * .085, .02, .365), (x + q * .044, .02, .355)], .009, c)
     g.caixa((.03, -.04, .345), (.24, .30, .035), mat("liso", "3C5F8C", .5), .006, (0, 0, 14))
-    # personagens
-    leo = figurino.Personagem(figurino.LEO).rosto("triste")
-    mae = figurino.Personagem(figurino.HELENA).rosto("consolo")
-    S = -.115
-    leo.posar({"LowerTorso": rx(4), "UpperTorso": rx(9) @ ry(5) @ rz(6), "Head": rx(9) @ ry(10) @ rz(4),
-               "LeftUpperArm": rx(-34) @ ry(9), "LeftLowerArm": rz(-24) @ rx(-46),
-               "RightUpperArm": rx(-34) @ ry(-7), "RightLowerArm": rz(26) @ rx(-46),
-               "LeftUpperLeg": rx(-88) @ ry(-2), "LeftLowerLeg": rx(74), "LeftFoot": rx(8),
-               "RightUpperLeg": rx(-86) @ ry(2), "RightLowerLeg": rx(80), "RightFoot": rx(6)}, (-.40, .10, S), 8)
-    mae.posar({"LowerTorso": rx(3), "UpperTorso": rx(5) @ ry(-9) @ rz(-10), "Head": rz(18) @ ry(-13) @ rx(10),
-               "RightUpperArm": ry(66) @ rx(6), "RightLowerArm": ry(20) @ rx(-16),
-               "LeftUpperArm": rz(-40) @ rx(-60), "LeftLowerArm": rx(-16), "LeftHand": rx(-6),
-               "LeftUpperLeg": rx(-88) @ ry(-3), "LeftLowerLeg": rx(78), "LeftFoot": rx(6),
-               "RightUpperLeg": rx(-88), "RightLowerLeg": rx(72), "RightFoot": rx(8)}, (.41, .20, S), -30)
+    if atores:
+        leo = figurino.Personagem(figurino.LEO).rosto("triste")
+        mae = figurino.Personagem(figurino.HELENA).rosto("consolo")
+        S = -.115
+        leo.posar({"LowerTorso": rx(4), "UpperTorso": rx(9) @ ry(5) @ rz(6), "Head": rx(9) @ ry(10) @ rz(4),
+                   "LeftUpperArm": rx(-34) @ ry(9), "LeftLowerArm": rz(-24) @ rx(-46),
+                   "RightUpperArm": rx(-34) @ ry(-7), "RightLowerArm": rz(26) @ rx(-46),
+                   "LeftUpperLeg": rx(-88) @ ry(-2), "LeftLowerLeg": rx(74), "LeftFoot": rx(8),
+                   "RightUpperLeg": rx(-86) @ ry(2), "RightLowerLeg": rx(80), "RightFoot": rx(6)}, (-.40, .10, S), 8)
+        mae.posar({"LowerTorso": rx(3), "UpperTorso": rx(5) @ ry(-9) @ rz(-10), "Head": rz(18) @ ry(-13) @ rx(10),
+                   "RightUpperArm": ry(66) @ rx(6), "RightLowerArm": ry(20) @ rx(-16),
+                   "LeftUpperArm": rz(-40) @ rx(-60), "LeftLowerArm": rx(-16), "LeftHand": rx(-6),
+                   "LeftUpperLeg": rx(-88) @ ry(-3), "LeftLowerLeg": rx(78), "LeftFoot": rx(6),
+                   "RightUpperLeg": rx(-88), "RightLowerLeg": rx(72), "RightFoot": rx(8)}, (.41, .20, S), -30)
     # luz: abajur quente, noite azul e preenchimento suave
     k.luz('AREA', 105, "FFCFA0", (1.3, -2.9, 2.3), (-.1, .1, 1.0), shape='DISK', size=1.1)
     k.luz('AREA', 45, "7FA6E6", (-2.0, -1.5, 1.9), (-.3, .1, .95), shape='DISK', size=1.4)
     k.luz('AREA', 22, "7FAEF0", (-.62, 1.30, 2.0), (-.5, .1, 1.2), shape='RECTANGLE', size=.9, size_y=1.2)
     pecas.ceu([(0, "2A2430"), (1, "2A2430")], forca=.5)
-    camera((.16, -4.15, 1.12), (.10, .1, 1.06), 29.5, (-.1, -.1, 1.15), 3.0)
+    if atores:
+        camera((.16, -4.15, 1.12), (.10, .1, 1.06), 29.5, (-.1, -.1, 1.15), 3.0)
     return dict(exposicao=.45, look="AgX - Medium High Contrast", acab=dict(brilho=.12, limiar=1.3, vinheta=.32, sat=1.12))
 
 

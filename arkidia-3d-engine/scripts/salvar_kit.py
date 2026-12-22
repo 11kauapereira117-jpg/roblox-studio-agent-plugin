@@ -47,6 +47,11 @@ for nome, ficha in figurino.FICHAS.items():
             sub.objects.link(o)
         sub.hide_render = sub.hide_viewport = e != "alegre"
     gravar(nome, [p.col])
+novo()
+k = pecas.Kit("MONSTRO")
+quadros.monstro(k, (0, 0, 0), 0)
+bpy.ops.file.pack_all()
+gravar("MONSTRO", [k.col])
 for nome, fn in quadros.QUADROS.items():
     novo()
     fn()

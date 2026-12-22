@@ -4,3 +4,9 @@
 - "Low Poly R15 Dummy Roblox Studio - Blank Avatar" por Noah Finlay Klein (https://sketchfab.com/3d-models/7ab606770b6547e898a0102250ec6d3d), licenca CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), via Sketchfab. Modelo adaptado.
 - "PSX Snatcher - Low Poly Horror" por PolyGoreStudio (https://sketchfab.com/3d-models/d21dc0fbad3146db97fc490a74e29188), licenca CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), via Sketchfab. Modelo adaptado.
 - Cabelo: OverScore Proxy, por overscore_media (OpenGameArt), CC0 1.0
+
+# Creditos do teste de 15 s (cole na descricao)
+
+- "Desert Slasher" por nodoxi (https://sketchfab.com/3d-models/29d25984795b40d6bc9ad3169ea00472), licenca CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), via Sketchfab. Modelo adaptado.
+- "Yellow bicycle" por Tatyana Volkova (https://sketchfab.com/3d-models/4cc719f387cb4cb4aea6e12a27e06e2e), licenca CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), via Sketchfab. Modelo adaptado.
+- "[FREE] Pothos Potted Plant - Money Plant" por AllQuad (https://sketchfab.com/3d-models/e9832f38484f4f85b3f9081b51fa3799), licenca CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), via Sketchfab. Modelo adaptado.

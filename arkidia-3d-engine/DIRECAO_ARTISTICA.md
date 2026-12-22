@@ -1,4 +1,4 @@
-# Direcao artistica
+# Direcao artistica (aprovada)
 
 Extraida de quatro videos de referencia (576x1024, 30 fps, 652 s, 361 cortes detectados). Servem de padrao de
 qualidade; personagens, roupas e cenarios do ARKIDIA sao originais.
@@ -18,3 +18,10 @@ qualidade; personagens, roupas e cenarios do ARKIDIA sao originais.
 
 Codigo: `arkidia/pecas.py` (materiais e cenario), `figurino.py` (personagens), `quadros.py` (cenas), `acabamento.py`
 (ruido, brilho, cor). Render: `scripts/render_quadros.py` ou o workflow **ARKIDIA - Quadros-chave**.
+
+## Animacao
+
+`arkidia/cena_aprovacao.py` (atuacao e cameras), `arkidia/contato.py` (medidas), `scripts/gerar_aprovacao.py`. O workflow
+**ARKIDIA - Teste de 15 segundos** reprova o video antes do render se, em qualquer frame, um pe de apoio deslizar mais de
+1,2 cm, um corpo descer 3 cm do chao, entrar 3,5 cm em objeto ou 6 cm em outro corpo (a folga cobre tecido, cabelo e
+almofada). Rosto: `Ator.rosto(expressao, piscar=, boca=, sobr=)` redesenha os tracos a cada frame.

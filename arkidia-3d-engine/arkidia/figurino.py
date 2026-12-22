@@ -342,7 +342,7 @@ class Rosto:
     """Tracos e formas 2D (-1..1) projetados na cabeca, em camadas."""
 
     def __init__(self, p):
-        self.p, self.n = p, 0
+        self.p, self.n, self.objs = p, 0, []
         c = p.cfg
         self.preto = mat("liso", "15100F", .45)
         self.branco = mat("liso", "FBF6EC", .35)
@@ -360,6 +360,7 @@ class Rosto:
     def _novo(self, m, mt):
         self.n += 1
         o = m.objeto(f"{self.p.nome}_Rosto_{self.n}", [mt], self.p.col, self.p.rig)
+        self.objs.append(o)
         return o
 
     def forma(self, borda, mt, camada, centro=None):
@@ -455,60 +456,75 @@ class Rosto:
         self._novo(m, self.agua)
 
     # ---- Expressoes (s = +1 lado esquerdo do personagem, direita da imagem)
-    def desenhar(self, nome):
-        antes = set(self.p.col.objects)
-        getattr(self, nome)()
-        return [o for o in self.p.col.objects if o not in antes]
+    def desenhar(self, nome, **k):
+        getattr(self, nome)(**k)
+        return self.objs
 
-    def _oval(self, corte=None, rx=.088, rz=.165, cz=.04, brilho=(-.028, .075), px=0):
+    def _oval(self, corte=None, rx=.088, rz=.165, cz=.04, brilho=(-.028, .075), px=0, piscar=0):
+        ab = 1 - .93 * piscar
+        rx, rz, brilho = rx * (1 + .25 * piscar), rz * ab, (brilho[0], brilho[1] * ab)
         for s in (-1, 1):
             c = (corte[0], corte[1] * s) if corte else None
             self.elipse(s * .335 + px, cz, rx, rz, self.preto, 1, c)
             self.elipse(s * .335 + brilho[0] + px, cz + brilho[1] * (.4 if corte else 1), rx * .34, rz * .27, self.branco, 2)
-            self.elipse(s * .335 + .03 + px, cz - .085, rx * .17, rz * .12, self.branco, 2)
+            self.elipse(s * .335 + .03 + px, cz - .085 * ab, rx * .17, rz * .12, self.branco, 2)
 
-    def alegre(self):
-        self._oval()
+    def alegre(self, piscar=0, boca=1, sobr=0, olhar=0):
+        self._oval(piscar=piscar, px=olhar)
         for s in (-1, 1):
-            self.traco([(s * .20, .30 + (.03 if s > 0 else 0)), (s * .335, .37 + (.04 if s > 0 else 0)), (s * .49, .31 + (.03 if s > 0 else 0))], .052, self.sobr, 1, .4)
-        self.boca_aberta([(-.24, -.27), (0, -.305), (.26, -.25)], [(-.24, -.27), (-.15, -.47), (.03, -.545), (.18, -.45), (.26, -.25)], 1, .24, 0, .42)
+            self.traco([(s * .20, .30 + sobr + (.03 if s > 0 else 0)), (s * .335, .37 + sobr + (.04 if s > 0 else 0)), (s * .49, .31 + sobr + (.03 if s > 0 else 0))], .052, self.sobr, 1, .4)
+        self.boca_aberta([(-.24, -.27), (0, -.305), (.26, -.25)], [(-.24, -.27), (-.15, -.28 - .19 * boca), (.03, -.305 - .24 * boca), (.18, -.27 - .18 * boca), (.26, -.25)], 1, .24, 0, .42)
         self.traco([(.225, -.215), (.27, -.235), (.30, -.285)], .026, self.preto, 1, .3)
 
-    def pavor(self, olhar=(.32, .22)):
+    def pavor(self, olhar=(.32, .22), piscar=0, boca=1, sobr=0):
+        ab = 1 - .92 * piscar
         for s in (-1, 1):
-            rx, rz = (.205, .235) if s > 0 else (.190, .215)
+            rx, rz = (.205, .235 * ab) if s > 0 else (.190, .215 * ab)
             cx, cz = s * .345, .09
             self.elipse(cx, cz, rx + .026, rz + .026, self.preto, 1)
             self.elipse(cx, cz, rx, rz, self.branco, 2)
-            self.elipse(cx + olhar[0] * rx, cz + olhar[1] * rz, .043, .050, self.preto, 3)
-            self.elipse(cx + olhar[0] * rx - .013, cz + olhar[1] * rz + .018, .013, .014, self.branco, 4)
-            self.traco([(s * .15, .52), (s * .30, .505), (s * .52, .36)], .060, self.sobr, 2, .35)
+            self.elipse(cx + olhar[0] * rx, cz + olhar[1] * rz, .043, .050 * ab, self.preto, 3)
+            self.elipse(cx + olhar[0] * rx - .013, cz + olhar[1] * rz + .018 * ab, .013, .014 * ab, self.branco, 4)
+            self.traco([(s * .15, .52 + sobr), (s * .30, .505 + sobr), (s * .52, .36 + sobr)], .060, self.sobr, 2, .35)
             self.traco([(cx - .15, cz - rz - .055), (cx, cz - rz - .088), (cx + .13, cz - rz - .060)], .018, self.preto, 1, .1)
         self.boca_aberta([(-.235, -.40), (-.13, -.275), (0, -.30), (.13, -.265), (.245, -.38)],
-                         [(-.235, -.40), (-.215, -.62), (-.05, -.70), (.10, -.675), (.225, -.60), (.245, -.38)], 1, .24, .13, .34)
+                         [(-.235, -.40), (-.215, -.40 - .22 * boca), (-.05, -.38 - .32 * boca), (.10, -.38 - .295 * boca), (.225, -.40 - .20 * boca), (.245, -.38)], 1, .24, .13, .34)
         self.gota(-.66, .34, .013)
         self.gota(.68, .10, .011)
         self.gota(-.60, -.12, .008)
 
-    def triste(self):
-        self._oval((.42, -.42), .098, .150, .01, (-.030, .06))
+    def triste(self, piscar=0, boca=0, sobr=0, lagrima=1):
+        self._oval((.42, -.42), .098, .150, .01, (-.030, .06), piscar=piscar)
+        d = .11 * piscar
         for s in (-1, 1):
-            self.traco([(s * .19, .13), (s * .30, .115), (s * .46, .02)], .036, self.preto, 3, .5)       # palpebra
-            self.traco([(s * .16, .335), (s * .28, .31), (s * .47, .17)], .058, self.sobr, 1, .4)
+            self.traco([(s * .19, .13 - d), (s * .30, .115 - d), (s * .46, .02 - d * .3)], .036, self.preto, 3, .5)       # palpebra
+            self.traco([(s * .16, .335 + sobr), (s * .28, .31 + sobr * .8), (s * .47, .17 + sobr * .2)], .058, self.sobr, 1, .4)
             self.traco([(s * .25, -.175), (s * .33, -.195), (s * .42, -.17)], .016, self.preto, 1, .1)
-            self.fio(s * .345, -.115, -.62 if s > 0 else -.50, .080)
-        self.traco([(-.175, -.475), (-.10, -.395), (0, -.385), (.09, -.40), (.175, -.485)], .046, self.preto, 3, .5)
+            self.fio(s * .345, -.115, -.115 - (.505 if s > 0 else .385) * lagrima, .080)
+        self.traco([(-.175 - .03 * boca, -.475 - .03 * boca), (-.10, -.395 + .02 * boca), (0, -.385 - .015 * boca), (.09, -.40 + .02 * boca), (.175 + .03 * boca, -.485 - .03 * boca)], .046, self.preto, 3, .5)
         self.traco([(-.05, -.51), (0, -.525), (.05, -.51)], .022, self.preto, 1, .2)
 
-    def consolo(self):
+    def consolo(self, sobr=0, boca=0):
         for s in (-1, 1):
             self.traco([(s * .20, .015), (s * .27, -.055), (s * .36, -.065), (s * .47, .005)], .046, self.preto, 1, .5)
             for k in (0, 1):
                 self.traco([(s * (.42 + .055 * k), -.04 + .035 * k), (s * (.50 + .055 * k), -.075 + .045 * k)], .026, self.preto, 1, .3)
-            self.traco([(s * .17, .30), (s * .30, .285), (s * .48, .17)], .050, self.sobr, 1, .4)
+            self.traco([(s * .17, .30 + sobr), (s * .30, .285 + sobr * .8), (s * .48, .17 + sobr * .3)], .050, self.sobr, 1, .4)
             self.elipse(s * .56, -.24, .115, .062, self.rubor, .3)
-        self.traco([(-.13, -.375), (-.05, -.415), (.05, -.415), (.13, -.370)], .042, self.preto, 1, .5)
+        self.traco([(-.13 - .03 * boca, -.375 + .02 * boca), (-.05, -.415 - .02 * boca), (.05, -.415 - .02 * boca), (.13 + .03 * boca, -.370 + .02 * boca)], .042, self.preto, 1, .5)
         self.gota(.36, -.20, .013)
+
+
+def _atento(self, piscar=0, boca=1, olhar=0):
+    """Percebeu algo: olhos ovais maiores, sobrancelhas altas, boca pequena."""
+    self._oval(None, .098, .190, .05, (-.03, .085), olhar, piscar)
+    for s in (-1, 1):
+        self.traco([(s * .19, .39), (s * .33, .43), (s * .49, .34)], .052, self.sobr, 1, .4)
+    self.boca_aberta([(-.085, -.40), (-.04, -.345), (.04, -.345), (.085, -.40)],
+                     [(-.085, -.40), (-.06, -.40 - .07 * boca), (.06, -.40 - .07 * boca), (.085, -.40)], 1, 0, 0, 0)
+
+
+Rosto.atento = _atento
 
 
 def catmull_livre(pts, t):

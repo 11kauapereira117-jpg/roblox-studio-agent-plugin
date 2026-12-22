@@ -1,0 +1,139 @@
+name: ARKIDIA - Teste de 15 segundos
+
+on:
+  push:
+    branches: [claude/clever-curie-sh23fc]
+    paths: ["arkidia-3d-engine/pedidos/aprovacao.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arkidia-aprovacao
+  cancel-in-progress: true
+
+env:
+  MOTOR: ${{ github.workspace }}/arkidia-3d-engine
+  OIDN_SHA256: 3c385230d9e6f63527ba72f2229594dbac5051674219d72e0044b5d0b841796f
+
+jobs:
+  validar:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        include:
+          - {trecho: rua, inicio: 1, fim: 60}
+          - {trecho: rua, inicio: 61, fim: 120}
+          - {trecho: corredor, inicio: 1, fim: 30}
+          - {trecho: corredor, inicio: 31, fim: 60}
+          - {trecho: corredor, inicio: 61, fim: 90}
+          - {trecho: corredor, inicio: 91, fim: 120}
+          - {trecho: sala, inicio: 1, fim: 60}
+          - {trecho: sala, inicio: 61, fim: 120}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Blender
+        run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+      - name: Medir pes, chao e penetracao em todos os frames
+        run: |
+          blender -b --python-exit-code 1 -P "$MOTOR/scripts/gerar_aprovacao.py" -- --saida "$RUNNER_TEMP/v" --validar \
+            --trecho ${{ matrix.trecho }} --inicio ${{ matrix.inicio }} --fim ${{ matrix.fim }}
+
+  frames:
+    needs: validar
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    strategy:
+      matrix:
+        include:
+          - {trecho: rua, inicio: 1, fim: 20}
+          - {trecho: rua, inicio: 21, fim: 40}
+          - {trecho: rua, inicio: 41, fim: 60}
+          - {trecho: rua, inicio: 61, fim: 80}
+          - {trecho: rua, inicio: 81, fim: 100}
+          - {trecho: rua, inicio: 101, fim: 120}
+          - {trecho: corredor, inicio: 1, fim: 10}
+          - {trecho: corredor, inicio: 11, fim: 20}
+          - {trecho: corredor, inicio: 21, fim: 30}
+          - {trecho: corredor, inicio: 31, fim: 40}
+          - {trecho: corredor, inicio: 41, fim: 50}
+          - {trecho: corredor, inicio: 51, fim: 60}
+          - {trecho: corredor, inicio: 61, fim: 70}
+          - {trecho: corredor, inicio: 71, fim: 80}
+          - {trecho: corredor, inicio: 81, fim: 90}
+          - {trecho: corredor, inicio: 91, fim: 100}
+          - {trecho: corredor, inicio: 101, fim: 110}
+          - {trecho: corredor, inicio: 111, fim: 120}
+          - {trecho: sala, inicio: 1, fim: 30}
+          - {trecho: sala, inicio: 31, fim: 60}
+          - {trecho: sala, inicio: 61, fim: 90}
+          - {trecho: sala, inicio: 91, fim: 120}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Blender
+        run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+      # Redutor de ruido oficial (Apache-2.0): o Blender do Ubuntu nao o inclui, e sem ele o render custa varias vezes mais.
+      - name: Baixar Intel Open Image Denoise
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "$RUNNER_TEMP/oidn.tgz" \
+            https://github.com/RenderKit/oidn/releases/download/v2.3.3/oidn-2.3.3.x86_64.linux.tar.gz
+          echo "$OIDN_SHA256  $RUNNER_TEMP/oidn.tgz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/oidn"
+          tar xzf "$RUNNER_TEMP/oidn.tgz" -C "$RUNNER_TEMP/oidn" --strip-components=1
+          echo "ARKIDIA_OIDN=$RUNNER_TEMP/oidn/bin/oidnDenoise" >> "$GITHUB_ENV"
+      - name: Renderizar
+        env:
+          TOTAL: ${{ matrix.fim }}
+          INICIO: ${{ matrix.inicio }}
+        run: |
+          set -euo pipefail
+          amostras=$(sed -n 's/^amostras=\([0-9]\{1,4\}\)$/\1/p' "$MOTOR/pedidos/aprovacao.txt")
+          blender -b --python-exit-code 1 -P "$MOTOR/scripts/gerar_aprovacao.py" -- --saida "$RUNNER_TEMP/cena" \
+            --trecho ${{ matrix.trecho }} --inicio "$INICIO" --fim "$TOTAL" --amostras "$amostras"
+          [ "$(find "$RUNNER_TEMP/cena/frames" -name 'frame_*.png' -size +50k | wc -l)" -eq $((TOTAL - INICIO + 1)) ]
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arkidia-aprovacao-${{ matrix.trecho }}-${{ matrix.inicio }}
+          path: ${{ runner.temp }}/cena/frames
+          if-no-files-found: error
+          retention-days: 3
+
+  video:
+    needs: frames
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: arkidia-aprovacao-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/frames
+      - name: Instalar FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Validar os 360 frames e exportar o MP4
+        run: |
+          "$MOTOR/scripts/exportar_mp4.sh" "$RUNNER_TEMP/frames" "$RUNNER_TEMP/aprovacao_15s.mp4" 360 720x1280 \
+            hqdn3d=1:1:2.5:2.5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arkidia-aprovacao-video
+          path: ${{ runner.temp }}/aprovacao_15s.mp4
+          if-no-files-found: error
+          retention-days: 7
+      - name: Guardar o video na branch de desenvolvimento
+        if: github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          mkdir -p "$MOTOR/entregas"
+          cp "$RUNNER_TEMP/aprovacao_15s.mp4" "$MOTOR/entregas/"
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add arkidia-3d-engine/entregas
+          git diff --cached --quiet || { git commit -m "Entrega: teste de 15 s"; git pull --rebase; git push; }

@@ -1,0 +1,2 @@
+# Editar este arquivo renderiza o teste de 15 s no GitHub Actions. Amostras por pixel:
+amostras=40
