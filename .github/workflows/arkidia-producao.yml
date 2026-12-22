@@ -51,7 +51,7 @@ jobs:
         name: Narracao e cenarios
         run: |
           sudo mkdir -p "$ARKIDIA_PASTA"
-          sudo -E python3 -u "$MOTOR/producao/github.py" preparar "${{ steps.q.outputs.episodio }}" "${{ steps.q.outputs.tamanho }}"
+          sudo env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 GITHUB_OUTPUT="$GITHUB_OUTPUT" GITHUB_STEP_SUMMARY="$GITHUB_STEP_SUMMARY" python3 -u "$MOTOR/producao/github.py" preparar "${{ steps.q.outputs.episodio }}" "${{ steps.q.outputs.tamanho }}"
           sudo chmod -R a+rX "$ARKIDIA_PASTA"
       - uses: actions/upload-artifact@v4
         with:
@@ -78,7 +78,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: obra, path: /tmp/arkidia/obra}
       - run: |
-          sudo -E python3 -u "$MOTOR/producao/github.py" plano "${{ matrix.p.id }}" "${{ needs.preparar.outputs.tamanho }}"
+          sudo env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 GITHUB_OUTPUT="$GITHUB_OUTPUT" GITHUB_STEP_SUMMARY="$GITHUB_STEP_SUMMARY" python3 -u "$MOTOR/producao/github.py" plano "${{ matrix.p.id }}" "${{ needs.preparar.outputs.tamanho }}"
           sudo chmod -R a+rX "$ARKIDIA_PASTA"
       - uses: actions/upload-artifact@v4
         with:
@@ -106,7 +106,7 @@ jobs:
         with: {pattern: plano-*, path: /tmp/arkidia/prontos}
       - run: |
           sudo sh -c 'apt-get update -qq && apt-get install -y -qq ffmpeg' >/dev/null
-          sudo -E python3 -u "$MOTOR/producao/github.py" montar "${{ needs.preparar.outputs.episodio }}" "${{ needs.preparar.outputs.tamanho }}"
+          sudo env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 GITHUB_OUTPUT="$GITHUB_OUTPUT" GITHUB_STEP_SUMMARY="$GITHUB_STEP_SUMMARY" python3 -u "$MOTOR/producao/github.py" montar "${{ needs.preparar.outputs.episodio }}" "${{ needs.preparar.outputs.tamanho }}"
           sudo chmod -R a+rX "$ARKIDIA_PASTA"
       - uses: actions/upload-artifact@v4
         with:
