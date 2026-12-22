@@ -261,7 +261,9 @@ class Diretor:
                 if move:
                     cam["segue"] = move
                 return cam
-        raise Erro(f"{self.lugar}: nenhuma camera enxerga {', '.join(quem)} ({sem})")
+        if len(quem) > 1:                                                      # comodo apertado: enquadra menos gente
+            return self.camera(quem[:-1], tipo, tenso, dur, sem)
+        raise Erro(f"{self.lugar}: nenhuma camera enxerga {', '.join(quem)}: use menos gente ou outro lugar ({sem})")
 
     def rosto_de(self, n):
         """Quanto o personagem vira em relacao ao eixo da cena: so quando olha para alguem."""

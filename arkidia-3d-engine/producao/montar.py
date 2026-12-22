@@ -432,8 +432,11 @@ def trilha(rot, tempo, eventos):
             por(mus, musica(clima, b - a), a, g)
     e = np.sqrt(filtro((voz ** 2).mean(1), "lowpass", 5, 1).clip(0))
     duck = 1 / (1 + 5.0 * np.minimum(.25, e))
-    x = voz * .92 + efe * (.55 + .45 * duck)[:, None] + mus * duck[:, None]
-    return np.tanh(x * 1.05)[:int(dur * SR)]
+    fala = np.minimum(1, e / .06)                                        # a voz manda: efeito forte abaixa enquanto alguem fala
+    forte = np.sqrt(filtro((efe ** 2).mean(1), "lowpass", 8, 1).clip(1e-12))
+    baixa = np.minimum(1, .055 / forte) * fala + (1 - fala)
+    x = voz * 1.1 + efe * (baixa * (.55 + .45 * duck))[:, None] + mus * duck[:, None]
+    return np.tanh(x * 1.25)[:int(dur * SR)]
 
 
 def frases(tempo, letras=42):

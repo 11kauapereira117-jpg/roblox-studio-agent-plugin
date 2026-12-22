@@ -4,6 +4,7 @@ github.py preparar EPISODIO TAMANHO   narracao e a divisao dos planos entre as m
 github.py lote EPISODIO TAMANHO IDS N exporta e renderiza varios planos do mesmo cenario, com a mesma qualidade do episodio aprovado
 github.py montar EPISODIO TAMANHO     confere todos os quadros e entrega o MP4"""
 import argparse
+import glob
 import json
 import os
 import shutil
@@ -26,7 +27,7 @@ def args(ep, tamanho):
     g, roteiro = colab.carregar(), W + "/obra/roteiro.json"
     if not os.path.isfile(roteiro):
         roteiro = direcao.roteiro(ep)
-    a = episodio.argumentos([roteiro, "--pasta", W + "/obra", "--blender", g.blender.BLENDER, "--godot", g.GODOT, "--voz", W + "/voz", "--python", W + "/python/bin/python", "--tamanho", tamanho, "--limite", "4200"])
+    a = episodio.argumentos([roteiro, "--pasta", W + "/obra", "--blender", g.blender.BLENDER, "--godot", g.GODOT, "--voz", W + "/voz", "--python", W + "/python/bin/python", "--tamanho", tamanho, "--limite", "4200", "--perfil", json.load(open(f"{colab.MOTOR}/pedidos/producao.json")).get("perfil", "alto")])
     return g, a
 
 
@@ -41,11 +42,11 @@ def resumo(txt):
         f.write(txt + "\n\n")
 
 
-def baixar(cmd, limite=150):
+def baixar(cmd, limite=70):
     """So baixa pacotes, entao pode ser cortado sem estragar nada: espelho preso e trocado pelo principal e tenta de novo."""
-    for _ in range(4):
+    for k in range(5):
         try:
-            subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, timeout=limite)
+            subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, timeout=limite * (k + 1))
             return
         except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as e:
             print("Pacotes: tentando de novo,", type(e).__name__, flush=True)
@@ -79,7 +80,7 @@ def cofre(ep, tamanho):
 
 def guardados(tag):
     r = gh("release", "view", tag, "--json", "assets", falha=False)
-    return None if r is None else {x["name"] for x in json.loads(r)["assets"] if x["state"] == "uploaded"}
+    return None if r is None else {x["name"]: x["apiUrl"] for x in json.loads(r)["assets"] if x["state"] == "uploaded"}
 
 
 def juntar(d, fps, n):
@@ -103,9 +104,20 @@ def preparar(ep, tamanho):
     tag = cofre(ep, tamanho)
     if guardados(tag) is None:
         gh("release", "create", tag, "--draft", "--title", f"Quadros prontos: {ep}", "--notes", "Planos ja renderizados. Uso interno do ARKIDIA - Producao.")
-    lotes = episodio.dividir([dict(id=p["id"], cena=p["cena"], quadros=p["quadros"]) for p in tempo["planos"]], MAQUINAS)
+    planos, prontos, nomes = episodio.planejar(a, tempo, tamanho), [], guardados(tag) or {}
+    for p in planos:                                                # ja renderizado com este mesmo roteiro e motor: nem chama maquina
+        p["pedido"] = p.pop("chave")
+        n = next((x for x in nomes if x.startswith(p["id"] + "_") and x.endswith(f"_{p['pedido']}.tar")), None)
+        if n:
+            prontos.append(dict(p, arquivo=n))
+    json.dump(planos, open(a.pasta + "/pedidos.json", "w"))
+    json.dump(prontos, open(a.pasta + "/prontos.json", "w"))
+    ja = {p["id"] for p in prontos}
+    if tamanho == "1920x1080":                                      # deitado, comodo custa o mesmo que a rua (medido)
+        episodio.PESO.clear()
+    lotes = episodio.dividir([p for p in planos if p["id"] not in ja], MAQUINAS) if len(ja) < len(planos) else []
     saida("lotes", json.dumps([dict(n=i + 1, cena=x[0]["cena"], quadros=sum(p["quadros"] for p in x), ids=",".join(p["id"] for p in x)) for i, x in enumerate(lotes)]))
-    resumo(f"Preparo: instalacao {t1 - t:.0f} s, narracao {time.time() - t1:.0f} s. {len(tempo['planos'])} planos, {tempo['total']} quadros, em {len(lotes)} maquinas.")
+    resumo(f"Preparo: instalacao {t1 - t:.0f} s, narracao {time.time() - t1:.0f} s. {len(tempo['planos'])} planos, {tempo['total']} quadros: {len(ja)} planos prontos de antes, o resto em {len(lotes)} maquinas.")
 
 
 def lote(ep, tamanho, ids, n):
@@ -113,7 +125,7 @@ def lote(ep, tamanho, ids, n):
     g, a = args(ep, tamanho)
     tag, tempo, ids = cofre(ep, tamanho), json.load(open(a.pasta + "/tempo.json")), ids.split(",")
     ps = [dict(id=p["id"], cena=p["cena"], quadros=p["quadros"]) for p in tempo["planos"] if p["id"] in ids]
-    cena = ps[0]["cena"]
+    cena, pedidos = ps[0]["cena"], {p["id"]: p["pedido"] for p in json.load(open(a.pasta + "/pedidos.json"))}
     t = time.time()
     instalar(g)
     t1 = time.time()
@@ -121,15 +133,21 @@ def lote(ep, tamanho, ids, n):
     digitais = json.load(open(f"{a.pasta}/cenas/{cena}/digitais.json"))
     for p in ps:                                                    # a chave e a propria imagem, nao o codigo que a gerou
         p["chave"] = episodio.sha(digitais[p["id"]], p["quadros"], tempo["fps"], tamanho, a.perfil)
+        p["arquivo"] = f"{p['id']}_{p['chave']}_{pedidos[p['id']]}.tar"
     os.makedirs(W + "/chaves", exist_ok=True)
     json.dump(ps, open(f"{W}/chaves/{n}.json", "w"))
-    prontos = guardados(tag) or set()
-    falta = [p for p in ps if f"{p['id']}_{p['chave']}.tar" not in prontos]
+    velhos, falta = guardados(tag) or {}, []
+    for p in ps:                                                    # mesma imagem com outro pedido: so troca o nome do arquivo guardado
+        x = next((x for x in velhos if x.startswith(f"{p['id']}_{p['chave']}")), None)
+        if x is None:
+            falta.append(p)
+        elif x != p["arquivo"]:
+            subprocess.run(["gh", "api", "-X", "PATCH", velhos[x], "-f", "name=" + p["arquivo"]], check=True, stdout=subprocess.DEVNULL, timeout=120)
     t2, envio = time.time(), []
 
     def entregar(p, q):
         x = time.time()
-        tar = f"{W}/{p['id']}_{p['chave']}.tar"
+        tar = f"{W}/{p['arquivo']}"
         juntar(q, tempo["fps"], p["quadros"])
         subprocess.run(["tar", "-cf", tar, "-C", q, "plano.mkv", "passos.json"], check=True)
         shutil.rmtree(q)
@@ -154,13 +172,13 @@ def montar(ep, tamanho):
     t = time.time()
     if not os.path.isfile(a.python):
         colab.instalar_voz(W)
-    tag, onde, planos = cofre(ep, tamanho), {}, [p for f in sorted(os.listdir(W + "/chaves")) for p in json.load(open(f"{W}/chaves/{f}"))]
+    tag, onde, planos = cofre(ep, tamanho), {}, [p for f in [a.pasta + "/prontos.json", *glob.glob(W + "/chaves/*.json")] for p in json.load(open(f))]
     esperados = {p["id"] for p in json.load(open(a.pasta + "/tempo.json"))["planos"]}
     if {p["id"] for p in planos} != esperados:
         raise episodio.Parada("Maquinas que nao terminaram: planos " + ", ".join(sorted(esperados - {p["id"] for p in planos})) + ". Repetir o pedido renderiza so esses.")
     os.makedirs(W + "/tar", exist_ok=True)
-    nomes = {f"{p['id']}_{p['chave']}.tar": p for p in planos}
-    falta = set(nomes) - (guardados(tag) or set())
+    nomes = {p["arquivo"]: p for p in planos}
+    falta = set(nomes) - set(guardados(tag) or ())
     if falta:
         raise episodio.Parada("Planos que nao ficaram prontos: " + ", ".join(sorted(nomes[x]["id"] for x in falta)) + ". Repetir o pedido renderiza so esses.")
     with ThreadPoolExecutor(6) as ex:

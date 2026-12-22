@@ -64,6 +64,7 @@ jobs:
 
   lote:
     needs: preparar
+    if: ${{ needs.preparar.outputs.lotes != '[]' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 170
     permissions:
@@ -117,7 +118,8 @@ jobs:
           key: arkidia-ferramentas-blender501-kokoro10-ouvido1
       - uses: actions/download-artifact@v4
         with: {name: obra, path: /tmp/arkidia/obra}
-      - uses: actions/download-artifact@v4
+      - if: ${{ needs.preparar.outputs.lotes != '[]' }}
+        uses: actions/download-artifact@v4
         with: {pattern: chaves-*, path: /tmp/arkidia/chaves, merge-multiple: true}
       - env:
           GH_TOKEN: ${{ github.token }}

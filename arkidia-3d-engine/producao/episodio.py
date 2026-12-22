@@ -41,7 +41,7 @@ def codigo(cena):
     h = hashlib.sha256()
     for d in ("arkidia", "godot", "assets", "biblioteca"):
         for raiz, pastas, nomes in os.walk(os.path.join(MOTOR, d)):
-            pastas[:] = sorted(p for p in pastas if p not in ("__pycache__", "referencia", ".godot"))
+            pastas[:] = sorted(p for p in pastas if p not in ("__pycache__", "referencia", ".godot", "mapas"))
             for n in sorted(nomes):
                 if n in FORA or n.startswith("cor_") and n != f"cor_{cena}.json":
                     continue
