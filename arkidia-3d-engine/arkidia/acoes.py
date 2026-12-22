@@ -69,6 +69,15 @@ def g_apontar(t):
     return {"R": (rx(-88) @ ry(6), rx(-3), I3)}
 
 
+def g_dar(t):
+    """Mao estendida para segurar outra mao."""
+    return {"R": (rx(-46 + 1.5 * math.sin(t * 2.4)) @ ry(4), rx(-16), I3)}
+
+
+def g_dar_esq(t):
+    return {"L": (rx(-46 + 1.5 * math.sin(t * 2.4)) @ ry(-4), rx(-16), I3)}
+
+
 def g_boca(t):
     """Maos em concha para chamar."""
     return {"L": (rz(-30) @ rx(-104), rz(-30) @ rx(-72), I3), "R": (rz(30) @ rx(-104), rz(30) @ rx(-72), I3)}
@@ -142,6 +151,15 @@ def sentado(at, f, u, t, e, est):
     if at.p.nome != "LEO":
         base["Head"] = rz(e.get("ajuste", 0)) @ base["Head"]
     return base
+
+
+def deitado(at, f, u, t, e, est):
+    """De brucos, apoiado nos cotovelos, olhando para a frente."""
+    v, p, resp = chaves(e.get("vira", 0), u), chaves(e.get("cabeca", 0), u), math.sin(t * 3.4 + est["fase"])
+    q = e.get("treme", 0) * math.sin(t * 40)
+    return {"LowerTorso": rx(88), "UpperTorso": rx(3 + .8 * resp) @ rz(q), "Head": rx(-85 + p) @ rz(v + q),
+            "LeftUpperArm": rx(-158) @ ry(-10), "LeftLowerArm": rx(-14), "LeftHand": rx(6), "RightUpperArm": rx(-158) @ ry(10), "RightLowerArm": rx(-14), "RightHand": rx(6),
+            "LeftUpperLeg": rx(3) @ ry(-4), "LeftLowerLeg": rx(4), "LeftFoot": rx(30), "RightUpperLeg": rx(3) @ ry(4), "RightLowerLeg": rx(6), "RightFoot": rx(30)}
 
 
 # ---- monstro: mesmas formas de cena_perseguicao, com alvo do braco

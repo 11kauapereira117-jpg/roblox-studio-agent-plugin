@@ -42,6 +42,8 @@ def resumo(txt):
 def so_godot(g):
     """Maquina de quadros nao precisa do Blender."""
     g.blender.preparar = lambda: subprocess.run(["apt-get", "update", "-qq"], check=True, stdout=subprocess.DEVNULL)
+    with open("/etc/apt/apt.conf.d/99arkidia", "w") as f:           # espelho lento: desiste e tenta de novo
+        f.write('Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n')
     g.LIBS += ["mesa-vulkan-drivers", "ffmpeg"]
     g.preparar()
 

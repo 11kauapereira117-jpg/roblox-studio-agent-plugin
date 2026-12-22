@@ -8,7 +8,7 @@ import random
 import bpy
 from mathutils import Matrix, Vector
 
-from . import acoes, figurino, pecas, quadros
+from . import acoes, casa, figurino, pecas, quadros
 from .acoes import FPS, chaves
 from .cena_aprovacao import Ator
 from .estudio import apontar, cor
@@ -105,10 +105,11 @@ def sala(hora):
     return aj, {o.name: o for o in bpy.data.objects if o.type == 'LIGHT'}, "abajur"
 
 
-CENARIOS = {"rua": rua, "corredor": corredor, "sala": sala}
+CENARIOS = {"rua": rua, "corredor": corredor, "sala": sala, "quarto": casa.quarto, "cozinha": casa.cozinha}
 # luz que acompanha o personagem em foco: (watts, cor, tamanho) da chave e do contraluz
 ATOR = {"rua_dia": ((0, "FFD9B0", 1), (0, "FFFFFF", 1)), "rua_noite": ((30, "FFC48C", .8), (60, "86A8FF", .6)),
-        "corredor_noite": ((26, "FFCB96", .7), (55, "8CF0E4", .5)), "sala_noite": ((0, "FFCFA0", .8), (0, "7FA6E6", .6))}
+        "corredor_noite": ((26, "FFCB96", .7), (55, "8CF0E4", .5)), "sala_noite": ((0, "FFCFA0", .8), (0, "7FA6E6", .6)),
+        "quarto_noite": ((9, "FFCFA0", .6), (16, "7FA6E6", .5)), "cozinha_noite": ((14, "FFCFA0", .7), (24, "7FA6E6", .6))}
 
 
 # ---- montagem -------------------------------------------------------------------------------------
@@ -174,12 +175,12 @@ class Grupo:
                     self._raiz(nome, f, loc - frente * zero * esc, giro, esc)
             for f in range(f0, f1 + 1):
                 u, t = (f - f0) / max(1, n - 1), (f - f0) / FPS
-                if e["acao"] == "sentado":
+                if e["acao"] in ("sentado", "deitado"):
                     at = self.atores[nome]
                     pb = at.rig.pose.bones["LowerTorso"]
                     pb.location = (0, 0, 0)
                     pb.keyframe_insert("location", frame=f)
-                    at.chave(f, acoes.sentado(at, f, u, t, e, est), loc, giro)
+                    at.chave(f, getattr(acoes, e["acao"])(at, f, u, t, e, est), loc, giro)
                     d = 0
                 elif nome == "MONSTRO":
                     d = acoes.bicho(h, f, u, t, e, est)
@@ -248,6 +249,10 @@ class Grupo:
         m = {"poste": "luz_poste", "abajur": "luz_FFC27A"}.get(self.pisca)
         for f in range(f0, f1 + 1):
             self.pulsos[f] = {m: round(self._pulso(p, (f - f0) / FPS) * L.get("abajur", 1), 3)} if m else {}
+            if "janelas" in p:                      # segundos em que as janelas da rua acendem
+                self.pulsos[f]["luz_FFC46B"] = round(.02 + 1.6 * smooth(p["janelas"], p["janelas"] + .35, (f - f0) / FPS), 3)
+            elif self.nome == "rua_noite":
+                self.pulsos[f]["luz_FFC46B"] = 1
         quem, cam = p["cam"].get("ilumina", p["cam"].get("foco")), self.planos[-1][2]
         for i, o in enumerate(self.la):
             w = L.get(("chave", "contra")[i], 1) * self.wa[i] if L.get("watts") is None else L["watts"][i]

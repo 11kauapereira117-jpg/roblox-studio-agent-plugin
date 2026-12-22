@@ -1,0 +1,3196 @@
+{
+ "titulo": "A segunda voz",
+ "fps": 24,
+ "vozes": {
+  "narrador": {
+   "mistura": {
+    "pm_alex": 0.75,
+    "am_fenrir": 0.25
+   },
+   "tom": 1.0
+  },
+  "mae": {
+   "mistura": {
+    "pf_dora": 1.0
+   },
+   "tom": 0
+  },
+  "mae_tel": {
+   "mistura": {
+    "pf_dora": 1.0
+   },
+   "tom": 0,
+   "efeito": "telefone"
+  },
+  "coro": {
+   "mistura": {
+    "pf_dora": 0.5,
+    "pm_alex": 0.5
+   },
+   "tom": 0,
+   "efeito": "coro"
+  }
+ },
+ "planos": [
+  {
+   "id": "01",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     1.9,
+     -4.4,
+     0.6
+    ],
+    "ate": [
+     1.6,
+     -2.4,
+     1.5
+    ],
+    "alvo": [
+     1.8,
+     14,
+     5.2
+    ],
+    "alvo2": [
+     1.5,
+     16,
+     7.4
+    ],
+    "lente": [
+     22,
+     30
+    ],
+    "foco": [
+     1.8,
+     12,
+     5
+    ],
+    "abertura": 8,
+    "ilumina": [
+     1.8,
+     3,
+     1
+    ]
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Nessa cidade, existia uma regra",
+     "vel": 1.13
+    },
+    {
+     "quem": "narrador",
+     "texto": "que todas as crianças aprendiam antes mesmo de aprender a ler.",
+     "vel": 1.18
+    }
+   ],
+   "sons": [
+    [
+     "grave",
+     0
+    ],
+    [
+     "grilos",
+     0
+    ]
+   ],
+   "luz": {
+    "chave": 0,
+    "contra": 0
+   }
+  },
+  {
+   "id": "02",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     0.35,
+     -1.6,
+     1.25
+    ],
+    "ate": [
+     -0.55,
+     0.5,
+     1.6
+    ],
+    "alvo": [
+     -1.2,
+     1.8,
+     1.5
+    ],
+    "alvo2": [
+     -2,
+     2.5,
+     1.6
+    ],
+    "lente": [
+     24,
+     27
+    ],
+    "foco": [
+     -1.9,
+     2.5,
+     1.4
+    ],
+    "abertura": 4,
+    "ilumina": [
+     -1.7,
+     2.4,
+     1.2
+    ]
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Se alguém chamasse seu nome durante a noite, você deveria esperar.",
+     "vel": 1.15
+    }
+   ],
+   "sons": [
+    [
+     "grilos",
+     0
+    ]
+   ],
+   "luz": {
+    "chave": 0.5,
+    "contra": 0
+   }
+  },
+  {
+   "id": "03",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     1.7,
+     -3.4,
+     0.5
+    ],
+    "ate": [
+     1.65,
+     -1.6,
+     0.7
+    ],
+    "alvo": [
+     2.4,
+     9,
+     3.2
+    ],
+    "alvo2": [
+     2.3,
+     9,
+     3.5
+    ],
+    "lente": [
+     24,
+     30
+    ],
+    "foco": [
+     2.4,
+     9,
+     3
+    ],
+    "abertura": 6
+   },
+   "atores": {
+    "MONSTRO": {
+     "em": [
+      2.5,
+      11
+     ],
+     "giro": 0,
+     "acao": "rondar",
+     "escala": 1.9,
+     "vel": 0.03,
+     "inclina": 12
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Se chamasse uma segunda vez, jamais poderia responder.",
+     "vel": 1.12
+    }
+   ],
+   "sons": [
+    [
+     "grave",
+     0
+    ]
+   ],
+   "luz": {
+    "watts": [
+     30,
+     150
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "cena": "rua_dia",
+   "cam": {
+    "de": [
+     -0.25,
+     -3.55,
+     0.95
+    ],
+    "ate": [
+     -0.35,
+     -2.6,
+     1.2
+    ],
+    "alvo": [
+     -0.62,
+     0,
+     1.12
+    ],
+    "alvo2": [
+     -0.68,
+     0,
+     1.32
+    ],
+    "lente": [
+     26,
+     31
+    ],
+    "foco": "LEO",
+    "abertura": 2.4,
+    "segue": "LEO"
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.7,
+      3.3
+     ],
+     "giro": 0,
+     "acao": "andar",
+     "rosto": "duvida",
+     "vira": [
+      [
+       0,
+       20
+      ],
+      [
+       0.5,
+       -10
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Léo nunca entendeu aquela regra.",
+     "vel": 1.13
+    }
+   ],
+   "sons": [
+    [
+     "passaros",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "05",
+   "cena": "rua_dia",
+   "cam": {
+    "de": [
+     0.55,
+     -1.5,
+     1.05
+    ],
+    "ate": [
+     0.25,
+     -0.9,
+     1.22
+    ],
+    "alvo": [
+     -0.72,
+     2,
+     1.05
+    ],
+    "alvo2": [
+     -0.78,
+     2,
+     1.15
+    ],
+    "lente": [
+     19,
+     22
+    ],
+    "foco": "NINO",
+    "abertura": 3.2
+   },
+   "atores": {
+    "NINO": {
+     "em": [
+      -1.05,
+      2.05
+     ],
+     "giro": 38,
+     "acao": "parado",
+     "rosto": "atento",
+     "gesto": "abertos",
+     "vira": -14
+    },
+    "BIA": {
+     "em": [
+      -0.35,
+      3.15
+     ],
+     "giro": 12,
+     "acao": "parado",
+     "rosto": "atento",
+     "vira": 22
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Sempre achou que era uma história inventada pelos adultos.",
+     "vel": 1.18
+    }
+   ],
+   "sons": [
+    [
+     "passaros",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "06",
+   "cena": "sala_noite",
+   "cam": {
+    "de": [
+     -0.02,
+     -5.0,
+     1.4
+    ],
+    "ate": [
+     -0.04,
+     -4.5,
+     1.4
+    ],
+    "alvo": [
+     -0.05,
+     -1.9,
+     1.27
+    ],
+    "lente": [
+     28,
+     29
+    ],
+    "foco": "HELENA",
+    "abertura": 3.5,
+    "ilumina": [
+     -0.15,
+     -1.98,
+     1.3
+    ]
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.715,
+      -1.98
+     ],
+     "giro": 58,
+     "acao": "parado",
+     "rosto": "atento",
+     "cabeca": -8
+    },
+    "HELENA": {
+     "em": [
+      0.615,
+      -1.98
+     ],
+     "giro": -58,
+     "acao": "parado",
+     "rosto": "alegre",
+     "cabeca": 9
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Até que, numa sexta-feira, sua mãe precisou trabalhar até tarde.",
+     "vel": 1.17
+    }
+   ],
+   "luz": {
+    "watts": [
+     34,
+     0
+    ],
+    "lado": -1
+   }
+  },
+  {
+   "id": "07",
+   "cena": "sala_noite",
+   "cam": {
+    "de": [
+     -0.25,
+     -4.3,
+     1.15
+    ],
+    "ate": [
+     -0.15,
+     -3.9,
+     1.25
+    ],
+    "alvo": [
+     -0.05,
+     -1.98,
+     1.0
+    ],
+    "alvo2": [
+     -0.05,
+     -1.98,
+     1.2
+    ],
+    "lente": [
+     28,
+     28.5
+    ],
+    "foco": "HELENA",
+    "abertura": 2.8,
+    "ilumina": [
+     -0.15,
+     -1.98,
+     1.3
+    ]
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.715,
+      -1.98
+     ],
+     "giro": 58,
+     "acao": "parado",
+     "rosto": "atento",
+     "cabeca": -8,
+     "gesto": "dar_esq"
+    },
+    "HELENA": {
+     "em": [
+      0.615,
+      -1.98
+     ],
+     "giro": -58,
+     "acao": "parado",
+     "rosto": "atento",
+     "cabeca": 9,
+     "gesto": "dar",
+     "g0": -0.05
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Antes de sair, ela segurou a mão do menino e disse:",
+     "vel": 1.17
+    }
+   ],
+   "luz": {
+    "watts": [
+     34,
+     0
+    ],
+    "lado": -1
+   }
+  },
+  {
+   "id": "08",
+   "cena": "sala_noite",
+   "cam": {
+    "de": [
+     -0.55,
+     -3.75,
+     1.42
+    ],
+    "ate": [
+     -0.4,
+     -3.45,
+     1.45
+    ],
+    "alvo": [
+     0.3,
+     -1.95,
+     1.38
+    ],
+    "alvo2": [
+     0.33,
+     -1.95,
+     1.44
+    ],
+    "lente": [
+     32,
+     38
+    ],
+    "foco": "HELENA",
+    "abertura": 2.2
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.715,
+      -1.98
+     ],
+     "giro": 58,
+     "acao": "parado",
+     "rosto": "atento",
+     "cabeca": -8,
+     "gesto": "dar_esq"
+    },
+    "HELENA": {
+     "em": [
+      0.615,
+      -1.98
+     ],
+     "giro": -58,
+     "acao": "parado",
+     "rosto": "atento",
+     "cabeca": 4,
+     "gesto": "dar"
+    }
+   },
+   "falas": [
+    {
+     "quem": "mae",
+     "texto": "Independentemente do que você ouvir, não responda.",
+     "vel": 1.02
+    }
+   ],
+   "falando": [
+    "HELENA"
+   ],
+   "luz": {
+    "watts": [
+     34,
+     0
+    ],
+    "lado": -1
+   },
+   "sons": [
+    [
+     "grave",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "09",
+   "cena": "sala_noite",
+   "cam": {
+    "de": [
+     0.55,
+     -4.0,
+     1.2
+    ],
+    "ate": [
+     0.25,
+     -3.0,
+     1.2
+    ],
+    "alvo": [
+     -0.3,
+     0,
+     1.0
+    ],
+    "alvo2": [
+     -0.42,
+     0,
+     1.12
+    ],
+    "lente": [
+     20,
+     24
+    ],
+    "foco": "LEO",
+    "abertura": 3
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.56,
+      -0.04
+     ],
+     "z": -0.08,
+     "giro": 8,
+     "acao": "sentado",
+     "rosto": [
+      [
+       0,
+       "alegre"
+      ],
+      [
+       0.62,
+       "atento"
+      ]
+     ],
+     "vira": [
+      [
+       0,
+       2
+      ],
+      [
+       0.6,
+       2
+      ],
+      [
+       0.78,
+       46
+      ]
+     ]
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Às onze da noite, enquanto assistia televisão, Léo ouviu a voz da mãe vindo da cozinha.",
+     "vel": 1.18
+    }
+   ],
+   "pisca": [
+    0.5,
+    1.3,
+    1.55,
+    2.6
+   ],
+   "sons": [
+    [
+     "tv",
+     0
+    ]
+   ],
+   "luz": {
+    "base": 0.62,
+    "abajur": 0.8
+   }
+  },
+  {
+   "id": "10",
+   "cena": "cozinha_noite",
+   "cam": {
+    "de": [
+     0.75,
+     -3.35,
+     1.35
+    ],
+    "ate": [
+     0.45,
+     -2.7,
+     1.4
+    ],
+    "alvo": [
+     0.1,
+     1,
+     1.3
+    ],
+    "alvo2": [
+     0.05,
+     1,
+     1.4
+    ],
+    "lente": [
+     21,
+     24
+    ],
+    "foco": [
+     0.1,
+     0.6,
+     1.2
+    ],
+    "abertura": 4
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "mae",
+     "texto": "Léo?",
+     "vel": 0.95
+    }
+   ],
+   "minimo": 1.7,
+   "luz": {
+    "chave": 0,
+    "contra": 0
+   },
+   "sons": [
+    [
+     "grave",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "11",
+   "cena": "sala_noite",
+   "cam": {
+    "de": [
+     -0.95,
+     -1.95,
+     1.22
+    ],
+    "ate": [
+     -0.86,
+     -1.45,
+     1.3
+    ],
+    "alvo": [
+     -0.54,
+     -0.1,
+     1.25
+    ],
+    "alvo2": [
+     -0.54,
+     -0.1,
+     1.32
+    ],
+    "lente": [
+     25,
+     32
+    ],
+    "foco": "LEO",
+    "abertura": 2.2
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.56,
+      -0.04
+     ],
+     "z": -0.08,
+     "giro": 8,
+     "acao": "sentado",
+     "rosto": [
+      [
+       0,
+       "atento"
+      ],
+      [
+       0.55,
+       "pavor"
+      ]
+     ],
+     "vira": [
+      [
+       0,
+       46
+      ],
+      [
+       0.5,
+       46
+      ],
+      [
+       0.75,
+       8
+      ]
+     ],
+     "boca": 0.3,
+     "treme": 0.3
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Ele ficou imóvel.",
+     "vel": 1.08
+    },
+    {
+     "quem": "narrador",
+     "texto": "Afinal, sua mãe ainda estava trabalhando.",
+     "vel": 1.12,
+     "antes": 0.2
+    }
+   ],
+   "luz": {
+    "base": 0.6,
+    "abajur": 0.8
+   },
+   "sons": [
+    [
+     "coracao",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "12",
+   "cena": "cozinha_noite",
+   "cam": {
+    "de": [
+     0.55,
+     -2.9,
+     1.35
+    ],
+    "ate": [
+     0.22,
+     -1.9,
+     1.42
+    ],
+    "alvo": [
+     0.05,
+     1,
+     1.35
+    ],
+    "alvo2": [
+     0.05,
+     1.2,
+     1.4
+    ],
+    "lente": [
+     22,
+     28
+    ],
+    "foco": [
+     0.1,
+     0.8,
+     1.2
+    ],
+    "abertura": 4
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Alguns segundos depois, a voz chamou novamente.",
+     "vel": 1.15
+    },
+    {
+     "quem": "mae",
+     "texto": "Léo, vem ajudar a mamãe.",
+     "vel": 0.98,
+     "antes": 0.25
+    }
+   ],
+   "luz": {
+    "chave": 0,
+    "contra": 0
+   },
+   "sons": [
+    [
+     "grave",
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "13",
+   "cena": "cozinha_noite",
+   "cam": {
+    "de": [
+     0.55,
+     -2.95,
+     1.1
+    ],
+    "ate": [
+     0.55,
+     -2.95,
+     1.15
+    ],
+    "alvo": [
+     -1.2,
+     -2.6,
+     1.05
+    ],
+    "lente": [
+     20,
+     22
+    ],
+    "foco": "LEO",
+    "abertura": 3.2,
+    "segue": "LEO",
+    "tremor": 0.4
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -2.7,
+      -2.62
+     ],
+     "giro": 90,
+     "acao": "correr",
+     "vel": 0.045,
+     "rosto": "pavor"
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Ele desligou a televisão e correu para o quarto.",
+     "vel": 1.18
+    }
+   ],
+   "luz": {
+    "chave": 3,
+    "contra": 1
+   },
+   "sons": [
+    [
+     "passos_rapidos",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "14",
+   "cena": "cozinha_noite",
+   "cam": {
+    "de": [
+     0.75,
+     0.35,
+     1.25
+    ],
+    "ate": [
+     0.62,
+     -0.25,
+     1.35
+    ],
+    "alvo": [
+     0.1,
+     -2.5,
+     1.15
+    ],
+    "alvo2": [
+     0.1,
+     -2.5,
+     1.35
+    ],
+    "lente": [
+     22,
+     26
+    ],
+    "foco": "LEO",
+    "abertura": 3
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      0.05,
+      -2.55
+     ],
+     "giro": 180,
+     "acao": "parado",
+     "rosto": [
+      [
+       0,
+       "atento"
+      ],
+      [
+       0.45,
+       "pavor"
+      ]
+     ],
+     "vira": [
+      [
+       0,
+       62
+      ],
+      [
+       0.2,
+       62
+      ],
+      [
+       0.5,
+       -4
+      ]
+     ],
+     "treme": 0.3
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Mas, ao passar pelo corredor,",
+     "vel": 1.12
+    }
+   ],
+   "luz": {
+    "chave": 1.3,
+    "contra": 0.8
+   },
+   "sons": [
+    [
+     "susto",
+     0.9
+    ]
+   ],
+   "minimo": 1.9
+  },
+  {
+   "id": "14b",
+   "cena": "cozinha_noite",
+   "cam": {
+    "de": [
+     0.35,
+     -2.9,
+     1.3
+    ],
+    "ate": [
+     0.45,
+     -1.9,
+     1.35
+    ],
+    "alvo": [
+     0.75,
+     1.8,
+     1.35
+    ],
+    "alvo2": [
+     0.8,
+     1.8,
+     1.45
+    ],
+    "lente": [
+     20,
+     21
+    ],
+    "foco": [
+     0.7,
+     1.8,
+     1.5
+    ],
+    "abertura": 5
+   },
+   "atores": {
+    "MONSTRO": {
+     "em": [
+      -1.08,
+      0
+     ],
+     "giro": 150,
+     "acao": "encarar",
+     "escala": 0.5,
+     "inclina": 16,
+     "vira": [
+      [
+       0,
+       -10
+      ],
+      [
+       1,
+       20
+      ]
+     ],
+     "tique": 0.6
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "percebeu uma sombra enorme na parede da cozinha.",
+     "vel": 1.13
+    }
+   ],
+   "luz": {
+    "chave": 0,
+    "contra": 0
+   },
+   "sons": [
+    [
+     "rosnado",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "15",
+   "cena": "cozinha_noite",
+   "cam": {
+    "de": [
+     0.55,
+     -1.2,
+     1.35
+    ],
+    "ate": [
+     0.6,
+     -0.5,
+     1.5
+    ],
+    "alvo": [
+     0.85,
+     1.8,
+     1.6
+    ],
+    "alvo2": [
+     0.88,
+     1.8,
+     1.85
+    ],
+    "lente": [
+     20,
+     23
+    ],
+    "foco": [
+     0.7,
+     1.8,
+     1.5
+    ],
+    "abertura": 5
+   },
+   "atores": {
+    "MONSTRO": {
+     "em": [
+      -1.08,
+      0
+     ],
+     "giro": 150,
+     "acao": "encarar",
+     "escala": 0.5,
+     "inclina": 16,
+     "vira": [
+      [
+       0,
+       -30
+      ],
+      [
+       1,
+       30
+      ]
+     ],
+     "tique": 1.4,
+     "cabeca": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       -14
+      ]
+     ]
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Aquilo não parecia humano.",
+     "vel": 1.05
+    }
+   ],
+   "luz": {
+    "chave": 0,
+    "contra": 0
+   },
+   "sons": [
+    [
+     "rosnado",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "cena": "quarto_noite",
+   "cam": {
+    "de": [
+     -1.1,
+     -2.7,
+     1.0
+    ],
+    "ate": [
+     -0.55,
+     -2.5,
+     0.55
+    ],
+    "alvo": [
+     0.9,
+     0,
+     0.55
+    ],
+    "alvo2": [
+     1.1,
+     -0.4,
+     0.38
+    ],
+    "lente": [
+     21,
+     26
+    ],
+    "foco": "LEO",
+    "abertura": 4,
+    "ilumina": [
+     1.1,
+     -0.7,
+     0.4
+    ]
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      1.215,
+      0.72
+     ],
+     "z": -0.335,
+     "giro": 0,
+     "acao": "deitado",
+     "rosto": "pavor",
+     "treme": 0.4
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Léo se escondeu debaixo da cama e pegou o celular.",
+     "vel": 1.17
+    }
+   ],
+   "luz": {
+    "chave": 0.6,
+    "contra": 0
+   },
+   "sons": [
+    [
+     "coracao",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "17",
+   "cena": "quarto_noite",
+   "cam": {
+    "de": [
+     1.12,
+     -1.36,
+     0.8
+    ],
+    "ate": [
+     1.115,
+     -1.22,
+     0.62
+    ],
+    "alvo": [
+     1.1,
+     -0.79,
+     0.0
+    ],
+    "alvo2": [
+     1.1,
+     -0.77,
+     0.0
+    ],
+    "lente": [
+     30,
+     36
+    ],
+    "foco": [
+     1.1,
+     -0.75,
+     0.02
+    ],
+    "abertura": 4,
+    "ilumina": [
+     1.1,
+     -0.8,
+     0.3
+    ]
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Ligou para sua mãe.",
+     "vel": 1.13
+    },
+    {
+     "quem": "narrador",
+     "texto": "Ela atendeu imediatamente.",
+     "vel": 1.13
+    }
+   ],
+   "luz": {
+    "chave": 0,
+    "contra": 0
+   },
+   "sons": [
+    [
+     "toque",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "18",
+   "cena": "quarto_noite",
+   "cam": {
+    "de": [
+     0.98,
+     -1.85,
+     0.38
+    ],
+    "ate": [
+     1.04,
+     -1.62,
+     0.41
+    ],
+    "alvo": [
+     1.2,
+     -0.1,
+     0.51
+    ],
+    "alvo2": [
+     1.2,
+     -0.1,
+     0.53
+    ],
+    "lente": [
+     27,
+     33
+    ],
+    "foco": "LEO",
+    "abertura": 2.4,
+    "ilumina": [
+     1.2,
+     -0.5,
+     0.4
+    ]
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      1.215,
+      0.72
+     ],
+     "z": -0.335,
+     "giro": 0,
+     "acao": "deitado",
+     "rosto": "atento",
+     "boca": 0.1,
+     "treme": 0.3
+    }
+   },
+   "falas": [
+    {
+     "quem": "mae_tel",
+     "texto": "Filho, escuta com atenção.",
+     "vel": 1.08
+    },
+    {
+     "quem": "mae_tel",
+     "texto": "Não deixa aquilo descobrir onde você está.",
+     "vel": 1.05
+    }
+   ],
+   "luz": {
+    "chave": 0.6,
+    "contra": 0
+   }
+  },
+  {
+   "id": "19",
+   "cena": "quarto_noite",
+   "cam": {
+    "de": [
+     0.75,
+     -1.35,
+     0.32
+    ],
+    "ate": [
+     0.35,
+     -1.15,
+     0.4
+    ],
+    "alvo": [
+     -2.1,
+     -0.6,
+     0.95
+    ],
+    "alvo2": [
+     -2.1,
+     -0.6,
+     1.05
+    ],
+    "lente": [
+     20,
+     22
+    ],
+    "foco": [
+     -2.1,
+     -0.6,
+     1
+    ],
+    "abertura": 4,
+    "ilumina": [
+     -2,
+     -0.6,
+     1
+    ]
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "De repente, alguém começou a bater na porta do quarto.",
+     "vel": 1.17
+    }
+   ],
+   "luz": {
+    "watts": [
+     7,
+     0
+    ]
+   },
+   "sons": [
+    [
+     "batida",
+     0
+    ],
+    [
+     "batida",
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "20",
+   "cena": "quarto_noite",
+   "cam": {
+    "de": [
+     0.25,
+     -0.95,
+     0.75
+    ],
+    "ate": [
+     0.05,
+     -0.9,
+     0.85
+    ],
+    "alvo": [
+     -2.1,
+     -0.6,
+     0.95
+    ],
+    "alvo2": [
+     -2.1,
+     -0.6,
+     1.05
+    ],
+    "lente": [
+     22,
+     24
+    ],
+    "foco": [
+     -2.1,
+     -0.6,
+     1
+    ],
+    "abertura": 4,
+    "ilumina": [
+     -2,
+     -0.6,
+     1
+    ]
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Era a voz da mãe.",
+     "vel": 1.08
+    }
+   ],
+   "luz": {
+    "watts": [
+     7,
+     0
+    ]
+   },
+   "sons": [
+    [
+     "batida",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "21",
+   "cena": "quarto_noite",
+   "cam": {
+    "de": [
+     -0.05,
+     -0.25,
+     1.0
+    ],
+    "ate": [
+     -0.25,
+     -0.3,
+     1.05
+    ],
+    "alvo": [
+     -2.1,
+     -0.6,
+     0.95
+    ],
+    "alvo2": [
+     -2.1,
+     -0.6,
+     1.05
+    ],
+    "lente": [
+     23,
+     25
+    ],
+    "foco": [
+     -2.1,
+     -0.6,
+     1
+    ],
+    "abertura": 4,
+    "ilumina": [
+     -2,
+     -0.6,
+     1
+    ]
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Depois, a voz do pai.",
+     "vel": 1.08
+    }
+   ],
+   "luz": {
+    "watts": [
+     6,
+     0
+    ],
+    "lado": -1
+   },
+   "sons": [
+    [
+     "batida",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "22",
+   "cena": "quarto_noite",
+   "cam": {
+    "de": [
+     -0.35,
+     -0.85,
+     1.2
+    ],
+    "ate": [
+     -0.65,
+     -0.75,
+     1.15
+    ],
+    "alvo": [
+     -2.1,
+     -0.6,
+     0.95
+    ],
+    "alvo2": [
+     -2.1,
+     -0.6,
+     1.05
+    ],
+    "lente": [
+     23,
+     26
+    ],
+    "foco": [
+     -2.1,
+     -0.6,
+     1
+    ],
+    "abertura": 4,
+    "ilumina": [
+     -2,
+     -0.6,
+     1
+    ]
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Depois, a voz de seu melhor amigo.",
+     "vel": 1.1
+    }
+   ],
+   "luz": {
+    "watts": [
+     5,
+     0
+    ]
+   },
+   "sons": [
+    [
+     "batida",
+     0
+    ],
+    [
+     "batida",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "23",
+   "cena": "quarto_noite",
+   "cam": {
+    "de": [
+     1.42,
+     -1.72,
+     0.35
+    ],
+    "ate": [
+     1.36,
+     -1.5,
+     0.41
+    ],
+    "alvo": [
+     1.2,
+     -0.1,
+     0.52
+    ],
+    "alvo2": [
+     1.2,
+     -0.1,
+     0.54
+    ],
+    "lente": [
+     27,
+     34
+    ],
+    "foco": "LEO",
+    "abertura": 2.4,
+    "ilumina": [
+     1.2,
+     -0.5,
+     0.4
+    ]
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      1.215,
+      0.72
+     ],
+     "z": -0.335,
+     "giro": 0,
+     "acao": "deitado",
+     "rosto": "pavor",
+     "treme": 1,
+     "vira": [
+      [
+       0,
+       -18
+      ],
+      [
+       1,
+       6
+      ]
+     ]
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "A criatura conhecia todas as pessoas que Léo amava.",
+     "vel": 1.12
+    }
+   ],
+   "luz": {
+    "chave": 0.6,
+    "contra": 0
+   },
+   "sons": [
+    [
+     "coracao",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "24",
+   "cena": "quarto_noite",
+   "cam": {
+    "de": [
+     0.7,
+     -1.3,
+     0.3
+    ],
+    "ate": [
+     0.5,
+     -1.25,
+     0.32
+    ],
+    "alvo": [
+     -2.1,
+     -0.6,
+     0.95
+    ],
+    "alvo2": [
+     -2.1,
+     -0.6,
+     1.05
+    ],
+    "lente": [
+     23,
+     24
+    ],
+    "foco": [
+     -2.1,
+     -0.6,
+     1
+    ],
+    "abertura": 4,
+    "ilumina": [
+     -2,
+     -0.6,
+     1
+    ]
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Até que as batidas pararam.",
+     "vel": 1.05
+    }
+   ],
+   "luz": {
+    "watts": [
+     6,
+     0
+    ]
+   },
+   "sobra": 0.35
+  },
+  {
+   "id": "25",
+   "cena": "quarto_noite",
+   "cam": {
+    "de": [
+     0.72,
+     -1.62,
+     0.46
+    ],
+    "ate": [
+     0.86,
+     -1.5,
+     0.44
+    ],
+    "alvo": [
+     1.18,
+     -0.2,
+     0.47
+    ],
+    "lente": [
+     25,
+     29
+    ],
+    "foco": "LEO",
+    "abertura": 2.6,
+    "ilumina": [
+     1.2,
+     -0.5,
+     0.4
+    ]
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      1.215,
+      0.72
+     ],
+     "z": -0.335,
+     "giro": 0,
+     "acao": "deitado",
+     "rosto": [
+      [
+       0,
+       "pavor"
+      ],
+      [
+       0.4,
+       "atento"
+      ]
+     ],
+     "treme": 0.2,
+     "cabeca": 8
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Pelo telefone, sua mãe disse que estava chegando",
+     "vel": 1.17
+    },
+    {
+     "quem": "narrador",
+     "texto": "e pediu que ele corresse até a porta da frente.",
+     "vel": 1.17
+    }
+   ],
+   "luz": {
+    "chave": 0.6,
+    "contra": 0
+   }
+  },
+  {
+   "id": "26",
+   "cena": "cozinha_noite",
+   "cam": {
+    "de": [
+     -0.6,
+     -2.95,
+     1.1
+    ],
+    "ate": [
+     -0.6,
+     -2.95,
+     1.15
+    ],
+    "alvo": [
+     1.2,
+     -2.6,
+     1.05
+    ],
+    "lente": [
+     19,
+     21
+    ],
+    "foco": "LEO",
+    "abertura": 3.2,
+    "segue": "LEO",
+    "tremor": 0.5
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      2.9,
+      -2.62
+     ],
+     "giro": -90,
+     "acao": "correr",
+     "vel": 0.05,
+     "rosto": "pavor"
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Léo saiu do quarto, atravessou o corredor",
+     "vel": 1.18
+    }
+   ],
+   "luz": {
+    "chave": 1.2,
+    "contra": 1
+   },
+   "sons": [
+    [
+     "passos_rapidos",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "27",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     2.35,
+     0.55,
+     1.05
+    ],
+    "ate": [
+     1.75,
+     0.95,
+     1.15
+    ],
+    "alvo": [
+     -0.8,
+     1.1,
+     1.0
+    ],
+    "alvo2": [
+     -0.82,
+     1.7,
+     1.08
+    ],
+    "lente": [
+     16,
+     17.5
+    ],
+    "foco": "HELENA",
+    "abertura": 4
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.72,
+      -0.75
+     ],
+     "giro": 180,
+     "acao": "correr",
+     "vel": 0.035,
+     "rosto": "alivio"
+    },
+    "HELENA": {
+     "em": [
+      -0.85,
+      2.45
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "inclina": 5,
+     "rosto": "alivio"
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "e encontrou sua mãe do lado de fora.",
+     "vel": 1.15
+    }
+   ],
+   "luz": {
+    "chave": 1.8,
+    "lado": -1
+   }
+  },
+  {
+   "id": "28",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     -0.35,
+     -0.2,
+     1.25
+    ],
+    "ate": [
+     -0.5,
+     0.35,
+     1.32
+    ],
+    "alvo": [
+     -0.84,
+     2.4,
+     1.15
+    ],
+    "alvo2": [
+     -0.84,
+     2.4,
+     1.25
+    ],
+    "lente": [
+     22,
+     26
+    ],
+    "foco": "HELENA",
+    "abertura": 2.6
+   },
+   "atores": {
+    "HELENA": {
+     "em": [
+      -0.85,
+      2.45
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "inclina": 5,
+     "rosto": "alegre",
+     "gesto": "abertos",
+     "g0": 0.1
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Ela abriu os braços.",
+     "vel": 1.08
+    }
+   ],
+   "luz": {
+    "chave": 1.6
+   }
+  },
+  {
+   "id": "29",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     1.35,
+     0.85,
+     1.2
+    ],
+    "ate": [
+     1.2,
+     1.0,
+     1.25
+    ],
+    "alvo": [
+     -0.82,
+     1.7,
+     1.15
+    ],
+    "lente": [
+     18,
+     19
+    ],
+    "foco": "LEO",
+    "abertura": 3
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.8,
+      1.02
+     ],
+     "giro": 180,
+     "acao": "parado",
+     "rosto": [
+      [
+       0,
+       "alivio"
+      ],
+      [
+       0.6,
+       "duvida"
+      ]
+     ],
+     "vira": [
+      [
+       0,
+       0
+      ],
+      [
+       0.55,
+       0
+      ],
+      [
+       0.8,
+       -35
+      ]
+     ],
+     "cabeca": [
+      [
+       0,
+       0
+      ],
+      [
+       0.55,
+       0
+      ],
+      [
+       0.8,
+       14
+      ]
+     ]
+    },
+    "HELENA": {
+     "em": [
+      -0.85,
+      2.45
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "inclina": 5,
+     "rosto": "alegre",
+     "gesto": "abertos"
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Mas, antes que ele pudesse abraçá-la, seu celular tocou novamente.",
+     "vel": 1.17
+    }
+   ],
+   "luz": {
+    "chave": 1.8,
+    "lado": -1
+   },
+   "sons": [
+    [
+     "toque",
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "30",
+   "cena": "quarto_noite",
+   "cam": {
+    "de": [
+     1.09,
+     -1.18,
+     0.62
+    ],
+    "ate": [
+     1.1,
+     -1.05,
+     0.46
+    ],
+    "alvo": [
+     1.1,
+     -0.79,
+     0.0
+    ],
+    "alvo2": [
+     1.1,
+     -0.77,
+     0.0
+    ],
+    "lente": [
+     32,
+     38
+    ],
+    "foco": [
+     1.1,
+     -0.75,
+     0.02
+    ],
+    "abertura": 4,
+    "ilumina": [
+     1.1,
+     -0.8,
+     0.3
+    ]
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Era uma chamada da mãe.",
+     "vel": 1.05
+    }
+   ],
+   "luz": {
+    "chave": 0,
+    "contra": 0
+   },
+   "sons": [
+    [
+     "toque",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "31",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     -0.45,
+     2.35,
+     1.4
+    ],
+    "ate": [
+     -0.55,
+     2.15,
+     1.42
+    ],
+    "alvo": [
+     -0.8,
+     1.0,
+     1.33
+    ],
+    "alvo2": [
+     -0.8,
+     1.0,
+     1.38
+    ],
+    "lente": [
+     23,
+     29
+    ],
+    "foco": "LEO",
+    "abertura": 2.2
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.8,
+      1.02
+     ],
+     "giro": 180,
+     "acao": "parado",
+     "rosto": "duvida",
+     "vira": [
+      [
+       0,
+       -25
+      ],
+      [
+       0.5,
+       0
+      ]
+     ],
+     "cabeca": [
+      [
+       0,
+       12
+      ],
+      [
+       0.5,
+       -6
+      ]
+     ]
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Confuso, Léo olhou para a mulher diante dele.",
+     "vel": 1.13
+    }
+   ],
+   "luz": {
+    "chave": 1.5
+   }
+  },
+  {
+   "id": "32",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     -0.62,
+     1.0,
+     1.38
+    ],
+    "ate": [
+     -0.72,
+     1.45,
+     1.44
+    ],
+    "alvo": [
+     -0.85,
+     2.45,
+     1.4
+    ],
+    "alvo2": [
+     -0.85,
+     2.45,
+     1.44
+    ],
+    "lente": [
+     26,
+     34
+    ],
+    "foco": "HELENA",
+    "abertura": 2.2
+   },
+   "atores": {
+    "HELENA": {
+     "em": [
+      -0.85,
+      2.45
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "inclina": 0,
+     "rosto": [
+      [
+       0,
+       "alegre"
+      ],
+      [
+       0.35,
+       "vazio"
+      ]
+     ],
+     "boca": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.35,
+       0.2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "cabeca": [
+      [
+       0,
+       8
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Ela começou a sorrir.",
+     "vel": 1.0
+    }
+   ],
+   "luz": {
+    "chave": 1.1
+   },
+   "sons": [
+    [
+     "susto",
+     0.5
+    ]
+   ],
+   "sobra": 0.2
+  },
+  {
+   "id": "33",
+   "cena": "quarto_noite",
+   "cam": {
+    "de": [
+     1.115,
+     -1.1,
+     0.5
+    ],
+    "ate": [
+     1.105,
+     -0.98,
+     0.36
+    ],
+    "alvo": [
+     1.1,
+     -0.79,
+     0.0
+    ],
+    "alvo2": [
+     1.1,
+     -0.77,
+     0.0
+    ],
+    "lente": [
+     34,
+     40
+    ],
+    "foco": [
+     1.1,
+     -0.75,
+     0.02
+    ],
+    "abertura": 4,
+    "ilumina": [
+     1.1,
+     -0.8,
+     0.3
+    ]
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "O telefone continuava tocando.",
+     "vel": 1.08
+    }
+   ],
+   "luz": {
+    "chave": 0,
+    "contra": 0
+   },
+   "sons": [
+    [
+     "toque",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "34",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     -0.45,
+     2.35,
+     1.34
+    ],
+    "ate": [
+     -0.6,
+     2.1,
+     1.42
+    ],
+    "alvo": [
+     -0.8,
+     1.0,
+     1.35
+    ],
+    "alvo2": [
+     -0.8,
+     1.0,
+     1.42
+    ],
+    "lente": [
+     23,
+     29
+    ],
+    "foco": "LEO",
+    "abertura": 2.2
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.8,
+      1.02
+     ],
+     "giro": 180,
+     "acao": "parado",
+     "rosto": [
+      [
+       0,
+       "duvida"
+      ],
+      [
+       0.4,
+       "pavor"
+      ]
+     ],
+     "treme": 0.8,
+     "cabeca": -4
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Foi então que ele percebeu uma coisa terrível.",
+     "vel": 1.1
+    }
+   ],
+   "luz": {
+    "chave": 1.4
+   },
+   "sons": [
+    [
+     "coracao",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "35",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     0.75,
+     -2.3,
+     1.0
+    ],
+    "ate": [
+     0.8,
+     -1.45,
+     1.15
+    ],
+    "alvo": [
+     0.85,
+     3,
+     1.75
+    ],
+    "alvo2": [
+     0.95,
+     3,
+     2.05
+    ],
+    "lente": [
+     19,
+     21
+    ],
+    "foco": "HELENA",
+    "abertura": 6
+   },
+   "atores": {
+    "HELENA": {
+     "em": [
+      -0.12,
+      1.0
+     ],
+     "giro": 6,
+     "acao": "parado",
+     "inclina": 0,
+     "rosto": "vazio",
+     "boca": 0.7
+    },
+    "MONSTRO": {
+     "em": [
+      1.75,
+      5.0
+     ],
+     "giro": -4,
+     "acao": "encarar",
+     "escala": 1.7,
+     "inclina": 16,
+     "tique": 0.8,
+     "ergue": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "A criatura não precisava apenas imitar vozes.",
+     "vel": 1.12
+    },
+    {
+     "quem": "narrador",
+     "texto": "Ela também conseguia fazer ligações.",
+     "vel": 1.05,
+     "antes": 0.22
+    }
+   ],
+   "luz": {
+    "watts": [
+     50,
+     150
+    ]
+   },
+   "sons": [
+    [
+     "rosnado",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "36",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     1.55,
+     -3.3,
+     0.75
+    ],
+    "ate": [
+     1.55,
+     -3.3,
+     0.85
+    ],
+    "alvo": [
+     1.45,
+     0,
+     1.05
+    ],
+    "lente": [
+     21,
+     23
+    ],
+    "foco": "LEO",
+    "abertura": 3.5,
+    "segue": "LEO",
+    "tremor": 0.6
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      1.45,
+      2.2
+     ],
+     "giro": 0,
+     "acao": "correr",
+     "vel": 0.07,
+     "rosto": "pavor",
+     "gesto": "boca",
+     "g0": 0.45
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Léo correu para a rua, gritando por ajuda.",
+     "vel": 1.17
+    }
+   ],
+   "luz": {
+    "chave": 1.5,
+    "contra": 1.2
+   },
+   "sons": [
+    [
+     "passos_rapidos",
+     0
+    ]
+   ],
+   "falando": [
+    "LEO"
+   ]
+  },
+  {
+   "id": "37",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     3.0,
+     -3.6,
+     1.2
+    ],
+    "ate": [
+     2.7,
+     -2.8,
+     1.8
+    ],
+    "alvo": [
+     -0.4,
+     8,
+     3.4
+    ],
+    "alvo2": [
+     -0.2,
+     8,
+     4.0
+    ],
+    "lente": [
+     19,
+     21
+    ],
+    "foco": [
+     0,
+     6,
+     3
+    ],
+    "abertura": 8,
+    "ilumina": [
+     1,
+     3,
+     1
+    ]
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "As luzes das casas começaram a acender.",
+     "vel": 1.12
+    }
+   ],
+   "janelas": 0.55,
+   "luz": {
+    "chave": 0,
+    "contra": 0
+   },
+   "sons": [
+    [
+     "grave",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "38",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     2.0,
+     0.2,
+     1.7
+    ],
+    "ate": [
+     1.9,
+     1.2,
+     2.5
+    ],
+    "alvo": [
+     -1.6,
+     4.4,
+     3.6
+    ],
+    "alvo2": [
+     -1.6,
+     5.4,
+     4.3
+    ],
+    "lente": [
+     23,
+     25
+    ],
+    "foco": [
+     -1.6,
+     5,
+     4
+    ],
+    "abertura": 8,
+    "ilumina": [
+     1,
+     3,
+     1
+    ]
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Os vizinhos abriram suas janelas.",
+     "vel": 1.12
+    }
+   ],
+   "luz": {
+    "chave": 0,
+    "contra": 0
+   },
+   "sons": [
+    [
+     "grilos",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "39",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     0.75,
+     -2.7,
+     1.15
+    ],
+    "ate": [
+     0.62,
+     -1.6,
+     1.25
+    ],
+    "alvo": [
+     0.55,
+     2.4,
+     1.15
+    ],
+    "alvo2": [
+     0.55,
+     2.4,
+     1.3
+    ],
+    "lente": [
+     17.5,
+     18.5
+    ],
+    "foco": "HELENA",
+    "abertura": 5
+   },
+   "atores": {
+    "NINO": {
+     "em": [
+      -0.55,
+      2.0
+     ],
+     "giro": 22,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8
+    },
+    "HELENA": {
+     "em": [
+      0.82,
+      2.9
+     ],
+     "giro": 6,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.9
+    },
+    "BIA": {
+     "em": [
+      1.65,
+      2.1
+     ],
+     "giro": -16,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "E todos, ao mesmo tempo, chamaram seu nome.",
+     "vel": 1.12
+    },
+    {
+     "quem": "coro",
+     "texto": "Léo!",
+     "vel": 0.95,
+     "antes": 0.2
+    }
+   ],
+   "luz": {
+    "watts": [
+     70,
+     120
+    ]
+   },
+   "sobra": 0.9,
+   "sons": [
+    [
+     "susto",
+     2.7
+    ]
+   ]
+  },
+  {
+   "id": "40",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     1.15,
+     -3.3,
+     1.1
+    ],
+    "ate": [
+     1.25,
+     -2.75,
+     1.3
+    ],
+    "alvo": [
+     1.45,
+     -1.2,
+     1.2
+    ],
+    "alvo2": [
+     1.45,
+     -1.2,
+     1.36
+    ],
+    "lente": [
+     23,
+     29
+    ],
+    "foco": "LEO",
+    "abertura": 2.4
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      1.45,
+      -1.2
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": "pavor",
+     "gesto": "medo",
+     "treme": 0.6
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Naquela noite, Léo finalmente descobriu",
+     "vel": 1.15
+    },
+    {
+     "quem": "narrador",
+     "texto": "por que ninguém podia responder à segunda voz.",
+     "vel": 1.15
+    }
+   ],
+   "luz": {
+    "chave": 1.5
+   },
+   "sons": [
+    [
+     "coracao",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "41",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     1.35,
+     -2.55,
+     1.36
+    ],
+    "ate": [
+     1.43,
+     -2.15,
+     1.42
+    ],
+    "alvo": [
+     1.45,
+     -1.2,
+     1.4
+    ],
+    "alvo2": [
+     1.45,
+     -1.2,
+     1.44
+    ],
+    "lente": [
+     26,
+     31
+    ],
+    "foco": "LEO",
+    "abertura": 2.2
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      1.45,
+      -1.2
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": [
+      [
+       0,
+       "pavor"
+      ],
+      [
+       0.62,
+       "vazio"
+      ]
+     ],
+     "boca": [
+      [
+       0,
+       0.8
+      ],
+      [
+       0.6,
+       0.1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "cabeca": [
+      [
+       0,
+       -4
+      ],
+      [
+       0.55,
+       16
+      ],
+      [
+       0.8,
+       2
+      ]
+     ]
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Porque, quando você responde,",
+     "vel": 1.08
+    },
+    {
+     "quem": "narrador",
+     "texto": "a criatura aprende a ser você.",
+     "vel": 1.0,
+     "antes": 0.2
+    }
+   ],
+   "luz": {
+    "chave": 1.2
+   },
+   "sons": [
+    [
+     "grave",
+     0
+    ],
+    [
+     "susto",
+     2.35
+    ]
+   ],
+   "sobra": 0.25
+  },
+  {
+   "id": "42",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     0.95,
+     -2.2,
+     1.3
+    ],
+    "ate": [
+     0.9,
+     -3.6,
+     1.5
+    ],
+    "alvo": [
+     0.75,
+     3,
+     1.4
+    ],
+    "alvo2": [
+     1.0,
+     5,
+     2.4
+    ],
+    "lente": [
+     20,
+     19
+    ],
+    "foco": "LEO",
+    "abertura": 8
+   },
+   "atores": {
+    "NINO": {
+     "em": [
+      -0.95,
+      2.1
+     ],
+     "giro": 22,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8
+    },
+    "BIA": {
+     "em": [
+      1.8,
+      2.2
+     ],
+     "giro": -16,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.8
+    },
+    "HELENA": {
+     "em": [
+      -0.1,
+      2.75
+     ],
+     "giro": 6,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.9
+    },
+    "LEO": {
+     "em": [
+      0.85,
+      0.8
+     ],
+     "giro": 3,
+     "acao": "parado",
+     "rosto": "vazio",
+     "boca": 0.9
+    },
+    "MONSTRO": {
+     "em": [
+      2.5,
+      7.2
+     ],
+     "giro": 0,
+     "acao": "encarar",
+     "escala": 1.8,
+     "inclina": 12,
+     "tique": 0.4
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "E, naquela cidade, quase ninguém ainda era humano.",
+     "vel": 1.02
+    }
+   ],
+   "luz": {
+    "watts": [
+     80,
+     160
+    ]
+   },
+   "sobra": 0.7,
+   "sons": [
+    [
+     "grave",
+     0
+    ],
+    [
+     "rosnado",
+     1.6
+    ]
+   ],
+   "apaga": 3.6
+  }
+ ],
+ "fim_preto": 1.0,
+ "musica": [
+  [
+   "01",
+   "misterio",
+   0.5
+  ],
+  [
+   "04",
+   "alegre",
+   0.42
+  ],
+  [
+   "06",
+   "ternura",
+   0.42
+  ],
+  [
+   "08",
+   "misterio",
+   0.45
+  ],
+  [
+   "13",
+   "tensao",
+   0.5
+  ],
+  [
+   "16",
+   "misterio",
+   0.42
+  ],
+  [
+   "19",
+   "tensao",
+   0.5
+  ],
+  [
+   "25",
+   "misterio",
+   0.45
+  ],
+  [
+   "27",
+   "ternura",
+   0.45
+  ],
+  [
+   "30",
+   "tensao",
+   0.5
+  ],
+  [
+   "39",
+   null,
+   0
+  ],
+  [
+   "40",
+   "misterio",
+   0.5
+  ]
+ ]
+}

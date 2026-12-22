@@ -131,6 +131,44 @@ def passaros(d):
     return x + filtro(RND.standard_normal(len(x)), "bandpass", (200, 900))[:, None] * .05
 
 
+def toque(d):
+    """Celular chamando: dois toques e pausa, com a vibracao."""
+    x = np.zeros(int((d + .3) * SR))
+    t = T(.42)
+    for i in np.arange(0, d, 1.5):
+        for j, a in enumerate((0, .5)):
+            s = sum(np.sin(2 * np.pi * f * t) * (.6 if f > 1500 else 1) for f in (880, 1108.7, 1760)) * (.6 + .4 * np.sign(np.sin(2 * np.pi * 22 * t))) * np.minimum(1, (.42 - t) / .08)
+            s = s + .8 * np.sin(2 * np.pi * 95 * t)
+            k = int((i + a) * SR)
+            s = s[:max(0, len(x) - k)]
+            x[k:k + len(s)] += s * .16
+    return sala(filtro(x, "lowpass", 5200), .6, .18)
+
+
+def tv(d):
+    """Televisao ao longe."""
+    x = filtro(filtro(RND.normal(0, 1, int(d * SR)), "bandpass", (300, 1900)), "lowpass", 1500)
+    t = T(d)[:len(x)]
+    return x * (.35 + .65 * np.abs(np.sin(t * 7.3) * np.sin(t * 2.1 + 1))) * .5
+
+
+def telefone(x):
+    x = filtro(filtro(x, "highpass", 420, 4), "lowpass", 3000, 4)
+    return np.tanh(x * 2.6) * .55
+
+
+def coro(x):
+    """Muitas vozes ao mesmo tempo."""
+    n = int(1.2 * SR)
+    r = np.zeros((len(x) + n, 2))
+    for i, k in enumerate((1, .84, 1.12, .92, 1.22, .76, 1.05, .88)):
+        y = np.interp(np.arange(0, len(x) - 1, k), np.arange(len(x)), x)
+        a, p = int(RND.uniform(0, .10) * SR), .5 + .4 * (-1) ** i * (i / 8)
+        m = min(len(y), len(r) - a)
+        r[a:a + m] += y[:m, None] * np.array([1 - p, p]) * .55
+    return r + sala(r.mean(1), 2.2, .5)[:len(r)] * .4
+
+
 def nota(f, d, tipo="piano"):
     t = T(d)
     if tipo == "piano":
@@ -193,12 +231,14 @@ def trilha(rot, tempo, eventos):
     for q in tempo["planos"]:
         p, t0, d = P[q["id"]], q["inicio"], q["quadros"] / tempo["fps"]
         for f in q["falas"]:
-            por(voz, sf.read(f"{sys.argv[2]}/falas/{f['arquivo']}")[0], t0 + f["t"], 1.0)
+            x, ef = sf.read(f"{sys.argv[2]}/falas/{f['arquivo']}")[0], rot["vozes"][f["quem"]].get("efeito")
+            por(voz, {None: lambda y: y, "telefone": telefone, "coro": coro}[ef](x), t0 + f["t"], 1.0)
         for s in p.get("pisca", []):
             por(efe, faisca(), t0 + s, .34)
         for n, s in p.get("sons", []):
             fx, g = {"batida": (batida, .95), "grave": (lambda: grave(d + .5), .30), "susto": (susto, .42), "rosnado": (rosnado, .42), "coracao": (lambda: coracao(d), .75),
-                     "grilos": (lambda: grilos(d), .16), "passaros": (lambda: passaros(d), .22), "passos_rapidos": (None, 0)}[n]
+                     "grilos": (lambda: grilos(d), .16), "passaros": (lambda: passaros(d), .22), "passos_rapidos": (None, 0),
+                     "toque": (lambda: toque(d - s), .55), "tv": (lambda: tv(d), .10)}[n]
             if fx:
                 por(efe, fx(), t0 + s, g)
         for fr, tipo in eventos.get(q["id"], []):
