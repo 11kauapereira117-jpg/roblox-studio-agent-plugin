@@ -54,7 +54,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sudo mkdir -p "$ARKIDIA_PASTA"
-          sudo -E env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 python3 -u "$MOTOR/producao/github.py" preparar "${{ steps.q.outputs.episodio }}" "${{ steps.q.outputs.tamanho }}"
+          sudo --preserve-env=GH_TOKEN,GITHUB_REPOSITORY,GITHUB_OUTPUT,GITHUB_STEP_SUMMARY env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 python3 -u "$MOTOR/producao/github.py" preparar "${{ steps.q.outputs.episodio }}" "${{ steps.q.outputs.tamanho }}"
           sudo chmod -R a+rX "$ARKIDIA_PASTA"
       - uses: actions/upload-artifact@v4
         with:
@@ -91,7 +91,7 @@ jobs:
           IDS: ${{ matrix.l.ids }}
           N: ${{ matrix.l.n }}
         run: |
-          sudo -E env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 python3 -u "$MOTOR/producao/github.py" lote "$EP" "$TAM" "$IDS" "$N"
+          sudo --preserve-env=GH_TOKEN,GITHUB_REPOSITORY,GITHUB_OUTPUT,GITHUB_STEP_SUMMARY env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 python3 -u "$MOTOR/producao/github.py" lote "$EP" "$TAM" "$IDS" "$N"
           sudo chmod -R a+rX "$ARKIDIA_PASTA"
       - uses: actions/upload-artifact@v4
         with:
@@ -123,7 +123,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sudo sh -c 'apt-get update -qq && apt-get install -y -qq ffmpeg' >/dev/null
-          sudo -E env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 python3 -u "$MOTOR/producao/github.py" montar "${{ needs.preparar.outputs.episodio }}" "${{ needs.preparar.outputs.tamanho }}"
+          sudo --preserve-env=GH_TOKEN,GITHUB_REPOSITORY,GITHUB_OUTPUT,GITHUB_STEP_SUMMARY env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 python3 -u "$MOTOR/producao/github.py" montar "${{ needs.preparar.outputs.episodio }}" "${{ needs.preparar.outputs.tamanho }}"
           sudo chmod -R a+rX "$ARKIDIA_PASTA"
       - uses: actions/upload-artifact@v4
         with:
