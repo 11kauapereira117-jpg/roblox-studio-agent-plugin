@@ -40,7 +40,7 @@ def celular(k, loc, giro=0):
     g.caixa((0, 0, .0215), (.18, .37, .002), mat("luz", "2C6FB0", forca=.55), 0)
     br = mat("luz", "FFFFFF", forca=.95)
     g.texto("MÃE", (0, .10, .0240), .070, br, rot=(0, 0, 0), prof=.0008)
-    g.texto("chamando...", (0, .045, .0240), .026, br, rot=(0, 0, 0), prof=.0008)
+    g.texto("chamando...", (0, .042, .0240), .032, mat("liso", "F4F6FA", .6), rot=(0, 0, 0), prof=.0008)
     for x, h in ((-.05, "E5453A"), (.05, "3CC46A")):
         g.cilindro((x, -.11, .0240), .027, .002, mat("luz", h, forca=.8), ch=0)
         g.caixa((x, -.11, .0258), (.028, .008, .001), br, 0, (0, 0, 0 if x < 0 else 45))

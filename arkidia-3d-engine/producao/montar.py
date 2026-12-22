@@ -280,9 +280,11 @@ def ass(tempo, arq, tam):
                 blocos[-1].append(w)
             cor = "&H4FC3FF&" if f["quem"] == "narrador" else "&HC9A6FF&"
             for b in blocos:
+                k = min(1, 12.8 / max(len(x[0]) for x in b))              # palavra comprida encolhe para caber na tela
+                g, m = round(112 * k), round(104 * k)
                 for i, w in enumerate(b):
                     fim = b[i + 1][1] if i + 1 < len(b) else w[2]
-                    tx = " ".join((f"{{\\c{cor}\\fscx112\\fscy112\\t(0,90,\\fscx104\\fscy104)}}{x[0].upper()}{{\\r}}" if j == i else x[0].upper()) for j, x in enumerate(b))
+                    tx = " ".join((f"{{\\c{cor}\\fscx{g}\\fscy{g}\\t(0,90,\\fscx{m}\\fscy{m})}}{x[0].upper()}{{\\r}}" if j == i else x[0].upper()) for j, x in enumerate(b))
                     L.append(f"Dialogue: 0,{h(t0 + w[1])},{h(t0 + fim)},L,,0,0,0,,{tx}")
     open(arq, "w").write("\n".join(L) + "\n")
 
