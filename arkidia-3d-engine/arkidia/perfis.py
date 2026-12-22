@@ -13,7 +13,7 @@ PERFIS = {
     "cycles_medio": dict(motor="CYCLES", tam=(720, 1280), am=12, lim=.05, rebate=2, nevoa="profundidade", borrao=True, rapido=True),
     "cycles_rapido": dict(motor="CYCLES", tam=(540, 960), am=8, lim=.10, rebate=1, nevoa="profundidade", borrao=False, rapido=True),
     "cycles_minimo": dict(motor="CYCLES", tam=(432, 768), am=4, lim=.20, rebate=1, nevoa="profundidade", borrao=False, rapido=True),
-    "eevee": dict(motor="EEVEE", tam=(720, 1280), am=16, traco=True, nevoa="volume", borrao=False, rapido=True),
+    "eevee": dict(motor="EEVEE", tam=(720, 1280), am=48, traco=True, nevoa="profundidade", borrao=False, rapido=True),
     "eevee_rapido": dict(motor="EEVEE", tam=(720, 1280), am=8, traco=False, nevoa="profundidade", borrao=False, rapido=True),
     "gpu_aprovado": dict(motor="CYCLES", tam=(720, 1280), am=40, lim=.02, rebate=3, nevoa="volume", borrao=True, rapido=True),
     "gpu_medio": dict(motor="CYCLES", tam=(720, 1280), am=16, lim=.05, rebate=2, nevoa="profundidade", borrao=True, rapido=True),
@@ -86,6 +86,7 @@ def aplicar(nome, ajustes, dispositivo="CPU"):
         e = c.eevee
         e.taa_render_samples, e.use_raytracing, e.use_shadows = p["am"], p["traco"], True
         e.volumetric_tile_size, e.volumetric_samples = '8', 32
+        e.shadow_ray_count, e.shadow_step_count = 2, 6
         bpy.context.view_layer.cycles.denoising_store_passes = False
     else:
         c.cycles.adaptive_threshold = p["lim"]

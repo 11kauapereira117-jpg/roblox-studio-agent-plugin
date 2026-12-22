@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        perfil: [cycles_medio, cycles_rapido, cycles_minimo, eevee]
+        perfil: [cycles_medio, cycles_rapido, cycles_minimo, eevee_rapido]
         inicio: [61]
         quadros: [48]
         include:                        # o perfil aprovado e lento: os mesmos 48 quadros em 8 maquinas
@@ -57,7 +57,7 @@ jobs:
         env:
           PERFIL: ${{ matrix.perfil }}
         run: |
-          blender -b ${{ matrix.perfil == 'eevee' && '--gpu-backend vulkan' || '' }} --python-exit-code 1 \
+          blender -b ${{ matrix.perfil == 'eevee_rapido' && '--gpu-backend vulkan' || '' }} --python-exit-code 1 \
             -P "$MOTOR/scripts/benchmark.py" -- --perfil "$PERFIL" --saida "$RUNNER_TEMP/b" \
             --inicio ${{ matrix.inicio }} --quadros ${{ matrix.quadros }}
       - uses: actions/upload-artifact@v4
@@ -65,3 +65,29 @@ jobs:
           name: arkidia-benchmark-${{ matrix.perfil }}-${{ matrix.inicio }}
           path: ${{ runner.temp }}/b
           retention-days: 7
+
+  resumo:
+    needs: medir
+    if: always() && !cancelled()
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: arkidia-benchmark-*
+          path: ${{ runner.temp }}/b
+      - name: Instalar FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Comparar velocidade e qualidade
+        run: python3 "$MOTOR/scripts/resumir_benchmark.py" "$RUNNER_TEMP/b" "$MOTOR/entregas/benchmark"
+      - name: Guardar na branch de desenvolvimento
+        if: github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add arkidia-3d-engine/entregas
+          git diff --cached --quiet || { git commit -m "Benchmark de 48 quadros"; git pull --rebase; git push; }
