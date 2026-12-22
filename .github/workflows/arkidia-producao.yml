@@ -47,7 +47,11 @@ jobs:
           path: |
             /tmp/arkidia/blender
             /tmp/arkidia/voz
-          key: arkidia-ferramentas-blender501-kokoro10-ouvido1
+            /tmp/arkidia/godot
+            /tmp/arkidia/pacotes
+            /tmp/arkidia/python
+            /tmp/arkidia/uv
+          key: arkidia-ferramentas-blender501-kokoro10-ouvido1-pacotes1
       - id: p
         name: Narracao e cenarios
         env:
@@ -82,7 +86,11 @@ jobs:
           path: |
             /tmp/arkidia/blender
             /tmp/arkidia/voz
-          key: arkidia-ferramentas-blender501-kokoro10-ouvido1
+            /tmp/arkidia/godot
+            /tmp/arkidia/pacotes
+            /tmp/arkidia/python
+            /tmp/arkidia/uv
+          key: arkidia-ferramentas-blender501-kokoro10-ouvido1-pacotes1
       - uses: actions/download-artifact@v4
         with: {name: obra, path: /tmp/arkidia/obra}
       - env:
@@ -115,7 +123,11 @@ jobs:
           path: |
             /tmp/arkidia/blender
             /tmp/arkidia/voz
-          key: arkidia-ferramentas-blender501-kokoro10-ouvido1
+            /tmp/arkidia/godot
+            /tmp/arkidia/pacotes
+            /tmp/arkidia/python
+            /tmp/arkidia/uv
+          key: arkidia-ferramentas-blender501-kokoro10-ouvido1-pacotes1
       - uses: actions/download-artifact@v4
         with: {name: obra, path: /tmp/arkidia/obra}
       - if: ${{ needs.preparar.outputs.lotes != '[]' }}
@@ -124,7 +136,6 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sudo sh -c 'apt-get update -qq && apt-get install -y -qq ffmpeg' >/dev/null
           sudo --preserve-env=GH_TOKEN,GITHUB_REPOSITORY,GITHUB_OUTPUT,GITHUB_STEP_SUMMARY env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 python3 -u "$MOTOR/producao/github.py" montar "${{ needs.preparar.outputs.episodio }}" "${{ needs.preparar.outputs.tamanho }}"
           sudo chmod -R a+rX "$ARKIDIA_PASTA"
       - uses: actions/upload-artifact@v4

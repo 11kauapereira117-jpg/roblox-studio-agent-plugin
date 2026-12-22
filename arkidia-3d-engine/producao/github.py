@@ -31,6 +31,11 @@ def args(ep, tamanho):
     return g, a
 
 
+def refazer():
+    """"refazer": ["12"] no pedido renderiza esses planos de novo mesmo sem mudanca."""
+    return json.load(open(f"{colab.MOTOR}/pedidos/producao.json")).get("refazer", [])
+
+
 def saida(nome, valor):
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as f:
         f.write(f"{nome}={valor}\n")
@@ -54,10 +59,41 @@ def baixar(cmd, limite=70):
     raise episodio.Parada("A instalacao dos pacotes nao terminou.")
 
 
+def pacotes(g):
+    """Pacotes guardados no cache pelo preparar: as maquinas instalam do disco, sem depender do espelho do Ubuntu."""
+    return [*dict.fromkeys([*g.LIBS, *g.blender.LIBS, "mesa-vulkan-drivers", "ffmpeg"])]
+
+
+def guardar_pacotes(g):
+    d = W + "/pacotes"
+    if glob.glob(d + "/*.deb"):
+        return
+    os.makedirs(d + "/partial", exist_ok=True)
+    baixar(["apt-get", "update", "-qq"])
+    baixar(["apt-get", "install", "-y", "-qq", "--download-only", "-o", f"Dir::Cache::archives={d}", *pacotes(g)])
+    for f in glob.glob(d + "/lock"):
+        os.remove(f)
+
+
+def do_cache(g):
+    """True se tudo foi instalado do cache. Falhou (imagem do GitHub mudou): segue pelo caminho normal."""
+    debs = glob.glob(W + "/pacotes/*.deb")
+    if not debs:
+        return False
+    r = subprocess.run(["apt-get", "install", "-y", "-qq", "--no-download", "--no-install-recommends", *debs], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, env=dict(os.environ, NEEDRESTART_SUSPEND="1", DEBIAN_FRONTEND="noninteractive"))
+    if r.returncode:
+        print("Pacotes do cache nao serviram:", r.stderr[-200:], flush=True)
+    return not r.returncode
+
+
 def instalar(g):
     """Pacotes do Godot e do Blender. O Blender em si vem do cache."""
     with open("/etc/apt/apt.conf.d/99arkidia", "w") as f:           # espelho lento: desiste e tenta de novo
         f.write('Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n')
+    if do_cache(g):
+        g.blender.sem_apt = g.sem_apt = True
+        g.preparar()
+        return
     g.LIBS += ["mesa-vulkan-drivers", "ffmpeg"]
     baixar(["apt-get", "update", "-qq"])
     baixar(["apt-get", "install", "-y", "-qq", "--download-only", *g.LIBS, *g.blender.LIBS])
@@ -94,8 +130,9 @@ def preparar(ep, tamanho):
     g, a = args(ep, tamanho)
     t = time.time()
     colab.instalar_voz(W)
-    if not os.path.isfile(g.blender.BLENDER):                       # so quando o cache se perdeu: as outras maquinas usam este
-        g.blender.preparar()
+    guardar_pacotes(g)
+    if not (os.path.isfile(g.blender.BLENDER) and os.path.isfile(g.GODOT)):      # so quando o cache se perdeu: as outras maquinas usam este
+        g.preparar()
     t1 = time.time()
     os.makedirs(a.pasta, exist_ok=True)
     episodio.voz(a, ep)
@@ -107,7 +144,7 @@ def preparar(ep, tamanho):
     planos, prontos, nomes = episodio.planejar(a, tempo, tamanho), [], guardados(tag) or {}
     for p in planos:                                                # ja renderizado com este mesmo roteiro e motor: nem chama maquina
         p["pedido"] = p.pop("chave")
-        n = next((x for x in nomes if x.startswith(p["id"] + "_") and x.endswith(f"_{p['pedido']}.tar")), None)
+        n = p["id"] not in refazer() and next((x for x in nomes if x.startswith(p["id"] + "_") and x.endswith(f"_{p['pedido']}.tar")), None)
         if n:
             prontos.append(dict(p, arquivo=n))
     json.dump(planos, open(a.pasta + "/pedidos.json", "w"))
@@ -138,7 +175,7 @@ def lote(ep, tamanho, ids, n):
     json.dump(ps, open(f"{W}/chaves/{n}.json", "w"))
     velhos, falta = guardados(tag) or {}, []
     for p in ps:                                                    # mesma imagem com outro pedido: so troca o nome do arquivo guardado
-        x = next((x for x in velhos if x.startswith(f"{p['id']}_{p['chave']}")), None)
+        x = next((x for x in velhos if p["id"] not in refazer() and x.startswith(f"{p['id']}_{p['chave']}")), None)
         if x is None:
             falta.append(p)
         elif x != p["arquivo"]:
@@ -170,8 +207,12 @@ def lote(ep, tamanho, ids, n):
 def montar(ep, tamanho):
     _, a = args(ep, tamanho)
     t = time.time()
-    if not os.path.isfile(a.python):
-        colab.instalar_voz(W)
+    g = colab.carregar()
+    if not shutil.which("ffmpeg") and not do_cache(g):
+        baixar(["apt-get", "update", "-qq"])
+        baixar(["apt-get", "install", "-y", "-qq", "ffmpeg"])
+    colab.instalar_voz(W)
+    ti = time.time()
     tag, onde, planos = cofre(ep, tamanho), {}, [p for f in [a.pasta + "/prontos.json", *glob.glob(W + "/chaves/*.json")] for p in json.load(open(f))]
     esperados = {p["id"] for p in json.load(open(a.pasta + "/tempo.json"))["planos"]}
     if {p["id"] for p in planos} != esperados:
@@ -192,7 +233,7 @@ def montar(ep, tamanho):
     json.dump(onde, open(a.pasta + "/quadros.json", "w"))
     mp4 = f"{W}/final/{ep}_{tamanho.split('x')[0]}p.mp4"
     os.makedirs(os.path.dirname(mp4), exist_ok=True)
-    resumo(episodio.motor.rodar([a.python, colab.AQUI + "/montar.py", a.roteiro, a.pasta, mp4], 3600).strip() + f" (busca dos quadros {t1 - t:.0f} s, montagem {time.time() - t1:.0f} s)")
+    resumo(episodio.motor.rodar([a.python, colab.AQUI + "/montar.py", a.roteiro, a.pasta, mp4], 3600).strip() + f" (instalacao {ti - t:.0f} s, busca dos quadros {t1 - ti:.0f} s, montagem {time.time() - t1:.0f} s)")
 
 
 if __name__ == "__main__":

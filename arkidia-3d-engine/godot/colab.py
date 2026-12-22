@@ -20,7 +20,7 @@ TESTES = (("720x1280", "alto"), ("1080x1920", "alto"), ("720x1280", "leve"))
 
 def preparar():
     blender.preparar()
-    if os.geteuid() == 0:
+    if os.geteuid() == 0 and not globals().get("sem_apt"):
         subprocess.run(["apt-get", "install", "-y", "-qq", *LIBS], check=True, stdout=subprocess.DEVNULL)
     if not os.path.isfile(GODOT):
         d = os.path.dirname(GODOT)

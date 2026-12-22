@@ -54,7 +54,7 @@ def gravar(nome, v):
 
 def preparar():
     os.makedirs(PASTA, exist_ok=True)
-    if os.geteuid() == 0:
+    if os.geteuid() == 0 and not globals().get("sem_apt"):
         subprocess.run(["apt-get", "update", "-qq"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         subprocess.run(["apt-get", "install", "-y", "-qq", *LIBS], check=True, stdout=subprocess.DEVNULL)
         # O Colab traz o driver NVIDIA sem registrar a placa para EGL e Vulkan, que o EEVEE precisa.

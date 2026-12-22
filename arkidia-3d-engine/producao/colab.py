@@ -47,6 +47,7 @@ def placa():
 
 def instalar_voz(trabalho):
     voz, python = trabalho + "/voz", trabalho + "/python/bin/python"
+    os.environ["UV_PYTHON_INSTALL_DIR"] = trabalho + "/uv"           # junto da obra: vai no mesmo cache
     if not os.path.isfile(python):                                  # Python proprio: o do Colab muda de versao sem aviso
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "uv"], check=True)
         subprocess.run([sys.executable, "-m", "uv", "venv", "-q", "--clear", "--python", "3.12", f"{trabalho}/python"], check=True)
