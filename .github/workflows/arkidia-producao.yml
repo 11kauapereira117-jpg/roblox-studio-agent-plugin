@@ -1,0 +1,139 @@
+name: ARKIDIA - Producao
+
+# Disparo: mudar arkidia-3d-engine/pedidos/producao.json. Cada plano roda numa maquina e fica em cache:
+# repetir o pedido so renderiza o que mudou ou falhou.
+on:
+  push:
+    branches: [claude/clever-curie-sh23fc]
+    paths: ["arkidia-3d-engine/pedidos/producao.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arkidia-producao
+  cancel-in-progress: false
+
+env:
+  MOTOR: ${{ github.workspace }}/arkidia-3d-engine
+  ARKIDIA_PASTA: /tmp/arkidia
+  PIP_BREAK_SYSTEM_PACKAGES: "1"
+
+jobs:
+  preparar:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    outputs:
+      planos: ${{ steps.p.outputs.planos }}
+      episodio: ${{ steps.q.outputs.episodio }}
+      tamanho: ${{ steps.q.outputs.tamanho }}
+      sonda: ${{ steps.q.outputs.sonda }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: q
+        name: Ler o pedido
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          p = json.load(open(os.environ["MOTOR"] + "/pedidos/producao.json"))
+          assert re.fullmatch(r"[a-z0-9_]{1,40}", p["episodio"]) and p["tamanho"] in ("720x1280", "1080x1920") and re.fullmatch(r"[0-9a-z]{0,6}", p.get("sonda", ""))
+          for k in ("episodio", "tamanho", "sonda"):
+              print(f"{k}={p.get(k, '')}")
+          P
+      - uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/arkidia/blender
+            /tmp/arkidia/voz
+          key: arkidia-ferramentas-blender501-kokoro10
+      - id: p
+        name: Narracao e cenarios
+        run: |
+          sudo mkdir -p "$ARKIDIA_PASTA"
+          sudo -E python3 -u "$MOTOR/producao/github.py" preparar "${{ steps.q.outputs.episodio }}" "${{ steps.q.outputs.tamanho }}"
+          sudo chmod -R a+rX "$ARKIDIA_PASTA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: obra
+          path: /tmp/arkidia/obra
+          retention-days: 3
+
+  plano:
+    needs: preparar
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        p: ${{ fromJSON(needs.preparar.outputs.planos) }}
+    name: plano ${{ matrix.p.id }} (${{ matrix.p.quadros }} quadros)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/arkidia/plano
+          key: arkidia-plano-${{ matrix.p.id }}-${{ matrix.p.chave }}
+      - uses: actions/download-artifact@v4
+        with: {name: obra, path: /tmp/arkidia/obra}
+      - run: |
+          sudo -E python3 -u "$MOTOR/producao/github.py" plano "${{ matrix.p.id }}" "${{ needs.preparar.outputs.tamanho }}"
+          sudo chmod -R a+rX "$ARKIDIA_PASTA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plano-${{ matrix.p.id }}
+          path: /tmp/arkidia/plano
+          compression-level: 0
+          retention-days: 3
+          overwrite: true
+
+  montar:
+    needs: [preparar, plano]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            /tmp/arkidia/blender
+            /tmp/arkidia/voz
+          key: arkidia-ferramentas-blender501-kokoro10
+      - uses: actions/download-artifact@v4
+        with: {name: obra, path: /tmp/arkidia/obra}
+      - uses: actions/download-artifact@v4
+        with: {pattern: plano-*, path: /tmp/arkidia/prontos}
+      - run: |
+          sudo sh -c 'apt-get update -qq && apt-get install -y -qq ffmpeg' >/dev/null
+          sudo -E python3 -u "$MOTOR/producao/github.py" montar "${{ needs.preparar.outputs.episodio }}" "${{ needs.preparar.outputs.tamanho }}"
+          sudo chmod -R a+rX "$ARKIDIA_PASTA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ needs.preparar.outputs.episodio }}
+          path: /tmp/arkidia/final
+          compression-level: 0
+          retention-days: 30
+
+  sonda:
+    needs: preparar
+    if: needs.preparar.outputs.sonda != ''
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        maquina: [macos-15, ubuntu-26.04-arm]
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: obra, path: /tmp/arkidia/obra}
+      - if: runner.os == 'Linux'
+        run: sudo sh -c 'apt-get update -qq && apt-get install -y -qq xvfb xauth mesa-vulkan-drivers libxcursor1 libxinerama1 libxrandr2 libxi6 libxkbcommon0 libfontconfig1 libgl1' >/dev/null
+      - run: python3 -u "$MOTOR/producao/github.py" sonda "${{ needs.preparar.outputs.sonda }}" "${{ needs.preparar.outputs.tamanho }}" 12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sonda-${{ matrix.maquina }}
+          path: /tmp/arkidia/sonda
+          retention-days: 7

@@ -34,6 +34,25 @@ def placa():
     return subprocess.run(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"], capture_output=True, text=True).stdout.strip()
 
 
+def instalar_voz(trabalho):
+    voz, python = trabalho + "/voz", trabalho + "/python/bin/python"
+    if not os.path.isfile(python):                                  # Python proprio: o do Colab muda de versao sem aviso
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "uv"], check=True)
+        subprocess.run([sys.executable, "-m", "uv", "venv", "-q", "--clear", "--python", "3.12", f"{trabalho}/python"], check=True)
+        try:
+            subprocess.run([sys.executable, "-m", "uv", "pip", "install", "-q", "--python", python, *PACOTES], check=True)
+        except subprocess.CalledProcessError:
+            shutil.rmtree(f"{trabalho}/python", ignore_errors=True)
+            raise
+    os.makedirs(voz, exist_ok=True)
+    for n, sha in MODELOS.items():
+        if not os.path.isfile(f"{voz}/{n}"):
+            urllib.request.urlretrieve(FONTE + n, voz + "/tmp")
+            if hashlib.sha256(open(voz + "/tmp", "rb").read()).hexdigest() != sha:
+                raise episodio.Parada("O arquivo da voz veio corrompido.")
+            os.replace(voz + "/tmp", f"{voz}/{n}")
+
+
 def main():
     nome, drive, tam = sys.argv[1:4]
     inicio = float(sys.argv[4]) if len(sys.argv) > 4 else time.time()
@@ -46,23 +65,6 @@ def main():
     a.exigir_gpu = os.environ.get("ARKIDIA_ACEITA_CPU") != "1"
     print("Placa de video:", placa() or "NENHUMA", flush=True)
 
-    def instalar_voz():
-        if not os.path.isfile(a.python):                                  # Python proprio: o do Colab muda de versao sem aviso
-            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "uv"], check=True)
-            subprocess.run([sys.executable, "-m", "uv", "venv", "-q", "--clear", "--python", "3.12", f"{trabalho}/python"], check=True)
-            try:
-                subprocess.run([sys.executable, "-m", "uv", "pip", "install", "-q", "--python", a.python, *PACOTES], check=True)
-            except subprocess.CalledProcessError:
-                shutil.rmtree(f"{trabalho}/python", ignore_errors=True)
-                raise
-        os.makedirs(voz, exist_ok=True)
-        for n, sha in MODELOS.items():
-            if not os.path.isfile(f"{voz}/{n}"):
-                urllib.request.urlretrieve(FONTE + n, voz + "/tmp")
-                if hashlib.sha256(open(voz + "/tmp", "rb").read()).hexdigest() != sha:
-                    raise episodio.Parada("O arquivo da voz veio corrompido.")
-                os.replace(voz + "/tmp", f"{voz}/{n}")
-
     def instalar():
         if a.exigir_gpu and not placa():
             raise episodio.Parada("O Colab nao entregou placa de video. Menu Ambiente de execucao > Alterar o tipo > GPU T4. Se ja estiver marcado, a cota gratis de hoje acabou: tente mais tarde, nada foi perdido.", episodio.SEM_GPU)
@@ -70,7 +72,7 @@ def main():
 
     aviso = f"{drive}/{nome}_PAROU.txt"
     try:
-        episodio.produzir(a, inicio, instalar, instalar_voz)
+        episodio.produzir(a, inicio, instalar, lambda: instalar_voz(trabalho))
         if os.path.exists(aviso):
             os.remove(aviso)
     except (Exception, SystemExit) as e:  # noqa: BLE001 - qualquer falha precisa chegar ao Drive
