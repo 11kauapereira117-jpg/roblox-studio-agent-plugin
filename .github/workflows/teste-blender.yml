@@ -78,12 +78,12 @@ jobs:
           scene.camera = cam
 
           scene.render.image_settings.file_format = 'PNG'
-          scene.render.filepath = '//frames/frame_'
-          bpy.ops.wm.save_as_mainfile(filepath='//teste.blend')
+          scene.render.filepath = __import__('os').path.abspath('frames/frame_')
+          bpy.ops.wm.save_as_mainfile(filepath=__import__('os').path.abspath('teste.blend'))
           bpy.ops.render.render(animation=True)
           PY
 
-          blender -b -t 2 -P cena.py
+          blender -b -t 2 --python-exit-code 1 -P cena.py
 
       - name: Exportar MP4
         run: |
