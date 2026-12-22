@@ -12,7 +12,6 @@ permissions:
 env:
   MOTOR: ${{ github.workspace }}/arkidia-3d-engine
   OIDN_SHA256: 3c385230d9e6f63527ba72f2229594dbac5051674219d72e0044b5d0b841796f
-          echo "$OIDN_SHA256  $RUNNER_TEMP/oidn.tgz" | sha256sum -c -
 
 jobs:
   medir:
