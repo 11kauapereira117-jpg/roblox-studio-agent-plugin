@@ -121,24 +121,27 @@ def ssim(a, b):
 
 def benchmark(quadros=48):
     g = ler("gpu.json") or testar()
-    res, ref = [], None
-    for perfil, backend, disp in candidatos(g):
+    res = []
+    # Rapidos primeiro: se a sessao cair, os numeros que mais importam ja existem. O aprovado fecha como referencia.
+    for perfil, backend, disp in sorted(candidatos(g), key=lambda c: c[0] == "gpu_aprovado"):
         saida = os.path.join(PASTA, "bench", perfil)
-        print(f"Medindo {perfil} ({quadros} quadros)...", flush=True)
-        shutil.rmtree(saida, ignore_errors=True)
-        cod, txt = rodar("benchmark.py", "--perfil", perfil, "--saida", saida, "--quadros", quadros, "--dispositivo", disp, gpu=backend, limite=1500)
-        if cod:
-            print("  falhou:", erro(txt))
-            continue
-        r = json.load(open(saida + "/resultado.json"))
-        if ref is None:
-            ref = saida + "/frames"
-        r["ssim"] = 1.0 if ref == saida + "/frames" else ssim(saida + "/frames", ref)
-        r["backend"], r["dispositivo"] = backend, disp
+        feito = saida + "/resultado.json"
+        if not (os.path.isfile(feito) and json.load(open(feito))["quadros"] == quadros):
+            print(f"Medindo {perfil} ({quadros} quadros)...", flush=True)
+            shutil.rmtree(saida, ignore_errors=True)
+            cod, txt = rodar("benchmark.py", "--perfil", perfil, "--saida", saida, "--quadros", quadros, "--dispositivo", disp, gpu=backend, limite=1800)
+            if cod:
+                print("  falhou:", erro(txt), flush=True)
+                continue
+        r = json.load(open(feito))
+        r["backend"], r["dispositivo"], r["pasta"] = backend, disp, saida + "/frames"
         res.append(r)
-        print(f"  {r['media']['total']:.2f} s por quadro", flush=True)
+        print(f"  {perfil}: {r['media']['total']:.2f} s por quadro", flush=True)
     if not res:
         raise SystemExit("Nenhum perfil funcionou nesta placa.")
+    ref = next((r for n in ("gpu_aprovado", "gpu_medio") for r in res if r["perfil"] == n), res[0])
+    for r in res:
+        r["ssim"] = 1.0 if r is ref else ssim(r["pasta"], ref["pasta"])
     bons = [r for r in res if r["ssim"] >= QUALIDADE_MINIMA]
     melhor = min(bons, key=lambda r: r["media"]["total"])
     gravar("benchmark.json", dict(placa=g["placa"], resultados=res, escolhido=melhor["perfil"]))
@@ -148,6 +151,12 @@ def benchmark(quadros=48):
         t, m = r["media"]["total"], r["media"]
         h = [t * 24 * 60 * k / 3600 for k in (2, 10, 30)]
         print(f"{r['perfil']:<15} {t:7.2f} {m['render']:8.2f} {m['final'] + m['ruido']:6.2f} {r['ssim']:6.3f} {r['memoria_mb']:7d} | {h[0]:5.1f} {h[1]:7.1f} {h[2]:6.1f}")
+    print("Referencia de qualidade:", ref["perfil"])
+    n, meio = len(res), max(1, quadros - 7)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *sum((["-i", f"{r['pasta']}/frame_{meio:04d}.png"] for r in res), []), "-filter_complex",
+                    "".join(f"[{i}]scale=360:640[v{i}];" for i in range(n)) + "".join(f"[v{i}]" for i in range(n)) + (f"hstack={n}" if n > 1 else "null"),
+                    "-frames:v", "1", os.path.join(PASTA, "comparacao.png")])
+    print("Imagem, da esquerda para a direita:", ", ".join(r["perfil"] for r in res))
     print("Escolhido:", melhor["perfil"], "\n=== ATE AQUI ===")
     return melhor
 
