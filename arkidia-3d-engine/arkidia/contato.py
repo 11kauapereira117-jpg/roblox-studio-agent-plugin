@@ -94,7 +94,7 @@ def validar(t, frames):
         ms = {n: q for n, q in ms.items() if max(v[0].z for _, v, _ in q if v) > -50}       # quem esta guardado fora de cena nao conta
         for n, lista in ms.items():
             pts = [(nome, q) for nome, v, _ in lista for q in v[::3]]
-            nota(n + " abaixo do chao", -min(q.z for _, q in pts), f, "")
+            nota(n + " abaixo do chao", getattr(t, "piso", {}).get(n, 0) - min(q.z for _, q in pts), f, "")
             lo = Vector([min(q[i] for _, q in pts) for i in range(3)])
             hi = Vector([max(q[i] for _, q in pts) for i in range(3)])
             for s in cen:

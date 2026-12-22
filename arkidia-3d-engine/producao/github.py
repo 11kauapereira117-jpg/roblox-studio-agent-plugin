@@ -13,6 +13,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 import colab
+import direcao
 import episodio
 
 W = os.environ["ARKIDIA_PASTA"]                # trabalho: vai inteiro de um job para o outro
@@ -20,9 +21,12 @@ os.makedirs(W, exist_ok=True)
 MAQUINAS = 18                                  # o GitHub gratuito libera 20 ao mesmo tempo
 
 
-def args(roteiro, tamanho):
-    g = colab.carregar()
-    a = episodio.argumentos([roteiro, "--pasta", W + "/obra", "--blender", g.blender.BLENDER, "--godot", g.GODOT, "--voz", W + "/voz", "--python", W + "/python/bin/python", "--tamanho", tamanho, "--limite", "2400"])
+def args(ep, tamanho):
+    """O roteiro e compilado uma vez so (preparar) e segue com a obra: todas as maquinas usam o mesmo."""
+    g, roteiro = colab.carregar(), W + "/obra/roteiro.json"
+    if not os.path.isfile(roteiro):
+        roteiro = direcao.roteiro(ep)
+    a = episodio.argumentos([roteiro, "--pasta", W + "/obra", "--blender", g.blender.BLENDER, "--godot", g.GODOT, "--voz", W + "/voz", "--python", W + "/python/bin/python", "--tamanho", tamanho, "--limite", "4200"])
     return g, a
 
 
@@ -78,9 +82,15 @@ def guardados(tag):
     return None if r is None else {x["name"] for x in json.loads(r)["assets"] if x["state"] == "uploaded"}
 
 
+def juntar(d, fps, n):
+    """Igual a montar.juntar, sem precisar das bibliotecas de som nas maquinas de imagem."""
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(fps), "-i", d + "/%05d.jpg", "-frames:v", str(n), "-vf", "scale=in_range=full:out_range=tv,format=yuv420p",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "11", "-g", "24", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", d + "/plano.mkv"], check=True)
+
+
 def preparar(ep, tamanho):
     """So a narracao e a divisao do trabalho: cada maquina exporta e renderiza os seus planos."""
-    g, a = args(f"{colab.MOTOR}/episodios/{ep}/roteiro.json", tamanho)
+    g, a = args(ep, tamanho)
     t = time.time()
     colab.instalar_voz(W)
     if not os.path.isfile(g.blender.BLENDER):                       # so quando o cache se perdeu: as outras maquinas usam este
@@ -88,6 +98,7 @@ def preparar(ep, tamanho):
     t1 = time.time()
     os.makedirs(a.pasta, exist_ok=True)
     episodio.voz(a, ep)
+    shutil.copyfile(a.roteiro, a.pasta + "/roteiro.json")
     tempo = json.load(open(a.pasta + "/tempo.json"))
     tag = cofre(ep, tamanho)
     if guardados(tag) is None:
@@ -99,7 +110,7 @@ def preparar(ep, tamanho):
 
 def lote(ep, tamanho, ids, n):
     """Varios planos do mesmo cenario com o Godot aberto uma vez so. Cada plano pronto vai na hora para o cofre."""
-    g, a = args(f"{colab.MOTOR}/episodios/{ep}/roteiro.json", tamanho)
+    g, a = args(ep, tamanho)
     tag, tempo, ids = cofre(ep, tamanho), json.load(open(a.pasta + "/tempo.json")), ids.split(",")
     ps = [dict(id=p["id"], cena=p["cena"], quadros=p["quadros"]) for p in tempo["planos"] if p["id"] in ids]
     cena = ps[0]["cena"]
@@ -119,21 +130,27 @@ def lote(ep, tamanho, ids, n):
     def entregar(p, q):
         x = time.time()
         tar = f"{W}/{p['id']}_{p['chave']}.tar"
-        subprocess.run(["tar", "-cf", tar, "-C", q, "."], check=True)
+        juntar(q, tempo["fps"], p["quadros"])
+        subprocess.run(["tar", "-cf", tar, "-C", q, "plano.mkv", "passos.json"], check=True)
+        shutil.rmtree(q)
         gh("release", "upload", tag, tar, "--clobber")
         os.remove(tar)
         envio.append(time.time() - x)
     a.tela, a.entregar = "xvfb", entregar
     dia = argparse.Namespace(s=dict(placa="", uso=[], quadros=0), gravar=lambda: None)
     if falta:
+        exame = subprocess.Popen([a.blender, "-b", "--python-exit-code", "1", "-P", colab.MOTOR + "/godot/validar_episodio.py", "--", "--roteiro", a.roteiro, "--tempo", a.pasta + "/tempo.json", "--grupo", cena,
+                                  "--planos", ",".join(p["id"] for p in falta)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)      # contato fisico, enquanto renderiza
         episodio.renderizar(a, "", tamanho, falta, dia, {"tela": "xvfb", "placa": ""})
+        ruins = [x for x in exame.communicate()[0].splitlines() if "REPROVADO" in x]
+        resumo("Contato fisico: " + ("\n".join(ruins) or f"{len(falta)} planos aprovados") + ("" if ruins or not exame.returncode else " (o exame nao terminou)"))
     s, q = time.time() - t2 - sum(envio), sum(p["quadros"] for p in falta)
     resumo(f"Lote {n} {cena}: {len(ps) - len(falta)} planos prontos de antes, {len(falta)} renderizados, {q} quadros em {s:.0f} s ({s / max(1, q):.2f} s por quadro), "
            f"instalacao {t1 - t:.0f} s, exportacao {t2 - t1:.0f} s, envio {sum(envio):.0f} s, {dia.s['placa']}")
 
 
 def montar(ep, tamanho):
-    _, a = args(f"{colab.MOTOR}/episodios/{ep}/roteiro.json", tamanho)
+    _, a = args(ep, tamanho)
     t = time.time()
     if not os.path.isfile(a.python):
         colab.instalar_voz(W)

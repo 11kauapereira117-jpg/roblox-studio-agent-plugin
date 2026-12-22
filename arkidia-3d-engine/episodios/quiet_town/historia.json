@@ -1,0 +1,42 @@
+{
+ "titulo": "The Town Where Nobody Can Laugh",
+ "idioma": "en",
+ "formato": "horizontal",
+ "vozes": {
+  "nino": {"ator": "NINO", "mistura": {"bm_george": 0.6, "am_santa": 0.4}, "tom": -1, "vel": 1.02},
+  "helena": {"ator": "HELENA", "mistura": {"af_heart": 0.7, "af_bella": 0.3}, "vel": 1.0},
+  "leo": {"ator": "LEO", "mistura": {"am_puck": 0.7, "am_adam": 0.3}, "tom": 2, "vel": 1.05}
+ },
+ "cenas": [
+  {"lugar": "rua_noite", "musica": "perseguicao", "entra": "LEO correr pavor fuga",
+   "texto": [
+    "{som rugido} If you laugh in this town after dark, {MONSTRO encarar; mostra MONSTRO; som impacto} it wakes up.",
+    "{MONSTRO sai; LEO parado pavor medo} Leo learned that rule {plano detalhe} thirty seconds too late."
+   ]},
+  {"lugar": "cidade_dia", "musica": "alegre", "entra": "LEO andar alegre",
+   "texto": [
+    "{povo 3 andar} That morning, he had just moved in. The houses were bright, the sky was perfect, {LEO parado alegre acenar; plano medio} and everyone waved back.",
+    "{povo 0; CHICO atento cobrir; mostra CHICO; musica misterio} But nobody smiled. {BIA triste; mostra BIA} Nobody told a joke. {LEO duvida pensar; NINO atento olha:LEO} Then an old man leaned in close.",
+    "nino: {NINO pavor cochichar olha:LEO} Not after sunset, kid. {plano detalhe; LEO duvida ombros} It collects them."
+   ]},
+  {"lugar": "sala_noite", "musica": "ternura", "entra": "LEO alegre; HELENA consolo",
+   "texto": [
+    "That night, his mom slipped on the rug, {HELENA pavor abertos; som panela} and the soup went everywhere.",
+    "{LEO alegre comemorar olha:HELENA; plano perto; musica nenhuma} Leo laughed. He couldn't help it. {HELENA pavor parado olha:LEO; mostra HELENA; som grave} His mom did not.",
+    "helena: {HELENA pavor medo} Leo... what did you just do?"
+   ]},
+  {"lugar": "rua_noite", "musica": "tensao", "entra": "ROSA pavor cobrir",
+   "texto": [
+    "{pisca .2 .6} Outside, every window went dark, one by one. {ROSA pavor treme cabeca; som coracao} The neighbors knew that sound.",
+    "{MONSTRO rondar; ROSA sai; mostra MONSTRO; som impacto} Something enormous turned the corner, {MONSTRO encarar; plano perto; som rugido} and it was laughing too... {som grave; pausa .5} in Leo's voice.",
+    "{MONSTRO apontar; mostra MONSTRO} It never breaks a window. It never opens a door. {MONSTRO vigiar; som rosnado} It just waits until you laugh again."
+   ]},
+  {"lugar": "quarto_noite", "musica": "misterio", "entra": "LEO pavor medo",
+   "texto": [
+    "Leo locked his door {LEO pavor boca} and covered his mouth. {som batida; LEO pavor treme medo; plano detalhe} Three knocks. {pausa .5}",
+    "leo: {LEO pavor empurrar; musica nenhuma} Mom? Is that you?",
+    "{LEO pavor guarda; som coracao} Nobody answered. The hallway light went out, {LEO pavor treme medo; plano perto} and something heavy leaned against the wood.",
+    "{LEO atento parado; plano detalhe; som grave} And from the other side of the door, his own voice answered: {som susto; LEO pavor cabeca} say something funny. {pausa 1}"
+   ]}
+ ]
+}

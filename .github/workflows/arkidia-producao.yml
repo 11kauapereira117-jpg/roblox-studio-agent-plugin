@@ -38,7 +38,7 @@ jobs:
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, os, re
           p = json.load(open(os.environ["MOTOR"] + "/pedidos/producao.json"))
-          assert re.fullmatch(r"[a-z0-9_]{1,40}", p["episodio"]) and p["tamanho"] in ("720x1280", "1080x1920")
+          assert re.fullmatch(r"[a-z0-9_]{1,40}", p["episodio"]) and p["tamanho"] in ("720x1280", "1080x1920", "1920x1080")
           for k in ("episodio", "tamanho"):
               print(f"{k}={p.get(k, '')}")
           P
@@ -65,7 +65,7 @@ jobs:
   lote:
     needs: preparar
     runs-on: ubuntu-26.04
-    timeout-minutes: 90
+    timeout-minutes: 170
     permissions:
       contents: write                 # guarda cada plano pronto num rascunho de release
     strategy:
@@ -104,7 +104,7 @@ jobs:
     needs: [preparar, lote]
     if: ${{ !cancelled() && needs.preparar.result == 'success' && needs.lote.result != 'failure' }}
     runs-on: ubuntu-26.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     permissions:
       contents: write                 # so para guardar o MP4 num rascunho de release
     steps:
@@ -138,4 +138,4 @@ jobs:
           EP: ${{ needs.preparar.outputs.episodio }}
         run: |
           gh release view "video-$EP" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "video-$EP" --repo "$GITHUB_REPOSITORY" --draft --title "Video: $EP" --notes "Gerado por ARKIDIA - Producao"
-          gh release upload "video-$EP" /tmp/arkidia/final/*.mp4 --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload "video-$EP" /tmp/arkidia/final/* --clobber --repo "$GITHUB_REPOSITORY"

@@ -54,10 +54,13 @@ def aparar(a, lim=.012):
     return a[max(0, i[0] - 700):i[-1] + 2200] if len(i) else a
 
 
-def palavras(k, texto, a):
+LINGUAS = {"pt": "pt-br", "en": "en-us"}
+
+
+def palavras(k, texto, a, lingua="pt-br"):
     """Tempo de cada palavra: proporcional aos fonemas, encaixado nos trechos com som (as pausas ficam de fora)."""
     W = texto.split()
-    peso = np.array([len(k.tokenizer.phonemize(w.strip(".,!?"), "pt-br").replace("ˈ", "").replace("ˌ", "")) + .6 for w in W], float)
+    peso = np.array([len(k.tokenizer.phonemize(w.strip(".,!?"), lingua).replace("ˈ", "").replace("ˌ", "")) + .6 for w in W], float)
     e = np.convolve(np.abs(a), np.ones(1200) / 1200, "same") > .02
     fala = np.cumsum(e) / max(1, e.sum())
     c = np.concatenate([[0], np.cumsum(peso) / peso.sum()])
@@ -70,12 +73,20 @@ def repartir(p, partes, falas, q, fps):
     ditas = [(limpa(w[0]), f["t"] + w[1]) for f in falas for w in f["palavras"]]
     cortes, i = [0], 0
     for x in partes:
+        if x["junto"][0] == "#":                                                            # corte da direcao automatica: pelo numero da palavra
+            j = int(x["junto"][1:])
+            cortes.append(max(cortes[-1] + 11, round((ditas[j][1] - .04) * fps)))
+            i = j + 1
+            continue
         j = next((j for j in range(i, len(ditas)) if ditas[j][0] == limpa(x["junto"])), None)
         if j is None:
             raise SystemExit(f"plano {x['id']}: a palavra {x['junto']!r} nao esta na fala")
         cortes.append(round((ditas[j][1] - .04 + x.get("atraso", 0)) * fps))                # o corte chega um quadro antes do som
         i = j + 1
     cortes.append(q)
+    for n in range(len(cortes) - 2, 0, -1):
+        if partes[n - 1]["junto"][0] == "#":
+            cortes[n] = min(cortes[n], cortes[n + 1] - 11)
     r = [b - a for a, b in zip(cortes, cortes[1:])]
     if min(r) < 8:
         raise SystemExit(f"plano {p['id']}: corte curto demais {r}")
@@ -87,6 +98,7 @@ def main():
     os.makedirs(pasta + "/falas", exist_ok=True)
     k = None
     planos, total, ouvido, certas = [], 0, None, []
+    lingua = LINGUAS[rot.get("idioma", "pt")]
     pa = os.path.join(os.path.dirname(os.path.abspath(modelo)), "ouvido")
     pa = pa if os.path.isfile(pa + "/tokens.txt") else None
     for i, p in enumerate(rot["planos"]):
@@ -96,14 +108,14 @@ def main():
         for n, f in enumerate(p["falas"]):
             v = rot["vozes"][f["quem"]]
             gr = f"{os.path.dirname(os.path.abspath(sys.argv[1]))}/narracao/{p['id']}_{n}.flac"
-            arq = f"{pasta}/falas/{p['id']}_{n}_{hashlib.sha1((open(gr, 'rb').read() if os.path.isfile(gr) else b'') + json.dumps([f, v, 5 if pa else 4], sort_keys=True).encode()).hexdigest()[:8]}.wav"
+            arq = f"{pasta}/falas/{p['id']}_{n}_{hashlib.sha1((open(gr, 'rb').read() if os.path.isfile(gr) else b'') + json.dumps([f, v, 5 if pa else 4, *([lingua] if lingua != "pt-br" else [])], sort_keys=True).encode()).hexdigest()[:8]}.wav"
             if not os.path.isfile(arq[:-4] + ".json"):
                 k = k or Kokoro(modelo, vozes)
                 if os.path.isfile(gr):
                     a = aparar(gravada(gr))
                 else:
                     est = sum(np.float32(w) * k.get_voice_style(q) for q, w in v["mistura"].items())
-                    a, sr = k.create(f["texto"], voice=est.astype(np.float32), speed=f.get("vel", 1.1) / 2 ** (v.get("tom", 0) / 12), lang="pt-br")
+                    a, sr = k.create(f["texto"], voice=est.astype(np.float32), speed=f.get("vel", 1.1) / 2 ** (v.get("tom", 0) / 12), lang=lingua)
                     a = aparar(tratar(a, sr, v.get("tom", 0)))
                 sf.write(arq, a.astype(np.float32), SR)
                 if pa:
@@ -114,7 +126,7 @@ def main():
                         print(f"[ARKIDIA] aviso: plano {p['id']}, so {c:.0%} da fala reconhecida; tempo das palavras estimado")
                 if not pa or c < .6:
                     k = k or Kokoro(modelo, vozes)
-                    ws = palavras(k, f["texto"], a)
+                    ws = palavras(k, f["texto"], a, lingua)
                 json.dump(ws, open(arq[:-4] + ".json", "w"), ensure_ascii=False)
             d = sf.info(arq).duration
             t += f.get("antes", 0 if n == 0 else ENTRE)

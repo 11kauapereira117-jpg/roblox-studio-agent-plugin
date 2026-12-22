@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import soundfile as sf
@@ -435,10 +436,37 @@ def trilha(rot, tempo, eventos):
     return np.tanh(x * 1.05)[:int(dur * SR)]
 
 
+def frases(tempo, letras=42):
+    """[(inicio, fim, texto)] em blocos curtos, para a legenda separada do YouTube."""
+    r = []
+    for q in tempo["planos"]:
+        for f in q["falas"]:
+            b = []
+            for w in f["palavras"]:
+                if b and (sum(len(x[0]) + 1 for x in b) + len(w[0]) > letras or b[-1][0][-1] in ".!?"):
+                    r.append((q["inicio"] + f["t"] + b[0][1], q["inicio"] + f["t"] + w[1], " ".join(x[0] for x in b)))
+                    b = []
+                b.append(w)
+            r.append((q["inicio"] + f["t"] + b[0][1], q["inicio"] + f["t"] + b[-1][2], " ".join(x[0] for x in b)))
+    return r
+
+
+def srt(tempo, arq):
+    def h(t):
+        c = round(t * 1000)
+        return f"{c // 3600000:02d}:{c // 60000 % 60:02d}:{c // 1000 % 60:02d},{c % 1000:03d}"
+    open(arq, "w").write("\n".join(f"{i}\n{h(a)} --> {h(b)}\n{t}\n" for i, (a, b, t) in enumerate(frases(tempo), 1)))
+
+
 def ass(tempo, arq, tam):
-    """Ate 3 palavras por vez, a palavra falada em destaque e com um pequeno salto."""
+    """A palavra falada em destaque e com um pequeno salto. Em pe: ate 3 palavras grandes. Deitado: ate 5, menores, embaixo."""
     W, H = tam
-    est = f"Style: L,Lilita One,{round(W * .128)},&H00FFFFFF,&H00FFFFFF,&H00140A06,&H78000000,0,0,0,0,100,100,1,0,1,{W * .0125:.1f},{W * .005:.1f},2,{round(W * .055)},{round(W * .055)},{round(H * .215)},1"
+    deitado = W > H
+    npal, nlet, larg = (5, 27, 40) if deitado else (3, 14, 12.8)
+    if deitado:
+        W = H * .56                                                       # medidas da letra tiradas da altura
+    est = f"Style: L,Lilita One,{round(W * .128)},&H00FFFFFF,&H00FFFFFF,&H00140A06,&H78000000,0,0,0,0,100,100,1,0,1,{W * .0125:.1f},{W * .005:.1f},2,{round(W * .055)},{round(W * .055)},{round(H * (.060 if deitado else .215))},1"
+    W = tam[0]
     L = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "", "[V4+ Styles]",
          "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
          est, "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
@@ -451,12 +479,12 @@ def ass(tempo, arq, tam):
             t0, blocos = q["inicio"] + f["t"], [[]]
             for w in f["palavras"]:
                 b = blocos[-1]
-                if b and (len(b) == 3 or sum(len(x[0]) + 1 for x in b) + len(w[0]) > 14 or b[-1][0][-1] in ".,!?"):
+                if b and (len(b) == npal or sum(len(x[0]) + 1 for x in b) + len(w[0]) > nlet or b[-1][0][-1] in ".,!?"):
                     blocos.append([])
                 blocos[-1].append(w)
             cor = "&H4FC3FF&" if f["quem"] == "narrador" else "&HC9A6FF&"
             for b in blocos:
-                k = min(1, 12.8 / max(len(x[0]) for x in b))              # palavra comprida encolhe para caber na tela
+                k = min(1, larg / max(len(x[0]) for x in b))              # palavra comprida encolhe para caber na tela
                 g, m = round(112 * k), round(104 * k)
                 for i, w in enumerate(b):
                     fim = b[i + 1][1] if i + 1 < len(b) else w[2]
@@ -465,42 +493,56 @@ def ass(tempo, arq, tam):
     open(arq, "w").write("\n".join(L) + "\n")
 
 
+def juntar(d, fps, n):
+    """Quadros JPEG de um plano -> plano.mkv quase sem perda, bem menor para guardar e baixar."""
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(fps), "-i", d + "/%05d.jpg", "-frames:v", str(n), "-vf", "scale=in_range=full:out_range=tv,format=yuv420p",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "11", "-g", "24", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", d + "/parcial.mkv"], check=True)
+    os.replace(d + "/parcial.mkv", d + "/plano.mkv")
+
+
+def medir(v):
+    r = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v", "-show_entries", "stream=width,height,nb_read_packets", "-of", "csv=p=0", v], capture_output=True, text=True, check=True)
+    return tuple(int(x) for x in r.stdout.strip().split(","))
+
+
 def main():
     rot, pasta, saida = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
     tempo = json.load(open(pasta + "/tempo.json"))
     lista, eventos = [], {}
     onde = json.load(open(pasta + "/quadros.json"))                      # {plano: pasta dos quadros}
     for q in tempo["planos"]:                                            # confere todos os quadros antes de exportar
-        fs = [f"{onde[q['id']]}/{f:05d}.jpg" for f in range(1, q["quadros"] + 1)]
-        falta = [f for f in fs if not os.path.isfile(f)]
-        if falta:
-            raise SystemExit(f"plano {q['id']}: faltam {len(falta)} de {q['quadros']} quadros")
-        lista += fs
+        v = onde[q["id"]] + "/plano.mkv"
+        if not os.path.isfile(v):                                        # quadros soltos: vira um video do plano, igual aos que ja vem prontos
+            falta = [f for f in range(1, q["quadros"] + 1) if not os.path.isfile(f"{onde[q['id']]}/{f:05d}.jpg")]
+            if falta:
+                raise SystemExit(f"plano {q['id']}: faltam {len(falta)} de {q['quadros']} quadros")
+            juntar(onde[q["id"]], tempo["fps"], q["quadros"])
+        lista.append((v, q["quadros"]))
         eventos[q["id"]] = json.load(open(onde[q["id"]] + "/passos.json"))
     x = trilha(rot, tempo, eventos)
     sf.write(pasta + "/trilha.wav", x, SR)
-    from struct import unpack
-    d = open(lista[0], "rb").read()
-    i = 2
-    while d[i + 1] not in (0xC0, 0xC1, 0xC2):
-        i += 2 + unpack(">H", d[i + 2:i + 4])[0]
-    H, W = unpack(">HH", d[i + 5:i + 9])
+    with ThreadPoolExecutor(4) as ex:                                    # cada plano tem de ter exatamente os seus quadros
+        medidas = list(ex.map(lambda v: medir(v[0]), lista))
+    ruins = [v for (v, n), m in zip(lista, medidas) if m[2] != n or m[:2] != medidas[0][:2]]
+    if ruins:
+        raise SystemExit("planos com quadros a mais ou a menos: " + ", ".join(ruins))
+    W, H = medidas[0][:2]
+    n = sum(m[2] for m in medidas)
+    open(pasta + "/planos.txt", "w").write("".join(f"file '{os.path.abspath(v)}'\n" for v, _ in lista))
+    srt(tempo, saida[:-4] + ".srt")
     ass(tempo, pasta + "/legendas.ass", (W, H))
     fps, preto = tempo["fps"], rot.get("fim_preto", 0)
-    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(fps), "-i", "-", "-i", pasta + "/trilha.wav", "-vf",
-                          f"scale=in_range=full:out_range=tv,ass={pasta}/legendas.ass:fontsdir={FONTES},tpad=stop_duration={preto}:color=black,format=yuv420p", "-af", "loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000",
-                          "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-profile:v", "high", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
-                          "-t", str(tempo["total"] / fps + preto), saida], stdin=subprocess.PIPE)
-    for f in lista:
-        p.stdin.write(open(f, "rb").read())
-    p.stdin.close()
-    if p.wait():
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", pasta + "/planos.txt", "-i", pasta + "/trilha.wav", "-vf",
+                          f"setpts=N/{fps}/TB,ass={pasta}/legendas.ass:fontsdir={FONTES},tpad=stop_duration={preto}:color=black,format=yuv420p", "-af", "loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000",
+                          "-c:v", "libx264", "-preset", "veryfast" if W > H else "medium", "-crf", "18" if W > H else "17", "-r", str(fps), "-profile:v", "high", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+                          "-t", str(tempo["total"] / fps + preto), saida])
+    if r.returncode:
         raise SystemExit("falha no FFmpeg")
     r = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-show_entries", "stream=codec_name,width,height,nb_read_frames", "-of", "json", saida], capture_output=True, text=True, check=True)
     v, a = json.loads(r.stdout)["streams"][:2]
-    if (v["codec_name"], v["width"], v["height"], int(v["nb_read_frames"]), a["codec_name"]) != ("h264", W, H, len(lista) + round(preto * fps), "aac"):
+    if (v["codec_name"], v["width"], v["height"], int(v["nb_read_frames"]), a["codec_name"]) != ("h264", W, H, n + round(preto * fps), "aac"):
         raise SystemExit(f"video final fora do padrao: {v} {a}")
-    print(f"[ARKIDIA] {saida}: {len(lista)} quadros + {preto} s de fecho, {os.path.getsize(saida) / 1e6:.0f} MB")
+    print(f"[ARKIDIA] {saida}: {n} quadros + {preto} s de fecho, {os.path.getsize(saida) / 1e6:.0f} MB")
 
 
 if __name__ == "__main__":

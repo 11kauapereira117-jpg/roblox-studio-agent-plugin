@@ -124,6 +124,7 @@ class Grupo:
         self.nome, self.planos, self.pes, self.lista = nome, [], [], []
         cen, hora = nome.split("_")
         self.usar_paineis = cen == "corredor"
+        quadros.PALCO = bool(rot.get("palco"))
         self.ajustes, self.luzes, self.pisca = CENARIOS[cen](hora)
         self.kits = list(bpy.context.scene.collection.children)
         self.base = {n: o.data.energy for n, o in self.luzes.items()}

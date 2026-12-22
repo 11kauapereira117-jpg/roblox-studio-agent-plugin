@@ -128,6 +128,54 @@ def g_boca(t):
     return {"L": (rz(-30) @ rx(-104), rz(-30) @ rx(-72), I3), "R": (rz(30) @ rx(-104), rz(30) @ rx(-72), I3)}
 
 
+def g_comemorar(t):
+    """Punhos para o alto, pulsando."""
+    q = 12 * abs(math.sin(t * 9))
+    return {"L": (ry(-138 - q) @ rx(-8), ry(-24 + q), I3), "R": (ry(138 + q) @ rx(-8), ry(24 - q), I3)}
+
+
+def g_pensar(t):
+    """Mao no queixo, outro braco dobrado embaixo."""
+    q = 3 * math.sin(t * 5)
+    return {"R": (rz(30) @ rx(-66), rz(26) @ rx(-100 + q), rx(-6)), "L": (rx(-24) @ ry(-10), rz(-40) @ rx(-76), I3)}
+
+
+def g_ombros(t):
+    """Sei la: bracos abertos e maos para cima."""
+    q = 6 * math.sin(t * 6)
+    return {"L": (rx(-16) @ ry(-30 - q), rx(-78) @ ry(-22), rx(-24)), "R": (rx(-16) @ ry(30 + q), rx(-78) @ ry(22), rx(-24))}
+
+
+def g_guarda(t):
+    """Punhos prontos na frente do peito."""
+    q = 1.2 * math.sin(t * 3)
+    return {"L": (rx(-46 + q) @ ry(-10), rz(-50) @ rx(-52), I3), "R": (rx(-60 - q) @ ry(10), rz(50) @ rx(-52), I3)}
+
+
+def g_cochichar(t):
+    """Mao em concha ao lado da boca."""
+    q = 2 * math.sin(t * 7)
+    return {"R": (rx(-74 + q) @ ry(26), rz(12) @ rx(-96), rx(-4))}
+
+
+def g_empurrar(t):
+    """Palmas a frente: para tras!"""
+    q = 9 * max(0, math.sin(t * 7))
+    return {"L": (rx(-76 - q) @ ry(-10), rx(-22 + q), rx(-44)), "R": (rx(-76 - q) @ ry(10), rx(-22 + q), rx(-44))}
+
+
+def g_cobrir(t):
+    """Maos tapando os ouvidos."""
+    q = 2.5 * math.sin(t * 26)
+    return {"L": (ry(-104 + q) @ rx(-10), ry(-128), I3), "R": (ry(104 - q) @ rx(-10), ry(128), I3)}
+
+
+def g_puxar(t):
+    """Chama com a mao: vem!"""
+    b = .5 + .5 * math.sin(t * 9)
+    return {"R": (rx(-70 + 10 * b) @ ry(12), rx(-20 - 66 * b), rx(-20 * b))}
+
+
 GESTOS = {k[2:]: v for k, v in globals().items() if k.startswith("g_")}
 
 

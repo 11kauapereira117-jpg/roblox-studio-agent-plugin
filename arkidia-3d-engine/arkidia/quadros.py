@@ -14,6 +14,9 @@ MONSTRO, BICICLETA, PLANTA = ("29d25984795b40d6bc9ad3169ea00472", "4cc719f387cb4
                               "e9832f38484f4f85b3f9081b51fa3799")
 
 
+PALCO = False                                  # episodios da direcao automatica usam comodos fechados, com frente livre
+
+
 def camera(loc, alvo, lente, foco=None, abertura=2.8, giro=0):
     d = bpy.data.cameras.new("Camera")
     d.sensor_fit, d.sensor_height, d.lens = 'VERTICAL', 24, lente
@@ -522,8 +525,22 @@ def sala(atores=True):
                    "LeftUpperLeg": rx(-88) @ ry(-3), "LeftLowerLeg": rx(78), "LeftFoot": rx(6),
                    "RightUpperLeg": rx(-88), "RightLowerLeg": rx(72), "RightFoot": rx(8)}, (.41, .20, S), -30)
     # luz: abajur quente, noite azul e preenchimento suave
-    k.luz('AREA', 105, "FFCFA0", (1.3, -2.9, 2.3), (-.1, .1, 1.0), shape='DISK', size=1.1)
-    k.luz('AREA', 45, "7FA6E6", (-2.0, -1.5, 1.9), (-.3, .1, .95), shape='DISK', size=1.4)
+    if PALCO:                                                        # comodo fechado ate a frente, com espaco para gente em pe
+        k.caixa((0, -3.90, -.05), (6.4, 3.3, .10), mat("tabua", "A5683C", .38, 1, "3B2212"), 0)
+        k.caixa((0, -1.9, 3.27), (6.4, 7.2, .12), mat("reboco", "E9DCC3", .9), 0)
+        for x in (2.35, -2.45):
+            s = -1 if x > 0 else 1
+            k.caixa((x, -4.25, 1.6), (.16, 2.5, 3.2), par, 0)
+            k.caixa((x + s * .095, -1.95, .09), (.05, 7.1, .18), cr, .012)
+            k.caixa((x + s * .095, -1.95, 2.86), (.10, 7.1, .12), cr, .03)
+        for y, z, h, q in ((-1.35, 1.85, .62, "D98A4E"), (-2.15, 2.0, .46, "5C7FA8"), (-3.1, 1.85, .62, "E0A336")):
+            k.caixa((2.255, y, z), (.04, .52, h), mad, .012)
+            k.caixa((2.232, y, z), (.02, .42, h - .10), mat("reboco", q, .7, 2, "3F7F74"), .004)
+        k.luz('AREA', 100, "FFCFA0", (1.2, -4.9, 2.95), (-.1, -.6, 1.0), shape='DISK', size=1.3)
+        k.luz('AREA', 45, "7FA6E6", (-1.9, -4.4, 2.6), (-.3, -.4, .95), shape='DISK', size=1.4)
+    else:
+        k.luz('AREA', 105, "FFCFA0", (1.3, -2.9, 2.3), (-.1, .1, 1.0), shape='DISK', size=1.1)
+        k.luz('AREA', 45, "7FA6E6", (-2.0, -1.5, 1.9), (-.3, .1, .95), shape='DISK', size=1.4)
     k.luz('AREA', 22, "7FAEF0", (-.62, 1.30, 2.0), (-.5, .1, 1.2), shape='RECTANGLE', size=.9, size_y=1.2)
     pecas.ceu([(0, "2A2430"), (1, "2A2430")], forca=.5)
     if atores:
