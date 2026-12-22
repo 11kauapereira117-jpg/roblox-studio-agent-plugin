@@ -39,12 +39,26 @@ def resumo(txt):
         f.write(txt + "\n\n")
 
 
+def baixar(cmd, limite=150):
+    """So baixa pacotes, entao pode ser cortado sem estragar nada: espelho preso e trocado pelo principal e tenta de novo."""
+    for _ in range(4):
+        try:
+            subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, timeout=limite)
+            return
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as e:
+            print("Pacotes: tentando de novo,", type(e).__name__, flush=True)
+            subprocess.run("sed -i 's#http://azure.archive.ubuntu.com#http://archive.ubuntu.com#g' /etc/apt/sources.list /etc/apt/sources.list.d/* /etc/apt/apt-mirrors.txt 2>/dev/null", shell=True)
+    raise episodio.Parada("A instalacao dos pacotes nao terminou.")
+
+
 def so_godot(g):
     """Maquina de quadros nao precisa do Blender."""
-    g.blender.preparar = lambda: subprocess.run(["apt-get", "update", "-qq"], check=True, stdout=subprocess.DEVNULL)
+    g.blender.preparar = lambda: None
     with open("/etc/apt/apt.conf.d/99arkidia", "w") as f:           # espelho lento: desiste e tenta de novo
         f.write('Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n')
     g.LIBS += ["mesa-vulkan-drivers", "ffmpeg"]
+    baixar(["apt-get", "update", "-qq"])
+    baixar(["apt-get", "install", "-y", "-qq", "--download-only", *g.LIBS])
     g.preparar()
 
 

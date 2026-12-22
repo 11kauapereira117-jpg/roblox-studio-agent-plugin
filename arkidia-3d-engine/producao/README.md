@@ -48,3 +48,8 @@ no rascunho de release `video-<episodio>` (e como artefato por 30 dias).
 - ARM (`ubuntu-26.04-arm`): 5,3 s por quadro, sem vantagem. Mac com Metal: a maquina gratuita nao foi atribuida em 15 min; velocidade desconhecida.
 - Regras: maquinas padrao sao gratuitas em repositorio publico, mas os termos do GitHub pedem que o uso tenha relacao com o projeto de software do
   repositorio e avisam que uso excessivo pode ser restringido. Renderizar videos todo dia pode ser barrado; nao dependa so disto.
+
+## Narracao gravada
+
+`python producao/narracao.py audio.mp3 episodios/X/roteiro.json [narrador]` corta um audio unico nas falas do roteiro e guarda em `episodios/X/narracao/`.
+A `voz.py` usa esses arquivos no lugar da voz sintetica; as falas sem arquivo continuam sinteticas. Confira os cortes no meio de frase.

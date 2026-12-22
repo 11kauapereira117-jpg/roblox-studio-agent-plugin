@@ -35,6 +35,15 @@ def tratar(a, sr, semitons):
     return a / max(1e-6, np.abs(a).max()) * .80
 
 
+def gravada(arq):
+    """Voz gravada: so limpa o grave e iguala o volume. O timbre fica como veio."""
+    a, sr = sf.read(arq)
+    a = filtro(resample_poly(a.mean(1) if a.ndim > 1 else a, SR, sr) if sr != SR or a.ndim > 1 else a, "highpass", 70)
+    e = np.sqrt(filtro(a * a, "lowpass", 14, 1).clip(1e-9))
+    a = a * (np.maximum(e, .012) / .10) ** -.2
+    return a / max(1e-6, np.abs(a).max()) * .80
+
+
 def aparar(a, lim=.012):
     e = np.convolve(np.abs(a), np.ones(480) / 480, "same")
     i = np.flatnonzero(e > lim)
@@ -61,12 +70,16 @@ def main():
         t, falas = ANTES, []
         for n, f in enumerate(p["falas"]):
             v = rot["vozes"][f["quem"]]
-            arq = f"{pasta}/falas/{p['id']}_{n}_{hashlib.sha1(json.dumps([f, v, 4], sort_keys=True).encode()).hexdigest()[:8]}.wav"
+            gr = f"{os.path.dirname(os.path.abspath(sys.argv[1]))}/narracao/{p['id']}_{n}.flac"
+            arq = f"{pasta}/falas/{p['id']}_{n}_{hashlib.sha1((open(gr, 'rb').read() if os.path.isfile(gr) else b'') + json.dumps([f, v, 4], sort_keys=True).encode()).hexdigest()[:8]}.wav"
             if not os.path.isfile(arq[:-4] + ".json"):
                 k = k or Kokoro(modelo, vozes)
-                est = sum(np.float32(w) * k.get_voice_style(q) for q, w in v["mistura"].items())
-                a, sr = k.create(f["texto"], voice=est.astype(np.float32), speed=f.get("vel", 1.1) / 2 ** (v.get("tom", 0) / 12), lang="pt-br")
-                a = aparar(tratar(a, sr, v.get("tom", 0)))
+                if os.path.isfile(gr):
+                    a = aparar(gravada(gr))
+                else:
+                    est = sum(np.float32(w) * k.get_voice_style(q) for q, w in v["mistura"].items())
+                    a, sr = k.create(f["texto"], voice=est.astype(np.float32), speed=f.get("vel", 1.1) / 2 ** (v.get("tom", 0) / 12), lang="pt-br")
+                    a = aparar(tratar(a, sr, v.get("tom", 0)))
                 sf.write(arq, a.astype(np.float32), SR)
                 json.dump(palavras(k, f["texto"], a), open(arq[:-4] + ".json", "w"), ensure_ascii=False)
             d = sf.info(arq).duration
