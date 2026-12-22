@@ -2,6 +2,7 @@
 import os
 import struct
 import subprocess
+import time
 
 import bpy
 import numpy as np
@@ -101,12 +102,49 @@ def _borrar(m, s):
     return np.fft.irfft2(np.fft.rfft2(q, axes=(0, 1)) * g, q.shape[:2], axes=(0, 1))[k:-k, k:-k]
 
 
-def acabar(cor, brilho=.10, limiar=1.4, vinheta=.28, sat=1.10):
+_guardado = {}
+
+
+def _acabar_rapido(cor, brilho, limiar, vinheta, sat, nevoa, z):
+    """Mesma conta de acabar, em 32 bits e com a mascara da vinheta guardada entre quadros."""
+    h, w = cor.shape[:2]
+    L = np.array([.2126, .7152, .0722], np.float32)
+    cor = cor.astype(np.float32)
+    if nevoa and z is not None:
+        t = np.exp(np.minimum(z, 14).astype(np.float32) * np.float32(-1.6 * nevoa[0]))[..., None]
+        cor = cor * t + np.array(nevoa[1], np.float32) * (1 - t)
+    H, W = h // 4, w // 4
+    ganho = np.clip((cor @ L - limiar) / limiar, 0, 1)[..., None]
+    p = np.minimum(cor * ganho, 12)[:H * 4, :W * 4].reshape(H, 4, W, 4, 3).mean((1, 3))
+    q = sum(k * _borrar(p, s * h / 4) for s, k in ((.008, .5), (.025, .3), (.07, .2))).astype(np.float32)
+    k = (h, w, vinheta)
+    if k not in _guardado:
+        y, x = np.mgrid[-1:1:h * 1j, -1:1:w * 1j]
+        _guardado[k] = (1 - vinheta * np.clip((x * x * .55 + y * y * .75), 0, 1.3) ** 1.4).astype(np.float32)[..., None]
+    cor = (cor + _ampliar(q, h, w) * np.float32(brilho * 4)) * _guardado[k]
+    lum = (cor @ L)[..., None]
+    return np.maximum(lum + (cor - lum) * np.float32(sat), 0)
+
+
+def _ampliar(q, h, w):
+    H, W = q.shape[:2]
+    y = np.clip((np.arange(h, dtype=np.float32) - 1.5) / 4, 0, H - 1.001)
+    x = np.clip((np.arange(w, dtype=np.float32) - 1.5) / 4, 0, W - 1.001)
+    i, j = y.astype(int), x.astype(int)
+    fy, fx = (y - i).astype(np.float32)[:, None, None], (x - j).astype(np.float32)[None, :, None]
+    q = q[:, j] * (1 - fx) + q[:, j + 1] * fx
+    return q[i] * (1 - fy) + q[i + 1] * fy
+
+
+def acabar(cor, brilho=.10, limiar=1.4, vinheta=.28, sat=1.10, rapido=False, nevoa=None, z=None):
+    if rapido:
+        return _acabar_rapido(cor, brilho, limiar, vinheta, sat, nevoa, z)
     h, w = cor.shape[:2]
     lum = cor @ np.array([.2126, .7152, .0722])
     forte = np.minimum(cor * np.clip((lum - limiar) / limiar, 0, 1)[..., None], 12)
-    for s, k in ((.008, .5), (.025, .3), (.07, .2)):
-        cor = cor + brilho * k * 4 * _borrar(forte, s * h)
+    sigmas = [(s * h, k) for s, k in ((.008, .5), (.025, .3), (.07, .2))]
+    for s, k in sigmas:
+        cor = cor + brilho * k * 4 * _borrar(forte, s)
     y, x = np.mgrid[-1:1:h * 1j, -1:1:w * 1j]
     cor = cor * (1 - vinheta * np.clip((x * x * .55 + y * y * .75), 0, 1.3) ** 1.4)[..., None]
     lum = (cor @ np.array([.2126, .7152, .0722]))[..., None]
@@ -125,18 +163,28 @@ def renderizar(destino, **k):
     if hasattr(f, "use_exr_interleave"):
         f.use_exr_interleave = True              # um arquivo de parte unica, que ler_exr entende
     r.filepath = base + "_passes.exr"
+    t0 = time.time()
     bpy.ops.render.render(write_still=True)
+    t1 = time.time()
     ch = ler_exr(base + "_passes.exr")
     os.remove(base + "_passes.exr")
-    img = sem_ruido(_rgb(ch, "Noisy Image" if any("Noisy Image" in n for n in ch) else "Combined", "RGB"),
-                    _rgb(ch, "Denoising Albedo", "RGB"), _rgb(ch, "Denoising Normal", "XYZ"), base)
-    img = acabar(img, **k)
+    if any("Denoising Albedo" in n for n in ch):
+        img = sem_ruido(_rgb(ch, "Noisy Image" if any("Noisy Image" in n for n in ch) else "Combined", "RGB"),
+                        _rgb(ch, "Denoising Albedo", "RGB"), _rgb(ch, "Denoising Normal", "XYZ"), base)
+    else:
+        img = _rgb(ch, "Combined", "RGB")
+    t2 = time.time()
+    z = next((v for n, v in ch.items() if n.endswith("Depth.Z") or n.endswith("Depth.V")), None)
+    img = acabar(img, z=z, **k)
     h, w = img.shape[:2]
     im = bpy.data.images.new("Final", w, h, float_buffer=True)
     im.pixels.foreach_set(np.dstack([img, np.ones((h, w))])[::-1].astype(np.float32).ravel())
     if hasattr(f, "media_type"):
         f.media_type = 'IMAGE'
     f.file_format, f.color_mode, f.color_depth = 'PNG', 'RGB', '8'
+    f.compression = 0 if k.get("rapido") else 15
     im.save_render(destino, scene=c)
     bpy.data.images.remove(im)
+    t3 = time.time()
     print("[ARKIDIA] quadro salvo", destino)
+    return dict(render=t1 - t0, ruido=t2 - t1, final=t3 - t2)

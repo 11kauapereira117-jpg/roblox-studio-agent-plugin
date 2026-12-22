@@ -35,7 +35,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Instalar Blender
-        run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+        run: |
+          ok=
+          for i in 1 2 3; do
+            timeout -k 5 150 sudo sh -c 'apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y blender python3-numpy' && { ok=1; break; }
+            sudo pkill -9 apt || true; sudo dpkg --configure -a || true; sleep 5
+          done
+          [ -n "$ok" ]
       - name: Medir pes, chao e penetracao em todos os frames
         run: |
           blender -b --python-exit-code 1 -P "$MOTOR/scripts/gerar_aprovacao.py" -- --saida "$RUNNER_TEMP/v" --validar \
@@ -73,7 +79,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Instalar Blender
-        run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+        run: |
+          ok=
+          for i in 1 2 3; do
+            timeout -k 5 150 sudo sh -c 'apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y blender python3-numpy' && { ok=1; break; }
+            sudo pkill -9 apt || true; sudo dpkg --configure -a || true; sleep 5
+          done
+          [ -n "$ok" ]
       # Redutor de ruido oficial (Apache-2.0): o Blender do Ubuntu nao o inclui, e sem ele o render custa varias vezes mais.
       - name: Baixar Intel Open Image Denoise
         run: |
@@ -90,9 +102,9 @@ jobs:
           INICIO: ${{ matrix.inicio }}
         run: |
           set -euo pipefail
-          amostras=$(sed -n 's/^amostras=\([0-9]\{1,4\}\)$/\1/p' "$MOTOR/pedidos/aprovacao.txt")
+          perfil=$(sed -n 's/^perfil=\([a-z_]*\)$/\1/p' "$MOTOR/pedidos/aprovacao.txt")
           blender -b --python-exit-code 1 -P "$MOTOR/scripts/gerar_aprovacao.py" -- --saida "$RUNNER_TEMP/cena" \
-            --trecho ${{ matrix.trecho }} --inicio "$INICIO" --fim "$TOTAL" --amostras "$amostras"
+            --trecho ${{ matrix.trecho }} --inicio "$INICIO" --fim "$TOTAL" --perfil "$perfil"
           [ "$(find "$RUNNER_TEMP/cena/frames" -name 'frame_*.png' -size +50k | wc -l)" -eq $((TOTAL - INICIO + 1)) ]
       - uses: actions/upload-artifact@v4
         with:

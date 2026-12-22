@@ -1,0 +1,1 @@
+# Editar este arquivo mede os perfis de render no GitHub Actions (48 quadros do corredor).

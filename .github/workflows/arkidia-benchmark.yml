@@ -1,0 +1,67 @@
+name: ARKIDIA - Benchmark
+
+on:
+  push:
+    branches: [claude/clever-curie-sh23fc]
+    paths: ["arkidia-3d-engine/pedidos/benchmark.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MOTOR: ${{ github.workspace }}/arkidia-3d-engine
+  OIDN_SHA256: 3c385230d9e6f63527ba72f2229594dbac5051674219d72e0044b5d0b841796f
+          echo "$OIDN_SHA256  $RUNNER_TEMP/oidn.tgz" | sha256sum -c -
+
+jobs:
+  medir:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        perfil: [cycles_medio, cycles_rapido, cycles_minimo, eevee]
+        inicio: [61]
+        quadros: [48]
+        include:                        # o perfil aprovado e lento: os mesmos 48 quadros em 8 maquinas
+          - {perfil: aprovado, inicio: 61, quadros: 6}
+          - {perfil: aprovado, inicio: 67, quadros: 6}
+          - {perfil: aprovado, inicio: 73, quadros: 6}
+          - {perfil: aprovado, inicio: 79, quadros: 6}
+          - {perfil: aprovado, inicio: 85, quadros: 6}
+          - {perfil: aprovado, inicio: 91, quadros: 6}
+          - {perfil: aprovado, inicio: 97, quadros: 6}
+          - {perfil: aprovado, inicio: 103, quadros: 6}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Blender
+        run: |
+          ok=
+          for i in 1 2 3; do
+            timeout -k 5 150 sudo sh -c 'apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y blender python3-numpy mesa-vulkan-drivers' && { ok=1; break; }
+            sudo pkill -9 apt || true; sudo dpkg --configure -a || true; sleep 5
+          done
+          [ -n "$ok" ]
+      # Redutor de ruido oficial (Apache-2.0): o Blender do Ubuntu nao o inclui, e sem ele o render custa varias vezes mais.
+      - name: Baixar Intel Open Image Denoise
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "$RUNNER_TEMP/oidn.tgz" \
+            https://github.com/RenderKit/oidn/releases/download/v2.3.3/oidn-2.3.3.x86_64.linux.tar.gz
+          echo "$OIDN_SHA256  $RUNNER_TEMP/oidn.tgz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/oidn"
+          tar xzf "$RUNNER_TEMP/oidn.tgz" -C "$RUNNER_TEMP/oidn" --strip-components=1
+          echo "ARKIDIA_OIDN=$RUNNER_TEMP/oidn/bin/oidnDenoise" >> "$GITHUB_ENV"
+      - name: Medir 48 quadros
+        env:
+          PERFIL: ${{ matrix.perfil }}
+        run: |
+          blender -b ${{ matrix.perfil == 'eevee' && '--gpu-backend vulkan' || '' }} --python-exit-code 1 \
+            -P "$MOTOR/scripts/benchmark.py" -- --perfil "$PERFIL" --saida "$RUNNER_TEMP/b" \
+            --inicio ${{ matrix.inicio }} --quadros ${{ matrix.quadros }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arkidia-benchmark-${{ matrix.perfil }}-${{ matrix.inicio }}
+          path: ${{ runner.temp }}/b
+          retention-days: 7
