@@ -53,3 +53,18 @@ no rascunho de release `video-<episodio>` (e como artefato por 30 dias).
 
 `python producao/narracao.py audio.mp3 episodios/X/roteiro.json [narrador]` corta um audio unico nas falas do roteiro e guarda em `episodios/X/narracao/`.
 A `voz.py` usa esses arquivos no lugar da voz sintetica; as falas sem arquivo continuam sinteticas. Confira os cortes no meio de frase.
+
+Com `--ouvido PASTA` (o reconhecedor que `colab.instalar_voz` baixa em `voz/ouvido`) o corte e feito pelas palavras ouvidas, e nao pelas pausas; no fim cada
+pedaco e ouvido de novo e o que nao bate com o roteiro e avisado.
+
+## Palavras reais e cortes na palavra
+
+`voz.py` mede no audio quando cada palavra e dita (`alinhar.py`); legendas e cortes usam esse tempo. Um plano com `"junto": "palavra"` nao tem fala propria:
+entra no instante em que essa palavra e dita na fala do plano anterior. Serve para 2 ou 3 imagens dentro da mesma frase.
+
+## Criaturas, objetos e cidade (experimental, em aprovacao)
+
+- `arkidia/criaturas.py`: especies MONTANHA, VISITA e JURADO. Entram em `atores` com o proprio nome; cada uma tem `pose` (movimentos so dela) e `baques`.
+- `arkidia/aderecos.py`: PANELA, GARFO, CHAPEU, SACOLA, CADEIRA. Em `objetos`: `{"mao": ["NINO", "LR"], "ate": .5, "em": [x, y, z], "rot": [...]}`; `"C"` prende na cabeca.
+- `arkidia/cidade.py`: cenarios `cidade_dia`, `cidade_festa` e `jantar_noite`. Figurantes em `figurino.py`: TUTA, ROSA, IARA, CHICO, PAI.
+- Acoes novas: `ponta_pes`, `dancar` (animado, duro, robo, mola), `freio`, `mesa`; `salto`, `encolhe` e `some` tiram alguem de cena.

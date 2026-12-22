@@ -21,3 +21,8 @@ musica e efeitos sonoros sintetizados por `producao/montar.py`, personagens e ce
 # Episodio "A segunda voz" (cole na descricao)
 
 - Os mesmos creditos de "O poste pisca tres vezes". Quarto, cozinha e celular sao originais do ARKIDIA.
+
+# Aberturas de teste (montanha, mesa e danca)
+
+- Nenhum modelo de terceiros: criaturas, cidade, sala e figurantes sao originais do ARKIDIA. Nada a colar na descricao.
+- Ferramenta interna (nao aparece no video): reconhecimento de palavras com NVIDIA Parakeet TDT 0.6B v3 (CC BY 4.0), pelo sherpa-onnx (Apache 2.0).
