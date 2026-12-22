@@ -8,7 +8,7 @@ import random
 import bpy
 from mathutils import Matrix, Vector
 
-from . import acoes, casa, figurino, pecas, quadros
+from . import acoes, aderecos, casa, cidade, criaturas, figurino, pecas, quadros
 from .acoes import FPS, chaves
 from .cena_aprovacao import Ator
 from .estudio import apontar, cor
@@ -105,11 +105,12 @@ def sala(hora):
     return aj, {o.name: o for o in bpy.data.objects if o.type == 'LIGHT'}, "abajur"
 
 
-CENARIOS = {"rua": rua, "corredor": corredor, "sala": sala, "quarto": casa.quarto, "cozinha": casa.cozinha}
+CENARIOS = {"rua": rua, "corredor": corredor, "sala": sala, "quarto": casa.quarto, "cozinha": casa.cozinha, "cidade": cidade.cidade, "jantar": cidade.jantar}
 # luz que acompanha o personagem em foco: (watts, cor, tamanho) da chave e do contraluz
 ATOR = {"rua_dia": ((0, "FFD9B0", 1), (0, "FFFFFF", 1)), "rua_noite": ((30, "FFC48C", .8), (60, "86A8FF", .6)),
         "corredor_noite": ((26, "FFCB96", .7), (55, "8CF0E4", .5)), "sala_noite": ((0, "FFCFA0", .8), (0, "7FA6E6", .6)),
-        "quarto_noite": ((9, "FFCFA0", .6), (16, "7FA6E6", .5)), "cozinha_noite": ((14, "FFCFA0", .7), (24, "7FA6E6", .6))}
+        "quarto_noite": ((9, "FFCFA0", .6), (16, "7FA6E6", .5)), "cozinha_noite": ((14, "FFCFA0", .7), (24, "7FA6E6", .6)),
+        "cidade_dia": ((0, "FFE6C8", 1), (0, "FFFFFF", 1)), "cidade_festa": ((0, "FFE6C8", 1), (0, "FFFFFF", 1)), "jantar_noite": ((12, "FFD9B0", .8), (14, "FFC890", .6))}
 
 
 # ---- montagem -------------------------------------------------------------------------------------
@@ -136,7 +137,9 @@ class Grupo:
         self.fim = f - 1
         quem = {n for _, _, p in self.lista for n in p.get("atores", {})}
         self.atores, self.h = {}, {}
-        for n in sorted(quem - {"MONSTRO"}):
+        self.cr = {n: criaturas.ESPECIES[n](n) for n in sorted(quem & set(criaturas.ESPECIES))}
+        self.obj = {n: aderecos.criar(n) for n in sorted({n for _, _, p in self.lista for n in p.get("objetos", {})})}
+        for n in sorted(quem - {"MONSTRO", *self.cr}):
             a = self.atores[n] = Ator(figurino.FICHAS[n])
             self.h[n] = a.humanoide()
         if "MONSTRO" in quem:
@@ -154,8 +157,53 @@ class Grupo:
             for c in ("location", "rotation_euler", "scale"):
                 o.keyframe_insert(c, frame=f)
 
+    def _criatura(self, nome, c, f0, f1, e):
+        """Especie da biblioteca: mexe as proprias juntas e bate no chao quando a ficha dela diz."""
+        n = f1 - f0 + 1
+        for f in range(f0, f1 + 1) if e else (f0, f1):
+            u = (f - f0) / max(1, n - 1)
+            c.raiz.location = Vector((*[chaves(q, u) for q in e["em"]], chaves(e.get("z", 0), u))) if e else LONGE * 4
+            c.raiz.rotation_euler.z, c.raiz.scale = math.radians(chaves(e.get("giro", 0), u)) if e else 0, (e.get("escala", 1) if e else 1,) * 3
+            c._gravar(f, c.raiz)
+            if e:
+                c.pose(f, u, (f - f0) / FPS, e)
+                self.pos[nome, f] = c.raiz.location.copy()
+        for q, forca in c.baques(e, n) if e else []:
+            if q < n:
+                self.passos[f0 + q] = forca * e.get("abalo", 1)
+                if forca > 2:
+                    self._poeira(f0 + q, f1, Vector(e["em"] if not isinstance(e["em"][0], list) else (0, 0, 0)).to_3d(), 2.4 * e.get("escala", 1) ** .5)
+
+    def _objeto(self, nome, o, f0, f1, e):
+        """Objeto solto (em, giro com chaves) ou preso a mao de alguem: {"mao": ["NINO", "R"], "ate": .5, "em": ...}."""
+        for f in range(f0, f1 + 1):
+            u = (f - f0) / max(1, f1 - f0)
+            if not e:
+                o.location, o.rotation_euler = LONGE, (0, 0, 0)
+            elif "mao" in e and u <= e.get("ate", 1):
+                h = self.h[e["mao"][0]]
+                bpy.context.scene.frame_set(f)
+                if e["mao"][1] == "C":                                   # na cabeca
+                    M = h.rig.matrix_world @ h.rig.pose.bones[h.o["cabeca"]].matrix @ h.rig.data.bones[h.o["cabeca"]].matrix_local.inverted()
+                    o.location, o.rotation_euler = M @ Vector((0, 0, 1.60)), M.to_euler()
+                    o.keyframe_insert("location", frame=f)
+                    o.keyframe_insert("rotation_euler", frame=f)
+                    continue
+                P = [h.rig.matrix_world @ h.rig.pose.bones[h.o["mao" + l]].matrix @ h.rig.data.bones[h.o["mao" + l]].matrix_local.inverted() for l in e["mao"][1]]
+                pe = [M @ (h.rig.data.bones[h.o["mao" + l]].head_local + Vector((0, 0, -.06))) for M, l in zip(P, e["mao"][1])]
+                o.location = sum(pe, Vector()) / len(pe) + Vector(e.get("desvio", (0, 0, 0)))
+                R = P[0].to_3x3().normalized() if e.get("gira", 1) and len(pe) == 1 else Matrix.Rotation(h.rig.rotation_euler.z, 3, 'Z')
+                o.rotation_euler = (R @ Matrix.Rotation(math.radians(e.get("tomba", 0)), 3, 'X')).to_euler()
+            else:
+                o.location = [chaves(q, u) for q in e["em"]]
+                o.rotation_euler = [math.radians(chaves(q, u)) for q in e.get("rot", (0, 0, 0))]
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+
     def _plano(self, f0, f1, p):
         n = f1 - f0 + 1
+        for nome, c in self.cr.items():
+            self._criatura(nome, c, f0, f1, p.get("atores", {}).get(nome))
         for nome, h in self.h.items():
             e = p.get("atores", {}).get(nome)
             if e is None:
@@ -165,6 +213,11 @@ class Grupo:
             esc, loc, giro = e.get("escala", 1), Vector((*e["em"], e.get("z", 0))), e.get("giro", 0)
             for f in (f0, f1):
                 self._raiz(nome, f, loc, giro, esc)
+            if "some" in e:                                              # sai de cena no meio do plano
+                fs = f0 + round(e["some"] * (n - 1))
+                self._raiz(nome, fs - 1, loc, giro, esc)
+                for f in (fs, f1):
+                    self._raiz(nome, f, LONGE, giro, esc)
             est = dict(f0=f0, fase=sum(map(ord, nome)) % 7)
             if e["acao"] in acoes.MOVER:
                 est["tj"] = acoes.MOVER[e["acao"]](n, e)
@@ -175,7 +228,7 @@ class Grupo:
                     self._raiz(nome, f, loc - frente * zero * esc, giro, esc)
             for f in range(f0, f1 + 1):
                 u, t = (f - f0) / max(1, n - 1), (f - f0) / FPS
-                if e["acao"] in ("sentado", "deitado"):
+                if e["acao"] in ("sentado", "deitado", "mesa"):
                     at = self.atores[nome]
                     pb = at.rig.pose.bones["LowerTorso"]
                     pb.location = (0, 0, 0)
@@ -188,7 +241,7 @@ class Grupo:
                     d = acoes.CORPO[e["acao"]](h, f, u, t, e, est)
                 self.pos[nome, f] = loc + frente * ((d - zero) if d else 0) * esc
             if "tj" in est:
-                self.som.setdefault(p["id"], []).extend([round(q[0]), "monstro" if nome == "MONSTRO" else "pe"] for l in "LR" for q in est["tj"].apoios[l] if 0 <= round(q[0]) < n)
+                self.som.setdefault(p["id"], []).extend([round(q[0]), "monstro" if nome == "MONSTRO" else "ponta" if e["acao"] == "ponta_pes" else "pe"] for l in "LR" for q in est["tj"].apoios[l] if 0 <= round(q[0]) < n)
             if nome == "MONSTRO" and "tj" in est:
                 for l in "LR":
                     for a, _, s, *_ in est["tj"].apoios[l]:
@@ -198,6 +251,8 @@ class Grupo:
                             x = h.p("pe" + l).x * esc
                             c = loc + frente * (s - zero) * esc + Matrix.Rotation(math.radians(giro), 3, 'Z') @ Vector((x, 0, 0))
                             self._poeira(fa, f1, c, esc)
+        for nome, o in self.obj.items():
+            self._objeto(nome, o, f0, f1, p.get("objetos", {}).get(nome))
         for t in p.get("poeira", []):
             self._poeira(f0 + round(t["t"] * FPS), f1, Vector(t["em"]), t.get("esc", 1.5))
         self._camera(f0, f1, p)
@@ -234,7 +289,7 @@ class Grupo:
             apontar(cam, alvo)
             cam.rotation_euler.rotate_axis('Z', math.radians(c.get("giro", 0) + 30 * abalo * j(6, 1.7)))
             cam.data.lens = l0 + (l1 - l0) * e
-            pf = Vector(foco) if isinstance(foco, list) else self.pos[foco, f] + Vector((0, 0, 1.4 if foco != "MONSTRO" else 2)) if foco else alvo
+            pf = Vector(foco) if isinstance(foco, list) else self.pos[foco, f] + Vector((0, 0, {"MONSTRO": 2, "JURADO": 2, "MONTANHA": 20, "VISITA": .3}.get(foco, 1.4))) if foco else alvo
             cam.data.dof.focus_distance = max(.3, (pf - loc).length - (.22 if isinstance(foco, str) else 0))
             for q, n in ((cam, "location"), (cam, "rotation_euler"), (cam.data, "lens"), (cam.data.dof, "focus_distance")):
                 q.keyframe_insert(n, frame=f)
@@ -257,12 +312,14 @@ class Grupo:
         for i, o in enumerate(self.la):
             w = L.get(("chave", "contra")[i], 1) * self.wa[i] if L.get("watts") is None else L["watts"][i]
             for f in (range(f0, f1 + 1) if p["cam"].get("segue") else (f0, f1)):
-                s = Vector(quem) if isinstance(quem, list) else self.pos.get((quem, f), Vector((0, 0, 0))) + Vector((0, 0, 1.3))
+                s = Vector(quem) if isinstance(quem, list) else self.pos.get((quem, f), Vector((0, 0, 0))) + Vector((0, 0, .32 if quem == "VISITA" else 1.3))
                 d = s - Vector(p["cam"]["de"]) - (self.pos[p["cam"]["segue"], f] - self.pos[p["cam"]["segue"], f0] if p["cam"].get("segue") else Vector())
                 d.z = 0
                 d.normalize()
                 lado = Vector((d.y, -d.x, 0)) * (1 if s.x < 0 or not self.nome.startswith("corredor") else -1) * L.get("lado", 1)
                 q = s - d * 1.5 + lado * 1.1 + Vector((0, 0, .75)) if i == 0 else s + d * 1.25 - lado * .8 + Vector((0, 0, 1.25))
+                if quem == "VISITA":                                      # luz baixa, que cabe debaixo da mesa
+                    q = s + (q - s) * .5
                 if self.nome.startswith("corredor"):
                     q.x, q.z = max(-1.3, min(1.3, q.x)), min(2.6, q.z)
                 o.location = q
@@ -292,7 +349,7 @@ class Grupo:
         u, t = (f - f0) / max(1, f1 - f0), (f - f0) / FPS
         for n, a in self.atores.items():
             e = p.get("atores", {}).get(n)
-            if e is None:
+            if e is None or e.get("longe"):
                 continue
             nome = chaves(e.get("rosto", "alegre"), u)
             b = chaves(e.get("boca", BOCA[nome]), u)

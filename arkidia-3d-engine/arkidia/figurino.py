@@ -172,7 +172,7 @@ class Personagem:
         m = Malha()
         for l, s in P0.LADOS:
             bloco(m, s * BRA["x"], 0, BRA["w"], BRA["d"], BRA["z0"] + .11, BRA["z1"], _peso_braco(l), r=.04, q=.034)
-        self._ob(m, "Mangas", [mat(c.get("tec_manga", "tecido"), c["manga"], .8)])
+        self._ob(m, "Mangas", [self.pele if c.get("curta") else mat(c.get("tec_manga", "tecido"), c["manga"], .8)])
         m = Malha()
         for l, s in P0.LADOS:
             x, w, d = s * PER["x"], PER["w"], PER["d"]
@@ -287,6 +287,37 @@ class Personagem:
             m.superelipsoide((.135 * t, -TOR[1] - .010 + .02 * abs(t) ** 3, 1.120 + .085 * t * t), .0125, .0125, .0125, 2, U, 1, 12, 8)
         self._punhos(m, 0, .105, .062, .007)
         self._ob(m, "Detalhes", [cla, mat("liso", "F6EBD6", .25)])
+
+    def _roupa_camiseta(self):
+        """Manga curta e estampa: listras, bolso ou coracao. Com jardineira, peitilho e alcas por cima."""
+        c, U = self.cfg, {"UpperTorso": 1.0}
+        cor_m, est = mat("malha", c["manga"], .8), mat("tecido", c["detalhe"], .75)
+        m = Malha()
+        for l, s in P0.LADOS:
+            bloco(m, s * BRA["x"], 0, BRA["w"] + .012, BRA["d"] + .012, 1.0, BRA["z1"] + .010, _peso_braco(l), r=.045, q=.034)
+            bloco(m, s * BRA["x"], 0, BRA["w"] + .017, BRA["d"] + .017, .985, 1.015, _peso_braco(l), r=.045, q=.010, idx=1, passo=.012)
+        if c.get("estampa") == "listras":
+            for i in range(3):
+                bloco(m, 0, 0, TOR[0] + .005, TOR[1] + .005, .84 + .11 * i, .885 + .11 * i, U, r=.045, q=.006, idx=1, passo=.02)
+        elif c.get("estampa") == "sol":
+            for i in range(9):
+                a = i * math.pi * 2 / 9
+                r = .095 if i else 0
+                m.superelipsoide((r * math.cos(a), -TOR[1] - .004, 1.0 + r * math.sin(a)), .032 if i else .066, .010, .032 if i else .066, 2, U, 1, 18, 10)
+        self._ob(m, "Camiseta", [cor_m, est])
+        if c.get("jardineira"):
+            m, j = Malha(), mat("jeans", c["calca"], .85)
+            bloco(m, 0, -TOR[1] - .010, .185, .016, .70, 1.02, U, r=.03, q=.010, idx=0)
+            bloco(m, 0, -TOR[1] - .026, .095, .010, .84, .95, U, r=.02, q=.006, idx=0)
+            for s in (-1, 1):
+                m.caminho([(s * .150, -TOR[1] - .016, 1.00), (s * .165, -TOR[1] - .010, 1.18), (s * .165, 0, 1.232), (s * .15, TOR[1] + .012, 1.16), (s * .06, TOR[1] + .014, .76)],
+                          [(0, .030), (1, .030)], U, 0, 10, 30, achatar=.35, up=(0, 0, 1))
+                m.superelipsoide((s * .150, -TOR[1] - .032, .985), .022, .010, .022, 2, U, 1, 16, 8)
+            self._ob(m, "Jardineira", [j, mat("metal", "F2C14B", .3)])
+        if c.get("barriga"):
+            m = Malha()
+            m.superelipsoide((0, -TOR[1] + .015, .86), .225, .125, .185, 2.4, {"UpperTorso": .75, "LowerTorso": .25}, 0, 36, 22)
+            self._ob(m, "Barriga", [mat("malha", c["camisa"], .8)])
 
     # ---- Cabelo: volumes fechados unidos por remesh, com sulcos
     def _cabelo(self):
@@ -637,3 +668,35 @@ def _duvida(self, piscar=0, boca=.3, olhar=0):
 
 
 Rosto.vazio, Rosto.alivio, Rosto.duvida = _vazio, _alivio, _duvida
+
+
+# ---- Figurantes: silhuetas e cores bem diferentes entre si ----------------------------------------------
+def _cachos(cor_c, r=.34):
+    """Black power: volumes grandes em volta da cabeca."""
+    return dict(cor_cabelo=cor_c, mechas=[], volumes=[(0, .10, 1.05, 1.32, 1.15, .72), (.95, .12, .55, .55, .95, .85), (-.95, .12, .55, .55, .95, .85), (0, .85, .45, 1.25, .75, 1.05)])
+
+
+_CURTO = [(0, .02, .86, 1.07, 1.09, .32), (0, .34, .34, 1.09, .86, .76), (.99, .08, .34, .11, .36, .36), (-.99, .08, .34, .11, .36, .36)]
+
+TUTA = {                                                             # padeiro bigodudo e barrigudo
+    "nome": "TUTA", "pele": "F0BE98", "sobrancelha": "5A2E14", "cor_cabelo": "7A3E1A", "roupa": "camiseta", "curta": True, "barriga": True, "estampa": None,
+    "camisa": "FFF6E6", "manga": "FFF6E6", "calca": "C23B4E", "calca_clara": "E07A86", "tenis": "3A2A24", "detalhe": "C23B4E", "volumes": _CURTO, "mechas": [],
+    "enfeites": [(.24, -1.06, -.42, .34, .13, .13, "7A3E1A"), (-.24, -1.06, -.42, .34, .13, .13, "7A3E1A"), (.50, -1.02, -.36, .15, .10, .11, "7A3E1A"), (-.50, -1.02, -.36, .15, .10, .11, "7A3E1A"),
+                 (0, -1.08, -.20, .15, .14, .12, "E8A47C")]}
+ROSA = {                                                             # avo de coque branco e pantufa
+    "nome": "ROSA", "pele": "E9B48E", "sobrancelha": "CFC8C0", "cor_cabelo": "E9E4DE", "rubor": "E88A7A", "roupa": "cardiga", "camisa": "FFE3EC", "manga": "FF7FA5", "tec_manga": "malha",
+    "calca": "7A4FB0", "calca_clara": "A98ADB", "tenis": "FF9EBB", "detalhe": "D9487A", "volumes": [*_CURTO, (0, .30, 1.55, .58, .58, .52, 2.1)], "mechas": [],
+    "enfeites": [(0, .30, 1.20, .62, .62, .12, "FFD23F")]}
+IARA = {                                                             # menina de black power e jardineira
+    "nome": "IARA", "pele": "7A4A2C", "sobrancelha": "1C100B", "rubor": "A8553A", "roupa": "camiseta", "curta": True, "jardineira": True, "camisa": "FFD23F", "manga": "FFD23F",
+    "calca": "3E7FD0", "calca_clara": "7FB2EE", "tenis": "FF4F6D", "detalhe": "FF8A3C", **_cachos("2A1710"),
+    "enfeites": [(.62, -.62, 1.28, .34, .22, .26, "FF4F6D"), (.98, -.50, 1.06, .22, .18, .30, "FF4F6D"), (.80, -.60, 1.20, .12, .14, .12, "FFD23F")]}
+CHICO = {                                                            # entregador de bone verde
+    "nome": "CHICO", "pele": "A8683F", "sobrancelha": "20130C", "cor_cabelo": "20130C", "roupa": "camiseta", "curta": True, "estampa": "listras", "camisa": "2FA86B", "manga": "2FA86B",
+    "calca": "4A4F63", "calca_clara": "7C829B", "tenis": "FFD23F", "detalhe": "FFF3DF", "volumes": _CURTO, "mechas": [],
+    "enfeites": [(0, .02, .92, 4.36, 4.02, 1.85, "1F9A5C"), (0, -1.30, .84, 3.3, 2.2, .30, "157A48"), (0, .02, 1.36, .28, .28, .14, "FFF3DF")]}
+PAI = {                                                              # pai de bigode, camisa azul
+    "nome": "PAI", "pele": "D99A6C", "sobrancelha": "2A170E", "cor_cabelo": "2F1B10", "roupa": "jaqueta", "camisa": "FFF3DF", "manga": "2F7FB8", "calca": "6B5236", "calca_clara": "9A7F5C",
+    "tenis": "5A3A2C", "detalhe": "1F5E8C", "volumes": _CURTO, "mechas": [([(.55, -.20, 1.10), (.10, -.95, 1.36), (-.55, -1.12, 1.16), (-1.02, -.70, .70)], .085, .62), ([(.60, -.05, 1.12), (.95, -.60, 1.24), (1.12, -.62, .72)], .07, .6)],
+    "enfeites": [(.22, -1.05, -.40, .32, .11, .11, "2F1B10"), (-.22, -1.05, -.40, .32, .11, .11, "2F1B10")]}
+FICHAS.update(TUTA=TUTA, ROSA=ROSA, IARA=IARA, CHICO=CHICO, PAI=PAI)

@@ -7,6 +7,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import time
 import urllib.request
 
@@ -16,9 +17,14 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 MOTOR = os.path.dirname(AQUI)
 
 FONTE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
-PACOTES = ["kokoro-onnx==0.6.1", "soundfile==0.14.0", "scipy==1.18.1", "numpy==2.5.5", "onnxruntime==1.32.0"]
+PACOTES = ["kokoro-onnx==0.6.1", "soundfile==0.14.0", "scipy==1.18.1", "numpy==2.5.5", "onnxruntime==1.32.0", "sherpa-onnx==2.0.4"]
 MODELOS = {"kokoro-v1.0.onnx": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5",
            "voices-v1.0.bin": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"}
+
+OUVIDO = "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8"                # reconhece as palavras da narracao (NVIDIA, CC BY 4.0)
+FONTE_OUVIDO = f"https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/{OUVIDO}.tar.bz2"
+ARQ_OUVIDO = {"encoder.int8.onnx": "269c3819b33395c9a85b68afa6378d76cb52ccb2f38cb9e657285c23e0a1ebe8", "decoder.int8.onnx": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5",
+              "joiner.int8.onnx": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98", "tokens.txt": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"}
 
 
 def carregar():
@@ -56,6 +62,16 @@ def instalar_voz(trabalho):
             if hashlib.sha256(open(voz + "/tmp", "rb").read()).hexdigest() != sha:
                 raise episodio.Parada("O arquivo da voz veio corrompido.")
             os.replace(voz + "/tmp", f"{voz}/{n}")
+    if not os.path.isfile(voz + "/ouvido/tokens.txt"):
+        os.makedirs(voz + "/ouvido", exist_ok=True)
+        urllib.request.urlretrieve(FONTE_OUVIDO, voz + "/tmp")
+        with tarfile.open(voz + "/tmp", "r:bz2") as t:
+            for n, sha in ARQ_OUVIDO.items():                       # so os quatro arquivos esperados, conferidos; tokens.txt por ultimo
+                d = t.extractfile(f"{OUVIDO}/{n}").read()
+                if hashlib.sha256(d).hexdigest() != sha:
+                    raise episodio.Parada("O reconhecedor de palavras veio corrompido.")
+                open(f"{voz}/ouvido/{n}", "wb").write(d)
+        os.remove(voz + "/tmp")
 
 
 def main():

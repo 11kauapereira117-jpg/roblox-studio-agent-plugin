@@ -1,6 +1,9 @@
 """Narracao: gera uma fala por vez com a Kokoro (Apache 2.0), da calor a voz e calcula o tempo de cada plano e de cada palavra.
 
-python voz.py roteiro.json pasta modelo.onnx vozes.bin   ->  pasta/falas/*.wav, pasta/tempo.json"""
+python voz.py roteiro.json pasta modelo.onnx vozes.bin   ->  pasta/falas/*.wav, pasta/tempo.json
+
+O tempo de cada palavra e ouvido no proprio audio (alinhar.py) quando a pasta "ouvido" existe ao lado do modelo; sem ela, e estimado.
+Plano com "junto": "palavra" nao tem fala propria: comeca no instante em que essa palavra e dita na fala do plano anterior."""
 import hashlib
 import json
 import os
@@ -8,6 +11,7 @@ import sys
 
 import numpy as np
 import soundfile as sf
+from alinhar import Ouvido, limpa
 from kokoro_onnx import Kokoro
 from scipy.signal import butter, resample_poly, sosfilt
 
@@ -61,17 +65,38 @@ def palavras(k, texto, a):
     return [[w, round(t[i], 3), round(t[i + 1], 3)] for i, w in enumerate(W)]
 
 
+def repartir(p, partes, falas, q, fps):
+    """Divide os q quadros da fala entre o plano p e os planos "junto", cortando no comeco de cada palavra pedida."""
+    ditas = [(limpa(w[0]), f["t"] + w[1]) for f in falas for w in f["palavras"]]
+    cortes, i = [0], 0
+    for x in partes:
+        j = next((j for j in range(i, len(ditas)) if ditas[j][0] == limpa(x["junto"])), None)
+        if j is None:
+            raise SystemExit(f"plano {x['id']}: a palavra {x['junto']!r} nao esta na fala")
+        cortes.append(round((ditas[j][1] - .04 + x.get("atraso", 0)) * fps))                # o corte chega um quadro antes do som
+        i = j + 1
+    cortes.append(q)
+    r = [b - a for a, b in zip(cortes, cortes[1:])]
+    if min(r) < 8:
+        raise SystemExit(f"plano {p['id']}: corte curto demais {r}")
+    return r
+
+
 def main():
     rot, pasta, modelo, vozes = json.load(open(sys.argv[1])), *sys.argv[2:5]
     os.makedirs(pasta + "/falas", exist_ok=True)
     k = None
-    planos, total = [], 0
-    for p in rot["planos"]:
+    planos, total, ouvido, certas = [], 0, None, []
+    pa = os.path.join(os.path.dirname(os.path.abspath(modelo)), "ouvido")
+    pa = pa if os.path.isfile(pa + "/tokens.txt") else None
+    for i, p in enumerate(rot["planos"]):
+        if "junto" in p:
+            continue
         t, falas = ANTES, []
         for n, f in enumerate(p["falas"]):
             v = rot["vozes"][f["quem"]]
             gr = f"{os.path.dirname(os.path.abspath(sys.argv[1]))}/narracao/{p['id']}_{n}.flac"
-            arq = f"{pasta}/falas/{p['id']}_{n}_{hashlib.sha1((open(gr, 'rb').read() if os.path.isfile(gr) else b'') + json.dumps([f, v, 4], sort_keys=True).encode()).hexdigest()[:8]}.wav"
+            arq = f"{pasta}/falas/{p['id']}_{n}_{hashlib.sha1((open(gr, 'rb').read() if os.path.isfile(gr) else b'') + json.dumps([f, v, 5 if pa else 4], sort_keys=True).encode()).hexdigest()[:8]}.wav"
             if not os.path.isfile(arq[:-4] + ".json"):
                 k = k or Kokoro(modelo, vozes)
                 if os.path.isfile(gr):
@@ -81,16 +106,31 @@ def main():
                     a, sr = k.create(f["texto"], voice=est.astype(np.float32), speed=f.get("vel", 1.1) / 2 ** (v.get("tom", 0) / 12), lang="pt-br")
                     a = aparar(tratar(a, sr, v.get("tom", 0)))
                 sf.write(arq, a.astype(np.float32), SR)
-                json.dump(palavras(k, f["texto"], a), open(arq[:-4] + ".json", "w"), ensure_ascii=False)
+                if pa:
+                    ouvido = ouvido or Ouvido(pa)
+                    ws, c = ouvido.alinhar(f["texto"], a, SR)
+                    certas.append(c)
+                    if c < .6:
+                        print(f"[ARKIDIA] aviso: plano {p['id']}, so {c:.0%} da fala reconhecida; tempo das palavras estimado")
+                if not pa or c < .6:
+                    k = k or Kokoro(modelo, vozes)
+                    ws = palavras(k, f["texto"], a)
+                json.dump(ws, open(arq[:-4] + ".json", "w"), ensure_ascii=False)
             d = sf.info(arq).duration
             t += f.get("antes", 0 if n == 0 else ENTRE)
             falas.append(dict(arquivo=os.path.basename(arq), quem=f["quem"], t=round(t, 3), palavras=json.load(open(arq[:-4] + ".json"))))
             t += d
         q = round(max(t + DEPOIS + p.get("sobra", 0), p.get("minimo", 1.2)) * rot["fps"])
-        planos.append(dict(id=p["id"], cena=p["cena"], quadros=q, inicio=total / rot["fps"], falas=falas))
-        total += q
+        partes = []
+        for x in rot["planos"][i + 1:]:
+            if "junto" not in x:
+                break
+            partes.append(x)
+        for x, n in zip([p, *partes], repartir(p, partes, falas, q, rot["fps"])):
+            planos.append(dict(id=x["id"], cena=x["cena"], quadros=n, inicio=total / rot["fps"], falas=falas if x is p else []))
+            total += n
     json.dump(dict(fps=rot["fps"], total=total, planos=planos), open(pasta + "/tempo.json", "w"), ensure_ascii=False, indent=1)
-    print(f"[ARKIDIA] {len(planos)} planos, {total / rot['fps']:.1f} s")
+    print(f"[ARKIDIA] {len(planos)} planos, {total / rot['fps']:.1f} s" + (f", palavras confirmadas no audio: {np.mean(certas):.0%}" if certas else ""))
 
 
 if __name__ == "__main__":

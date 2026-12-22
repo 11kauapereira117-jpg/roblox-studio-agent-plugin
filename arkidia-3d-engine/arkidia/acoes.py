@@ -78,6 +78,45 @@ def g_dar_esq(t):
     return {"L": (rx(-46 + 1.5 * math.sin(t * 2.4)) @ ry(-4), rx(-16), I3)}
 
 
+def g_sorrateiro(t):
+    """Maozinhas penduradas na frente do peito, de quem nao quer fazer barulho."""
+    q = 5 * math.sin(t * 8)
+    return {"L": (rx(-58 + q) @ ry(-24), rx(-78), rx(66 - q)), "R": (rx(-58 - q) @ ry(24), rx(-78), rx(66 + q))}
+
+
+def g_segurar(t):
+    """Duas maos levando um objeto na frente do corpo."""
+    q = 1.5 * math.sin(t * 9)
+    return {"L": (rz(-6) @ rx(-50 + q), rz(-24) @ rx(-30), I3), "R": (rz(6) @ rx(-50 + q), rz(24) @ rx(-30), I3)}
+
+
+def g_sacola(t):
+    q = 4 * math.sin(t * 8)
+    return {"R": (rx(-30) @ ry(30), rx(-60), rx(14)), "L": (rx(-62 + q) @ ry(-26), rx(-74), rx(60))}
+
+
+def g_psiu(t):
+    """Dedo na boca."""
+    return {"R": (rz(34) @ rx(-92), rz(28) @ rx(-74), rx(-6))}
+
+
+def g_cabeca(t):
+    """Maos na cabeca, desespero."""
+    q = 3 * math.sin(t * 30)
+    return {"L": (ry(-122 + q) @ rx(-24), ry(-62) @ rx(-20), I3), "R": (ry(122 - q) @ rx(-24), ry(62) @ rx(-20), I3)}
+
+
+def g_freio(t):
+    q = 6 * math.sin(t * 24) * math.exp(-t * 3)
+    return {"L": (ry(-84 + q) @ rx(-20), rx(-16), rx(-30)), "R": (ry(84 - q) @ rx(-20), rx(-16), rx(-30))}
+
+
+def g_fuga(t):
+    """Bracos para cima, abanando."""
+    q = 16 * math.sin(t * 22)
+    return {"L": (ry(-150 + q) @ rx(-10), ry(-14 + q), I3), "R": (ry(150 + q) @ rx(-10), ry(14 + q), I3)}
+
+
 def g_boca(t):
     """Maos em concha para chamar."""
     return {"L": (rz(-30) @ rx(-104), rz(-30) @ rx(-72), I3), "R": (rz(30) @ rx(-104), rz(30) @ rx(-72), I3)}
@@ -137,7 +176,89 @@ def correr(h, f, u, t, e, est):
     return tj(q)
 
 
-MOVER = {"andar": lambda n, e: trajeto(e.get("vel", .0285), 13, 16.5, n, 16, 38), "correr": lambda n, e: trajeto(e.get("vel", .098), 7.5, 6, n, 8, 48),
+class PontaPes:
+    """Passos exagerados na ponta dos pes: joelho alto, pausa em cada apoio, calcanhar nunca encosta."""
+    def __init__(self, n, vel, passo):
+        self.v, self.T = vel, passo
+        self.apoios = {l: [((k * 2 + (l == "R")) * passo, (k * 2 + (l == "R") + 1.25) * passo, 0) for k in range(int(n / passo / 2) + 1)] for l in "LR"}
+
+    def __call__(self, q):
+        k = q / self.T                                                 # avanca em degraus suaves, um por passo
+        return self.v * self.T * (k - .10 * math.sin(TAU * k))
+
+    def pe(self, h, l, q):
+        c = (q / self.T - (l == "R")) / 2
+        k, a = math.floor(c), c % 1
+        s = lambda j: self.v * self.T * (2 * j + (l == "R") + .75)
+        y, z = h.tornozelo(l, s(k), -40)
+        x = h.p("pe" + l).x * .62
+        if a < .60:
+            return x, y, z, -40, True
+        w = (a - .60) / .40
+        e = smooth(0, 1, w)
+        y1, z1 = h.tornozelo(l, s(k + 1), -40)
+        return x, y + (y1 - y) * e, z + .20 * math.sin(math.pi * w) ** .8, -40 - 14 * math.sin(math.pi * w), False
+
+
+TAU = 2 * math.pi
+
+
+def ponta_pes(h, f, u, t, e, est):
+    tj, q = est["tj"], f - est["f0"]
+    k = q / tj.T
+    b, v = math.sin(math.pi * k), chaves(e.get("vira", 0), u)
+    olha = 26 * math.sin(t * 2.3 + est["fase"]) * e.get("espia", 1)
+    br = _gestos({l: (rx(-20), rx(-30), I3) for l in "LR"}, e if e.get("gesto") else dict(e, gesto="sorrateiro"), u, t)
+    pes = {l: tj.pe(h, l, q) for l in "LR"}
+    h.aplicar(f, (.045 * b, -tj(q), .055 - .03 * abs(math.cos(math.pi * k))), rz(-6 * b) @ ry(4 * b) @ rx(5), ry(-7 * b) @ rz(5 * b + v * .3) @ rx(9), rz(olha + v * .7) @ rx(-10 + chaves(e.get("cabeca", 0), u)) @ ry(3 * b), br, pes)
+    return tj(q)
+
+
+def dancar(h, f, u, t, e, est):
+    """estilo: animado (bom), duro (pessimo), robo, junto (passo lateral com bracos para cima)."""
+    k = t * e.get("bpm", 120) / 60 + e.get("fase", 0)
+    b, b2, est_ = math.sin(math.pi * k), abs(math.sin(math.pi * k)), e.get("estilo", "animado")
+    px = {l: h.p("pe" + l).x * 1.25 for l in "LR"}
+    v = chaves(e.get("vira", 0), u)
+    if est_ == "animado":
+        q = {l: max(0, s * b) for l, s in (("L", 1), ("R", -1))}
+        br = {l: (ry(-s * (78 + 62 * q[l])) @ rx(-28), ry(-s * 50) @ rx(-30 - 30 * b2), rx(20 * b)) for l, s in (("L", 1), ("R", -1))}
+        qd, g, tr, cb, az = (.10 * b, 0, -.085 * b2), rz(16 * b) @ ry(-9 * b), rz(-22 * b + v * .3) @ ry(12 * b) @ rx(4), ry(-14 * b) @ rz(8 * b + v * .7) @ rx(-6 * b2), {l: .15 * q[l] for l in "LR"}
+    elif est_ == "duro":                                             # so os cotovelos mexem, fora do ritmo
+        c = math.sin(math.pi * k * 1.31 + 1)
+        br = {"L": (rx(-16 + 16 * c) @ ry(-30), rx(-92 + 26 * c), rx(-20)), "R": (rx(-16 - 16 * c) @ ry(30), rx(-92 - 26 * c), rx(-20))}
+        qd, g, tr, cb, az = (.022 * c, 0, -.02 - .03 * abs(c)), rz(4 * c), rz(-4 * c + v * .3) @ rx(-3), rz(v * .7) @ rx(5 * c) @ ry(5 * c), {"L": 0, "R": 0}
+    elif est_ == "robo":
+        c = max(-1, min(1, 3.2 * b))
+        br = {"L": (rx(-88 if c > 0 else -10) @ ry(-14), rx(-10 if c > 0 else -88), I3), "R": (rx(-10 if c > 0 else -88) @ ry(14), rx(-88 if c > 0 else -10), I3)}
+        qd, g, tr, cb, az = (0, 0, -.03), rz(14 * c), rz(12 * c), rz(-30 * c + v), {"L": 0, "R": 0}
+    else:                                                            # desengoncado: joelhos moles, bracos de macarrao
+        c, d = math.sin(math.pi * k * .5), math.sin(math.pi * k * 1.5 + .6)
+        br = {"L": (ry(-70 + 62 * d) @ rx(-40 * c), ry(-40 * d) @ rx(-50), rx(50 * d)), "R": (ry(105 + 44 * c) @ rx(-34 * d), ry(60 * c) @ rx(-30), rx(-50 * c))}
+        qd, g, tr, cb, az = (.09 * d, .03 * c, -.10 - .07 * d), rz(18 * d) @ ry(8 * c), rz(-26 * d + v * .3) @ ry(14 * c) @ rx(8 * c), ry(-18 * c) @ rz(v * .7) @ rx(8 * d), {"L": .17 * max(0, c), "R": .17 * max(0, -c)}
+    pes = {}
+    for l in "LR":
+        y, z = h.tornozelo(l, .03 if l == "L" else -.03, -18 if az[l] > .02 else 0)
+        pes[l] = (px[l], y, z + az[l], -18 if az[l] > .02 else 0, az[l] <= .02)
+    h.aplicar(f, qd, g, tr, cb, br, pes)
+    return 0
+
+
+def freio(h, f, u, t, e, est):
+    """Vinha correndo e trava: derrapa com o corpo para tras."""
+    w = math.exp(-t * 7)
+    d = .55 * (1 - w)
+    br = _gestos({l: (I3, I3, I3) for l in "LR"}, dict(gesto=e.get("gesto", "freio")), u, t)
+    pes = {}
+    for l, a in (("L", .20), ("R", -.12)):
+        y, z = h.tornozelo(l, d + a, 22 * w)
+        pes[l] = (h.p("pe" + l).x * 1.2, y, z, 22 * w, True)
+    inc = chaves(e.get("inclina", 0), u)
+    h.aplicar(f, (0, -d + .10 * w, -.05 - .05 * w), rx(-12 * w), rx(-14 * w - 6 + inc), rx(8 + chaves(e.get("cabeca", 0), u) + 1.5 * math.sin(t * 34)) @ rz(chaves(e.get("vira", 0), u)), br, pes)
+    return d
+
+
+MOVER = {"ponta_pes": lambda n, e: PontaPes(n, e.get("vel", .022), e.get("passo", 9)), "andar": lambda n, e: trajeto(e.get("vel", .0285), 13, 16.5, n, 16, 38), "correr": lambda n, e: trajeto(e.get("vel", .098), 7.5, 6, n, 8, 48),
          "rondar": lambda n, e: trajeto(e.get("vel", .034), 20, 25, n, 6, 30)}
 
 
@@ -160,6 +281,50 @@ def deitado(at, f, u, t, e, est):
     return {"LowerTorso": rx(88), "UpperTorso": rx(3 + .8 * resp) @ rz(q), "Head": rx(-85 + p) @ rz(v + q),
             "LeftUpperArm": rx(-158) @ ry(-10), "LeftLowerArm": rx(-14), "LeftHand": rx(6), "RightUpperArm": rx(-158) @ ry(10), "RightLowerArm": rx(-14), "RightHand": rx(6),
             "LeftUpperLeg": rx(3) @ ry(-4), "LeftLowerLeg": rx(4), "LeftFoot": rx(30), "RightUpperLeg": rx(3) @ ry(4), "RightLowerLeg": rx(6), "RightFoot": rx(30)}
+
+
+MESA_Z = -.113                                                        # altura do corpo na cadeira da sala de jantar
+
+
+def mesa(at, f, u, t, e, est):
+    """Sentado a mesa. fazer: comer, rir, regra (dedo em riste), servir, susto, gelo, procurar."""
+    v, p, k = chaves(e.get("vira", 0), u), chaves(e.get("cabeca", 0), u), t * 1.1 + est["fase"] * .37
+    fz, resp = e.get("fazer", "comer"), math.sin(t * 3 + est["fase"])
+    P = {"LowerTorso": I3, "UpperTorso": rz(v * .22) @ rx(5 + resp), "Head": rz(v * .78) @ rx(p + 2 - resp)}
+    ped = 9 * math.sin(t * 5 + est["fase"]) if fz in ("comer", "rir") else 0
+    for l, s in (("Left", 1), ("Right", -1)):
+        P[l + "UpperLeg"], P[l + "LowerLeg"], P[l + "Foot"] = rx(-90) @ rz(s * 3), rx(80 + s * ped), rx(8)
+        P[l + "UpperArm"], P[l + "LowerArm"], P[l + "Hand"] = rx(-52) @ ry(-s * 10), rz(-s * 16) @ rx(-38), I3
+    if fz == "comer":
+        w = smooth(0, .28, k % 1) * (1 - smooth(.55, .85, k % 1))
+        P["RightUpperArm"], P["RightLowerArm"] = rz(16 * w) @ rx(-52 - 22 * w) @ ry(10), rz(16 + 20 * w) @ rx(-38 - 66 * w)
+        P["UpperTorso"], P["Head"] = P["UpperTorso"] @ rx(5 - 3 * w), P["Head"] @ rx(8 - 9 * w)
+    elif fz == "rir":
+        q = abs(math.sin(t * 11))
+        P["UpperTorso"], P["Head"] = P["UpperTorso"] @ rx(-9 + 5 * q), P["Head"] @ rx(-9 + 6 * q) @ ry(5 * math.sin(t * 3))
+        P["LeftUpperArm"], P["RightUpperArm"] = rx(-46 + 5 * q) @ ry(-14), rx(-46 - 5 * q) @ ry(14)
+    elif fz == "regra":
+        q = math.sin(t * 12) * (1 if t < 1.1 else .2)
+        P["RightUpperArm"], P["RightLowerArm"], P["RightHand"] = rx(-70) @ ry(24), rx(-88 + 9 * q), rx(-6)
+        P["UpperTorso"], P["Head"] = P["UpperTorso"] @ rx(7), P["Head"] @ rx(-2 + 3 * q)
+    elif fz == "servir":
+        q = math.sin(t * 3)
+        P["RightUpperArm"], P["RightLowerArm"] = rx(-80 + 4 * q) @ ry(6), rx(-14 + 6 * q)
+        P["UpperTorso"] = P["UpperTorso"] @ rx(10)
+    elif fz == "largar":                                             # o garfo escapa da mao
+        w = smooth(e.get("g0", .3), e.get("g0", .3) + .16, u)
+        P["RightUpperArm"], P["RightLowerArm"], P["RightHand"] = rx(-60 + 10 * w) @ ry(12 + 34 * w), rx(-52 + 26 * w), rx(-30 * w)
+        P["Head"], P["UpperTorso"] = P["Head"] @ rz(-26 * w) @ rx(12 * w), P["UpperTorso"] @ rz(-10 * w)
+    elif fz == "gelo":                                               # todos param e olham
+        P["RightUpperArm"], P["RightLowerArm"] = rz(12) @ rx(-68) @ ry(10), rz(24) @ rx(-74)
+        P["UpperTorso"], P["Head"] = rz(v * .22) @ rx(5), rz(v * .78) @ rx(p)
+    elif fz == "procurar":                                           # debruca para o lado e olha para baixo
+        w = smooth(e.get("g0", 0), e.get("g0", 0) + .5, u)
+        P["UpperTorso"] = ry(52 * w) @ rx(20 * w + 4)
+        P["Head"] = ry(24 * w) @ rx(24 * w)
+        P["RightUpperArm"], P["RightLowerArm"] = ry(-20 * w) @ rx(-40 + 20 * w), rx(-30 + 20 * w)
+        P["LeftUpperArm"], P["LeftLowerArm"] = rx(-62) @ ry(-6), rx(-24)
+    return P
 
 
 # ---- monstro: mesmas formas de cena_perseguicao, com alvo do braco
@@ -198,4 +363,4 @@ def bicho(h, f, u, t, e, est):
     return tj(q) if tj else 0
 
 
-CORPO = {"parado": parado, "andar": andar, "correr": correr}
+CORPO = {"ponta_pes": ponta_pes, "dancar": dancar, "freio": freio, "parado": parado, "andar": andar, "correr": correr}

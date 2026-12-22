@@ -197,13 +197,13 @@
    "atores": {
     "MONSTRO": {
      "em": [
-      2.5,
+      2.6,
       11
      ],
      "giro": 0,
      "acao": "rondar",
      "escala": 1.9,
-     "vel": 0.03,
+     "vel": 0.027,
      "inclina": 12
     }
    },
@@ -658,7 +658,7 @@
    "falas": [
     {
      "quem": "narrador",
-     "texto": "Às onze da noite, enquanto assistia televisão, Léo ouviu a voz da mãe vindo da cozinha.",
+     "texto": "Às onze da noite, enquanto assistia à televisão, Léo ouviu a voz da mãe vindo da cozinha.",
      "vel": 1.18
     }
    ],
@@ -1380,7 +1380,7 @@
     },
     {
      "quem": "mae_tel",
-     "texto": "Não deixa aquilo descobrir onde você está.",
+     "texto": "Não deixe aquilo descobrir onde você está.",
      "vel": 1.05
     }
    ],
@@ -2842,7 +2842,7 @@
    "sons": [
     [
      "susto",
-     2.7
+     3.15
     ]
    ]
   },
@@ -2893,12 +2893,7 @@
    "falas": [
     {
      "quem": "narrador",
-     "texto": "Naquela noite, Léo finalmente descobriu",
-     "vel": 1.15
-    },
-    {
-     "quem": "narrador",
-     "texto": "por que ninguém podia responder à segunda voz.",
+     "texto": "Naquela noite, Léo finalmente descobriu por que ninguém podia responder à segunda voz.",
      "vel": 1.15
     }
    ],
@@ -3014,7 +3009,7 @@
     ],
     [
      "susto",
-     2.35
+     2.1
     ]
    ],
    "sobra": 0.25
@@ -3127,7 +3122,7 @@
      1.6
     ]
    ],
-   "apaga": 3.6
+   "apaga": 3.75
   }
  ],
  "fim_preto": 1.0,

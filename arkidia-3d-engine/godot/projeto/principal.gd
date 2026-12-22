@@ -49,7 +49,7 @@ func _ready() -> void:
 	add_child(cam)
 	cam.current = true
 	cam.near = 0.05
-	cam.far = 60
+	cam.far = float(d.ajustes.get("longe", 60))
 	cam.attributes = foco
 	criar_luzes()
 	criar_ambiente()
@@ -149,7 +149,7 @@ func criar_luzes() -> void:
 		elif l.tipo == "SUN":
 			o = DirectionalLight3D.new()
 			o.light_angular_distance = l.tamanho[0]
-			o.directional_shadow_max_distance = 32.0
+			o.directional_shadow_max_distance = float(d.ajustes.get("sombra", 32.0))
 			o.directional_shadow_blend_splits = true
 		else:
 			o = OmniLight3D.new()
@@ -195,7 +195,7 @@ func criar_ambiente() -> void:
 	e.sdfgi_use_occlusion = true
 	e.sdfgi_bounce_feedback = 0.5
 	e.sdfgi_read_sky_light = false
-	if d.trecho.begins_with("rua"):
+	if d.trecho.begins_with("rua") or d.ajustes.get("aberto", false):
 		# ao ar livre a luz do ceu basta: mais estavel e mais rapido que SDFGI. O calor vem do sol rebatido nas fachadas.
 		e.sdfgi_enabled = false
 		e.ambient_light_color = Color(d.ajustes.get("rebate", "E8B98C"))
