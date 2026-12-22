@@ -176,7 +176,7 @@ def cidade(hora):
             alto_falante(k, x, y, g)
         k.luz('SUN', 3.6, "FFC08A", (-9, -9, 9), (0, 0, 0), angle=.02)
         pecas.ceu([(0, "FFC7A0"), (.12, "FFA3B0"), (.4, "B78CE8"), (1, "5C6FD8")], "FFE3D0", .95, 1.0)
-        aj = dict(exposicao=-.32, rebate="FFB9A8", ambiente=.62)
+        aj = dict(exposicao=.02, rebate="FFC4B0", ambiente=.66)
     else:
         for x, y, z, c, e in ((-26, 44, 30, ("FF4F6D", "FFF3DF"), 1), (30, 30, 36, ("33B8A6", "FFD23F"), .9), (-52, 70, 42, ("4E86F0", "FFD23F"), 1.1)):       # baloes
             g = k.dentro(k.grupo((x, y, z), 20, e))

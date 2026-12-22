@@ -195,15 +195,16 @@ class Montanha(Criatura):
         for s in (-1, 1):
             h.bola((s * 9.6, 1.5, 6.4), (2.6, 2.4, 4.6), pe, .25, s + 4, 3)                 # chifres de pedra
             h.bola((s * 11.6, 1.0, 10.6), (1.6, 1.5, 3.6), pe2, .22, s + 9, 3)
-            h.bola((s * 2.0, -10.0, -.6), (1.15, .9, .8), goela, 0, 0, 2)                  # narinas
+            h.bola((s * 2.2, -11.2, -.2), (1.0, .9, .7), mat("liso", "2E4A22", .8), 0, 0, 3)                  # narinas
             o = self.junta("olho" + ("E" if s < 0 else "D"), (s * 5.2, -7.6, 3.4), "cabeca")
-            o.bola((0, 0, 0), 3.1, mat("liso", "FFF3C4", .25, .3), 0, 0, 4)
-            o.bola((0, -.75, 0), 2.52, mat("luz", "FFB21E", .3, forca=1.6), 0, 0, 4)
-            o.bola((0, -1.95, 0), (.62, 1.36, 1.75), mat("liso", "120A08", .15), 0, 0, 3)
+            o.bola((0, 0, 0), 3.1, mat("liso", "FFE9A8", .25, .05), 0, 0, 4)
+            o.bola((0, -.75, 0), 2.52, mat("luz", "FF7A12", .3, forca=.75), 0, 0, 4)
+            o.bola((0, -1.95, 0), (.72, 1.42, 1.9), mat("liso", "080506", .10, .05), 0, 0, 4)
+            o.bola((.85, -2.66, 1.05), (.32, .30, .32), mat("luz", "FFFFFF", forca=1.2), 0, 0, 3)
             p = self.junta("palp" + ("E" if s < 0 else "D"), (s * 5.2, -7.6, 3.4), "cabeca")
-            metade(p, (3.45, 3.45, 3.45), 0, True, gr, terra, .05, 2, 40, s)
+            metade(p, (3.52, 3.52, 3.52), 0, True, gr, terra, 0, 2, 40, s)
             p2 = self.junta("palpb" + ("E" if s < 0 else "D"), (s * 5.2, -7.6, 3.4), "cabeca")
-            metade(p2, (3.36, 3.36, 3.36), 0, False, gr2, terra, .05, 2, 40, s + 3)
+            metade(p2, (3.43, 3.43, 3.43), 0, False, gr2, terra, 0, 2, 40, s + 3)
             b = self.junta("sobr" + ("E" if s < 0 else "D"), (s * 5.4, -9.4, 7.4), "cabeca")
             b.bola((0, 0, 0), (3.9, 1.5, 1.15), pe, .25, 3 + s, 3)
         dentes(h, 10.4, 8.7, -2.9, 2.7, 1.0, 11, dente, False, (196, 344), rnd)
@@ -259,7 +260,7 @@ class Visita(Criatura):
         pr, dente = mat("liso", "0C090C", .35), mat("liso", "EFE6CC", .4)
         c = self.junta("corpo", (0, .62, .24))
         c.bola((0, 0, 0), (.36, .52, .21), uv, .10, 2, 4)
-        pelos(c, (.36, .52, .21), -.9, True, [uv, mat("liso", "2A2530", .85)], 420, .11, .020, 3)
+        pelos(c, (.36, .52, .21), -.9, True, [uv, mat("liso", "2A2530", .85)], 620, .085, .013, 3, livre=lambda d: d.y < -.45)
         h = self.junta("cabeca", (0, 0, .33))
         R = Vector((.215, .150, .235))
         h.bola((0, 0, 0), tuple(R), pele, 0, 0, 5)
@@ -432,7 +433,7 @@ class Jurado(Criatura):
 
     def pose(self, f, u, t, e):
         ac = e["acao"]
-        bat = t * e.get("bpm", 120) / 60
+        bat = t * e.get("bpm", 120) / 60 + e.get("fase", 0)
         resp = math.sin(t * 2.4)
         z, esm, gx, gy, gz, boca, tm = 0, 1 + .012 * resp, 0, 0, chaves(e.get("vira", 0), u), chaves(e.get("boca", .04), u), chaves(e.get("cabeca", 0), u)
         palp, sobr = chaves(e.get("palpebra", .15), u), chaves(e.get("sobrancelha", 0), u)
@@ -505,7 +506,7 @@ class Jurado(Criatura):
             return [(round(e.get("chega", .8) * FPS), 5)]
         if e["acao"] == "dancar":
             p = 60 / e.get("bpm", 120) * FPS
-            return [(round(i * p), .5) for i in range(int(n / p) + 1)]
+            return [(round(i * p), .5) for i in range(int(n / p) + 1)] if not e.get("fase") else [(round((i + 1 - e["fase"] % 1) * p), .5) for i in range(int(n / p))]
         return []
 
 

@@ -110,7 +110,7 @@ CENARIOS = {"rua": rua, "corredor": corredor, "sala": sala, "quarto": casa.quart
 ATOR = {"rua_dia": ((0, "FFD9B0", 1), (0, "FFFFFF", 1)), "rua_noite": ((30, "FFC48C", .8), (60, "86A8FF", .6)),
         "corredor_noite": ((26, "FFCB96", .7), (55, "8CF0E4", .5)), "sala_noite": ((0, "FFCFA0", .8), (0, "7FA6E6", .6)),
         "quarto_noite": ((9, "FFCFA0", .6), (16, "7FA6E6", .5)), "cozinha_noite": ((14, "FFCFA0", .7), (24, "7FA6E6", .6)),
-        "cidade_dia": ((0, "FFE6C8", 1), (0, "FFFFFF", 1)), "cidade_festa": ((0, "FFE6C8", 1), (0, "FFFFFF", 1)), "jantar_noite": ((12, "FFD9B0", .8), (14, "FFC890", .6))}
+        "cidade_dia": ((0, "FFE6C8", 1), (0, "FFFFFF", 1)), "cidade_festa": ((0, "FFE6C8", 1), (0, "FFFFFF", 1)), "jantar_noite": ((12, "DDE6FF", .8), (14, "9DB8FF", .6))}
 
 
 # ---- montagem -------------------------------------------------------------------------------------
@@ -213,10 +213,14 @@ class Grupo:
             esc, loc, giro = e.get("escala", 1), Vector((*e["em"], e.get("z", 0))), e.get("giro", 0)
             for f in (f0, f1):
                 self._raiz(nome, f, loc, giro, esc)
+            for f in range(f0, f1 + 1) if "salto" in e else ():           # arrastado ou jogado: deslocamento e escala com chaves
+                u = (f - f0) / max(1, n - 1)
+                self._raiz(nome, f, loc + Vector(chaves([[a, q[i]] for a, q in e["salto"]], u) for i in range(3)), giro, esc * chaves(e.get("encolhe", 1), u))
             if "some" in e:                                              # sai de cena no meio do plano
                 fs = f0 + round(e["some"] * (n - 1))
-                self._raiz(nome, fs - 1, loc, giro, esc)
-                for f in (fs, f1):
+                if "salto" not in e:
+                    self._raiz(nome, fs - 1, loc, giro, esc)
+                for f in range(fs, f1 + 1):
                     self._raiz(nome, f, LONGE, giro, esc)
             est = dict(f0=f0, fase=sum(map(ord, nome)) % 7)
             if e["acao"] in acoes.MOVER:
@@ -318,7 +322,7 @@ class Grupo:
                 d.normalize()
                 lado = Vector((d.y, -d.x, 0)) * (1 if s.x < 0 or not self.nome.startswith("corredor") else -1) * L.get("lado", 1)
                 q = s - d * 1.5 + lado * 1.1 + Vector((0, 0, .75)) if i == 0 else s + d * 1.25 - lado * .8 + Vector((0, 0, 1.25))
-                if quem == "VISITA":                                      # luz baixa, que cabe debaixo da mesa
+                if quem == "VISITA" or L.get("baixo"):                                      # luz baixa, que cabe debaixo da mesa
                     q = s + (q - s) * .5
                 if self.nome.startswith("corredor"):
                     q.x, q.z = max(-1.3, min(1.3, q.x)), min(2.6, q.z)

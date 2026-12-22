@@ -694,7 +694,7 @@ IARA = {                                                             # menina de
 CHICO = {                                                            # entregador de bone verde
     "nome": "CHICO", "pele": "A8683F", "sobrancelha": "20130C", "cor_cabelo": "20130C", "roupa": "camiseta", "curta": True, "estampa": "listras", "camisa": "2FA86B", "manga": "2FA86B",
     "calca": "4A4F63", "calca_clara": "7C829B", "tenis": "FFD23F", "detalhe": "FFF3DF", "volumes": _CURTO, "mechas": [],
-    "enfeites": [(0, .02, .92, 4.36, 4.02, 1.85, "1F9A5C"), (0, -1.30, .84, 3.3, 2.2, .30, "157A48"), (0, .02, 1.36, .28, .28, .14, "FFF3DF")]}
+    "enfeites": [(0, .04, .92, 1.17, 1.08, .52, "1F9A5C"), (0, -1.22, .80, .92, .62, .075, "157A48"), (0, .04, 1.48, .10, .10, .06, "FFF3DF")]}
 PAI = {                                                              # pai de bigode, camisa azul
     "nome": "PAI", "pele": "D99A6C", "sobrancelha": "2A170E", "cor_cabelo": "2F1B10", "roupa": "jaqueta", "camisa": "FFF3DF", "manga": "2F7FB8", "calca": "6B5236", "calca_clara": "9A7F5C",
     "tenis": "5A3A2C", "detalhe": "1F5E8C", "volumes": _CURTO, "mechas": [([(.55, -.20, 1.10), (.10, -.95, 1.36), (-.55, -1.12, 1.16), (-1.02, -.70, .70)], .085, .62), ([(.60, -.05, 1.12), (.95, -.60, 1.24), (1.12, -.62, .72)], .07, .6)],

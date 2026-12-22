@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: arkidia-producao
+  group: arkidia-producao-${{ github.sha }}      # pedidos diferentes andam ao mesmo tempo
   cancel-in-progress: false
 
 env:

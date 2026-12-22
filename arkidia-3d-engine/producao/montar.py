@@ -152,6 +152,139 @@ def tv(d):
     return x * (.35 + .65 * np.abs(np.sin(t * 7.3) * np.sin(t * 2.1 + 1))) * .5
 
 
+def _varre(a, b, d, k=1.0):
+    """Tom que desliza de a ate b Hz."""
+    t = T(d)
+    return np.sin(2 * np.pi * np.cumsum(a * (b / a) ** ((t / d) ** k)) / SR)
+
+
+def ronco():
+    """Gigante dormindo: puxa o ar, solta com assobio."""
+    t = T(1.25)
+    x = filtro(np.sign(np.sin(2 * np.pi * np.cumsum(38 + 8 * np.sin(2 * np.pi * 1.1 * t)) / SR)) * (.6 + .4 * np.sin(2 * np.pi * 17 * t)) + RND.standard_normal(len(t)) * .6, "bandpass", (55, 420)) * np.sin(np.pi * t / 1.25) ** 1.5
+    t2 = T(.9)
+    y = filtro(RND.standard_normal(len(t2)), "bandpass", (500, 1500)) * np.sin(np.pi * t2 / .9) ** 2 * .35
+    return sala(np.concatenate([x, y]), 1.6, .4)
+
+
+def metal(fs, k, ruido=.4, d=1.6):
+    t = T(d)
+    x = sum(np.sin(2 * np.pi * f * t + i) * queda(t, k * (1 + .25 * i)) / (1 + .3 * i) for i, f in enumerate(fs))
+    return x / len(fs) * 2 + filtro(RND.standard_normal(len(t)), "highpass", 2500) * queda(t, 90) * ruido
+
+
+def panela():
+    """Cai, quica e roda ate parar."""
+    x = np.zeros(int(2.2 * SR))
+    for a, g in ((0, 1), (.39, .55), (.62, .34), (.78, .22), (.89, .16), (.97, .12), (1.04, .09), (1.10, .07)):
+        m = metal([f * (1 + RND.uniform(-.01, .01)) for f in (412, 987, 1530, 2210, 3170, 4480)], 5, .6, 1.1) * g
+        i = int(a * SR)
+        x[i:i + len(m)] += m[:len(x) - i]
+    return sala(x, 1.4, .3)
+
+
+def talher(g=(1, .4, .2)):
+    x = np.zeros(int(1.4 * SR))
+    for i, q in enumerate(g):
+        m = metal([f * (1 + .01 * i) for f in (2380, 3910, 5640, 7850)], 11, .3, .7) * q
+        a = int(.13 * i * (1 - .12 * i) * SR)
+        x[a:a + len(m)] += m
+    return sala(x, .5, .2)
+
+
+def talheres(d):
+    """Mesa cheia: pratos e talheres espalhados."""
+    x = np.zeros((int((d + 1) * SR), 2))
+    for a in np.arange(.05, d, .31):
+        m = talher((RND.uniform(.3, 1),))[:int(.5 * SR)] * RND.uniform(.3, .7)
+        i = int((a + RND.uniform(0, .15)) * SR)
+        x[i:i + len(m)] += m[:len(x) - i]
+    return x
+
+
+def pedra():
+    t = T(1.3)
+    return sala(filtro(RND.standard_normal(len(t)) * (RND.random(len(t)) > .6), "bandpass", (60, 700)) * np.sin(np.pi * t / 1.3) * 2.4 + np.sin(2 * np.pi * 36 * t) * np.sin(np.pi * t / 1.3) * .6, 1.2, .3)
+
+
+def rugido():
+    d = 1.9
+    t = T(d)
+    f = 92 * (1 - .45 * t / d) * (1 + .05 * np.sin(2 * np.pi * 27 * t))
+    v = sum(np.sign(np.sin(2 * np.pi * np.cumsum(f * k) / SR + k)) for k in (1, 1.013, 1.49, .5))
+    r = RND.standard_normal(len(t))
+    x = filtro(v, "bandpass", (70, 900)) + .7 * filtro(v + 2 * r, "bandpass", (500, 2400)) * (.6 + .4 * np.sin(2 * np.pi * 31 * t))
+    return sala(np.tanh(x * 1.2) * np.minimum(1, t / .10) * np.minimum(1, (d - t) / .7), 2.2, .5)
+
+
+def relogio(d):
+    x = np.zeros(int((d + .2) * SR))
+    for i, a in enumerate(np.arange(0, d, .5)):
+        t = T(.05)
+        k = int(a * SR)
+        x[k:k + len(t)] += (np.sin(2 * np.pi * (2300 if i % 2 else 1750) * t) * queda(t, 130) + .4 * RND.standard_normal(len(t)) * queda(t, 300))[:len(x) - k]
+    return sala(x, .5, .25)
+
+
+def dedos(d):
+    """Unhas andando no tapete."""
+    x = np.zeros(int((d + .2) * SR))
+    for a in np.arange(.02, d * .62, .078):
+        t = T(.03)
+        k = int((a + RND.uniform(0, .02)) * SR)
+        x[k:k + len(t)] += filtro(RND.standard_normal(len(t)), "bandpass", (900, 3800)) * queda(t, 170) * RND.uniform(.5, 1)
+    return sala(x, .35, .25)
+
+
+def queda_livre():
+    return sala(_varre(1900, 260, .62, .8) * np.linspace(.2, 1, int(.62 * SR)), .4, .15)
+
+
+def freada():
+    t = T(.34)
+    return sala((np.sign(np.sin(2 * np.pi * np.cumsum(980 - 500 * t + 30 * np.sin(2 * np.pi * 70 * t)) / SR)) * .4 + filtro(RND.standard_normal(len(t)), "bandpass", (900, 2600)) * .5) * np.sin(np.pi * t / .34), .3, .15)
+
+
+def bocada():
+    t = T(.5)
+    x = filtro(RND.standard_normal(len(t)), "lowpass", 900) * queda(t, 26) * 2 + np.sin(2 * np.pi * (58 * t + 3 * (1 - queda(t, 26)))) * queda(t, 9)
+    g = _varre(150, 420, .16) * np.sin(np.pi * T(.16) / .16)
+    return sala(np.concatenate([x, np.zeros(int(.10 * SR)), g * .8]), .5, .2)
+
+
+def arroto():
+    d = .62
+    t = T(d)
+    f = 74 + 26 * np.sin(np.pi * t / d) + 9 * np.sin(2 * np.pi * 13 * t)
+    v = filtro(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) + .5 * RND.standard_normal(len(t)), "bandpass", (120, 900))
+    return sala(v * np.minimum(1, t / .03) * np.minimum(1, (d - t) / .16), .5, .25)
+
+
+def pezinho(d):
+    x = np.zeros((int((d + .5) * SR), 2))
+    for a in np.arange(0, d, .419):
+        p = passo(.9)
+        i = int(a * SR)
+        x[i:i + len(p)] += p[:len(x) - i]
+    return x
+
+
+def pizzicato():
+    """Passo na ponta dos pes."""
+    f = hz([62, 65, 67, 69][RND.integers(4)])
+    t = T(.22)
+    return sala(sum(np.sin(2 * np.pi * f * h * t) * queda(t, 20 + 9 * h) / h for h in (1, 2, 3, 4)) * .8, .5, .25)
+
+
+def palmas():
+    x = np.zeros(int(.5 * SR))
+    for a in (0, .011, .023):
+        t = T(.16)
+        i = int(a * SR)
+        x[i:i + len(t)] += filtro(RND.standard_normal(len(t)), "bandpass", (900, 3400)) * queda(t, 32)
+    return sala(x, .6, .3)
+
+
 def telefone(x):
     x = filtro(filtro(x, "highpass", 420, 4), "lowpass", 3000, 4)
     return np.tanh(x * 2.6) * .55
@@ -186,11 +319,51 @@ CLIMAS = {                                              # acordes, tempo da nota
     "misterio": ([(50, 57, 62, 65), (46, 53, 58, 62), (48, 55, 60, 63), (45, 52, 57, 61)], .30, (0, 2, 3, 2, 1, 2, 3, 1), 2),
     "alegre": ([(53, 60, 65, 69), (48, 55, 64, 67), (50, 57, 62, 65), (46, 58, 62, 65)], .19, (0, 2, 3, 1, 2, 3, 2, 1), 1),
     "tensao": ([(38, 45, 50, 51), (39, 46, 51, 52)], .15, (0, 0, 1, 0, 0, 1, 0, 3), 0),
+    "travesso": ([(50, 57, 62, 65), (49, 57, 61, 64)], .22, (0, 3, 1, 3, 2, 3, 1, 2), 1),
+    "jantar": ([(53, 60, 64, 69), (50, 57, 65, 69), (55, 58, 62, 65), (48, 58, 64, 67)], .24, (3, 1, 2, 1, 3, 2, 1, 2), 1),
     "ternura": ([(53, 60, 69, 72), (52, 60, 67, 72), (50, 57, 65, 69), (46, 58, 65, 70)], .30, (0, 1, 2, 3, 2, 1, 2, 3), 1),
 }
 
 
+def batidao(clima, d):
+    """Climas com bateria: disco (124 bpm) e perseguicao (168 bpm)."""
+    disco = clima == "disco"
+    b = 60 / (124 if disco else 168)
+    x = np.zeros((int((d + 2) * SR), 2))
+    baixo = (45, 45, 57, 45, 48, 48, 60, 50) if disco else (38, 38, 39, 38, 41, 38, 39, 37)
+    mel = (69, 72, 76, 74, 72, 69, 67, 69) if disco else (74, 0, 75, 0, 74, 0, 80, 79)
+
+    def bota(s, t, g, pan=.5):
+        i = int(t * SR)
+        s = s[:max(0, len(x) - i)]
+        x[i:i + len(s)] += s[:, None] * np.array([1 - pan, pan]) * 2 * g
+    for i in range(int(d / b * 2) + 1):                                # colcheias
+        t = i * b / 2
+        if i % 2 == 0:
+            q = T(.26)
+            bota(np.sin(2 * np.pi * (47 * q + 2.6 * (1 - queda(q, 34)))) * queda(q, 11), t, .55)
+        if i % 4 == 2:
+            q = T(.18)
+            bota(filtro(RND.standard_normal(len(q)), "bandpass", (1000, 4200)) * queda(q, 24), t, .30 if disco else .22)
+        q = T(.10)
+        bota(filtro(RND.standard_normal(len(q)), "highpass", 7000) * queda(q, 26 if i % 2 else 70), t, .16 if i % 2 else .08, .62)
+        q = T(b * .46)
+        f = hz(baixo[i % 8])
+        bota(filtro(np.sign(np.sin(2 * np.pi * f * q)) + np.sin(2 * np.pi * f * q), "lowpass", 900) * np.minimum(1, (len(q) / SR - q) / .03) * queda(q, 4), t, .15)
+        if mel[i % 8]:
+            q = T(b * .7)
+            f = hz(mel[i % 8] + (0 if disco else -12))
+            bota(filtro(sum(np.sign(np.sin(2 * np.pi * f * k * q)) for k in (1, 1.006)), "lowpass", 3200) * queda(q, 9), t, .055, .36)
+    e = np.ones(len(x))
+    n = int(d * SR)
+    e[n:] = 0
+    e[max(0, n - 700):n] = np.linspace(1, 0, min(700, n))
+    return x * e[:, None]
+
+
 def musica(clima, d):
+    if clima in ("disco", "perseguicao"):
+        return batidao(clima, d)
     ac, passo_, mel, oit = CLIMAS[clima]
     x = np.zeros(int((d + 3) * SR))
     comp = passo_ * 8
@@ -238,11 +411,14 @@ def trilha(rot, tempo, eventos):
         for n, s in p.get("sons", []):
             fx, g = {"batida": (batida, .95), "grave": (lambda: grave(d + .5), .30), "susto": (susto, .42), "rosnado": (rosnado, .42), "coracao": (lambda: coracao(d), .75),
                      "grilos": (lambda: grilos(d), .16), "passaros": (lambda: passaros(d), .22), "passos_rapidos": (None, 0),
+                     "ronco": (ronco, .60), "panela": (panela, .80), "pedra": (pedra, .55), "rugido": (rugido, .85), "talher": (talher, .60), "talheres": (lambda: talheres(d), .22),
+                     "relogio": (lambda: relogio(d), .42), "dedos": (lambda: dedos(d), .75), "queda": (queda_livre, .22), "impacto": (passo_gigante, .95), "freada": (freada, .30), "bocada": (bocada, .95),
+                     "arroto": (arroto, .50), "pezinho": (lambda: pezinho(d), .50), "disco": (palmas, .40), "silencio": (None, 0),
                      "toque": (lambda: toque(d - s), .55), "tv": (lambda: tv(d), .10)}[n]
             if fx:
                 por(efe, fx(), t0 + s, g)
         for fr, tipo in eventos.get(q["id"], []):
-            por(efe, passo_gigante() if tipo == "monstro" else passo(), t0 + fr / tempo["fps"], .55 if tipo == "monstro" else .34)
+            por(efe, {"monstro": passo_gigante, "ponta": pizzicato}.get(tipo, passo)(), t0 + fr / tempo["fps"], {"monstro": .55, "ponta": .10}.get(tipo, .34))
         if ant and ant != p["cena"] or p.get("zoom"):
             por(efe, vento(), max(0, t0 - .2), .20)
         ant = p["cena"]
