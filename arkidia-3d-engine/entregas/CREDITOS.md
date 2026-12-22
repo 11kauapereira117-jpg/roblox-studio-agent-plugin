@@ -17,3 +17,7 @@
 
 Nao exigem credito na descricao: voz Kokoro-82M (Apache 2.0, https://huggingface.co/hexgrad/Kokoro-82M), fonte Lilita One (OFL 1.1, texto em `fontes/OFL.txt`),
 musica e efeitos sonoros sintetizados por `producao/montar.py`, personagens e cenarios originais do ARKIDIA.
+
+# Episodio "A segunda voz" (cole na descricao)
+
+- Os mesmos creditos de "O poste pisca tres vezes". Quarto, cozinha e celular sao originais do ARKIDIA.

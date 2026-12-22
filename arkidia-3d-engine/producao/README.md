@@ -33,3 +33,18 @@ Valores que mudam no plano: `[[0, a], [0.5, b]]` (0 = início, 1 = fim do plano)
 **Rostos**: alegre, atento, pavor, triste, consolo, alivio, duvida, vazio.
 
 Antes de renderizar, rode `godot/validar_episodio.py` (contato físico).
+
+## Producao autonoma no GitHub Actions
+
+`.github/workflows/arkidia-producao.yml` faz tudo sem navegador nem Colab. Para disparar, altere e envie `pedidos/producao.json`:
+
+    {"episodio": "segunda_voz", "tamanho": "720x1280", "sonda": ""}
+
+1. `preparar`: narracao e exportacao dos cenarios. 2. `plano`: um plano por maquina, ate 18 ao mesmo tempo. 3. `montar`: confere, monta e guarda o MP4
+no rascunho de release `video-<episodio>` (e como artefato por 30 dias).
+
+- Cada plano fica no cache pela sua chave: repetir o pedido, ou reexecutar so os jobs que falharam, renderiza apenas o que falta.
+- Medido em 22/12/2026, "O poste" (1429 quadros, 720x1280, CPU): 28 min 44 s no total; media de 5,7 s por quadro por maquina (de 2,5 a 10,3).
+- ARM (`ubuntu-26.04-arm`): 5,3 s por quadro, sem vantagem. Mac com Metal: a maquina gratuita nao foi atribuida em 15 min; velocidade desconhecida.
+- Regras: maquinas padrao sao gratuitas em repositorio publico, mas os termos do GitHub pedem que o uso tenha relacao com o projeto de software do
+  repositorio e avisam que uso excessivo pode ser restringido. Renderizar videos todo dia pode ser barrado; nao dependa so disto.
