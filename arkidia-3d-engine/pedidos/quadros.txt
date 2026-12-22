@@ -1,0 +1,3 @@
+# Editar este arquivo renderiza os quadros-chave no GitHub Actions. escala (100 = 1080x1920) e amostras:
+escala=53
+amostras=48

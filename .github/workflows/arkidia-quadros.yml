@@ -1,0 +1,56 @@
+name: ARKIDIA - Quadros-chave
+
+on:
+  push:
+    branches: [claude/clever-curie-sh23fc]
+    paths: ["arkidia-3d-engine/pedidos/quadros.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arkidia-quadros
+  cancel-in-progress: true
+
+env:
+  MOTOR: ${{ github.workspace }}/arkidia-3d-engine
+  OIDN_SHA256: 3c385230d9e6f63527ba72f2229594dbac5051674219d72e0044b5d0b841796f
+
+jobs:
+  quadro:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        quadro: [rua, corredor, sala]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Blender
+        run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+      # Redutor de ruido oficial (Apache-2.0): o Blender do Ubuntu nao o inclui, e sem ele o render custa varias vezes mais.
+      - name: Baixar Intel Open Image Denoise
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "$RUNNER_TEMP/oidn.tgz" \
+            https://github.com/RenderKit/oidn/releases/download/v2.3.3/oidn-2.3.3.x86_64.linux.tar.gz
+          echo "$OIDN_SHA256  $RUNNER_TEMP/oidn.tgz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/oidn"
+          tar xzf "$RUNNER_TEMP/oidn.tgz" -C "$RUNNER_TEMP/oidn" --strip-components=1
+          echo "ARKIDIA_OIDN=$RUNNER_TEMP/oidn/bin/oidnDenoise" >> "$GITHUB_ENV"
+      - name: Renderizar
+        env:
+          QUADRO: ${{ matrix.quadro }}
+        run: |
+          set -euo pipefail
+          escala=$(sed -n 's/^escala=\([0-9]\{1,3\}\)$/\1/p' "$MOTOR/pedidos/quadros.txt")
+          amostras=$(sed -n 's/^amostras=\([0-9]\{1,4\}\)$/\1/p' "$MOTOR/pedidos/quadros.txt")
+          time blender -b --python-exit-code 1 -P "$MOTOR/scripts/render_quadros.py" -- --quadro "$QUADRO" \
+            --saida "$RUNNER_TEMP/quadros" --escala "$escala" --amostras "$amostras"
+          [ "$(find "$RUNNER_TEMP/quadros" -name '*.png' -size +50k | wc -l)" -eq 1 ]
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arkidia-quadro-${{ matrix.quadro }}
+          path: ${{ runner.temp }}/quadros/*.png
+          if-no-files-found: error
+          retention-days: 7
