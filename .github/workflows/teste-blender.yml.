@@ -1,0 +1,102 @@
+name: Teste Blender 3D
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  animacao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Instalar Blender e FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+
+      - name: Criar animacao 3D
+        run: |
+          mkdir -p frames
+
+          cat > cena.py <<'PY'
+          import bpy
+          import math
+
+          bpy.ops.object.select_all(action='SELECT')
+          bpy.ops.object.delete(use_global=False)
+
+          scene = bpy.context.scene
+          scene.render.engine = 'CYCLES'
+          scene.cycles.device = 'CPU'
+          scene.cycles.samples = 8
+          scene.cycles.use_denoising = True
+
+          scene.render.resolution_x = 360
+          scene.render.resolution_y = 640
+          scene.render.resolution_percentage = 100
+          scene.render.fps = 24
+          scene.frame_start = 1
+          scene.frame_end = 72
+
+          bpy.ops.mesh.primitive_plane_add(size=200)
+
+          bpy.ops.mesh.primitive_cube_add(
+              location=(0, 0, 1))
+          cube = bpy.context.object
+
+          mat = bpy.data.materials.new("Azul")
+          mat.diffuse_color = (0.03, 0.35, 0.8, 1)
+          cube.data.materials.append(mat)
+
+          bevel = cube.modifiers.new("Bordas", 'BEVEL')
+          bevel.width = 0.12
+          bevel.segments = 3
+          cube.modifiers.new("Normais", 'WEIGHTED_NORMAL')
+
+          cube.keyframe_insert(
+              data_path="rotation_euler", frame=1)
+          cube.rotation_euler.z = math.pi * 2
+          cube.keyframe_insert(
+              data_path="rotation_euler", frame=72)
+
+          bpy.ops.object.light_add(
+              type='AREA', location=(3, -4, 6))
+          bpy.context.object.data.energy = 1500
+          bpy.context.object.data.shape = 'DISK'
+          bpy.context.object.data.size = 5
+
+          bpy.ops.object.camera_add(
+              location=(5, -7, 4))
+          cam = bpy.context.object
+          from mathutils import Vector
+          direction = Vector((0, 0, 1)) - cam.location
+          cam.rotation_euler = direction.to_track_quat(
+              '-Z', 'Y').to_euler()
+          scene.camera = cam
+
+          scene.render.image_settings.file_format = 'PNG'
+          scene.render.filepath = '//frames/frame_'
+          bpy.ops.wm.save_as_mainfile(filepath='//teste.blend')
+          bpy.ops.render.render(animation=True)
+          PY
+
+          blender -b -t 2 -P cena.py
+
+      - name: Exportar MP4
+        run: |
+          ffmpeg -y -framerate 24 \
+          -i frames/frame_%04d.png \
+          -c:v libx264 -pix_fmt yuv420p \
+          animacao.mp4
+
+      - name: Disponibilizar arquivos
+        uses: actions/upload-artifact@v4
+        with:
+          name: teste-blender
+          path: |
+            animacao.mp4
+            teste.blend
+          retention-days: 1
