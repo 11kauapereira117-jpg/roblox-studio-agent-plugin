@@ -24,7 +24,12 @@ MODELOS = {"kokoro-v1.0.onnx": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608
 def carregar():
     e = importlib.util.spec_from_file_location("colab_godot", MOTOR + "/godot/colab.py")
     g = importlib.util.module_from_spec(e)
-    e.loader.exec_module(g)
+    eu = sys.modules.pop("colab", None)                             # godot/colab.py importa scripts/colab.py, de mesmo nome
+    try:
+        e.loader.exec_module(g)
+    finally:
+        if eu:
+            sys.modules["colab"] = eu
     return g
 
 
