@@ -16,8 +16,18 @@ servidor de arquivos.
 
 ## Autenticacao
 
+Testado: a chave pessoal (`Token`) e aceita em `/v3/me` e no download; OAuth nao foi necessario.
 A pagina oficial de [download](https://sketchfab.com/developers/download-api/downloading-models) so documenta OAuth
 (`Bearer`). A chave pessoal (`Token`) e documentada para a Data API em geral. O campo `autenticacao` escolhe o formato.
+
+## Personalizacao, movimento e cena
+
+- `arkidia/personalizar.py`: recebe um corpo blocky com 15 segmentos, detecta as partes R15, cria os ossos e aplica
+  roupa, rosto controlavel e cabelo. A geometria do corpo continua sendo a do modelo baixado.
+- `arkidia/movimento.py`: anima esqueletos R15 e Mixamo com a mesma logica, com pes fixos no chao durante o apoio.
+- `arkidia/recursos.py`: so combina modelos CC BY e CC0.
+- Workflow **ARKIDIA - Cena de 10 segundos**: monta a cena, mede deslizamento e penetracao nos 240 frames, renderiza em
+  10 partes e exporta o MP4.
 
 ## Regras de selecao
 

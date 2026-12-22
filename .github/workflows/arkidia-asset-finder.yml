@@ -4,7 +4,7 @@ on:
   # Push so testa e pesquisa (publico, sem token). Download so acontece manualmente.
   push:
     branches: [claude/clever-curie-sh23fc]
-    paths: ["arkidia-3d-engine/**", ".github/workflows/arkidia-asset-finder.yml"]
+    paths: ["arkidia-3d-engine/arkidia/asset_finder/**", "arkidia-3d-engine/testes/**", ".github/workflows/arkidia-asset-finder.yml"]
   workflow_dispatch:
     inputs:
       acao:

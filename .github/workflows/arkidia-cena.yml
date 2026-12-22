@@ -1,0 +1,106 @@
+name: ARKIDIA - Cena de 10 segundos
+
+on:
+  push:
+    branches: [claude/clever-curie-sh23fc]
+    paths: ["arkidia-3d-engine/pedidos/cena.txt"]
+  workflow_dispatch:
+    inputs:
+      amostras:
+        description: "Amostras do Cycles (qualidade)"
+        type: choice
+        options: ["32", "64", "96"]
+        default: "64"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arkidia-cena
+  cancel-in-progress: true
+
+env:
+  MOTOR: ${{ github.workspace }}/arkidia-3d-engine
+  AMOSTRAS: ${{ inputs.amostras || '64' }}
+
+jobs:
+  validar:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Blender
+        run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+      - name: Montar a cena e medir o movimento nos 240 frames
+        run: |
+          blender -b --python-exit-code 1 -P "$MOTOR/scripts/gerar_cena.py" -- \
+            --saida "$RUNNER_TEMP/cena" --validar --so-blend
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arkidia-cena-blend
+          path: ${{ runner.temp }}/cena/cena.blend
+          if-no-files-found: error
+          retention-days: 3
+
+  frames:
+    needs: validar
+    runs-on: ubuntu-26.04
+    timeout-minutes: 40
+    strategy:
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Blender
+        run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+      - name: Renderizar 24 frames
+        env:
+          PARTE: ${{ matrix.parte }}
+        run: |
+          set -euo pipefail
+          blender -b --python-exit-code 1 -P "$MOTOR/scripts/gerar_cena.py" -- --saida "$RUNNER_TEMP/cena" \
+            --amostras "$AMOSTRAS" --inicio $((PARTE * 24 + 1)) --fim $((PARTE * 24 + 24))
+          [ "$(find "$RUNNER_TEMP/cena/frames" -name 'frame_*.png' -size +1k | wc -l)" -eq 24 ]
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arkidia-frames-${{ matrix.parte }}
+          path: ${{ runner.temp }}/cena/frames
+          if-no-files-found: error
+          retention-days: 1
+
+  video:
+    needs: frames
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: arkidia-frames-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/frames
+      - name: Instalar FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Validar os 240 frames e exportar o MP4
+        run: |
+          "$MOTOR/scripts/exportar_mp4.sh" "$RUNNER_TEMP/frames" "$RUNNER_TEMP/perseguicao_10s.mp4" 240 540x960 \
+            hqdn3d=3:2:4:3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arkidia-video
+          path: ${{ runner.temp }}/perseguicao_10s.mp4
+          if-no-files-found: error
+          retention-days: 7
+      - name: Guardar o video na branch de desenvolvimento
+        if: github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          mkdir -p "$MOTOR/entregas"
+          cp "$RUNNER_TEMP/perseguicao_10s.mp4" "$MOTOR/entregas/"
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add arkidia-3d-engine/entregas
+          git diff --cached --quiet || { git commit -m "Entrega: video de teste de 10 s"; git pull --rebase; git push; }
