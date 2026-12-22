@@ -29,6 +29,9 @@ class Falso:
     def pesquisar(self, q, lic, **f):
         return [dict(m) for m in self.ms] if lic == "by" else []
 
+    def autenticar(self):
+        return "Token"
+
     def modelo(self, uid):
         return dict(self.ms[0])
 

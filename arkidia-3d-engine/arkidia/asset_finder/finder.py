@@ -10,6 +10,8 @@ from .roteiro import ARTICULADOS, analisar
 from .sketchfab import AGENTE, Cliente
 
 MAX_FACES, MAX_MB = 40000, 40
+PECAS = ("cap", "hat", "hair", "helmet", "shirt", "pants", "shoes", "sword", "mask", "backpack", "jacket", "wings",
+         "accessory", "gun", "logo", "face")
 ESTILO = ("blocky", "low poly", "lowpoly", "low-poly", "voxel", "stylized", "cartoon", "game ready", "gameready")
 
 
@@ -79,6 +81,9 @@ class AssetFinder:
         bons = []
         for m in vistos.values():
             motivo = self.rejeicao(m)
+            if not motivo and need["categoria"] == "personagem" and any(
+                    f" {p} " in politica.normal(m["name"]) for p in PECAS):
+                motivo = "peca ou acessorio, nao personagem"
             if not motivo and len(malhas[(m["faceCount"], m["vertexCount"])]) > 1:
                 motivo = "mesma malha enviada por varias contas (autoria duvidosa)"
             if motivo:
@@ -156,6 +161,7 @@ class AssetFinder:
 
     def aprovar_e_baixar(self, uid, categoria, pasta):
         """Reconfere licenca no momento do download, baixa e devolve (arquivo, ficha)."""
+        self.cliente.autenticar()
         m = self.cliente.modelo(uid)
         if (motivo := self.rejeicao(m)):
             raise RuntimeError(f"Modelo recusado: {motivo}")

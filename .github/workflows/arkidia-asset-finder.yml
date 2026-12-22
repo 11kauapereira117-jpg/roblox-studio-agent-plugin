@@ -29,10 +29,10 @@ on:
         options: [personagem, zumbi, monstro, criatura, cenario, veiculo, objeto, acessorio]
         default: monstro
       autenticacao:
-        description: "importar: token (chave pessoal) ou oauth (access token OAuth)"
+        description: "importar: formato da credencial (auto descobre)"
         type: choice
-        options: [token, oauth]
-        default: token
+        options: [auto, token, oauth]
+        default: auto
       animacao:
         description: "importar: nome da animacao no video (vazio = automatica)"
         default: ""
@@ -75,6 +75,29 @@ jobs:
           path: ${{ runner.temp }}/opcoes
           if-no-files-found: error
           retention-days: 3
+
+  # Teste de integracao autorizado: baixa os modelos listados em testes/modelos_de_teste.txt.
+  integracao:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testar credencial e download oficial
+        env:
+          SKETCHFAB_API_TOKEN: ${{ secrets.SKETCHFAB_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          grep -v '^#' "$MOTOR/testes/modelos_de_teste.txt" | while read -r uid categoria; do
+            python3 "$MOTOR/scripts/asset_finder.py" baixar --saida "$RUNNER_TEMP/modelos/$uid" \
+              --uid "$uid" --categoria "$categoria"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arkidia-integracao
+          path: ${{ runner.temp }}/modelos
+          if-no-files-found: error
+          retention-days: 1
 
   importar:
     if: github.event_name == 'workflow_dispatch' && inputs.acao == 'importar'

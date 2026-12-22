@@ -1,0 +1,5 @@
+# uid categoria (CC BY; autores nos creditos gerados)
+7ab606770b6547e898a0102250ec6d3d personagem
+c5d99770e09c4e5a94667f945802aca1 personagem
+d21dc0fbad3146db97fc490a74e29188 monstro
+f2cb965d13df49f2a9c78c3358386076 monstro

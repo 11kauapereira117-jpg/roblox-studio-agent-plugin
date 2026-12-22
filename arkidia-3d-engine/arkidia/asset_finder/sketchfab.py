@@ -3,7 +3,7 @@
 Pesquisa e publica. O download exige o token da conta, lido de SKETCHFAB_API_TOKEN
 (GitHub Secret); ele nunca e gravado, impresso nem enviado a outro dominio.
 A pagina oficial de download so documenta OAuth ("Bearer"). SKETCHFAB_AUTH=oauth usa esse formato;
-SKETCHFAB_AUTH=token usa o token pessoal ("Token"), documentado para a Data API em geral.
+SKETCHFAB_AUTH=auto (padrao) descobre o formato aceito; SKETCHFAB_AUTH=token usa o token pessoal ("Token"), documentado para a Data API em geral.
 Documentacao: https://sketchfab.com/developers/download-api/downloading-models
 """
 import json
@@ -31,10 +31,10 @@ def validar_uid(uid):
 class Cliente:
     def __init__(self, token=None, tentativas=3):
         self._token = token if token is not None else os.environ.get("SKETCHFAB_API_TOKEN", "")
-        modo = os.environ.get("SKETCHFAB_AUTH", "token")
-        if modo not in ("token", "oauth"):
-            raise ErroSketchfab("SKETCHFAB_AUTH deve ser token ou oauth")
-        self._esquema = "Bearer" if modo == "oauth" else "Token"
+        modo = os.environ.get("SKETCHFAB_AUTH", "auto")
+        if modo not in ("auto", "token", "oauth"):
+            raise ErroSketchfab("SKETCHFAB_AUTH deve ser auto, token ou oauth")
+        self._modo, self._esquema = modo, "Bearer" if modo == "oauth" else "Token"
         self.tentativas = tentativas
 
     def _json(self, caminho, params=None, autenticar=False):
@@ -60,6 +60,18 @@ class Cliente:
                 if n + 1 == self.tentativas:
                     raise ErroSketchfab(f"Sem conexao com a API: {e.reason}") from None
                 time.sleep(2 ** (n + 1))
+
+    def autenticar(self):
+        """Confere a credencial em /v3/me. Imprime so o resultado: os logs do repositorio sao publicos."""
+        esquemas = {"token": ["Token"], "oauth": ["Bearer"], "auto": ["Token", "Bearer"]}[self._modo]
+        for self._esquema in esquemas:
+            try:
+                self._json("/me", autenticar=True)
+                print(f"[ARKIDIA] credencial aceita no formato {self._esquema}")
+                return self._esquema
+            except ErroSketchfab as e:
+                print(f"[ARKIDIA] formato {self._esquema}: {e}")
+        raise ErroSketchfab("Credencial recusada nos formatos: " + ", ".join(esquemas))
 
     def pesquisar(self, texto, licenca, **filtros):
         p = {"type": "models", "q": texto, "downloadable": "true", "license": licenca, "count": 24}
