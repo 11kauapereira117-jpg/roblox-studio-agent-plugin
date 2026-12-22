@@ -281,10 +281,18 @@ def argumentos(argv=None):
 
 def produzir(a, inicio=None, instalar=None, instalar_voz=None):
     """instalar so e chamado quando ha quadros para renderizar."""
-    nome = os.path.basename(os.path.dirname(a.roteiro))
     os.makedirs(a.pasta, exist_ok=True)
-    dia, estado, prontos = Diario(a, nome, inicio or time.time()), {}, []
-    t = inicio or time.time()
+    inicio = inicio or time.time()
+    dia = Diario(a, os.path.basename(os.path.dirname(a.roteiro)), inicio)
+    try:
+        _produzir(a, dia, inicio, instalar, instalar_voz)
+    finally:
+        dia.gravar()                                                      # a sessao que falhou tambem conta no tempo total
+
+
+def _produzir(a, dia, inicio, instalar, instalar_voz):
+    nome = os.path.basename(os.path.dirname(a.roteiro))
+    estado, prontos, t = {}, [], inicio
     if instalar_voz:
         instalar_voz()
         dia.etapa("instalacao", t)

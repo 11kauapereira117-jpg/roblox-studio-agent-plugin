@@ -222,7 +222,7 @@ def trilha(rot, tempo, eventos):
 def ass(tempo, arq, tam):
     """Ate 3 palavras por vez, a palavra falada em destaque e com um pequeno salto."""
     W, H = tam
-    est = f"Style: L,Lilita One,{round(W * .128)},&H00FFFFFF,&H00FFFFFF,&H00140A06,&H78000000,0,0,0,0,100,100,1,0,1,{W * .0125:.1f},{W * .005:.1f},2,40,40,{round(H * .215)},1"
+    est = f"Style: L,Lilita One,{round(W * .128)},&H00FFFFFF,&H00FFFFFF,&H00140A06,&H78000000,0,0,0,0,100,100,1,0,1,{W * .0125:.1f},{W * .005:.1f},2,{round(W * .055)},{round(W * .055)},{round(H * .215)},1"
     L = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "", "[V4+ Styles]",
          "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
          est, "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
