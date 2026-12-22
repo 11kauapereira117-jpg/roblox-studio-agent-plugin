@@ -99,6 +99,33 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  # Guarda os originais na biblioteca da branch de desenvolvimento. Nao recebe o token do Sketchfab.
+  guardar-originais:
+    needs: integracao
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: arkidia-integracao
+          path: ${{ runner.temp }}/modelos
+      - name: Registrar originais e fichas de autoria
+        run: |
+          set -euo pipefail
+          for d in "$RUNNER_TEMP"/modelos/*/; do
+            destino="$MOTOR/biblioteca/originais/$(basename "$d")"
+            mkdir -p "$destino"
+            cp "$d/original/modelo.glb" "$d/ficha.json" "$destino/"
+          done
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add arkidia-3d-engine/biblioteca/originais
+          git diff --cached --quiet || { git commit -m "Biblioteca: originais do teste de integracao"; git push; }
+
   importar:
     if: github.event_name == 'workflow_dispatch' && inputs.acao == 'importar'
     runs-on: ubuntu-26.04
