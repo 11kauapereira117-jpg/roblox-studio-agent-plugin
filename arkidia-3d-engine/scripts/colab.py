@@ -1,8 +1,11 @@
 """Render com placa de video no Google Colab. Usado por colab/ARKIDIA_GPU.ipynb.
 
-python3 colab.py preparar | testar | benchmark | renderizar [--perfil X] | tudo
+python3 colab.py preparar | testar | benchmark | renderizar [--perfil X] [--drive /pasta]
+renderizar nao exige benchmark: solta o trabalho em segundo plano e mostra o andamento. Repetir a chamada
+reencontra o trabalho em curso ou continua do ultimo quadro salvo no Drive.
 Tudo fica em /content/arkidia (ou ARKIDIA_PASTA). Repetir um comando reaproveita o que ja foi feito."""
 import argparse
+import glob
 import hashlib
 import json
 import os
@@ -11,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import threading
 import time
 import urllib.request
 
@@ -161,38 +165,145 @@ def benchmark(quadros=48):
     return melhor
 
 
-def renderizar(perfil=""):
-    b = ler("benchmark.json")
-    if not b:
-        benchmark()
-        b = ler("benchmark.json")
-    r = next((x for x in b["resultados"] if x["perfil"] == (perfil or b["escolhido"])), None)
-    if r is None:
-        raise SystemExit("Esse perfil nao funcionou no benchmark: " + perfil)
-    saida = os.path.join(PASTA, "video_" + r["perfil"])
-    ini = time.time()
-    for t in TRECHOS:
-        print(f"Renderizando {t} com {r['perfil']}...", flush=True)
-        cod, txt = rodar("gerar_aprovacao.py", "--trecho", t, "--saida", saida, "--perfil", r["perfil"], "--dispositivo", r["dispositivo"], gpu=r["backend"], limite=4 * 3600)
-        if cod:
-            raise SystemExit("Falhou: " + erro(txt) + "\nRode a celula de novo: ela continua de onde parou.")
+def versao():
+    """Muda quando personagens, cenarios ou animacao mudam: nunca mistura quadros de versoes diferentes."""
+    h = hashlib.sha256()
+    for a in sorted(glob.glob(os.path.join(MOTOR, "arkidia", "*.py"))):
+        h.update(open(a, "rb").read())
+    return h.hexdigest()[:6]
+
+
+def inteiro(a):
+    """PNG completo? Uma queda no meio da gravacao deixa o arquivo cortado."""
+    try:
+        with open(a, "rb") as f:
+            if f.read(8) != b"\x89PNG\r\n\x1a\n":
+                return False
+            f.seek(-12, 2)
+            return f.read()[4:8] == b"IEND"
+    except OSError:
+        return False
+
+
+def copiar(de, para):
+    shutil.copyfile(de, para + ".parcial")
+    os.replace(para + ".parcial", para)
+
+
+def quadros_em(pasta):
+    return {os.path.basename(a) for a in glob.glob(pasta + "/frame_????.png") if inteiro(a)}
+
+
+def ligacao(perfil):
+    """(backend, dispositivo) para o perfil, conforme o que a placa aceitou em testar."""
+    g = ler("gpu.json") or testar()
+    tipo = "eevee" if perfil.startswith("eevee") else "cycles"
+    if not g[tipo]:
+        raise SystemExit(f"Esta placa nao aceitou {tipo}. Escolha outro perfil.")
+    return (g["eevee"], "CPU") if tipo == "eevee" else ("", g["cycles"])
+
+
+def trabalho(perfil, drive, processos):
+    """Renderiza o que falta, copia cada quadro para o Drive e monta o MP4."""
+    backend, disp = ligacao(perfil)
+    nome = f"arkidia_15s_{perfil}_{versao()}"
+    local, fixo = os.path.join(PASTA, nome, "frames"), os.path.join(drive, nome, "frames")
+    os.makedirs(local, exist_ok=True)
+    os.makedirs(fixo, exist_ok=True)
+    for a in glob.glob(local + "/*"):
+        if os.path.basename(a) not in quadros_em(local):
+            os.remove(a)
+    salvos = quadros_em(fixo)
+    for n in sorted(salvos - quadros_em(local)):
+        copiar(f"{fixo}/{n}", f"{local}/{n}")
+    print(f"{len(salvos)} quadros ja estavam salvos em {fixo}", flush=True)
+    total, ini, antes = 120 * len(TRECHOS), time.time(), len(quadros_em(local))
+
+    def guardar():
+        for n in sorted(quadros_em(local) - salvos):
+            copiar(f"{local}/{n}", f"{fixo}/{n}")
+            salvos.add(n)
+
+    for t_i, trecho in enumerate(TRECHOS):
+        meus = {f"frame_{120 * t_i + f:04d}.png" for f in range(1, 121)}
+        for n in (processos, 1, 1):                    # se dois Blenders nao couberem, segue com um
+            if meus <= quadros_em(local):
+                break
+            ps = []
+            for k in range(n):
+                log = open(os.path.join(PASTA, f"blender_{k}.log"), "w")
+                ps.append(subprocess.Popen([BLENDER, "-b", *(["--gpu-backend", backend] if backend else []), "--python-exit-code", "1",
+                                            "-P", os.path.join(MOTOR, "scripts", "gerar_aprovacao.py"), "--", "--trecho", trecho,
+                                            "--saida", os.path.dirname(local), "--perfil", perfil, "--dispositivo", disp,
+                                            "--inicio", str(k + 1), "--passo", str(n)], stdout=log, stderr=subprocess.STDOUT))
+            vivo = True
+            while vivo:
+                vivo = any(p.poll() is None for p in ps)
+                guardar()
+                feitos = len(salvos)
+                if feitos > antes:
+                    q = (time.time() - ini) / (feitos - antes)
+                    print(f"{trecho}: {feitos}/{total} salvos, {q:.2f} s por quadro, faltam {q * (total - feitos) / 60:.0f} min", flush=True)
+                time.sleep(10 if vivo else 0)
+            for k, p in enumerate(ps):
+                if p.returncode:
+                    print("Um Blender parou:", erro(open(os.path.join(PASTA, f"blender_{k}.log"), errors="replace").read()), flush=True)
+        if not meus <= quadros_em(local):
+            raise SystemExit(f"Nao consegui terminar {trecho}. Os quadros prontos estao salvos; toque na celula de novo.")
     mp4 = os.path.join(PASTA, "arkidia_15s.mp4")
-    tam = "x".join(map(str, r["resolucao"]))
-    subprocess.run(["bash", os.path.join(MOTOR, "scripts", "exportar_mp4.sh"), saida + "/frames", mp4, "360", tam, "hqdn3d=1:1:2.5:2.5"], check=True)
-    print(f"Video pronto em {(time.time() - ini) / 60:.1f} min: {mp4}")
+    subprocess.run(["bash", os.path.join(MOTOR, "scripts", "exportar_mp4.sh"), local, mp4, str(total), "720x1280", "hqdn3d=1:1:2.5:2.5"], check=True)
+    copiar(mp4, os.path.join(drive, nome + ".mp4"))
+    if len(salvos) > antes:
+        print(f"Tempo real: {(time.time() - ini) / (len(salvos) - antes):.2f} s por quadro, com a montagem das cenas")
+    print("VIDEO PRONTO no Drive:", os.path.join(drive, nome + ".mp4"), flush=True)
+
+
+def ativo():
+    pid = ler("trabalho.json", 0)
+    try:
+        return bool(pid) and b"colab.py" in open(f"/proc/{pid}/cmdline", "rb").read()
+    except OSError:
+        return False
+
+
+def renderizar(perfil, drive, processos):
+    """O render roda solto da celula: a pagina pode reconectar sem interromper nada."""
+    log = os.path.join(PASTA, "trabalho.log")
+    if ativo():
+        print("O render ja esta em andamento. Mostrando o progresso.")
+    else:
+        p = subprocess.Popen([sys.executable, "-u", os.path.abspath(__file__), "trabalho", "--perfil", perfil, "--drive", drive, "--processos", str(processos)],
+                             stdout=open(log, "w"), stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+        gravar("trabalho.json", p.pid)
+        threading.Thread(target=p.wait, daemon=True).start()
+    with open(log) as f:
+        while True:
+            fim = not ativo()
+            txt = f.read()
+            if txt:
+                print(txt, end="", flush=True)
+            if fim:
+                break
+            time.sleep(2)
+    if "VIDEO PRONTO" not in open(log).read():
+        raise SystemExit("O render parou antes do fim. Toque na celula de novo: ela continua do ultimo quadro salvo.")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("acao", choices=("preparar", "testar", "benchmark", "renderizar", "tudo"))
-    ap.add_argument("--perfil", default="")
+    ap.add_argument("acao", choices=("preparar", "testar", "benchmark", "renderizar", "trabalho"))
+    ap.add_argument("--perfil", default="gpu_rapido")
+    ap.add_argument("--drive", default=os.path.join(PASTA, "saida"))
+    ap.add_argument("--processos", type=int, default=2)
     ap.add_argument("--quadros", type=int, default=48)
     a = ap.parse_args()
-    if a.acao in ("preparar", "tudo"):
+    if a.acao == "preparar":
         preparar()
-    if a.acao in ("testar", "tudo"):
+    elif a.acao == "testar":
         testar()
-    if a.acao in ("benchmark", "tudo"):
+    elif a.acao == "benchmark":
         benchmark(a.quadros)
-    if a.acao in ("renderizar", "tudo"):
-        renderizar(a.perfil)
+    elif a.acao == "renderizar":
+        renderizar(a.perfil, a.drive, a.processos)
+    else:
+        trabalho(a.perfil, a.drive, a.processos)
