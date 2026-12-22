@@ -56,4 +56,5 @@ def main():
         raise SystemExit(f"{falhas} teste(s) falharam. Me mande o texto acima.")
 
 
-main()
+if __name__ == "__main__":
+    main()

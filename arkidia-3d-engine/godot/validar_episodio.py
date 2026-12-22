@@ -1,0 +1,31 @@
+"""Contato fisico de um grupo: membros atravessando o cenario, o chao ou outro corpo, em quadros espalhados por plano.
+Aceita os mesmos argumentos de exportar_episodio.py e --planos 01,02 (opcional)."""
+import argparse
+import json
+import os
+import sys
+
+import bpy
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from arkidia import contato, episodio  # noqa: E402
+
+ap = argparse.ArgumentParser()
+for n in ("roteiro", "tempo", "grupo"):
+    ap.add_argument("--" + n, required=True)
+ap.add_argument("--planos")
+a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
+bpy.ops.wm.read_factory_settings(use_empty=True)
+rot = json.load(open(a.roteiro))
+t = episodio.Grupo(rot, {p["id"]: p["quadros"] for p in json.load(open(a.tempo))["planos"]}, a.grupo)
+ruim = False
+for x, y, p in t.lista:
+    if not p.get("atores") or a.planos and p["id"] not in a.planos.split(","):
+        continue
+    t.nome = f"{a.grupo} plano {p['id']}"
+    try:
+        contato.validar(t, [x, x + (y - x) // 3, x + 2 * (y - x) // 3, y])
+    except RuntimeError as e:
+        ruim = True
+        print("[ARKIDIA] REPROVADO", t.nome, e)
+sys.exit(int(ruim))

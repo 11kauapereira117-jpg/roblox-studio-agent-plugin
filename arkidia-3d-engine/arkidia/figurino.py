@@ -584,3 +584,56 @@ HELENA = {
     "enfeites": [(1.10, -.42, -.55, .07, .07, .07, "F6EBD6"), (-1.10, -.42, -.55, .07, .07, .07, "F6EBD6")],
 }
 FICHAS = {"LEO": LEO, "HELENA": HELENA}
+
+NINO = {
+    "nome": "NINO", "pele": "C98A5E", "sobrancelha": "D8D2C8", "cor_cabelo": "DAD5CC", "roupa": "cardiga", "camisa": "F6F1E6", "manga": "D9A441",
+    "tec_manga": "malha", "calca": "4B3A2E", "calca_clara": "6A5444", "tenis": "3A2A22", "detalhe": "B9802B",
+    "volumes": [(0, .30, .10, 1.12, .92, .62), (0, .62, -.05, 1.02, .56, .62), (.99, .10, .10, .13, .55, .50), (-.99, .10, .10, .13, .55, .50),
+                (0, -1.06, -.26, .40, .12, .10), (0, .05, 1.10, 1.16, 1.20, .16), (0, .10, 1.36, .98, 1.02, .24)],
+    "mechas": [([(-.04, -1.10, -.20), (-.26, -1.16, -.28), (-.46, -1.08, -.42)], .034, .8), ([(.04, -1.10, -.20), (.26, -1.16, -.28), (.46, -1.08, -.42)], .034, .8),
+               ([(-.80, -1.10, 1.05), (0, -1.46, 1.02), (.80, -1.10, 1.05)], .050, .5)],
+}
+
+BIA = {
+    "nome": "BIA", "pele": "8A5636", "sobrancelha": "1C100B", "cor_cabelo": "23130E", "rubor": "B5583F", "roupa": "jaqueta", "camisa": "FBE3A6", "manga": "8C4FA3",
+    "calca": "D9784E", "calca_clara": "F0A97C", "tenis": "F2EADB", "detalhe": "F2B632", "mochila": "2F8A73",
+    "volumes": [(0, .02, .82, 1.09, 1.10, .38), (0, .32, .30, 1.10, .90, .82), (0, .60, -.05, 1.0, .52, .62),
+                (.86, .35, 1.28, .50, .46, .46, 2.1), (-.86, .35, 1.28, .50, .46, .46, 2.1), (1.0, -.05, .30, .13, .40, .50), (-1.0, -.05, .30, .13, .40, .50)],
+    "mechas": [([(0, -.15, 1.12), (-.45, -1.05, 1.28), (-.82, -1.18, .92), (-1.08, -.86, .36)], .072, .55), ([(0, -.15, 1.12), (.45, -1.05, 1.28), (.82, -1.18, .92), (1.08, -.86, .36)], .072, .55),
+               ([(0, -.2, 1.12), (-.12, -1.1, 1.28), (-.40, -1.28, .98), (-.52, -1.16, .60)], .056, .55), ([(0, -.2, 1.12), (.12, -1.1, 1.28), (.40, -1.28, .98), (.52, -1.16, .60)], .056, .55)],
+    "enfeites": [(.86, -.02, 1.02, .16, .16, .16, "F2B632"), (-.86, -.02, 1.02, .16, .16, .16, "F2B632")],
+}
+FICHAS.update(NINO=NINO, BIA=BIA)
+
+
+def _vazio(self, piscar=0, boca=1, olhar=0):
+    """A mae falsa: olhos fundos, ponto vermelho aceso e sorriso largo demais."""
+    brasa = mat("luz", "FF2A16", forca=14)
+    for s in (-1, 1):
+        self.elipse(s * .335, .05, .125, .205 * (1 - .9 * piscar), self.preto, 1)
+        if piscar < .5:
+            self.elipse(s * .335 + olhar, .05, .030, .036, brasa, 3)
+        self.traco([(s * .17, .36), (s * .33, .39), (s * .50, .37)], .040, self.sobr, 1, .4)
+    e = .34 + .22 * boca
+    self.boca_aberta([(-e, -.20), (-.20, -.36), (0, -.40), (.20, -.36), (e, -.20)],
+                     [(-e, -.20), (-.24, -.40 - .22 * boca), (0, -.44 - .26 * boca), (.24, -.40 - .22 * boca), (e, -.20)], 1, .46, .40, 0)
+
+
+def _alivio(self, piscar=0, boca=.6, olhar=0):
+    """Chorando de alegria: olhos marejados, sobrancelha para cima no meio e sorriso."""
+    self._oval(None, .092, .155, .02, (-.03, .07), olhar, piscar)
+    for s in (-1, 1):
+        self.traco([(s * .17, .36), (s * .30, .33), (s * .48, .21)], .054, self.sobr, 1, .4)
+        self.gota(s * .40, -.20, .013)
+    self.boca_aberta([(-.20, -.30), (0, -.335), (.20, -.30)], [(-.20, -.30), (-.13, -.32 - .13 * boca), (0, -.34 - .17 * boca), (.13, -.32 - .13 * boca), (.20, -.30)], 1, .22, 0, .4)
+
+
+def _duvida(self, piscar=0, boca=.3, olhar=0):
+    """Desconfiado: uma sobrancelha baixa, outra alta, boca torta."""
+    self._oval((.55, .18), .090, .160, .03, (-.028, .065), olhar, piscar)
+    self.traco([(-.49, .30), (-.33, .28), (-.17, .21)], .056, self.sobr, 1, .4)
+    self.traco([(.17, .34), (.33, .45), (.50, .39)], .056, self.sobr, 1, .4)
+    self.traco([(-.17, -.36 - .03 * boca), (-.04, -.35), (.08, -.37), (.19, -.31 + .03 * boca)], .044, self.preto, 1, .5)
+
+
+Rosto.vazio, Rosto.alivio, Rosto.duvida = _vazio, _alivio, _duvida

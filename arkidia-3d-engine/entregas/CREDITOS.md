@@ -10,3 +10,10 @@
 - "Desert Slasher" por nodoxi (https://sketchfab.com/3d-models/29d25984795b40d6bc9ad3169ea00472), licenca CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), via Sketchfab. Modelo adaptado.
 - "Yellow bicycle" por Tatyana Volkova (https://sketchfab.com/3d-models/4cc719f387cb4cb4aea6e12a27e06e2e), licenca CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), via Sketchfab. Modelo adaptado.
 - "[FREE] Pothos Potted Plant - Money Plant" por AllQuad (https://sketchfab.com/3d-models/e9832f38484f4f85b3f9081b51fa3799), licenca CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), via Sketchfab. Modelo adaptado.
+
+# Episodio "O poste pisca tres vezes" (cole na descricao)
+
+- Os tres modelos do teste de 15 s acima (monstro, bicicleta e planta), com os mesmos creditos.
+
+Nao exigem credito na descricao: voz Kokoro-82M (Apache 2.0, https://huggingface.co/hexgrad/Kokoro-82M), fonte Lilita One (OFL 1.1, texto em `fontes/OFL.txt`),
+musica e efeitos sonoros sintetizados por `producao/montar.py`, personagens e cenarios originais do ARKIDIA.

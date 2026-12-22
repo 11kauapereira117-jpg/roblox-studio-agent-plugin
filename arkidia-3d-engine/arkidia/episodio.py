@@ -1,0 +1,304 @@
+"""Monta um episodio a partir do roteiro.json: cenarios com hora do dia, elenco da biblioteca, acoes prontas e cameras.
+
+Os planos que dividem cenario e hora formam um grupo e saem numa exportacao so. Grupo(rot, tempo, nome) se comporta como um
+Trecho de cena_aprovacao, entao serve para o Godot e para o Blender."""
+import math
+import random
+
+import bpy
+from mathutils import Matrix, Vector
+
+from . import acoes, figurino, pecas, quadros
+from .acoes import FPS, chaves
+from .cena_aprovacao import Ator
+from .estudio import apontar, cor
+from .malha import smooth
+from .pecas import mat
+
+LONGE = Vector((0, 0, -100))
+FACES = {"alegre": ("piscar", "boca", "olhar"), "atento": ("piscar", "boca", "olhar"), "pavor": ("piscar", "boca"), "triste": ("piscar", "boca", "lagrima"),
+         "consolo": ("boca",), "vazio": ("piscar", "boca", "olhar"), "alivio": ("piscar", "boca", "olhar"), "duvida": ("piscar", "boca", "olhar")}
+BOCA = {"alegre": .55, "atento": .5, "pavor": .85, "triste": .1, "consolo": .4, "vazio": 1, "alivio": .5, "duvida": .3}
+
+
+# ---- cenarios -------------------------------------------------------------------------------------
+
+def _torre(k):
+    """Marco da cidade: a torre do relogio sobre o teatro, visivel de toda a rua."""
+    g = k.dentro(k.grupo((1.4, 21.9, 8.4)))
+    par, mo = mat("reboco", "DE8F5E", .9), mat("liso", "FAF0DB", .55)
+    g.caixa((0, 0, 1.6), (2.6, 2.2, 3.4), par, .03)
+    for x in (-1.3, 1.3):
+        g.caixa((x, -1.08, 1.6), (.22, .16, 3.4), mo, .02)
+    g.caixa((0, 0, 3.36), (3.0, 2.6, .22), mo, .04)
+    g.cilindro((0, 0, 4.2), 1.75, 1.5, mat("liso", "24584C", .5), .06, 0, lados=4, rot=(0, 0, 45))
+    g.cilindro((0, -1.13, 1.8), 1.02, .10, mat("metal", "C79A4B", .35), rot=(90, 0, 0))
+    g.cilindro((0, -1.17, 1.8), .90, .06, mat("luz", "FFF1CF", .5, forca=.9), rot=(90, 0, 0), ch=0)
+    esc = mat("liso", "2A1B16", .5)
+    for i in range(12):
+        a = i * math.pi / 6
+        g.caixa((.74 * math.sin(a), -1.21, 1.8 + .74 * math.cos(a)), (.05, .02, .16 if i % 3 else .24), esc, 0, (0, math.degrees(a), 0))
+    for a, c, w in ((-9, .50, .09), (0, .68, .06)):
+        g.caixa((c / 2 * math.sin(math.radians(a)), -1.22, 1.8 + c / 2 * math.cos(math.radians(a))), (w, .02, c), esc, 0, (0, a, 0))
+
+
+def rua(hora):
+    aj = quadros.rua(atores=False)
+    k = pecas.Kit("RUA_EXTRA")
+    _torre(k)
+    luzes = {}
+    poste = min((o for o in bpy.data.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0].name == "luz_FFE2AE"),
+                key=lambda o: (o.matrix_world.translation - Vector((.02, 3.3, 3.2))).length)
+    m = poste.data.materials[0].copy()
+    m.name = "luz_poste"
+    poste.data.materials[0] = m
+    if hora == "dia":
+        for o in bpy.data.objects:
+            if o.type == 'LIGHT':
+                luzes[o.name] = o
+        return aj, luzes, None
+    for o in [o for o in bpy.data.objects if o.type == 'LIGHT']:
+        bpy.data.objects.remove(o)
+    # a noite a faixa da frente fica livre: e o palco do monstro
+    for o in bpy.data.objects:
+        q = o.matrix_world.translation
+        if o.type != 'EMPTY' and .55 < q.x < 2.15 and 2.4 < q.y < 5.8 and .12 < q.z < 2 and o.parent:
+            o["fora"] = 1
+    for o in [o for o in bpy.data.objects if "fora" in o]:
+        bpy.data.objects.remove(o)
+    rnd = random.Random(12)
+    acesa, vidro = mat("luz", "FFC46B", .4, forca=1.5), "liso_3C6672"
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith(vidro) and rnd.random() < .30:
+            o.data.materials[0] = acesa
+    for m in bpy.data.materials:
+        if m.name.startswith("luz_"):
+            e = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs["Emission Strength"]
+            e.default_value = {"luz_FFE2AE": 11, "luz_poste": 16, "luz_FFF1CF": 2.2, "luz_FFC98A": .10}.get(m.name, e.default_value)
+    pecas.ceu([(0, "35548C"), (.16, "1B3468"), (.45, "0D1C44"), (1, "070F2A")], "3E5C92", .55, .42)
+    ceu = bpy.context.scene.world
+    import json
+    c = json.loads(ceu["ceu"])
+    c.update(lua=[.16, .80, .42], estrelas=.9)
+    ceu["ceu"] = json.dumps(c)
+    k.luz('SUN', .55, "9DB9FF", (4.5, 7.0, 7.5), (0, 0, 0), angle=.03)
+    for n, (x, y) in enumerate(((.02, 3.3), (.02, 9.6), (.02, 15.6), (5.15, 2.4), (5.15, 8.4), (5.15, 14.2))):
+        o = k.luz('SPOT', 360 if n == 0 else 260, "FFB968", (x, y, 3.12), (x, y, 0), spot_size=math.radians(136), spot_blend=.8, shadow_soft_size=.12, use_shadow=n in (0, 3))
+        luzes["poste" if n == 0 else f"poste{n}"] = o
+    quadros.neblina(k, (1.5, 9, 3), (12, 30, 6), .012, "9DB4E0", .4)
+    aj.update(exposicao=1.0, rebate="4A68A8", ambiente=.55, acab=dict(brilho=.12, limiar=1.4, vinheta=.34, sat=1.16))
+    return aj, luzes, "poste"
+
+
+def corredor(hora):
+    aj = quadros.corredor(atores=False)
+    k = pecas.Kit("CORREDOR_EXTRA")
+    k.caixa((0, -4.46, 1.475), (3.1, .08, 2.95), mat("reboco", "7C8F83", .85, 1, "3E4B45"), 0)
+    for x in (-.52, .52):
+        k.caixa((x, -4.38, 1.12), (.98, .09, 2.24), mat("madeira", "6A3B27", .5), .015)
+        k.caixa((x, -4.32, 1.55), (.56, .03, .66), mat("luz", "FFB45E", forca=.5), 0)
+    return aj, {o.name: o for o in bpy.data.objects if o.type == 'LIGHT'}, None
+
+
+def sala(hora):
+    aj = quadros.sala(atores=False)
+    return aj, {o.name: o for o in bpy.data.objects if o.type == 'LIGHT'}, "abajur"
+
+
+CENARIOS = {"rua": rua, "corredor": corredor, "sala": sala}
+# luz que acompanha o personagem em foco: (watts, cor, tamanho) da chave e do contraluz
+ATOR = {"rua_dia": ((0, "FFD9B0", 1), (0, "FFFFFF", 1)), "rua_noite": ((30, "FFC48C", .8), (60, "86A8FF", .6)),
+        "corredor_noite": ((26, "FFCB96", .7), (55, "8CF0E4", .5)), "sala_noite": ((0, "FFCFA0", .8), (0, "7FA6E6", .6))}
+
+
+# ---- montagem -------------------------------------------------------------------------------------
+
+class Grupo:
+    usar_paineis = True
+
+    def __init__(self, rot, tempo, nome):
+        """tempo: {id do plano: quadros}."""
+        self.nome, self.planos, self.pes, self.lista = nome, [], [], []
+        cen, hora = nome.split("_")
+        self.usar_paineis = cen == "corredor"
+        self.ajustes, self.luzes, self.pisca = CENARIOS[cen](hora)
+        self.kits = list(bpy.context.scene.collection.children)
+        self.base = {n: o.data.energy for n, o in self.luzes.items()}
+        kl = pecas.Kit("LUZ_ATOR")
+        self.la = [kl.luz('AREA', max(.01, w), h, (0, 0, 3), (0, 0, 0), shape='DISK', size=s) for w, h, s in ATOR[nome]]
+        self.wa = [w for w, _, _ in ATOR[nome]]
+        f = 1
+        for p in rot["planos"]:
+            if p["cena"] == nome:
+                self.lista.append((f, f + tempo[p["id"]] - 1, p))
+                f += tempo[p["id"]]
+        self.fim = f - 1
+        quem = {n for _, _, p in self.lista for n in p.get("atores", {})}
+        self.atores, self.h = {}, {}
+        for n in sorted(quem - {"MONSTRO"}):
+            a = self.atores[n] = Ator(figurino.FICHAS[n])
+            self.h[n] = a.humanoide()
+        if "MONSTRO" in quem:
+            k = quadros.Kit("MONSTRO")
+            self.h["MONSTRO"] = quadros.monstro(k, (0, 0, 0), 0)
+            self.h["MONSTRO"].rig.animation_data_clear()
+            self.raiz = [o for o in k.col.objects if o.parent is None]
+        self.pos, self.fumaca, self.pulsos, self.passos, self.som = {}, {}, {}, {}, {}
+        for q in self.lista:
+            self._plano(*q)
+
+    def _raiz(self, n, f, loc, giro, esc=1):
+        for o in self.raiz if n == "MONSTRO" else [self.h[n].rig]:
+            o.location, o.rotation_euler, o.scale = loc, (0, 0, math.radians(giro)), (esc,) * 3
+            for c in ("location", "rotation_euler", "scale"):
+                o.keyframe_insert(c, frame=f)
+
+    def _plano(self, f0, f1, p):
+        n = f1 - f0 + 1
+        for nome, h in self.h.items():
+            e = p.get("atores", {}).get(nome)
+            if e is None:
+                for f in (f0, f1):
+                    self._raiz(nome, f, LONGE, 0)
+                continue
+            esc, loc, giro = e.get("escala", 1), Vector((*e["em"], e.get("z", 0))), e.get("giro", 0)
+            for f in (f0, f1):
+                self._raiz(nome, f, loc, giro, esc)
+            est = dict(f0=f0, fase=sum(map(ord, nome)) % 7)
+            if e["acao"] in acoes.MOVER:
+                est["tj"] = acoes.MOVER[e["acao"]](n, e)
+            frente = Matrix.Rotation(math.radians(giro), 3, 'Z') @ Vector((0, -1, 0))
+            zero = est["tj"](0) if "tj" in est else 0
+            if zero:
+                for f in (f0, f1):
+                    self._raiz(nome, f, loc - frente * zero * esc, giro, esc)
+            for f in range(f0, f1 + 1):
+                u, t = (f - f0) / max(1, n - 1), (f - f0) / FPS
+                if e["acao"] == "sentado":
+                    at = self.atores[nome]
+                    pb = at.rig.pose.bones["LowerTorso"]
+                    pb.location = (0, 0, 0)
+                    pb.keyframe_insert("location", frame=f)
+                    at.chave(f, acoes.sentado(at, f, u, t, e, est), loc, giro)
+                    d = 0
+                elif nome == "MONSTRO":
+                    d = acoes.bicho(h, f, u, t, e, est)
+                else:
+                    d = acoes.CORPO[e["acao"]](h, f, u, t, e, est)
+                self.pos[nome, f] = loc + frente * ((d - zero) if d else 0) * esc
+            if "tj" in est:
+                self.som.setdefault(p["id"], []).extend([round(q[0]), "monstro" if nome == "MONSTRO" else "pe"] for l in "LR" for q in est["tj"].apoios[l] if 0 <= round(q[0]) < n)
+            if nome == "MONSTRO" and "tj" in est:
+                for l in "LR":
+                    for a, _, s, *_ in est["tj"].apoios[l]:
+                        fa = f0 + round(a)
+                        if f0 <= fa <= f1:
+                            self.passos[fa] = esc
+                            x = h.p("pe" + l).x * esc
+                            c = loc + frente * (s - zero) * esc + Matrix.Rotation(math.radians(giro), 3, 'Z') @ Vector((x, 0, 0))
+                            self._poeira(fa, f1, c, esc)
+        for t in p.get("poeira", []):
+            self._poeira(f0 + round(t["t"] * FPS), f1, Vector(t["em"]), t.get("esc", 1.5))
+        self._camera(f0, f1, p)
+        self._luz(f0, f1, p)
+
+    def _poeira(self, f0, f1, c, esc):
+        rnd = random.Random(f0)
+        for i in range(7):
+            a, v, r = rnd.uniform(0, 6.28), rnd.uniform(.5, 1.1), rnd.uniform(.10, .2)
+            for f in range(f0, min(f1, f0 + 20) + 1):
+                t = (f - f0) / 20
+                e = 1 - (1 - t) ** 2
+                q = c + Vector((math.cos(a) * .55 * v * e, math.sin(a) * .55 * v * e, .06 + .16 * t)) * esc
+                self.fumaca.setdefault(f, []).append([round(x, 3) for x in (*q, r * esc * (.6 + 1.3 * e), .34 * (1 - t) ** 1.4)])
+
+    def _camera(self, f0, f1, p):
+        c = p["cam"]
+        a, l = c.get("abertura", 2.8), c.get("lente", 28)
+        cam = quadros.camera((0, -5, 1), (0, 0, 1), 28, (0, 0, 1), a)
+        de, ate = Vector(c["de"]), Vector(c.get("ate", c["de"]))
+        al, al2 = Vector(c["alvo"]), Vector(c.get("alvo2", c["alvo"]))
+        l0, l1 = l if isinstance(l, list) else (l, l)
+        i0, i1 = c.get("de_u", 0), c.get("ate_u", 1)
+        seg, foco, fase = c.get("segue"), c.get("foco"), f0 * .7
+        for f in range(f0, f1 + 1):
+            u = (f - f0) / max(1, f1 - f0)
+            e = smooth(i0, i1, u) if c.get("curva", "suave") == "suave" else min(1, max(0, (u - i0) / (i1 - i0)))
+            d = self.pos[seg, f] - self.pos[seg, f0] if seg else Vector()
+            abalo = c.get("tremor", 0) + sum(.030 * k * math.exp(-(f - q) / 4) for q, k in self.passos.items() if f0 <= q <= f < q + 14)
+            j = lambda s, w: math.sin(f * w + fase + s) * .5 + math.sin(f * w * 2.37 + s * 3) * .5
+            mao = Vector((j(1, .11), j(2, .09), j(3, .13))) * .008 + Vector((j(4, 1.9), 0, j(5, 2.3))) * abalo
+            loc, alvo = de.lerp(ate, e) + d + mao, al.lerp(al2, e) + d + mao * .4
+            cam.location = loc
+            apontar(cam, alvo)
+            cam.rotation_euler.rotate_axis('Z', math.radians(c.get("giro", 0) + 30 * abalo * j(6, 1.7)))
+            cam.data.lens = l0 + (l1 - l0) * e
+            pf = Vector(foco) if isinstance(foco, list) else self.pos[foco, f] + Vector((0, 0, 1.4 if foco != "MONSTRO" else 2)) if foco else alvo
+            cam.data.dof.focus_distance = max(.3, (pf - loc).length - (.22 if isinstance(foco, str) else 0))
+            for q, n in ((cam, "location"), (cam, "rotation_euler"), (cam.data, "lens"), (cam.data.dof, "focus_distance")):
+                q.keyframe_insert(n, frame=f)
+        self.planos.append((f0, f1, cam))
+
+    def _luz(self, f0, f1, p):
+        L = p.get("luz", {})
+        for n, o in self.luzes.items():
+            for f in range(f0, f1 + 1):
+                o.data.energy = max(1e-4, self.base[n] * L.get("base", 1) * (self._pulso(p, (f - f0) / FPS) if self._pisca(n, o) else 1))
+                o.data.keyframe_insert("energy", frame=f)
+        m = {"poste": "luz_poste", "abajur": "luz_FFC27A"}.get(self.pisca)
+        for f in range(f0, f1 + 1):
+            self.pulsos[f] = {m: round(self._pulso(p, (f - f0) / FPS) * L.get("abajur", 1), 3)} if m else {}
+        quem, cam = p["cam"].get("ilumina", p["cam"].get("foco")), self.planos[-1][2]
+        for i, o in enumerate(self.la):
+            w = L.get(("chave", "contra")[i], 1) * self.wa[i] if L.get("watts") is None else L["watts"][i]
+            for f in (range(f0, f1 + 1) if p["cam"].get("segue") else (f0, f1)):
+                s = Vector(quem) if isinstance(quem, list) else self.pos.get((quem, f), Vector((0, 0, 0))) + Vector((0, 0, 1.3))
+                d = s - Vector(p["cam"]["de"]) - (self.pos[p["cam"]["segue"], f] - self.pos[p["cam"]["segue"], f0] if p["cam"].get("segue") else Vector())
+                d.z = 0
+                d.normalize()
+                lado = Vector((d.y, -d.x, 0)) * (1 if s.x < 0 or not self.nome.startswith("corredor") else -1) * L.get("lado", 1)
+                q = s - d * 1.5 + lado * 1.1 + Vector((0, 0, .75)) if i == 0 else s + d * 1.25 - lado * .8 + Vector((0, 0, 1.25))
+                if self.nome.startswith("corredor"):
+                    q.x, q.z = max(-1.3, min(1.3, q.x)), min(2.6, q.z)
+                o.location = q
+                o.rotation_euler = (s - q).to_track_quat('-Z', 'Y').to_euler()
+                o.data.energy = max(1e-4, w)
+                o.keyframe_insert("location", frame=f)
+                o.keyframe_insert("rotation_euler", frame=f)
+                o.data.keyframe_insert("energy", frame=f)
+
+    def _pisca(self, n, o):
+        return n == "poste" if self.pisca == "poste" else o.data.type == 'POINT'
+
+    @staticmethod
+    def _pulso(p, t):
+        """1 aceso, quase 0 apagado. pisca: instantes em segundos."""
+        r = 1
+        for q in p.get("pisca", []):
+            if 0 <= t - q < .17:
+                r = .03
+            elif .17 <= t - q < .22:
+                r = 1.25
+        return r if t < p.get("apaga", 1e9) else .02
+
+    def preparar(self, f):
+        c = bpy.context.scene
+        f0, f1, p = next(q for q in self.lista if q[0] <= f <= q[1])
+        u, t = (f - f0) / max(1, f1 - f0), (f - f0) / FPS
+        for n, a in self.atores.items():
+            e = p.get("atores", {}).get(n)
+            if e is None:
+                continue
+            nome = chaves(e.get("rosto", "alegre"), u)
+            b = chaves(e.get("boca", BOCA[nome]), u)
+            if n in p.get("falando", []):
+                b = .15 + .85 * abs(math.sin(t * 13) * math.sin(t * 5.3 + .4))
+            fase = (t + sum(map(ord, n)) * .37) % 2.7
+            v = dict(piscar=round(3 * max(0, 1 - abs(fase - 1.4) / .11)) / 3 if nome != "vazio" else 0, boca=round(b * 8) / 8,
+                     olhar=round(chaves(e.get("olhar", 0), u) * 40) / 40, lagrima=.8)
+            a.rosto(nome, **{k: v[k] for k in FACES[nome]})
+        c.camera = next(cam for a, b, cam in self.planos if a <= f <= b)
+        c.frame_set(f)
+
+    def extra(self, f):
+        return dict(pulso=self.pulsos.get(f, {}), poeira=self.fumaca.get(f, []))

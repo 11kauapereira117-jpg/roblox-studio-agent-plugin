@@ -7,7 +7,9 @@ CABECA = """shader_type spatial;
 %s
 #include "res://comum.gdshaderinc"
 varying vec3 ob;
-void vertex() { ob = vec3(VERTEX.x, -VERTEX.z, VERTEX.y); }
+uniform bool junto = false;      // cenario unido: a posicao original de cada peca vem nas UVs
+uniform float pulso = 1.0;
+void vertex() { ob = junto ? vec3(UV.x, 1.0 - UV.y, UV2.x) : vec3(VERTEX.x, -VERTEX.z, VERTEX.y); }
 void fragment() {
 %s}
 """
@@ -125,7 +127,7 @@ class Tradutor:
         if i["Normal"].is_linked:
             L.append(f"\tNORMAL = {self.ler(i['Normal'], 'vec3')};")
         if i["Emission Strength"].default_value:
-            L.append(f"\tEMISSION = {self.ler(i['Emission Color'], 'vec3')} * {_f(i['Emission Strength'].default_value)};")
+            L.append(f"\tEMISSION = {self.ler(i['Emission Color'], 'vec3')} * {_f(i['Emission Strength'].default_value)} * pulso;")
         if i["Subsurface Weight"].default_value:
             L.append(f"\tSSS_STRENGTH = {_f(i['Subsurface Weight'].default_value)};")
         if i["Transmission Weight"].default_value:

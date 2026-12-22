@@ -31,9 +31,13 @@ class Ator:
 
     def __init__(self, ficha):
         self.p = figurino.Personagem(ficha)
-        self.rig, self.objs = self.p.rig, []
+        self.rig, self.objs, self.ultimo = self.p.rig, [], None
 
     def rosto(self, nome, **k):
+        chave = (nome, *sorted(k.items()))
+        if chave == self.ultimo:
+            return
+        self.ultimo = chave
         for o in self.objs:
             me = o.data
             bpy.data.objects.remove(o)

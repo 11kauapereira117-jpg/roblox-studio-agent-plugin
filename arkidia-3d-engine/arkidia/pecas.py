@@ -1,6 +1,7 @@
 """Kit de cenario: materiais procedurais e pecas chanfradas reutilizaveis (geometria propria, sem licenca de terceiros).
 
 Convencao: metros, frente = -Y. Toda peca aceita `pai` (um vazio) para girar ou mover o conjunto."""
+import json
 import math
 import random
 
@@ -440,6 +441,7 @@ def ceu(paradas, nuvens=None, forca=1.0, claro=None):
     """Ceu em degrade com nuvens estilizadas. paradas: [(altura 0..1, hex)]."""
     w = bpy.data.worlds.new("Ceu")
     bpy.context.scene.world = w
+    w["ceu"] = json.dumps(dict(paradas=[[p, *cor(h)[:3]] for p, h in paradas], nuvens=list(cor(nuvens)[:3]) if nuvens else None, forca=forca, claro=claro or forca))
     w.use_nodes = True
     nt = w.node_tree
     bg = next(n for n in nt.nodes if n.type == 'BACKGROUND')

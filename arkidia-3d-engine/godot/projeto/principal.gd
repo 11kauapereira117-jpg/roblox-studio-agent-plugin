@@ -10,6 +10,9 @@ var luzes: Array[Light3D] = []
 var rostos := {}
 var materiais: Dictionary
 var shaders := {}
+var por_nome := {}               # materiais que mudam no tempo (lampada que pisca)
+var fumaca: Array[MeshInstance3D] = []
+var ambiente: Environment
 var tabela := ImageTexture3D.new()
 var anim: AnimationPlayer
 var nome_anim := ""
@@ -33,6 +36,7 @@ func _ready() -> void:
 	for z in lado:
 		fatias.append(Image.create_from_data(lado, lado, false, Image.FORMAT_RH, bruto.slice(z * lado * lado * 2, (z + 1) * lado * lado * 2)))
 	tabela.create(Image.FORMAT_RH, lado, lado, lado, false, fatias)
+	abrir("cenario.glb", true)
 	var cena := abrir("cena.glb")
 	anim = cena.find_children("*", "AnimationPlayer", true, false)[0]
 	juntar_animacoes()
@@ -40,7 +44,7 @@ func _ready() -> void:
 	anim.play(nome_anim)
 	for r in abrir("rosto.glb").find_children("rosto_*", "MeshInstance3D", true, false):
 		var n := int(String(r.name).substr(6, 4))
-		rostos[n] = rostos.get(n, []) + [r]
+		rostos[n] = r
 		r.visible = false
 	add_child(cam)
 	cam.current = true
@@ -52,7 +56,10 @@ func _ready() -> void:
 	if a.has("linear"):
 		comparar_linear()
 	var antes := -1
-	for f in range(int(a.inicio), int(a.fim) + 1, int(a.passo)):
+	var pedidos: Array = range(int(a.inicio), int(a.fim) + 1, int(a.passo))
+	if a.has("lista"):                                             # --lista 12,80,300: quadros avulsos, para previas
+		pedidos = Array(String(a.lista).split(",")).map(func(x): return int(x))
+	for f in pedidos:
 		var plano := int(quadro(f).plano)
 		# luz indireta e nevoa acumulam entre quadros: aquece no comeco e um pouco a cada corte
 		for k in (int(a.aquecer) if antes < 0 else (int(a.aquecer) / 4 if plano != antes else 0)):
@@ -83,7 +90,7 @@ func quadro(f: int) -> Dictionary:
 	return d.quadros[f - int(d.quadros[0].f)]
 
 
-func abrir(nome: String) -> Node:
+func abrir(nome: String, junto := false) -> Node:
 	var doc := GLTFDocument.new()
 	var est := GLTFState.new()
 	var e := doc.append_from_file(a.cena + "/" + nome, est)
@@ -100,12 +107,12 @@ func abrir(nome: String) -> Node:
 			if o == null or o is ShaderMaterial:        # malha repetida, ja convertida
 				continue
 			if not mats.has(o.resource_name):
-				mats[o.resource_name] = traduzido(o)
+				mats[o.resource_name] = traduzido(o, junto)
 			m.mesh.surface_set_material(s, mats[o.resource_name])
 	return n
 
 
-func traduzido(o: Material) -> Material:
+func traduzido(o: Material, junto: bool) -> Material:
 	if not materiais.has(o.resource_name):
 		return o
 	var t: Dictionary = materiais[o.resource_name]
@@ -116,6 +123,8 @@ func traduzido(o: Material) -> Material:
 	var m := ShaderMaterial.new()
 	m.shader = shaders[t.shader]
 	m.set_shader_parameter("tabela", tabela)
+	m.set_shader_parameter("junto", junto)
+	por_nome[o.resource_name] = por_nome.get(o.resource_name, []) + [m]
 	for k in t.valores:
 		var v = t.valores[k]
 		m.set_shader_parameter(k, Vector3(v[0], v[1], v[2]) if v is Array else v)
@@ -125,45 +134,54 @@ func traduzido(o: Material) -> Material:
 func criar_luzes() -> void:
 	for l in d.luzes:
 		var o: Light3D
-		var w: float = l.watts * float(a.ganho)
 		if l.tipo == "AREA":
 			o = AreaLight3D.new()
 			o.area_size = Vector2(l.tamanho[0], l.tamanho[1])
 			o.area_normalize_energy = true
 			o.area_attenuation = 2.0
 			o.area_range = 14.0
-			o.light_energy = w / (PI * PI)              # conferido luz a luz contra o Blender
 		elif l.tipo == "SPOT":
 			o = SpotLight3D.new()
 			o.spot_range = 14.0
 			o.spot_attenuation = 2.0
-			o.light_energy = w / (4.0 * PI * PI)
+			o.spot_angle = l.abertura
+			o.light_size = l.tamanho[0]
+		elif l.tipo == "SUN":
+			o = DirectionalLight3D.new()
+			o.light_angular_distance = l.tamanho[0]
+			o.directional_shadow_max_distance = 32.0
+			o.directional_shadow_blend_splits = true
 		else:
 			o = OmniLight3D.new()
 			o.omni_range = 14.0
 			o.omni_attenuation = 2.0
-			o.light_energy = w / (4.0 * PI * PI)
+			o.light_size = l.tamanho[0]
 		o.light_color = Color(l.cor[0], l.cor[1], l.cor[2]).linear_to_srgb()
-		o.shadow_enabled = true
+		o.shadow_enabled = l.sombra
 		o.shadow_bias = float(a.vies)
+		if l.tipo == "SUN":
+			o.shadow_bias = 0.08
+			o.shadow_normal_bias = 1.6
 		o.light_volumetric_fog_energy = float(a.nevoa)
 		add_child(o)
-		o.visible = not a.has("so") or int(a.so) == luzes.size()       # --so N: diagnostico de uma luz
 		luzes.append(o)
 
 
 func criar_ambiente() -> void:
 	var e := Environment.new()
 	var aj: Dictionary = d.ajustes
+	ambiente = e
 	e.background_mode = Environment.BG_COLOR
 	e.background_color = Color("05090A")
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	e.ambient_light_color = Color("05090A")
+	if d.get("ceu") != null:
+		criar_ceu(e, d.ceu)
 	e.tonemap_mode = Environment.TONE_MAPPER_AGX
 	e.tonemap_exposure = pow(2.0, aj.exposicao)
 	e.tonemap_agx_contrast = float(a.contraste)
 	e.adjustment_enabled = true
-	var tab := "res://cor.json"
+	var tab := "res://cor_%s.json" % String(d.trecho).get_slice("_", 0)
 	if FileAccess.file_exists(tab) and not a.has("semcor"):
 		e.adjustment_color_correction = tabela_de_cor(tab)      # calibrar_cor.py
 	e.glow_enabled = true
@@ -177,6 +195,12 @@ func criar_ambiente() -> void:
 	e.sdfgi_use_occlusion = true
 	e.sdfgi_bounce_feedback = 0.5
 	e.sdfgi_read_sky_light = false
+	if d.trecho.begins_with("rua"):
+		# ao ar livre a luz do ceu basta: mais estavel e mais rapido que SDFGI. O calor vem do sol rebatido nas fachadas.
+		e.sdfgi_enabled = false
+		e.ambient_light_color = Color(d.ajustes.get("rebate", "E8B98C"))
+		e.ambient_light_sky_contribution = 0.55
+		e.ambient_light_energy = float(d.ajustes.get("ambiente", 0.5))
 	e.ssr_enabled = alto
 	e.ssao_enabled = true
 	e.ssao_radius = 0.35
@@ -201,6 +225,69 @@ func criar_ambiente() -> void:
 	r.material = m
 	cl.add_child(r)
 	add_child(cl)
+
+
+func criar_ceu(e: Environment, c: Dictionary) -> void:
+	# mesmo degrade e mesmas nuvens de pecas.ceu; claro = brilho que ilumina, forca = brilho visto pela camera
+	var s := Shader.new()
+	var cod := "shader_type sky;\nuniform sampler3D tabela : filter_linear, repeat_enable;\nuniform float forca; uniform float claro; uniform vec3 lua; uniform float estrelas;\n"
+	cod += "float ruido(vec3 p) { float s = 0.0, a = 1.0, t = 0.0; for (int i = 0; i < 8; i++) { s += textureLod(tabela, p / 16.0, 0.0).r * a; t += a; a *= .5; p *= 2.0; } return .5 * s / t + .5; }\n"
+	cod += "float acaso(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 45.164))) * 43758.5453); }\nvoid sky() {\n\tvec3 dir = vec3(EYEDIR.x, -EYEDIR.z, EYEDIR.y);\n"
+	var p: Array = c.paradas
+	cod += "\tvec3 c = vec3(%f, %f, %f);\n" % [p[0][1], p[0][2], p[0][3]]
+	for k in range(1, p.size()):
+		cod += "\tc = mix(c, vec3(%f, %f, %f), clamp((dir.z - %f) / %f, 0.0, 1.0));\n" % [p[k][1], p[k][2], p[k][3], p[k - 1][0], maxf(1e-4, p[k][0] - p[k - 1][0])]
+	cod += "\tif (estrelas > 0.0 && dir.z > 0.0) { vec3 g = floor(dir * 90.0); vec3 q = fract(dir * 90.0) - .5; c += estrelas * step(.985, acaso(g)) * smoothstep(.22, .0, length(q)) * smoothstep(.05, .3, dir.z); }\n"
+	if c.nuvens != null:
+		cod += "\tif (dir.z > -.1) { vec3 q = dir / (dir.z + .16) * vec3(1.0, 1.5, 0.0) * 1.5; c = mix(c, vec3(%f, %f, %f), clamp((ruido(q) - .5) / .1, 0.0, 1.0)); }\n" % [c.nuvens[0], c.nuvens[1], c.nuvens[2]]
+	cod += "\tif (length(lua) > .5) { float a = distance(dir, normalize(lua)); c += vec3(1.0, .95, .82) * (3.0 * smoothstep(.075, .070, a) * (.82 + .3 * ruido(dir * 14.0)) + .10 * exp(-a * 7.0)); }\n"
+	cod += "\tCOLOR = c * (AT_CUBEMAP_PASS ? claro : forca);\n}\n"
+	s.code = cod
+	var m := ShaderMaterial.new()
+	m.shader = s
+	m.set_shader_parameter("tabela", tabela)
+	m.set_shader_parameter("forca", c.forca)
+	m.set_shader_parameter("claro", c.claro)
+	m.set_shader_parameter("estrelas", c.get("estrelas", 0.0))
+	var l: Array = c.get("lua", [0, 0, 0])
+	m.set_shader_parameter("lua", Vector3(l[0], l[1], l[2]))
+	var y := Sky.new()
+	y.sky_material = m
+	y.process_mode = Sky.PROCESS_MODE_QUALITY
+	e.sky = y
+	e.background_mode = Environment.BG_SKY
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	e.ambient_light_sky_contribution = 1.0
+	e.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+
+
+func soltar_fumaca(lista: Array) -> void:
+	# bolas macias de poeira: [x, y, z, raio, opacidade]
+	while fumaca.size() < lista.size():
+		var m := MeshInstance3D.new()
+		var q := QuadMesh.new()
+		q.size = Vector2(2, 2)
+		var s := Shader.new()
+		s.code = "shader_type spatial; render_mode cull_disabled, shadows_disabled, depth_draw_never; uniform float f; uniform float z; void vertex() { float r = length(MODEL_MATRIX[0].xyz); MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0] * r, INV_VIEW_MATRIX[1] * r, INV_VIEW_MATRIX[2] * r, MODEL_MATRIX[3]); } void fragment() { vec2 p = UV * 2.0 - 1.0; float a = length(p * (1.0 + .16 * sin(atan(p.y, p.x) * 5.0 + z))); ALBEDO = vec3(.42, .38, .34); ROUGHNESS = 1.0; SPECULAR = 0.0; ALPHA = f * smoothstep(1.0, .1, a); }"
+		var t := ShaderMaterial.new()
+		t.shader = s
+		t.set_shader_parameter("z", fumaca.size() * 1.7)
+		q.material = t
+		m.mesh = q
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(m)
+		fumaca.append(m)
+	for k in fumaca.size():
+		fumaca[k].visible = k < lista.size()
+		if k < lista.size():
+			var v: Array = lista[k]
+			fumaca[k].global_transform = Transform3D(Basis().scaled(Vector3.ONE * v[3]), Vector3(v[0], v[2], -v[1]))
+			fumaca[k].mesh.material.set_shader_parameter("f", v[4])
+
+
+func potencia(tipo: String, w: float) -> float:
+	# area conferida luz a luz contra o Blender; sol em W/m2
+	return w if tipo == "SUN" else w / (PI * PI) if tipo == "AREA" else w / (4.0 * PI * PI)
 
 
 func comparar_linear() -> void:
@@ -238,12 +325,20 @@ func mostrar(f: int) -> void:
 	var q := quadro(f)
 	anim.seek((f - int(d.quadros[0].f)) / float(d.fps), true)
 	for n in rostos:
-		for r in rostos[n]:
-			r.visible = n == f
+		rostos[n].visible = false
+	for r in q.rostos:
+		rostos[int(r[0])].visible = true
+		rostos[int(r[0])].global_transform = matriz(r[1])
+	for n in q.get("pulso", {}):
+		for m in por_nome.get(n, []):
+			m.set_shader_parameter("pulso", q.pulso[n])
+	soltar_fumaca(q.get("poeira", []))
 	cam.global_transform = matriz(q.camera)
 	cam.fov = q.fov
 	for k in luzes.size():
 		luzes[k].global_transform = matriz(q.luzes[k])
+		luzes[k].light_energy = potencia(d.luzes[k].tipo, q.watts[k]) * float(a.ganho)
+		luzes[k].visible = q.watts[k] > 0.0 and (not a.has("so") or int(a.so) == k)
 	# profundidade de campo: distancias em que o circulo de confusao cresce como na lente do Blender
 	var s: float = q.foco
 	var c: float = pow(q.lente / 1000.0, 2.0) / q.abertura

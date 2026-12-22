@@ -91,6 +91,7 @@ def validar(t, frames):
         c.frame_set(f)
         dg = bpy.context.evaluated_depsgraph_get()
         ms = {n: [(o.name, *_malha(o, dg)) for o in os] for n, os in corpos.items()}
+        ms = {n: q for n, q in ms.items() if max(v[0].z for _, v, _ in q if v) > -50}       # quem esta guardado fora de cena nao conta
         for n, lista in ms.items():
             pts = [(nome, q) for nome, v, _ in lista for q in v[::3]]
             nota(n + " abaixo do chao", -min(q.z for _, q in pts), f, "")

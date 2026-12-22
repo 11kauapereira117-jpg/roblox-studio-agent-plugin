@@ -1,0 +1,2051 @@
+{
+ "titulo": "O poste pisca três vezes",
+ "fps": 24,
+ "vozes": {
+  "narrador": {
+   "mistura": {
+    "pm_alex": 0.75,
+    "am_fenrir": 0.25
+   },
+   "tom": 1.0
+  },
+  "mae": {
+   "mistura": {
+    "pf_dora": 1.0
+   },
+   "tom": 0
+  }
+ },
+ "planos": [
+  {
+   "id": "01",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     1.9,
+     -4.6,
+     0.55
+    ],
+    "ate": [
+     1.75,
+     -2.9,
+     0.75
+    ],
+    "alvo": [
+     1.9,
+     8,
+     3.4
+    ],
+    "alvo2": [
+     1.6,
+     8,
+     3.2
+    ],
+    "lente": [
+     24,
+     27
+    ],
+    "foco": [
+     1.8,
+     6,
+     2
+    ],
+    "ilumina": [
+     1.8,
+     3,
+     1
+    ],
+    "abertura": 8,
+    "tremor": 0
+   },
+   "atores": {
+    "MONSTRO": {
+     "em": [
+      2.6,
+      14.5
+     ],
+     "giro": 0,
+     "acao": "rondar",
+     "escala": 1.95,
+     "vel": 0.03,
+     "inclina": 10
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Na minha rua tem uma regra.",
+     "vel": 1.08
+    }
+   ],
+   "sons": [
+    [
+     "grave",
+     0
+    ]
+   ],
+   "luz": {
+    "chave": 0,
+    "contra": 0
+   }
+  },
+  {
+   "id": "02",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     1.05,
+     1.2,
+     2.35
+    ],
+    "ate": [
+     0.72,
+     1.75,
+     2.75
+    ],
+    "alvo": [
+     0.05,
+     3.3,
+     3.25
+    ],
+    "lente": [
+     34,
+     46
+    ],
+    "foco": [
+     0.02,
+     3.3,
+     3.3
+    ],
+    "abertura": 2.4,
+    "ilumina": [
+     0.02,
+     3.3,
+     1
+    ]
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Se o poste piscar três vezes,",
+     "vel": 1.12
+    },
+    {
+     "quem": "narrador",
+     "texto": "ninguém abre a porta.",
+     "vel": 1.0
+    }
+   ],
+   "pisca": [
+    0.55,
+    0.95,
+    1.35
+   ],
+   "luz": {
+    "chave": 0,
+    "contra": 0
+   }
+  },
+  {
+   "id": "03",
+   "cena": "rua_dia",
+   "cam": {
+    "de": [
+     -0.25,
+     -3.55,
+     0.95
+    ],
+    "ate": [
+     -0.35,
+     -2.7,
+     1.2
+    ],
+    "alvo": [
+     -0.62,
+     0,
+     1.12
+    ],
+    "alvo2": [
+     -0.68,
+     0,
+     1.3
+    ],
+    "lente": [
+     26,
+     30
+    ],
+    "foco": "LEO",
+    "segue": "LEO",
+    "abertura": 2.4
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.7,
+      3.3
+     ],
+     "giro": 0,
+     "acao": "andar",
+     "rosto": "alegre",
+     "gesto": "acenar",
+     "g0": 0.25
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Oi, eu sou o Léo!",
+     "vel": 1.12
+    },
+    {
+     "quem": "narrador",
+     "texto": "De dia, aqui é tranquilo.",
+     "vel": 1.15
+    }
+   ],
+   "falando": [
+    "LEO"
+   ],
+   "sons": [
+    [
+     "passaros",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "04",
+   "cena": "rua_dia",
+   "cam": {
+    "de": [
+     0.55,
+     -1.5,
+     1.05
+    ],
+    "ate": [
+     0.25,
+     -0.9,
+     1.22
+    ],
+    "alvo": [
+     -0.72,
+     2,
+     1.05
+    ],
+    "alvo2": [
+     -0.78,
+     2,
+     1.15
+    ],
+    "lente": [
+     19,
+     22
+    ],
+    "foco": "NINO",
+    "abertura": 3.2
+   },
+   "atores": {
+    "NINO": {
+     "em": [
+      -1.05,
+      2.05
+     ],
+     "giro": 38,
+     "acao": "parado",
+     "gesto": "acenar",
+     "rosto": "alegre"
+    },
+    "BIA": {
+     "em": [
+      -0.35,
+      3.15
+     ],
+     "giro": 12,
+     "acao": "parado",
+     "vira": [
+      [
+       0,
+       -30
+      ],
+      [
+       0.5,
+       14
+      ]
+     ],
+     "rosto": "alegre",
+     "gesto": "abertos",
+     "g0": 0.4
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Todo mundo se conhece, todo mundo acena.",
+     "vel": 1.18
+    }
+   ],
+   "sons": [
+    [
+     "passaros",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "05",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     0.25,
+     -0.9,
+     1.22
+    ],
+    "ate": [
+     0.65,
+     -1.7,
+     1.05
+    ],
+    "alvo": [
+     -1.1,
+     1.5,
+     1.3
+    ],
+    "alvo2": [
+     -0.9,
+     1.5,
+     1.5
+    ],
+    "lente": [
+     31,
+     26
+    ],
+    "foco": [
+     -1,
+     2,
+     1.2
+    ],
+    "abertura": 4
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Mas de noite... ninguém bota o pé pra fora.",
+     "vel": 1.1
+    }
+   ],
+   "sons": [
+    [
+     "grilos",
+     0
+    ],
+    [
+     "grave",
+     0.1
+    ]
+   ],
+   "luz": {
+    "chave": 0,
+    "contra": 0
+   }
+  },
+  {
+   "id": "05b",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     -0.45,
+     -0.6,
+     1.5
+    ],
+    "ate": [
+     -0.75,
+     0.4,
+     1.62
+    ],
+    "alvo": [
+     -2.0,
+     2.5,
+     1.4
+    ],
+    "alvo2": [
+     -2.0,
+     2.5,
+     1.5
+    ],
+    "lente": [
+     20,
+     25
+    ],
+    "foco": [
+     -1.9,
+     2.5,
+     1.3
+    ],
+    "ilumina": [
+     -1.7,
+     2.4,
+     1.2
+    ],
+    "abertura": 4
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Porta trancada, luz apagada, e silêncio.",
+     "vel": 1.12
+    }
+   ],
+   "sons": [
+    [
+     "grilos",
+     0
+    ]
+   ],
+   "luz": {
+    "chave": 0.5,
+    "contra": 0
+   }
+  },
+  {
+   "id": "06",
+   "cena": "sala_noite",
+   "cam": {
+    "de": [
+     0.2,
+     -4.1,
+     1.15
+    ],
+    "ate": [
+     0.1,
+     -3.3,
+     1.18
+    ],
+    "alvo": [
+     -0.03,
+     0.1,
+     1.05
+    ],
+    "lente": [
+     21,
+     23
+    ],
+    "foco": "LEO",
+    "abertura": 3
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.56,
+      -0.04
+     ],
+     "z": -0.08,
+     "giro": 8,
+     "acao": "sentado",
+     "rosto": "alegre",
+     "boca": 0.35,
+     "vira": 6
+    },
+    "HELENA": {
+     "em": [
+      0.471,
+      0.055
+     ],
+     "z": -0.08,
+     "giro": -30,
+     "acao": "sentado",
+     "rosto": "alegre",
+     "boca": 0.3,
+     "vira": 10
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Ontem eu tava no sofá com a minha mãe.",
+     "vel": 1.15
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     1.5,
+     0.2,
+     1.5
+    ],
+    "ate": [
+     0.5,
+     2.1,
+     2.95
+    ],
+    "alvo": [
+     0.05,
+     3.3,
+     3.0
+    ],
+    "alvo2": [
+     0.02,
+     3.3,
+     3.32
+    ],
+    "lente": [
+     28,
+     52
+    ],
+    "foco": [
+     0.02,
+     3.3,
+     3.3
+    ],
+    "abertura": 2.4,
+    "ate_u": 0.9
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Aí o poste piscou.",
+     "vel": 1.15
+    },
+    {
+     "quem": "narrador",
+     "texto": "Uma. Duas. Três vezes.",
+     "vel": 1.1
+    }
+   ],
+   "pisca": [
+    1.35,
+    1.95,
+    2.55
+   ],
+   "luz": {
+    "chave": 0,
+    "contra": 0
+   }
+  },
+  {
+   "id": "08",
+   "cena": "sala_noite",
+   "cam": {
+    "de": [
+     -0.72,
+     -2.35,
+     1.22
+    ],
+    "ate": [
+     -0.7,
+     -1.6,
+     1.28
+    ],
+    "alvo": [
+     -0.54,
+     -0.1,
+     1.24
+    ],
+    "lente": [
+     23,
+     28
+    ],
+    "foco": "LEO",
+    "abertura": 2.2
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.56,
+      -0.04
+     ],
+     "z": -0.08,
+     "giro": 8,
+     "acao": "sentado",
+     "rosto": [
+      [
+       0,
+       "alegre"
+      ],
+      [
+       0.22,
+       "atento"
+      ]
+     ],
+     "vira": [
+      [
+       0,
+       4
+      ],
+      [
+       0.2,
+       4
+      ],
+      [
+       0.38,
+       -30
+      ]
+     ],
+     "olhar": [
+      [
+       0,
+       0
+      ],
+      [
+       0.2,
+       0
+      ],
+      [
+       0.3,
+       -0.06
+      ]
+     ]
+    },
+    "HELENA": {
+     "em": [
+      0.471,
+      0.055
+     ],
+     "z": -0.08,
+     "giro": -30,
+     "acao": "sentado",
+     "rosto": "alegre",
+     "boca": 0.3
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "E bateram na porta.",
+     "vel": 1.1,
+     "antes": 0.75
+    }
+   ],
+   "sons": [
+    [
+     "batida",
+     0.05
+    ]
+   ]
+  },
+  {
+   "id": "09",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     -0.25,
+     -0.05,
+     1.35
+    ],
+    "ate": [
+     -0.45,
+     0.55,
+     1.42
+    ],
+    "alvo": [
+     -1.38,
+     2.4,
+     1.1
+    ],
+    "alvo2": [
+     -1.35,
+     2.4,
+     1.22
+    ],
+    "lente": [
+     20,
+     24
+    ],
+    "foco": "HELENA",
+    "abertura": 2.8
+   },
+   "atores": {
+    "HELENA": {
+     "em": [
+      -1.12,
+      2.5
+     ],
+     "giro": -90,
+     "acao": "parado",
+     "gesto": "bater",
+     "inclina": 6,
+     "rosto": "pavor",
+     "treme": 0.4
+    }
+   },
+   "falas": [
+    {
+     "quem": "mae",
+     "texto": "Filho, abre! Sou eu, a mamãe!",
+     "vel": 1.12
+    }
+   ],
+   "falando": [
+    "HELENA"
+   ],
+   "sons": [
+    [
+     "batida",
+     0
+    ],
+    [
+     "batida",
+     1.3
+    ]
+   ]
+  },
+  {
+   "id": "10",
+   "cena": "sala_noite",
+   "cam": {
+    "de": [
+     -0.25,
+     -3.0,
+     1.2
+    ],
+    "ate": [
+     -0.08,
+     -2.2,
+     1.27
+    ],
+    "alvo": [
+     -0.1,
+     0,
+     1.2
+    ],
+    "alvo2": [
+     -0.09,
+     0,
+     1.24
+    ],
+    "lente": [
+     21,
+     22.5
+    ],
+    "foco": "LEO",
+    "abertura": 2.8
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.56,
+      -0.04
+     ],
+     "z": -0.08,
+     "giro": 8,
+     "acao": "sentado",
+     "rosto": [
+      [
+       0,
+       "atento"
+      ],
+      [
+       0.62,
+       "pavor"
+      ]
+     ],
+     "vira": [
+      [
+       0,
+       -28
+      ],
+      [
+       0.35,
+       -28
+      ],
+      [
+       0.75,
+       34
+      ]
+     ],
+     "treme": 0.5
+    },
+    "HELENA": {
+     "em": [
+      0.471,
+      0.055
+     ],
+     "z": -0.08,
+     "giro": -30,
+     "acao": "sentado",
+     "rosto": "alegre",
+     "boca": 0.1,
+     "vira": 26
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Só que a minha mãe...",
+     "vel": 1.1
+    },
+    {
+     "quem": "narrador",
+     "texto": "tava do meu lado.",
+     "vel": 1.0,
+     "antes": 0.18
+    }
+   ],
+   "luz": {
+    "base": 0.8
+   }
+  },
+  {
+   "id": "11",
+   "cena": "sala_noite",
+   "cam": {
+    "de": [
+     0.32,
+     -2.1,
+     1.22
+    ],
+    "ate": [
+     0.36,
+     -1.12,
+     1.33
+    ],
+    "alvo": [
+     0.45,
+     0.0,
+     1.3
+    ],
+    "alvo2": [
+     0.45,
+     0.0,
+     1.36
+    ],
+    "lente": [
+     25,
+     33
+    ],
+    "foco": "HELENA",
+    "abertura": 2.2
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.56,
+      -0.04
+     ],
+     "z": -0.08,
+     "giro": 8,
+     "acao": "sentado",
+     "rosto": "pavor",
+     "vira": 30
+    },
+    "HELENA": {
+     "em": [
+      0.471,
+      0.055
+     ],
+     "z": -0.08,
+     "giro": -30,
+     "acao": "sentado",
+     "rosto": [
+      [
+       0,
+       "alegre"
+      ],
+      [
+       0.45,
+       "vazio"
+      ]
+     ],
+     "boca": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.45,
+       0.3
+      ],
+      [
+       0.8,
+       1
+      ]
+     ],
+     "vira": [
+      [
+       0,
+       -30
+      ],
+      [
+       0.25,
+       -30
+      ],
+      [
+       0.5,
+       30
+      ]
+     ],
+     "cabeca": [
+      [
+       0,
+       0
+      ],
+      [
+       0.5,
+       4
+      ]
+     ]
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "E ela... sorriu.",
+     "vel": 1.0
+    }
+   ],
+   "pisca": [
+    0.75,
+    1.0
+   ],
+   "luz": {
+    "base": 0.42,
+    "abajur": 0.6
+   },
+   "sons": [
+    [
+     "susto",
+     0.72
+    ]
+   ]
+  },
+  {
+   "id": "12",
+   "cena": "corredor_noite",
+   "cam": {
+    "de": [
+     0.3,
+     1.9,
+     0.62
+    ],
+    "alvo": [
+     -0.12,
+     5.2,
+     1.05
+    ],
+    "lente": [
+     19,
+     23
+    ],
+    "foco": "LEO",
+    "segue": "LEO",
+    "abertura": 3.2,
+    "giro": 3,
+    "tremor": 0.5
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.15,
+      5.2
+     ],
+     "giro": 0,
+     "acao": "correr",
+     "rosto": "pavor"
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Eu saí correndo!",
+     "vel": 1.2
+    }
+   ],
+   "sons": [
+    [
+     "passos_rapidos",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "12b",
+   "cena": "corredor_noite",
+   "cam": {
+    "de": [
+     0.62,
+     5.0,
+     1.75
+    ],
+    "ate": [
+     0.5,
+     4.7,
+     1.7
+    ],
+    "alvo": [
+     -0.1,
+     0.3,
+     1.05
+    ],
+    "lente": [
+     18,
+     21
+    ],
+    "foco": "LEO",
+    "segue": "LEO",
+    "abertura": 3.5,
+    "giro": -3,
+    "tremor": 0.4
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.15,
+      2.7
+     ],
+     "giro": 0,
+     "acao": "correr",
+     "rosto": "pavor"
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "O corredor nunca foi tão comprido.",
+     "vel": 1.2
+    }
+   ],
+   "sons": [
+    [
+     "passos_rapidos",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "13",
+   "cena": "corredor_noite",
+   "cam": {
+    "de": [
+     0.55,
+     -3.95,
+     1.25
+    ],
+    "ate": [
+     0.45,
+     -3.45,
+     1.35
+    ],
+    "alvo": [
+     -0.15,
+     1.0,
+     1.25
+    ],
+    "alvo2": [
+     -0.12,
+     1.0,
+     1.45
+    ],
+    "lente": [
+     18,
+     20.5
+    ],
+    "foco": "MONSTRO",
+    "ilumina": "LEO",
+    "abertura": 5,
+    "tremor": 0.2
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.45,
+      -1.25
+     ],
+     "giro": 180,
+     "acao": "parado",
+     "gesto": "medo",
+     "treme": 0.6,
+     "rosto": "pavor"
+    },
+    "MONSTRO": {
+     "em": [
+      0.22,
+      2.2
+     ],
+     "giro": 0,
+     "acao": "rondar",
+     "vel": 0.034,
+     "inclina": 18,
+     "tique": 1
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "E dei de cara com ele.",
+     "vel": 1.08
+    }
+   ],
+   "sons": [
+    [
+     "susto",
+     0.05
+    ],
+    [
+     "rosnado",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "14",
+   "cena": "corredor_noite",
+   "cam": {
+    "de": [
+     -0.1,
+     0.45,
+     1.28
+    ],
+    "ate": [
+     -0.22,
+     -0.15,
+     1.38
+    ],
+    "alvo": [
+     -0.42,
+     -1.6,
+     1.32
+    ],
+    "alvo2": [
+     -0.43,
+     -1.6,
+     1.42
+    ],
+    "lente": [
+     22,
+     29
+    ],
+    "foco": "LEO",
+    "abertura": 2.2
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.42,
+      -1.6
+     ],
+     "giro": 180,
+     "acao": "parado",
+     "gesto": "medo",
+     "treme": 1.2,
+     "rosto": "pavor",
+     "cabeca": -8
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Pensei: já era.",
+     "vel": 1.12
+    }
+   ],
+   "sons": [
+    [
+     "coracao",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "15",
+   "cena": "corredor_noite",
+   "cam": {
+    "de": [
+     0.35,
+     -3.8,
+     1.15
+    ],
+    "ate": [
+     0.3,
+     -3.2,
+     1.25
+    ],
+    "alvo": [
+     -0.02,
+     0.6,
+     1.25
+    ],
+    "alvo2": [
+     0.16,
+     0.6,
+     1.35
+    ],
+    "lente": [
+     18,
+     19
+    ],
+    "foco": "MONSTRO",
+    "ilumina": "LEO",
+    "abertura": 5
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.62,
+      -1.1
+     ],
+     "giro": 180,
+     "acao": "parado",
+     "rosto": "duvida",
+     "vira": [
+      [
+       0,
+       0
+      ],
+      [
+       0.5,
+       0
+      ],
+      [
+       0.8,
+       -28
+      ]
+     ]
+    },
+    "MONSTRO": {
+     "em": [
+      -0.02,
+      0.95
+     ],
+     "giro": 0,
+     "acao": "apontar",
+     "braco": "L",
+     "g0": 0.15,
+     "abre": 34,
+     "inclina": 26,
+     "baixa": 0.12,
+     "vira": [
+      [
+       0,
+       0
+      ],
+      [
+       0.35,
+       0
+      ],
+      [
+       0.6,
+       40
+      ]
+     ],
+     "tique": 0.2
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Mas ele só apontou... pra rua.",
+     "vel": 1.08
+    }
+   ],
+   "sons": [
+    [
+     "rosnado",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     1.9,
+     -3.9,
+     0.75
+    ],
+    "ate": [
+     1.7,
+     -2.7,
+     0.95
+    ],
+    "alvo": [
+     1.05,
+     4.4,
+     2.45
+    ],
+    "alvo2": [
+     1.0,
+     4.4,
+     2.75
+    ],
+    "lente": [
+     19,
+     24
+    ],
+    "foco": [
+     0.6,
+     4,
+     2.6
+    ],
+    "ilumina": [
+     1.35,
+     4.4,
+     2.6
+    ],
+    "abertura": 5
+   },
+   "atores": {
+    "MONSTRO": {
+     "em": [
+      1.75,
+      4.5
+     ],
+     "giro": 20,
+     "acao": "tocar",
+     "braco": "R",
+     "g0": -0.4,
+     "abre": 88,
+     "escala": 1.75,
+     "inclina": 14,
+     "vira": -20,
+     "tique": 0.2
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Era ele que piscava o poste!",
+     "vel": 1.15
+    }
+   ],
+   "pisca": [
+    0.45,
+    0.85,
+    1.25
+   ],
+   "luz": {
+    "watts": [
+     90,
+     160
+    ]
+   }
+  },
+  {
+   "id": "17",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     2.0,
+     1.2,
+     2.5
+    ],
+    "ate": [
+     1.85,
+     1.95,
+     3.1
+    ],
+    "alvo": [
+     1.7,
+     4.4,
+     3.7
+    ],
+    "alvo2": [
+     1.65,
+     4.4,
+     3.95
+    ],
+    "lente": [
+     21,
+     29
+    ],
+    "foco": [
+     1.7,
+     3.9,
+     3.9
+    ],
+    "ilumina": [
+     1.7,
+     4.0,
+     3.6
+    ],
+    "abertura": 3
+   },
+   "atores": {
+    "MONSTRO": {
+     "em": [
+      1.75,
+      4.5
+     ],
+     "giro": 0,
+     "acao": "vigiar",
+     "escala": 1.75,
+     "inclina": 20,
+     "cabeca": [
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       -4
+      ]
+     ],
+     "vira": [
+      [
+       0,
+       20
+      ],
+      [
+       0.7,
+       -6
+      ]
+     ],
+     "tique": 0.15
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Nunca foi ameaça.",
+     "vel": 1.1
+    },
+    {
+     "quem": "narrador",
+     "texto": "Era aviso.",
+     "vel": 1.0,
+     "antes": 0.12
+    }
+   ],
+   "luz": {
+    "watts": [
+     28,
+     120
+    ]
+   }
+  },
+  {
+   "id": "17b",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     -0.9,
+     -2.6,
+     3.6
+    ],
+    "ate": [
+     -0.4,
+     -1.6,
+     3.9
+    ],
+    "alvo": [
+     1.5,
+     5,
+     2.3
+    ],
+    "alvo2": [
+     1.6,
+     5,
+     2.6
+    ],
+    "lente": [
+     24,
+     29
+    ],
+    "foco": "MONSTRO",
+    "ilumina": [
+     2.2,
+     6.9,
+     3.2
+    ],
+    "abertura": 6
+   },
+   "atores": {
+    "MONSTRO": {
+     "em": [
+      2.62,
+      7.6
+     ],
+     "giro": 0,
+     "acao": "rondar",
+     "escala": 1.75,
+     "vel": 0.03,
+     "inclina": 10,
+     "vira": [
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       -20
+      ]
+     ]
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Toda noite, ele guarda a nossa rua.",
+     "vel": 1.1
+    }
+   ],
+   "luz": {
+    "watts": [
+     70,
+     150
+    ]
+   },
+   "sons": [
+    [
+     "grave",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "18",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     2.35,
+     0.55,
+     1.05
+    ],
+    "ate": [
+     1.65,
+     1.0,
+     1.15
+    ],
+    "alvo": [
+     -0.8,
+     1.2,
+     1.0
+    ],
+    "alvo2": [
+     -0.82,
+     1.95,
+     1.08
+    ],
+    "lente": [
+     18,
+     21
+    ],
+    "foco": "HELENA",
+    "abertura": 4
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.72,
+      -0.55
+     ],
+     "giro": 180,
+     "acao": "correr",
+     "vel": 0.05,
+     "rosto": "alivio"
+    },
+    "HELENA": {
+     "em": [
+      -0.85,
+      2.45
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "gesto": "abertos",
+     "rosto": "alivio",
+     "inclina": 5
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Corri pra fora... e era ela.",
+     "vel": 1.15
+    }
+   ],
+   "luz": {
+    "chave": 1.8,
+    "lado": -1
+   }
+  },
+  {
+   "id": "19",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     1.0,
+     1.25,
+     1.25
+    ],
+    "ate": [
+     0.55,
+     1.45,
+     1.32
+    ],
+    "alvo": [
+     -0.84,
+     1.78,
+     1.12
+    ],
+    "alvo2": [
+     -0.84,
+     1.8,
+     1.2
+    ],
+    "lente": [
+     19,
+     22.5
+    ],
+    "foco": "HELENA",
+    "abertura": 3
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.88,
+      1.45
+     ],
+     "giro": 180,
+     "acao": "parado",
+     "rosto": "alivio",
+     "vira": -12
+    },
+    "HELENA": {
+     "em": [
+      -0.82,
+      2.14
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "gesto": "abracar",
+     "rosto": "alivio",
+     "cabeca": 4,
+     "vira": 10
+    }
+   },
+   "falas": [
+    {
+     "quem": "mae",
+     "texto": "Eu te procurei a noite toda, filho.",
+     "vel": 1.05
+    }
+   ],
+   "falando": [
+    "HELENA"
+   ],
+   "luz": {
+    "chave": 1.8,
+    "lado": -1
+   }
+  },
+  {
+   "id": "20",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     -0.15,
+     -2.1,
+     1.0
+    ],
+    "ate": [
+     0.0,
+     -3.4,
+     1.15
+    ],
+    "alvo": [
+     -0.25,
+     3,
+     1.7
+    ],
+    "alvo2": [
+     0.22,
+     4,
+     2.1
+    ],
+    "lente": [
+     18,
+     18
+    ],
+    "foco": "LEO",
+    "abertura": 6
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -0.93,
+      1.0
+     ],
+     "giro": -10,
+     "acao": "parado",
+     "gesto": "acenar",
+     "rosto": "alegre",
+     "vira": [
+      [
+       0,
+       30
+      ],
+      [
+       0.6,
+       0
+      ]
+     ]
+    },
+    "HELENA": {
+     "em": [
+      -0.1,
+      1.38
+     ],
+     "giro": 8,
+     "acao": "parado",
+     "rosto": "alegre",
+     "boca": 0.4
+    },
+    "MONSTRO": {
+     "em": [
+      2.0,
+      5.2
+     ],
+     "giro": 10,
+     "acao": "vigiar",
+     "escala": 1.75,
+     "inclina": 8,
+     "vira": [
+      [
+       0,
+       -25
+      ],
+      [
+       1,
+       -10
+      ]
+     ],
+     "tique": 0.1
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Hoje, quando o poste pisca, eu agradeço.",
+     "vel": 1.15
+    }
+   ],
+   "luz": {
+    "watts": [
+     45,
+     120
+    ]
+   }
+  },
+  {
+   "id": "21",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     -0.75,
+     -1.5,
+     1.25
+    ],
+    "ate": [
+     -0.85,
+     -0.62,
+     1.36
+    ],
+    "alvo": [
+     -1.0,
+     1.0,
+     1.32
+    ],
+    "alvo2": [
+     -1.03,
+     1,
+     1.4
+    ],
+    "lente": [
+     22,
+     30
+    ],
+    "foco": "LEO",
+    "abertura": 2.2
+   },
+   "atores": {
+    "LEO": {
+     "em": [
+      -1.05,
+      1.0
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": [
+      [
+       0,
+       "alegre"
+      ],
+      [
+       0.4,
+       "duvida"
+      ]
+     ],
+     "vira": [
+      [
+       0,
+       0
+      ],
+      [
+       0.35,
+       0
+      ],
+      [
+       0.7,
+       -24
+      ]
+     ],
+     "olhar": [
+      [
+       0,
+       0
+      ],
+      [
+       0.4,
+       0
+      ],
+      [
+       0.6,
+       -0.05
+      ]
+     ]
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Só tem um probleminha.",
+     "vel": 1.1
+    }
+   ],
+   "sons": [
+    [
+     "grave",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "22",
+   "cena": "sala_noite",
+   "cam": {
+    "de": [
+     0.05,
+     -3.7,
+     1.0
+    ],
+    "ate": [
+     0.12,
+     -2.1,
+     1.2
+    ],
+    "alvo": [
+     0.2,
+     0.1,
+     1.0
+    ],
+    "alvo2": [
+     0.42,
+     0.1,
+     1.28
+    ],
+    "lente": [
+     24,
+     33
+    ],
+    "foco": "HELENA",
+    "abertura": 3
+   },
+   "atores": {
+    "HELENA": {
+     "em": [
+      0.471,
+      0.055
+     ],
+     "z": -0.08,
+     "giro": -30,
+     "acao": "sentado",
+     "rosto": "vazio",
+     "boca": [
+      [
+       0,
+       0.2
+      ],
+      [
+       0.5,
+       0.4
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "vira": [
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       30
+      ]
+     ],
+     "cabeca": [
+      [
+       0,
+       18
+      ],
+      [
+       0.6,
+       18
+      ],
+      [
+       0.85,
+       2
+      ]
+     ]
+    }
+   },
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Aquela que tava no sofá...",
+     "vel": 1.08
+    },
+    {
+     "quem": "narrador",
+     "texto": "ainda tá lá dentro.",
+     "vel": 1.0,
+     "antes": 0.15
+    }
+   ],
+   "pisca": [
+    1.0,
+    1.5,
+    2.0
+   ],
+   "luz": {
+    "base": 0.38,
+    "abajur": 0.6
+   },
+   "sons": [
+    [
+     "grave",
+     0
+    ],
+    [
+     "susto",
+     2.35
+    ]
+   ]
+  },
+  {
+   "id": "23",
+   "cena": "rua_noite",
+   "cam": {
+    "de": [
+     0.95,
+     0.9,
+     2.0
+    ],
+    "ate": [
+     0.4,
+     2.2,
+     3.05
+    ],
+    "alvo": [
+     0.05,
+     3.3,
+     3.1
+    ],
+    "alvo2": [
+     0.02,
+     3.3,
+     3.32
+    ],
+    "lente": [
+     32,
+     54
+    ],
+    "foco": [
+     0.02,
+     3.3,
+     3.3
+    ],
+    "abertura": 2.4
+   },
+   "atores": {},
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "E o poste... acabou de piscar.",
+     "vel": 1.0
+    }
+   ],
+   "pisca": [
+    1.55,
+    1.95,
+    2.35
+   ],
+   "apaga": 2.62,
+   "minimo": 2.9,
+   "luz": {
+    "chave": 0,
+    "contra": 0
+   },
+   "sons": [
+    [
+     "grave",
+     0
+    ],
+    [
+     "batida",
+     2.7
+    ]
+   ]
+  }
+ ],
+ "fim_preto": 1.0,
+ "musica": [
+  [
+   "01",
+   "misterio",
+   0.5
+  ],
+  [
+   "03",
+   "alegre",
+   0.5
+  ],
+  [
+   "05",
+   "misterio",
+   0.5
+  ],
+  [
+   "09",
+   "tensao",
+   0.55
+  ],
+  [
+   "16",
+   "misterio",
+   0.55
+  ],
+  [
+   "18",
+   "ternura",
+   0.6
+  ],
+  [
+   "21",
+   "misterio",
+   0.5
+  ],
+  [
+   "23",
+   null,
+   0
+  ]
+ ]
+}
