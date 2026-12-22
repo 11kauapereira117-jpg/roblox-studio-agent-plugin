@@ -171,7 +171,7 @@ def corredor():
     hm.rig.animation_data_clear()
     th, tm = perseguicao.trajeto_heroi(), perseguicao.trajeto_monstro()
     DH, DM, XL, XM = 72, 84, -.46, .20
-    yl, ym = 2.1 + th(26 + DH), 6.15 + tm(50 + DM)
+    yl, ym = 1.75 + th(26 + DH), 6.03 + tm(50 + DM)
     leo.rig.location = (XL, yl, 0)
     for o in k.col.objects:
         if o.parent is None:
@@ -208,7 +208,7 @@ def corredor():
     t.plano(81, 120, fuga, 24, 3.2, 3)
     # luzes que acompanham a acao, no mesmo esquema quente/frio do quadro aprovado
     luz = quadros.Kit("LUZES")
-    for en, cr, d, alvo, quem, tam in ((15, "FFCB96", (.75, -2.1, -.02), (0, 0, 1.35), L, .7), (150, "FFC68A", (.55, -2.6, .45), (.05, 0, 1.75), M, .35),
+    for en, cr, d, alvo, quem, tam in ((24, "FFCB96", (.75, -2.1, -.02), (0, 0, 1.35), L, .7), (60, "FFC68A", (.80, -1.25, .45), (.05, 0, 1.75), M, .35),
                                        (60, "8CF0E4", (.95, 1.0, 2.62), (.1, 0, 1.7), M, .5), (30, "8CF0E4", (-1.15, 1.3, 2.6), (XL, 0, 1.5), L, .5)):
         antes = set(bpy.data.objects)
         luz.luz('AREA', en, cr, (d[0], d[1], max(.4, d[2])), alvo, shape='DISK', size=tam)

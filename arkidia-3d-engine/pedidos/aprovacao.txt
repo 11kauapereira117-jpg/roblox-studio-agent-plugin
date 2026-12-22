@@ -1,2 +1,3 @@
 # Editar este arquivo renderiza o teste de 15 s no GitHub Actions. Perfis em arkidia/perfis.py:
 perfil=cycles_medio
+# rodada 2
