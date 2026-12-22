@@ -250,16 +250,15 @@ def ass(tempo, arq, tam):
 def main():
     rot, pasta, saida = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
     tempo = json.load(open(pasta + "/tempo.json"))
-    lista, eventos, usados = [], {}, {}
+    lista, eventos = [], {}
+    onde = json.load(open(pasta + "/quadros.json"))                      # {plano: pasta dos quadros}
     for q in tempo["planos"]:                                            # confere todos os quadros antes de exportar
-        g = f"{pasta}/{q['cena']}"
-        a, b = next((x, y) for i, x, y in json.load(open(g + "/planos.json")) if i == q["id"])
-        fs = [f"{g}/quadros/{f:05d}.jpg" for f in range(a, b + 1)]
+        fs = [f"{onde[q['id']]}/{f:05d}.jpg" for f in range(1, q["quadros"] + 1)]
         falta = [f for f in fs if not os.path.isfile(f)]
-        if falta or len(fs) != q["quadros"]:
-            raise SystemExit(f"plano {q['id']}: {len(fs) - len(falta)} de {q['quadros']} quadros")
+        if falta:
+            raise SystemExit(f"plano {q['id']}: faltam {len(falta)} de {q['quadros']} quadros")
         lista += fs
-        eventos[q["id"]] = json.load(open(g + "/passos.json")).get(q["id"], []) if os.path.isfile(g + "/passos.json") else []
+        eventos[q["id"]] = json.load(open(onde[q["id"]] + "/passos.json"))
     x = trilha(rot, tempo, eventos)
     sf.write(pasta + "/trilha.wav", x, SR)
     from struct import unpack
@@ -272,14 +271,18 @@ def main():
     fps, preto = tempo["fps"], rot.get("fim_preto", 0)
     p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(fps), "-i", "-", "-i", pasta + "/trilha.wav", "-vf",
                           f"scale=in_range=full:out_range=tv,ass={pasta}/legendas.ass:fontsdir={FONTES},tpad=stop_duration={preto}:color=black,format=yuv420p", "-af", "loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000",
-                          "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+                          "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-profile:v", "high", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                           "-t", str(tempo["total"] / fps + preto), saida], stdin=subprocess.PIPE)
     for f in lista:
         p.stdin.write(open(f, "rb").read())
     p.stdin.close()
     if p.wait():
         raise SystemExit("falha no FFmpeg")
-    print(f"[ARKIDIA] {saida}: {len(lista)} quadros + {preto} s de fecho")
+    r = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-show_entries", "stream=codec_name,width,height,nb_read_frames", "-of", "json", saida], capture_output=True, text=True, check=True)
+    v, a = json.loads(r.stdout)["streams"][:2]
+    if (v["codec_name"], v["width"], v["height"], int(v["nb_read_frames"]), a["codec_name"]) != ("h264", W, H, len(lista) + round(preto * fps), "aac"):
+        raise SystemExit(f"video final fora do padrao: {v} {a}")
+    print(f"[ARKIDIA] {saida}: {len(lista)} quadros + {preto} s de fecho, {os.path.getsize(saida) / 1e6:.0f} MB")
 
 
 if __name__ == "__main__":
