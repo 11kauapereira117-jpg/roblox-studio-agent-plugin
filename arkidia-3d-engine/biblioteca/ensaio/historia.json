@@ -1,0 +1,10 @@
+{"estilo":"adulto","titulo":"Ensaio do diretor","vozes":{"prof":{"ator":"PROFESSOR"},"bruna":{"ator":"BRUNA"}},
+"cenas":[
+{"lugar":"escola_dia","entra":"BRUNA senta tedio; CAIO senta sarcasmo olha:BRUNA; PROFESSOR bravo explicar olha:BRUNA","povo":5,"musica":"malandro","texto":["A Bruna {BRUNA neutro>chocado} descobriu a prova {mostra PROFESSOR; PROFESSOR segura:PROVA} cinco minutos antes dela começar.","prof: Guardem o celular. {mostra BRUNA; BRUNA vergonha; som sino} Agora."]},
+{"lugar":"magia_noite","entra":"MESTRE sorriso abertos; MAGO surpreso olha:MESTRE; MAGA genial olha:MESTRE","musica":"corre","texto":["Então ela foi parar numa escola de magia, {MAGO segura:VARINHA} onde ninguém estuda, {MESTRE aparece} só aponta a varinha e torce."]},
+{"lugar":"hospital_dia","entra":"MEDICA desconfiado olha:BRUNA; BRUNA cansado olha:MEDICA; VO senta tedio","texto":["Resultado: {BRUNA chocado} três pontos na testa e {MEDICA sarcasmo apontar} uma receita de vergonha."]},
+{"lugar":"floresta_tarde","entra":"BRUNA correr chocado; CAIO correr chocado","musica":"tensao_comica","texto":["Os dois correram pela floresta {BRUNA parado cansado} até o sinal do celular voltar."]},
+{"lugar":"praca_tarde","entra":"BRUNA celular genial; CAIO olha:BRUNA desconfiado; LIA olha:BRUNA","povo":4,"musica":"festa","texto":["E na praça {BRUNA duplica} ela teve uma ideia pior ainda."]},
+{"lugar":"avenida_dia","entra":"CAIO andar sorriso; BRUNA andar risada olha:CAIO","povo":4,"texto":["No fim, estudar dava menos trabalho."]},
+{"lugar":"ap_noite","entra":"BRUNA senta:largado cansado; CAIO senta celular","texto":["Mas quem disse {BRUNA surpreso>genial} que ela aprendeu?"]}
+]}
