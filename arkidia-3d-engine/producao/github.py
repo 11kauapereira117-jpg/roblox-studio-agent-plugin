@@ -80,7 +80,7 @@ def do_cache(g):
     debs = glob.glob(W + "/pacotes/*.deb")
     if not debs:
         return False
-    r = subprocess.run(["apt-get", "install", "-y", "-qq", "--no-download", "--no-install-recommends", *debs], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, env=dict(os.environ, NEEDRESTART_SUSPEND="1", DEBIAN_FRONTEND="noninteractive"))
+    r = subprocess.run(["apt-get", "install", "-y", "-qq", "--no-install-recommends", *debs], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, env=dict(os.environ, NEEDRESTART_SUSPEND="1", DEBIAN_FRONTEND="noninteractive"))
     if r.returncode:
         print("Pacotes do cache nao serviram:", r.stderr[-200:], flush=True)
     return not r.returncode
