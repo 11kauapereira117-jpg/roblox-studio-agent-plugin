@@ -8,15 +8,17 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from arkidia import contato, episodio  # noqa: E402
 
 ap = argparse.ArgumentParser()
 for n in ("roteiro", "tempo", "grupo"):
     ap.add_argument("--" + n, required=True)
 ap.add_argument("--planos")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
-bpy.ops.wm.read_factory_settings(use_empty=True)
 rot = json.load(open(a.roteiro))
+os.environ["ARKIDIA_FPS"] = str(rot.get("fps", 24))          # antes de carregar o motor
+from arkidia import contato, episodio  # noqa: E402
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
 if a.planos:                                       # monta so o que vai conferir
     rot["planos"] = [p for p in rot["planos"] if p["id"] in a.planos.split(",")]
 t = episodio.Grupo(rot, {p["id"]: p["quadros"] for p in json.load(open(a.tempo))["planos"]}, a.grupo)

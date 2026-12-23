@@ -8,6 +8,7 @@ var cam := Camera3D.new()
 var foco := CameraAttributesPractical.new()
 var luzes: Array[Light3D] = []
 var rostos := {}
+var copias := {}
 var materiais: Dictionary
 var shaders := {}
 var por_nome := {}               # materiais que mudam no tempo (lampada que pisca)
@@ -326,9 +327,21 @@ func mostrar(f: int) -> void:
 	anim.seek((f - int(d.quadros[0].f)) / float(d.fps), true)
 	for n in rostos:
 		rostos[n].visible = false
-	for r in q.rostos:
-		rostos[int(r[0])].visible = true
-		rostos[int(r[0])].global_transform = matriz(r[1])
+	for k in copias:
+		copias[k].visible = false
+	var vez := {}
+	for r in q.rostos:                                # clones com a mesma cara no mesmo quadro: uma copia da malha para cada
+		var i := int(r[0])
+		vez[i] = vez.get(i, 0) + 1
+		var no: MeshInstance3D = rostos[i]
+		if vez[i] > 1:
+			var k := "%d_%d" % [i, vez[i]]
+			if not copias.has(k):
+				copias[k] = no.duplicate()
+				no.get_parent().add_child(copias[k])
+			no = copias[k]
+		no.visible = true
+		no.global_transform = matriz(r[1])
 	for n in q.get("pulso", {}):
 		for m in por_nome.get(n, []):
 			m.set_shader_parameter("pulso", q.pulso[n])

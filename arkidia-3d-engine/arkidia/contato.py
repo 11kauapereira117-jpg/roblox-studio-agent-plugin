@@ -67,7 +67,7 @@ def _partes(v, p):
 
 def validar(t, frames):
     c = bpy.context.scene
-    corpos = {n: [o for o in a.p.col.objects if o.type == 'MESH' and o not in a.objs] for n, a in t.atores.items()}
+    corpos = {n: [o for o in a.p.col.objects if o.type == 'MESH' and o not in a.objs and "_Rosto_" not in o.name] for n, a in t.atores.items()}
     if "MONSTRO" in bpy.data.collections:
         corpos["MONSTRO"] = [o for o in bpy.data.collections["MONSTRO"].objects if o.type == 'MESH']
     c.frame_set(1)

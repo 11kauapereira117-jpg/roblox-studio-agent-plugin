@@ -9,16 +9,18 @@ import sys
 import bpy
 
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
-import exportar                      # noqa: E402
-from arkidia import contato, episodio  # noqa: E402
 
 ap = argparse.ArgumentParser()
 for n in ("roteiro", "tempo", "grupo", "saida"):
     ap.add_argument("--" + n, required=True)
 ap.add_argument("--planos", help="so estes planos, separados por virgula")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
-bpy.ops.wm.read_factory_settings(use_empty=True)
 rot = json.load(open(a.roteiro))
+os.environ["ARKIDIA_FPS"] = str(rot.get("fps", 24))          # antes de carregar o motor
+import exportar                      # noqa: E402
+from arkidia import contato, episodio  # noqa: E402
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
 if a.planos:
     rot["planos"] = [p for p in rot["planos"] if p["id"] in a.planos.split(",")]
 t = episodio.Grupo(rot, {p["id"]: p["quadros"] for p in json.load(open(a.tempo))["planos"]}, a.grupo)

@@ -9,7 +9,7 @@ import zlib
 import bpy
 from mathutils import Matrix, Vector
 
-from . import acoes, aderecos, casa, cidade, criaturas, figurino, pecas, quadros
+from . import acoes, aderecos, adulto, casa, cidade, criaturas, figurino, pecas, quadros
 from .acoes import FPS, chaves
 from .cena_aprovacao import Ator
 from .estudio import apontar, cor
@@ -106,9 +106,19 @@ def sala(hora):
     return aj, {o.name: o for o in bpy.data.objects if o.type == 'LIGHT'}, "abajur"
 
 
-CENARIOS = {"rua": rua, "corredor": corredor, "sala": sala, "quarto": casa.quarto, "cozinha": casa.cozinha, "cidade": cidade.cidade, "jantar": cidade.jantar}
+def estudio(hora):
+    """Fundo liso para fichas de personagem e capas."""
+    k = pecas.Kit("ESTUDIO")
+    k.caixa((0, 0, -.05), (60, 60, .1), mat("liso", "8E97A6", .9), 0)
+    k.caixa((0, 14, 10), (60, .2, 24), mat("liso", "A9B4C6", .9), 0)
+    k.luz('SUN', 3.2, "FFF1DC", (-5, -7, 8), (0, 0, 0), angle=.05)
+    pecas.ceu([(0, "DDE6F2"), (1, "9FB4D0")], forca=1.0)
+    return dict(exposicao=-.2, rebate="D8DCE6", ambiente=.6, aberto=True, acab=dict(brilho=.05, limiar=1.6, vinheta=.12, sat=1.1)), {o.name: o for o in k.col.objects if o.type == 'LIGHT'}, None
+
+
+CENARIOS = {"estudio": estudio, "rua": rua, "corredor": corredor, "sala": sala, "quarto": casa.quarto, "cozinha": casa.cozinha, "cidade": cidade.cidade, "jantar": cidade.jantar}
 # luz que acompanha o personagem em foco: (watts, cor, tamanho) da chave e do contraluz
-ATOR = {"rua_dia": ((0, "FFD9B0", 1), (0, "FFFFFF", 1)), "rua_noite": ((30, "FFC48C", .8), (60, "86A8FF", .6)),
+ATOR = {"estudio_dia": ((0, "FFFFFF", 1), (0, "FFFFFF", 1)), "rua_dia": ((0, "FFD9B0", 1), (0, "FFFFFF", 1)), "rua_noite": ((30, "FFC48C", .8), (60, "86A8FF", .6)),
         "corredor_noite": ((26, "FFCB96", .7), (55, "8CF0E4", .5)), "sala_noite": ((0, "FFCFA0", .8), (0, "7FA6E6", .6)),
         "quarto_noite": ((9, "FFCFA0", .6), (16, "7FA6E6", .5)), "cozinha_noite": ((14, "FFCFA0", .7), (24, "7FA6E6", .6)),
         "cidade_dia": ((0, "FFE6C8", 1), (0, "FFFFFF", 1)), "cidade_festa": ((0, "FFE6C8", 1), (0, "FFFFFF", 1)), "jantar_noite": ((12, "DDE6FF", .8), (14, "9DB8FF", .6))}
@@ -138,11 +148,12 @@ class Grupo:
                 f += tempo[p["id"]]
         self.fim = f - 1
         quem = {n for _, _, p in self.lista for n in p.get("atores", {})}
-        self.atores, self.h = {}, {}
+        self.atores, self.h, familias = {}, {}, {}
         self.cr = {n: criaturas.ESPECIES[n](n) for n in sorted(quem & set(criaturas.ESPECIES))}
         self.obj = {n: aderecos.criar(n) for n in sorted({n for _, _, p in self.lista for n in p.get("objetos", {})})}
         for n in sorted(quem - {"MONSTRO", *self.cr}):
-            a = self.atores[n] = Ator(figurino.FICHAS[n])
+            ficha = n.split("#")[0]                                      # "PIZZA#2": outra pessoa com a mesma roupa, dividindo malhas
+            a = self.atores[n] = adulto.AtorAdulto(ficha, n, familias) if figurino.FICHAS[ficha].get("adulto") else Ator(figurino.FICHAS[ficha])
             self.h[n] = a.humanoide()
         if "MONSTRO" in quem:
             k = quadros.Kit("MONSTRO")
@@ -226,7 +237,7 @@ class Grupo:
                     self._raiz(nome, f, LONGE, giro, esc)
             est = dict(f0=f0, fase=sum(map(ord, nome)) % 7)
             if e["acao"] in acoes.MOVER:
-                est["tj"] = acoes.MOVER[e["acao"]](n, e)
+                est["tj"] = acoes.MOVER[e["acao"]](n if acoes.K24 == 1 else round(n * acoes.K24) + 2, e)
             frente = Matrix.Rotation(math.radians(giro), 3, 'Z') @ Vector((0, -1, 0))
             zero = est["tj"](0) if "tj" in est else 0
             if zero:
@@ -247,11 +258,11 @@ class Grupo:
                     d = acoes.CORPO[e["acao"]](h, f, u, t, e, est)
                 self.pos[nome, f] = loc + frente * ((d - zero) if d else 0) * esc
             if "tj" in est:
-                self.som.setdefault(p["id"], []).extend([round(q[0]), "monstro" if nome == "MONSTRO" else "ponta" if e["acao"] == "ponta_pes" else "pe"] for l in "LR" for q in est["tj"].apoios[l] if 0 <= round(q[0]) < n)
+                self.som.setdefault(p["id"], []).extend([round(q[0] / acoes.K24), "monstro" if nome == "MONSTRO" else "ponta" if e["acao"] == "ponta_pes" else "pe"] for l in "LR" for q in est["tj"].apoios[l] if 0 <= round(q[0] / acoes.K24) < n)
             if nome == "MONSTRO" and "tj" in est:
                 for l in "LR":
                     for a, _, s, *_ in est["tj"].apoios[l]:
-                        fa = f0 + round(a)
+                        fa = f0 + round(a / acoes.K24)
                         if f0 <= fa <= f1:
                             self.passos[fa] = esc
                             x = h.p("pe" + l).x * esc
@@ -357,7 +368,10 @@ class Grupo:
             e = p.get("atores", {}).get(n)
             if e is None or e.get("longe"):
                 continue
-            nome = chaves(e.get("rosto", "alegre"), u)
+            nome = chaves(e.get("rosto", "neutro" if isinstance(a, adulto.AtorAdulto) else "alegre"), u)
+            if nome in adulto.CARAS and isinstance(a, adulto.AtorAdulto):
+                a.rosto(nome, **self._cara(p, n, e, nome, u, t))
+                continue
             b = chaves(e.get("boca", BOCA[nome]), u)
             if n in p.get("falando", []):
                 b = .15 + .85 * abs(math.sin(t * 13) * math.sin(t * 5.3 + .4))
@@ -367,6 +381,19 @@ class Grupo:
             a.rosto(nome, **{k: v[k] for k in FACES[nome]})
         c.camera = next(cam for a, b, cam in self.planos if a <= f <= b)
         c.frame_set(f)
+
+    @staticmethod
+    def _cara(p, n, e, nome, u, t):
+        """Boca pelo volume real da voz (labios: 15 medidas por segundo); piscada curta e irregular; olhar em degraus."""
+        b, L = chaves(e.get("boca", 0), u), p.get("labios", {}).get(n)
+        if L:
+            i = t * 15
+            j = int(i)
+            v = [L[k] if k < len(L) else 0 for k in (j, j + 1)]
+            b = v[0] + (v[1] - v[0]) * (i - j)
+        fase = (t + sum(map(ord, n)) * .37) % 3.1
+        pis = 0 if nome == "dormindo" or e.get("vidrado") else max(0, 1 - abs(fase - 1.7) / .10)
+        return dict(piscar=round(3 * pis) / 3, boca=round(b * 6) / 6, olhar=round(chaves(e.get("olhar", 0), u) * 30) / 30)
 
     def extra(self, f):
         return dict(pulso=self.pulsos.get(f, {}), poeira=self.fumaca.get(f, []))

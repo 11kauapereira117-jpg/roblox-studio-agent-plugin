@@ -19,10 +19,10 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.dirname(AQUI), AQUI]
 import materiais  # noqa: E402
 import ruido  # noqa: E402
-from arkidia import cena_aprovacao, perfis  # noqa: E402
+from arkidia import acoes, cena_aprovacao, perfis  # noqa: E402
 
 EIXO = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))      # Z para cima -> Y para cima
-FPS = cena_aprovacao.FPS
+FPS = acoes.FPS
 
 
 def lista(m):
@@ -41,7 +41,7 @@ class Rostos:
 
     def usar(self, nome, at):
         """[id, matriz] do rosto atual do ator."""
-        k = (nome, at.ultimo)
+        k = (getattr(at, "familia", nome), at.ultimo)              # clones da mesma ficha dividem os rostos
         if k not in self.ids:
             self.ids[k] = len(self.objs)
             self.objs.append(self.unir(at.objs, len(self.objs)))

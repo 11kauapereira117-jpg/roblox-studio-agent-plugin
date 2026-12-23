@@ -2,6 +2,7 @@
 
 parado, andar, correr, sentado e, para o monstro, rondar, apontar, tocar, encarar, vigiar. Gestos entram por cima: acenar, bater, medo, abracar..."""
 import math
+import os
 
 from mathutils import Matrix, Vector
 
@@ -9,7 +10,8 @@ from .cena_aprovacao import LEO_INI, MAE_INI, I3, mistura
 from .malha import smooth
 from .movimento import Trajeto, rx, ry, rz
 
-FPS = 24
+FPS = int(os.environ.get("ARKIDIA_FPS", 24))                         # quadros por segundo do roteiro; o passo e medido em quadros de 24
+K24 = 24 / FPS
 
 
 def chaves(v, u):
@@ -204,7 +206,7 @@ def parado(h, f, u, t, e, est):
 
 
 def andar(h, f, u, t, e, est):
-    tj, q = est["tj"], f - est["f0"]
+    tj, q = est["tj"], (f - est["f0"]) * K24
     c, a = (max(-1, min(1, ciclo(tj, x) / .40)) for x in (q, q - 2))
     v, g = chaves(e.get("vira", 0), u), -7 * c
     br = {}
@@ -217,7 +219,7 @@ def andar(h, f, u, t, e, est):
 
 
 def correr(h, f, u, t, e, est):
-    tj, q = est["tj"], f - est["f0"]
+    tj, q = est["tj"], (f - est["f0"]) * K24
     c, a = (max(-1, min(1, ciclo(tj, x) / .72)) for x in (q, q - 2))
     voo = abs(math.sin(math.pi * q / 7.5))
     v, g = chaves(e.get("vira", 0), u), -9 * c
@@ -258,7 +260,7 @@ TAU = 2 * math.pi
 
 
 def ponta_pes(h, f, u, t, e, est):
-    tj, q = est["tj"], f - est["f0"]
+    tj, q = est["tj"], (f - est["f0"]) * K24
     k = q / tj.T
     b, v = math.sin(math.pi * k), chaves(e.get("vira", 0), u)
     olha = 26 * math.sin(t * 2.3 + est["fase"]) * e.get("espia", 1)
