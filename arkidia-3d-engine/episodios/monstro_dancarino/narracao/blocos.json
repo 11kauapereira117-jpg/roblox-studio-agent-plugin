@@ -1,0 +1,78 @@
+[
+ {
+  "quem": "narrador",
+  "planos": [
+   "a_0",
+   "b_0",
+   "c_0",
+   "d_0",
+   "e_0"
+  ],
+  "linhas": [
+   "Nesse mundo, sempre que o monstro começa a dançar, todo mundo precisa dançar junto.",
+   "Não importava se você estava trabalhando, tomando banho ou até fazendo uma cirurgia.",
+   "Quando a música começava, você tinha três segundos para começar a dançar.",
+   "E Lucas era simplesmente o pior dançarino da cidade.",
+   "Na escola, enquanto todos estudavam matemática, Lucas tinha aulas particulares de dança."
+  ],
+  "arquivo": "narrador_6f6672ec"
+ },
+ {
+  "quem": "narrador",
+  "planos": [
+   "f_0",
+   "g_0",
+   "h_0",
+   "i_0",
+   "j_0",
+   "k_0",
+   "l_0"
+  ],
+  "linhas": [
+   "Até que, numa segunda-feira, o monstro apareceu no meio da praça.",
+   "A música começou e todo mundo saiu dançando.",
+   "Até o prefeito largou o microfone e começou a rebolar.",
+   "Mas Lucas percebeu uma coisa estranha.",
+   "O monstro estava fazendo uma dança que ninguém conhecia.",
+   "As pessoas começaram a errar os passos, e o monstro ficou cada vez mais irritado.",
+   "Desesperado, Lucas decidiu inventar sua própria dança."
+  ],
+  "arquivo": "narrador_19a65278"
+ },
+ {
+  "quem": "narrador",
+  "planos": [
+   "m_0",
+   "n_0",
+   "o_0",
+   "p_0",
+   "q_0",
+   "r_0",
+   "s_0",
+   "t_0"
+  ],
+  "linhas": [
+   "Ele mexeu os braços, girou, tropeçou e caiu de bunda no chão.",
+   "A cidade inteira ficou em silêncio.",
+   "O monstro olhou diretamente para Lucas.",
+   "Então começou a imitar todos os seus movimentos.",
+   "Inclusive a queda.",
+   "Pela primeira vez em cem anos, alguém tinha conseguido ensinar uma dança ao monstro.",
+   "No dia seguinte, Lucas acordou famoso.",
+   "Mas quando abriu a janela, viu centenas de monstros esperando na praça."
+  ],
+  "arquivo": "narrador_0e55039e"
+ },
+ {
+  "quem": "narrador",
+  "planos": [
+   "u_0",
+   "v_0"
+  ],
+  "linhas": [
+   "Aparentemente, o monstro tinha compartilhado a dança com todos os seus amigos.",
+   "E agora Lucas teria que dar aulas de dança para todos eles."
+  ],
+  "arquivo": "narrador_663b8a96"
+ }
+]

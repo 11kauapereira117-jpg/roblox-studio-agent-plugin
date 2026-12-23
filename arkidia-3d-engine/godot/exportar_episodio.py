@@ -24,7 +24,10 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 if a.planos:
     rot["planos"] = [p for p in rot["planos"] if p["id"] in a.planos.split(",")]
 tempo = {p["id"]: p for p in json.load(open(a.tempo))["planos"]}
+musicas = [(tempo[i]["inicio"], c) for i, c, _ in rot["musica"]]
 for p in rot["planos"]:
+    toca = [a for a, c in musicas if a <= tempo[p["id"]]["inicio"] + 1e-6 and c and c.startswith(("danca", "disco"))]      # batida da musica no comeco do plano: a danca nao recomeca no corte
+    p["batida"] = (tempo[p["id"]]["inicio"] - max(0, toca[-1] - .35)) * 124 / 60 if toca else tempo[p["id"]]["inicio"] * 124 / 60
     p["labios"] = tempo[p["id"]].get("labios", {})
 t = episodio.Grupo(rot, {i: p["quadros"] for i, p in tempo.items()}, a.grupo)
 fixa, marcas = exportar.exportar(t, a.grupo, a.saida, 1, t.fim)

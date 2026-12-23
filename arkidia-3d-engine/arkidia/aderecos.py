@@ -72,6 +72,12 @@ def fundir(g):
         o.select_set(False)
 
 
+def microfone(k):
+    """Microfone de pedestal: base no chao, capsula a 1,38 m."""
+    pr = mat("liso", "2A2A34", .4)
+    k.cilindro((0, 0, .02), .17, .04, pr, lados=12), k.cilindro((0, 0, .66), .018, 1.28, pr, lados=6), k.cilindro((0, .03, 1.32), .032, .17, pr, .026, rot=(35, 0, 0), lados=8), k.bola((0, .085, 1.40), .055, mat("metal", "C8CCD4", .35), 0, 0, 2)
+
+
 def sacola(k):
     k.caixa((0, 0, -.22), (.26, .16, .30), mat("tecido", "FFD23F", .85), .02)
     k.tubo([(-.07, 0, -.08), (-.05, 0, .0), (.05, 0, .0), (.07, 0, -.08)], .010, mat("tecido", "E08A2B", .85))
@@ -80,6 +86,7 @@ def sacola(k):
 
 
 PECAS["SACOLA"] = sacola
+PECAS["MIC"] = microfone
 
 
 def fone(k):

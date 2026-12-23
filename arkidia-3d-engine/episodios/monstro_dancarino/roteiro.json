@@ -1,0 +1,5058 @@
+{
+ "titulo": "O monstro dançarino",
+ "perfil": "curto",
+ "visual": "rico",
+ "fps": 24,
+ "legenda": "cinema",
+ "fim_preto": 0,
+ "vozes": {
+  "narrador": {
+   "mistura": {
+    "pm_alex": 1.0
+   },
+   "tom": 0
+  }
+ },
+ "personagens": {
+  "LUCAS": {
+   "idade": "adolescente",
+   "pele": "media",
+   "cabelo": "espetado",
+   "cor_cabelo": "3A2114",
+   "cor_fio": "C8743A",
+   "iris": "6A3E1E",
+   "roupa": "moletom",
+   "estilo": {
+    "tipo": "moletom",
+    "a": "E8443A",
+    "b": "FFF1D8",
+    "calca": "33507E",
+    "bota": "F4F0E4",
+    "sola": "E8443A",
+    "emblema": "raio",
+    "desenho": "zigue"
+   }
+  },
+  "PREFEITO": {
+   "pele": "clara",
+   "cabelo": "curto",
+   "cor_cabelo": "grisalho",
+   "roupa": "terno",
+   "cores": [
+    "2E3F78",
+    "E8B838"
+   ],
+   "acessorios": [
+    "bigode"
+   ],
+   "largura": 1.12,
+   "estilo": {
+    "tipo": "terno",
+    "a": "2E3F78",
+    "b": "E8B838",
+    "c": "F5F3EE",
+    "calca": "2E3F78",
+    "gravata": "D2352E",
+    "bota": "2A1E1A",
+    "emblema": "estrela"
+   }
+  },
+  "PROFA": {
+   "pele": "escura",
+   "cabelo": "coque",
+   "cor_cabelo": "2A1C16",
+   "iris": "5A3418",
+   "roupa": "social",
+   "acessorios": [
+    "oculos"
+   ],
+   "estilo": {
+    "tipo": "camisa",
+    "a": "F0B02E",
+    "b": "7A3E8C",
+    "calca": "4C3470",
+    "bota": "3A2430",
+    "emblema": ""
+   }
+  },
+  "TREINADORA": {
+   "pele": "morena",
+   "cabelo": "marias",
+   "cor_cabelo": "5A2A6A",
+   "cor_fio": "F08AC0",
+   "iris": "2F8A7A",
+   "roupa": "camiseta",
+   "estilo": {
+    "tipo": "camiseta",
+    "a": "26A69A",
+    "b": "FFD23F",
+    "calca": "E85A8A",
+    "bota": "FFFFFF",
+    "sola": "FFD23F",
+    "emblema": "estrela",
+    "curta": 1
+   }
+  },
+  "BANHISTA": {
+   "pele": "clara",
+   "cabelo": "curto",
+   "cor_cabelo": "C87A3A",
+   "iris": "3F7FA0",
+   "roupa": "camiseta",
+   "acessorios": [
+    "bigode"
+   ],
+   "estilo": {
+    "tipo": "camiseta",
+    "a": "4FA8E0",
+    "b": "FFFFFF",
+    "calca": "4FA8E0",
+    "bota": "F0C8A8",
+    "desenho": "onda",
+    "emblema": "",
+    "curta": 1
+   }
+  },
+  "ALUNO": {
+   "idade": "adolescente",
+   "pele": "clara",
+   "cabelo": "curto",
+   "cor_cabelo": "D8A24A",
+   "roupa": "escolar",
+   "cores": [
+    "2E5FC2",
+    "2B3550"
+   ]
+  },
+  "ALUNA": {
+   "idade": "adolescente",
+   "pele": "retinta",
+   "cabelo": "marias",
+   "cor_cabelo": "1A1311",
+   "roupa": "escolar",
+   "cores": [
+    "2E5FC2",
+    "2B3550"
+   ]
+  }
+ },
+ "musica": [
+  [
+   "a1",
+   "danca",
+   0.6
+  ],
+  [
+   "c1",
+   null,
+   0
+  ],
+  [
+   "c3",
+   "danca",
+   0.62
+  ],
+  [
+   "d1",
+   "circo",
+   0.42
+  ],
+  [
+   "f1",
+   "tensao",
+   0.42
+  ],
+  [
+   "g1",
+   "danca",
+   0.62
+  ],
+  [
+   "i1",
+   "investiga",
+   0.42
+  ],
+  [
+   "j1",
+   "danca_torta",
+   0.46
+  ],
+  [
+   "k3",
+   "medo",
+   0.42
+  ],
+  [
+   "l1",
+   "tensao",
+   0.4
+  ],
+  [
+   "m1",
+   "danca",
+   0.52
+  ],
+  [
+   "m4",
+   null,
+   0
+  ],
+  [
+   "p1",
+   "danca",
+   0.6
+  ],
+  [
+   "s1",
+   "fofo",
+   0.42
+  ],
+  [
+   "t2",
+   "epico",
+   0.4
+  ],
+  [
+   "u1",
+   "danca",
+   0.6
+  ]
+ ],
+ "planos": [
+  {
+   "id": "a1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Nesse mundo..."
+    }
+   ],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 12,
+     "fase": 8
+    },
+    "NINA": {
+     "em": [
+      -4.35,
+      -9.0
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada"
+    },
+    "CAIO": {
+     "em": [
+      -1.85,
+      -9.0
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada"
+    },
+    "CONFEITEIRA": {
+     "em": [
+      0.65,
+      -9.0
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada"
+    },
+    "GUARDA": {
+     "em": [
+      3.15,
+      -9.0
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada"
+    }
+   },
+   "cam": {
+    "de": [
+     -20,
+     -84,
+     44
+    ],
+    "ate": [
+     -9,
+     -54,
+     27
+    ],
+    "alvo": [
+     0,
+     8,
+     9
+    ],
+    "lente": 25,
+    "foco": [
+     0,
+     8,
+     9
+    ],
+    "abertura": 9,
+    "curva": "linear",
+    "alvo2": [
+     0,
+     8,
+     10.5
+    ]
+   },
+   "minimo": 1.5,
+   "sons": [
+    [
+     "cidade",
+     0
+    ],
+    [
+     "estrondo",
+     0.97
+    ]
+   ]
+  },
+  {
+   "id": "a2",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "sempre que o monstro começa a dançar,"
+    }
+   ],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 12,
+     "passo": "aponta"
+    },
+    "NINA": {
+     "em": [
+      -4.35,
+      -9.0
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada"
+    },
+    "CAIO": {
+     "em": [
+      -1.85,
+      -9.0
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada"
+    },
+    "CONFEITEIRA": {
+     "em": [
+      0.65,
+      -9.0
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada"
+    },
+    "GUARDA": {
+     "em": [
+      3.15,
+      -9.0
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada"
+    }
+   },
+   "cam": {
+    "de": [
+     -8,
+     -16.5,
+     7
+    ],
+    "ate": [
+     -1.5,
+     -17,
+     4.5
+    ],
+    "alvo": [
+     0,
+     8,
+     9.6
+    ],
+    "lente": 19,
+    "foco": [
+     0,
+     8,
+     9.6
+    ],
+    "abertura": 9,
+    "curva": "linear",
+    "alvo2": [
+     0,
+     8,
+     10.2
+    ]
+   },
+   "minimo": 2.5,
+   "sons": [
+    [
+     "rugido",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "a3",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "todo mundo precisa dançar junto."
+    }
+   ],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 12,
+     "passo": "joelho"
+    },
+    "NINA": {
+     "em": [
+      -1.5,
+      -9.4
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "joelho"
+    },
+    "CAIO": {
+     "em": [
+      1.35,
+      -9.0
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "joelho"
+    },
+    "CONFEITEIRA": {
+     "em": [
+      0.1,
+      -7.4
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "joelho"
+    }
+   },
+   "cam": {
+    "de": [
+     -0.9,
+     -14.2,
+     0.55
+    ],
+    "ate": [
+     0.6,
+     -13.7,
+     0.6
+    ],
+    "alvo": [
+     0,
+     -6,
+     4.6
+    ],
+    "lente": 17,
+    "foco": [
+     0,
+     -6,
+     4.6
+    ],
+    "abertura": 9,
+    "alvo2": [
+     0,
+     -6,
+     4.9
+    ]
+   },
+   "minimo": 3.0
+  },
+  {
+   "id": "a4",
+   "cena": "escola_dia",
+   "falas": [],
+   "atores": {
+    "PROFA": {
+     "em": [
+      0,
+      3.0
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "lado"
+    },
+    "ALUNO": {
+     "em": [
+      -1.05,
+      2.3
+     ],
+     "giro": 10,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "lado"
+    },
+    "ALUNA": {
+     "em": [
+      1.05,
+      2.2
+     ],
+     "giro": -10,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "lado"
+    }
+   },
+   "cam": {
+    "de": [
+     0.9,
+     -3.6,
+     1.9
+    ],
+    "ate": [
+     -0.3,
+     -3.0,
+     1.7
+    ],
+    "alvo": [
+     0,
+     2.5,
+     1.2
+    ],
+    "lente": 20,
+    "foco": [
+     0,
+     2.5,
+     1.2
+    ],
+    "abertura": 9
+   },
+   "junto": "precisa"
+  },
+  {
+   "id": "a5",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "GUARDA": {
+     "em": [
+      -0.7,
+      -29.5
+     ],
+     "giro": 12,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "aponta"
+    },
+    "BANHISTA": {
+     "em": [
+      1.2,
+      -28.4
+     ],
+     "giro": -8,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "aponta"
+    },
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 12,
+     "passo": "aponta"
+    }
+   },
+   "cam": {
+    "de": [
+     0.3,
+     -34.4,
+     0.8
+    ],
+    "ate": [
+     -0.2,
+     -33.4,
+     0.9
+    ],
+    "alvo": [
+     0.1,
+     -28,
+     2.3
+    ],
+    "lente": 19,
+    "foco": [
+     0.1,
+     -28,
+     2.3
+    ],
+    "abertura": 9
+   },
+   "junto": "junto"
+  },
+  {
+   "id": "b1",
+   "cena": "escritorio_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Não importava se você estava trabalhando, tomando banho ou até fazendo uma cirurgia."
+    }
+   ],
+   "atores": {
+    "CAIO": {
+     "em": [
+      -1.3,
+      -1.3
+     ],
+     "giro": 10,
+     "acao": "coreo",
+     "rosto": "chocado",
+     "passo": "joelho"
+    },
+    "NINA": {
+     "em": [
+      0.15,
+      -0.9
+     ],
+     "giro": -8,
+     "acao": "coreo",
+     "rosto": "surpreso",
+     "passo": "joelho",
+     "fase": 1
+    },
+    "PREFEITO": {
+     "em": [
+      -0.6,
+      0.7
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "chocado",
+     "passo": "joelho"
+    }
+   },
+   "cam": {
+    "de": [
+     -1.2,
+     -4.9,
+     1.0
+    ],
+    "ate": [
+     -0.5,
+     -4.7,
+     1.2
+    ],
+    "alvo": [
+     -0.6,
+     -0.6,
+     1.25
+    ],
+    "lente": 18,
+    "foco": [
+     -0.6,
+     -0.6,
+     1.25
+    ],
+    "abertura": 9
+   }
+  },
+  {
+   "id": "b2",
+   "cena": "banheiro_dia",
+   "falas": [],
+   "atores": {
+    "BANHISTA": {
+     "em": [
+      0,
+      0.62
+     ],
+     "giro": 0,
+     "acao": "rebolar",
+     "rosto": "risada",
+     "z": 0.12
+    }
+   },
+   "cam": {
+    "de": [
+     0.55,
+     -1.95,
+     1.35
+    ],
+    "ate": [
+     0.05,
+     -1.45,
+     1.38
+    ],
+    "alvo": [
+     0,
+     0.6,
+     1.2
+    ],
+    "lente": 21,
+    "foco": [
+     0,
+     0.6,
+     1.2
+    ],
+    "abertura": 9
+   },
+   "junto": "tomando",
+   "sons": [
+    [
+     "amb_agua",
+     0
+    ],
+    [
+     "boing",
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "b3",
+   "cena": "hospital_dia",
+   "falas": [],
+   "atores": {
+    "MEDICA": {
+     "em": [
+      -2.65,
+      0.75
+     ],
+     "giro": 14,
+     "acao": "coreo",
+     "rosto": "chocado",
+     "passo": "aponta"
+    },
+    "ENFERMEIRO": {
+     "em": [
+      -4.6,
+      0.9
+     ],
+     "giro": -14,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "aponta",
+     "fase": 4
+    },
+    "ALUNO": {
+     "em": [
+      -3.6,
+      1.95
+     ],
+     "giro": 0,
+     "z": 0.24,
+     "acao": "sentar",
+     "modo": "sol",
+     "rosto": "chocado",
+     "gesto": "comemorar"
+    }
+   },
+   "cam": {
+    "de": [
+     -2.8,
+     -4.0,
+     2.3
+    ],
+    "ate": [
+     -3.7,
+     -3.6,
+     2.1
+    ],
+    "alvo": [
+     -3.6,
+     1.4,
+     1.15
+    ],
+    "lente": 18,
+    "foco": [
+     -3.6,
+     1.4,
+     1.15
+    ],
+    "abertura": 9
+   },
+   "junto": "até",
+   "sons": [
+    [
+     "monitor",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "c1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Quando a música começava, você tinha três segundos para começar a dançar."
+    }
+   ],
+   "atores": {
+    "NINA": {
+     "em": [
+      -1.1,
+      -8.6
+     ],
+     "giro": -60,
+     "acao": "parado",
+     "rosto": "chocado",
+     "susto": 0.15
+    },
+    "GUARDA": {
+     "em": [
+      1.2,
+      -8.2
+     ],
+     "giro": 40,
+     "acao": "parado",
+     "rosto": "chocado",
+     "susto": 0.3
+    },
+    "CONFEITEIRA": {
+     "em": [
+      0.1,
+      -6.6
+     ],
+     "giro": 10,
+     "acao": "parado",
+     "rosto": "chocado",
+     "susto": 0.22,
+     "gesto": "cabeca"
+    }
+   },
+   "cam": {
+    "de": [
+     1.6,
+     -13.4,
+     1.9
+    ],
+    "ate": [
+     0.5,
+     -12.2,
+     1.6
+    ],
+    "alvo": [
+     0,
+     -8,
+     1.1
+    ],
+    "lente": 24,
+    "foco": [
+     0,
+     -8,
+     1.1
+    ],
+    "abertura": 9
+   },
+   "sons": [
+    [
+     "cidade",
+     0
+    ],
+    [
+     "susto",
+     0.1
+    ]
+   ],
+   "sobra": 1.9
+  },
+  {
+   "id": "c2",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "GUARDA": {
+     "em": [
+      0,
+      -9
+     ],
+     "giro": 8,
+     "acao": "parado",
+     "rosto": "chocado",
+     "olhar": [
+      [
+       0,
+       0
+      ],
+      [
+       0.4,
+       0.07
+      ],
+      [
+       0.7,
+       -0.07
+      ]
+     ],
+     "treme": 1.2
+    }
+   },
+   "cam": {
+    "de": [
+     0.35,
+     -11.1,
+     1.55
+    ],
+    "ate": [
+     0.15,
+     -10.35,
+     1.5
+    ],
+    "alvo": [
+     0,
+     -9,
+     1.42
+    ],
+    "lente": 30,
+    "foco": [
+     0,
+     -9,
+     1.42
+    ],
+    "abertura": 4
+   },
+   "junto": "três",
+   "sons": [
+    [
+     "sino",
+     0.05
+    ]
+   ]
+  },
+  {
+   "id": "c3",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 12,
+     "passo": "lado"
+    },
+    "NINA": {
+     "em": [
+      -4.35,
+      -9.6
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "lado"
+    },
+    "CAIO": {
+     "em": [
+      -1.85,
+      -9.6
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "lado"
+    },
+    "CONFEITEIRA": {
+     "em": [
+      0.65,
+      -9.6
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "lado"
+    },
+    "GUARDA": {
+     "em": [
+      3.15,
+      -9.6
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "lado"
+    },
+    "PROFA": {
+     "em": [
+      -3.15,
+      -7.5
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "lado"
+    },
+    "TREINADORA": {
+     "em": [
+      -0.65,
+      -7.5
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "lado"
+    },
+    "ALUNO": {
+     "em": [
+      1.85,
+      -7.5
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "lado"
+    }
+   },
+   "cam": {
+    "de": [
+     -5.6,
+     -15.6,
+     3.2
+    ],
+    "ate": [
+     -3.2,
+     -15.8,
+     2.3
+    ],
+    "alvo": [
+     0,
+     -4,
+     3.4
+    ],
+    "lente": 20,
+    "foco": [
+     0,
+     -4,
+     3.4
+    ],
+    "abertura": 9
+   },
+   "junto": "começar",
+   "sons": [
+    [
+     "palmas",
+     1.6
+    ]
+   ]
+  },
+  {
+   "id": "d1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "E Lucas era simplesmente o pior dançarino da cidade."
+    }
+   ],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      0,
+      -10
+     ],
+     "giro": 0,
+     "acao": "dancar",
+     "rosto": "genial",
+     "estilo": "mola"
+    },
+    "NINA": {
+     "em": [
+      -2.1,
+      -8.8
+     ],
+     "giro": 14,
+     "acao": "coreo",
+     "rosto": "desconfiado",
+     "passo": "aponta"
+    },
+    "CAIO": {
+     "em": [
+      2.1,
+      -8.8
+     ],
+     "giro": -14,
+     "acao": "coreo",
+     "rosto": "desconfiado",
+     "passo": "aponta"
+    }
+   },
+   "cam": {
+    "de": [
+     2.3,
+     -14.3,
+     1.0
+    ],
+    "ate": [
+     1.0,
+     -13.7,
+     1.2
+    ],
+    "alvo": [
+     0,
+     -9.6,
+     1.0
+    ],
+    "lente": 25,
+    "foco": [
+     0,
+     -9.6,
+     1.0
+    ],
+    "abertura": 9
+   },
+   "sons": [
+    [
+     "boing",
+     0.3
+    ],
+    [
+     "plop",
+     1.1
+    ]
+   ],
+   "sobra": 0.35
+  },
+  {
+   "id": "d2",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      0,
+      -10
+     ],
+     "giro": 0,
+     "acao": "dancar",
+     "rosto": "vergonha",
+     "estilo": "duro"
+    },
+    "ALUNO": {
+     "em": [
+      -1.35,
+      -9.0
+     ],
+     "giro": 62,
+     "acao": "parado",
+     "rosto": "risada",
+     "peso": 1
+    },
+    "ALUNA": {
+     "em": [
+      1.35,
+      -9.1
+     ],
+     "giro": -62,
+     "acao": "parado",
+     "rosto": "risada",
+     "peso": 1,
+     "gesto": "boca"
+    }
+   },
+   "cam": {
+    "de": [
+     -1.0,
+     -12.6,
+     1.65
+    ],
+    "ate": [
+     -0.35,
+     -11.9,
+     1.55
+    ],
+    "alvo": [
+     0,
+     -9.9,
+     1.25
+    ],
+    "lente": 26,
+    "foco": [
+     0,
+     -9.9,
+     1.25
+    ],
+    "abertura": 5
+   },
+   "junto": "pior",
+   "sons": [
+    [
+     "trombone",
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "e1",
+   "cena": "escola_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Na escola, enquanto todos estudavam matemática, Lucas tinha aulas particulares de dança."
+    }
+   ],
+   "atores": {
+    "PROFA": {
+     "em": [
+      1.35,
+      4.1
+     ],
+     "giro": -32,
+     "acao": "parado",
+     "rosto": "falando",
+     "gesto": "explicar"
+    },
+    "ALUNO": {
+     "em": [
+      -0.9,
+      0.35
+     ],
+     "giro": 180,
+     "acao": "sentar",
+     "modo": "mesa",
+     "rosto": "tedio"
+    },
+    "ALUNA": {
+     "em": [
+      0.9,
+      0.35
+     ],
+     "giro": 180,
+     "acao": "sentar",
+     "modo": "mesa",
+     "rosto": "tedio"
+    }
+   },
+   "cam": {
+    "de": [
+     -2.9,
+     -1.2,
+     2.2
+    ],
+    "ate": [
+     -2.3,
+     -0.9,
+     2.0
+    ],
+    "alvo": [
+     0.5,
+     3.4,
+     1.2
+    ],
+    "lente": 21,
+    "foco": [
+     0.5,
+     3.4,
+     1.2
+    ],
+    "abertura": 9
+   },
+   "sons": [
+    [
+     "escritorio",
+     0
+    ]
+   ],
+   "sobra": 0.2
+  },
+  {
+   "id": "e2",
+   "cena": "escola_dia",
+   "falas": [],
+   "atores": {
+    "TREINADORA": {
+     "em": [
+      -0.75,
+      3.0
+     ],
+     "giro": 12,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "groove"
+    },
+    "LUCAS": {
+     "em": [
+      0.75,
+      2.7
+     ],
+     "giro": -10,
+     "acao": "dancar",
+     "rosto": "cansado",
+     "estilo": "mola"
+    }
+   },
+   "cam": {
+    "de": [
+     0.4,
+     -1.7,
+     0.85
+    ],
+    "ate": [
+     -0.1,
+     -1.5,
+     1.0
+    ],
+    "alvo": [
+     0,
+     2.9,
+     1.1
+    ],
+    "lente": 20,
+    "foco": [
+     0,
+     2.9,
+     1.1
+    ],
+    "abertura": 9
+   },
+   "junto": "Lucas"
+  },
+  {
+   "id": "e3",
+   "cena": "escola_dia",
+   "falas": [],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      0.55,
+      2.7
+     ],
+     "giro": -6,
+     "acao": "inventa",
+     "rosto": "chocado",
+     "de": 2.02,
+     "ate": 2.42,
+     "vel": 0.6
+    },
+    "TREINADORA": {
+     "em": [
+      -0.75,
+      3.2
+     ],
+     "giro": 30,
+     "acao": "parado",
+     "rosto": "desconfiado",
+     "peso": 1,
+     "gesto": "testa"
+    }
+   },
+   "cam": {
+    "de": [
+     0.7,
+     -0.9,
+     1.6
+    ],
+    "ate": [
+     0.5,
+     -0.4,
+     1.5
+    ],
+    "alvo": [
+     0,
+     2.8,
+     1.05
+    ],
+    "lente": 21,
+    "foco": [
+     0,
+     2.8,
+     1.05
+    ],
+    "abertura": 5
+   },
+   "junto": "particulares",
+   "sons": [
+    [
+     "queda_apito",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "f1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Até que, numa segunda-feira, o monstro apareceu no meio da praça."
+    }
+   ],
+   "atores": {
+    "GUARDA": {
+     "em": [
+      -2.0,
+      -6
+     ],
+     "giro": 70,
+     "acao": "andar",
+     "rosto": "neutro"
+    },
+    "CONFEITEIRA": {
+     "em": [
+      2.4,
+      -8.6
+     ],
+     "giro": -80,
+     "acao": "andar",
+     "rosto": "sorriso"
+    },
+    "NINA": {
+     "em": [
+      0.2,
+      -3.6
+     ],
+     "giro": -20,
+     "acao": "parado",
+     "rosto": "sorriso",
+     "peso": 1
+    },
+    "CAIO": {
+     "em": [
+      1.0,
+      -3.7
+     ],
+     "giro": 60,
+     "acao": "parado",
+     "rosto": "falando",
+     "peso": 1,
+     "gesto": "explicar"
+    }
+   },
+   "cam": {
+    "de": [
+     -7.5,
+     -15.5,
+     5.6
+    ],
+    "ate": [
+     -4.4,
+     -14.6,
+     3.6
+    ],
+    "alvo": [
+     0,
+     -4,
+     1.4
+    ],
+    "lente": 22,
+    "foco": [
+     0,
+     -4,
+     1.4
+    ],
+    "abertura": 9
+   },
+   "sons": [
+    [
+     "cidade",
+     0
+    ],
+    [
+     "passaros",
+     0
+    ],
+    [
+     "estrondo",
+     1.25
+    ]
+   ],
+   "sobra": 0.25
+  },
+  {
+   "id": "f2",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      17
+     ],
+     "giro": 0,
+     "acao": "andar",
+     "escala": 12,
+     "vel": 0.017
+    },
+    "NINA": {
+     "em": [
+      -1.5,
+      -3.6
+     ],
+     "giro": 10,
+     "acao": "correr",
+     "rosto": "chocado"
+    },
+    "CAIO": {
+     "em": [
+      1.6,
+      -3.0
+     ],
+     "giro": -8,
+     "acao": "correr",
+     "rosto": "chocado",
+     "gesto": "fuga"
+    }
+   },
+   "cam": {
+    "de": [
+     -3.0,
+     -9.8,
+     0.35
+    ],
+    "ate": [
+     -3.4,
+     -10.2,
+     0.4
+    ],
+    "alvo": [
+     0,
+     8,
+     4.4
+    ],
+    "lente": 18,
+    "foco": [
+     0,
+     8,
+     4.4
+    ],
+    "abertura": 9,
+    "alvo2": [
+     0,
+     8,
+     7.2
+    ]
+   },
+   "junto": "monstro",
+   "sons": [
+    [
+     "multidao",
+     0.05
+    ]
+   ]
+  },
+  {
+   "id": "f3",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "escala": 12,
+     "cabeca": [
+      [
+       0,
+       -4
+      ],
+      [
+       0.7,
+       20
+      ]
+     ],
+     "gesto": "cintura",
+     "humor": "feliz"
+    },
+    "LUCAS": {
+     "em": [
+      1.0,
+      -9.6
+     ],
+     "giro": 168,
+     "acao": "parado",
+     "rosto": "chocado",
+     "peso": 1
+    }
+   },
+   "cam": {
+    "de": [
+     2.0,
+     -13.6,
+     1.9
+    ],
+    "ate": [
+     1.6,
+     -13.0,
+     1.5
+    ],
+    "alvo": [
+     0.4,
+     2,
+     8.4
+    ],
+    "lente": 18,
+    "foco": [
+     0.4,
+     2,
+     8.4
+    ],
+    "abertura": 9,
+    "alvo2": [
+     0.4,
+     2,
+     9.4
+    ]
+   },
+   "junto": "meio",
+   "sons": [
+    [
+     "rugido",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "g1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "A música começou e todo mundo saiu dançando."
+    }
+   ],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 12,
+     "passo": "aponta",
+     "humor": "feliz"
+    }
+   },
+   "cam": {
+    "de": [
+     -12,
+     -15,
+     10
+    ],
+    "ate": [
+     -5,
+     -18,
+     12
+    ],
+    "alvo": [
+     0,
+     8,
+     11.6
+    ],
+    "lente": 23,
+    "foco": [
+     0,
+     8,
+     11.6
+    ],
+    "abertura": 9,
+    "curva": "linear"
+   },
+   "sons": [
+    [
+     "multidao",
+     0.5
+    ]
+   ],
+   "sobra": 2.3
+  },
+  {
+   "id": "g2",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 12,
+     "passo": "joelho"
+    },
+    "NINA": {
+     "em": [
+      -4.35,
+      -10.4
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "joelho"
+    },
+    "CAIO": {
+     "em": [
+      -1.85,
+      -10.4
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "joelho"
+    },
+    "CONFEITEIRA": {
+     "em": [
+      0.65,
+      -10.4
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "joelho"
+    },
+    "GUARDA": {
+     "em": [
+      3.15,
+      -10.4
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "joelho"
+    },
+    "PROFA": {
+     "em": [
+      -3.15,
+      -8.3
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "joelho"
+    },
+    "TREINADORA": {
+     "em": [
+      -0.65,
+      -8.3
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "joelho"
+    },
+    "ALUNO": {
+     "em": [
+      1.85,
+      -8.3
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "joelho"
+    },
+    "ALUNA": {
+     "em": [
+      4.35,
+      -8.3
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "joelho"
+    }
+   },
+   "cam": {
+    "de": [
+     4.6,
+     -17.2,
+     1.2
+    ],
+    "ate": [
+     1.2,
+     -17.6,
+     1.6
+    ],
+    "alvo": [
+     0,
+     -2,
+     4.6
+    ],
+    "lente": 18,
+    "foco": [
+     0,
+     -2,
+     4.6
+    ],
+    "abertura": 9,
+    "curva": "linear"
+   },
+   "junto": "e"
+  },
+  {
+   "id": "g3",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 12,
+     "passo": "lado"
+    },
+    "CONFEITEIRA": {
+     "em": [
+      -1.2,
+      -8.8
+     ],
+     "giro": 10,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "lado"
+    },
+    "GUARDA": {
+     "em": [
+      1.2,
+      -8.8
+     ],
+     "giro": -10,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "lado"
+    },
+    "BANHISTA": {
+     "em": [
+      0,
+      -7
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "lado"
+    }
+   },
+   "cam": {
+    "de": [
+     0,
+     -12.8,
+     0.5
+    ],
+    "ate": [
+     -1.4,
+     -12.3,
+     0.8
+    ],
+    "alvo": [
+     0,
+     -8,
+     1.6
+    ],
+    "lente": 19,
+    "foco": [
+     0,
+     -8,
+     1.6
+    ],
+    "abertura": 9
+   },
+   "junto": "dançando"
+  },
+  {
+   "id": "h1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Até o prefeito largou o microfone e começou a rebolar."
+    }
+   ],
+   "atores": {
+    "PREFEITO": {
+     "em": [
+      -9,
+      5.6
+     ],
+     "giro": 6,
+     "z": 0.9,
+     "acao": "parado",
+     "rosto": "falando",
+     "gesto": "explicar",
+     "susto": 0.75
+    }
+   },
+   "cam": {
+    "de": [
+     -6.9,
+     1.6,
+     2.4
+    ],
+    "ate": [
+     -7.6,
+     2.1,
+     2.35
+    ],
+    "alvo": [
+     -9,
+     5.6,
+     2.2
+    ],
+    "lente": 26,
+    "foco": [
+     -9,
+     5.6,
+     2.2
+    ],
+    "abertura": 9
+   },
+   "objetos": {
+    "MIC": {
+     "em": [
+      -8.62,
+      5.0,
+      0.9
+     ]
+    }
+   },
+   "sons": [
+    [
+     "murmurio",
+     0
+    ],
+    [
+     "metal",
+     1.95
+    ]
+   ],
+   "sobra": 1.2
+  },
+  {
+   "id": "h2",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "PREFEITO": {
+     "em": [
+      -9,
+      5.6
+     ],
+     "giro": 0,
+     "acao": "rebolar",
+     "rosto": "risada",
+     "z": 0.9
+    },
+    "GIGA": {
+     "em": [
+      4.2,
+      8.5
+     ],
+     "giro": 0,
+     "acao": "rebolar",
+     "escala": 12
+    }
+   },
+   "cam": {
+    "de": [
+     -11.0,
+     1.2,
+     2.0
+    ],
+    "ate": [
+     -11.4,
+     0.6,
+     1.8
+    ],
+    "alvo": [
+     -6.6,
+     6,
+     3.9
+    ],
+    "lente": 17,
+    "foco": [
+     -6.6,
+     6,
+     3.9
+    ],
+    "abertura": 9,
+    "alvo2": [
+     -6.4,
+     6,
+     4.5
+    ]
+   },
+   "junto": "começou",
+   "objetos": {
+    "MIC": {
+     "em": [
+      -8.1,
+      4.75,
+      0.93
+     ],
+     "rot": [
+      90,
+      0,
+      40
+     ]
+    }
+   },
+   "sons": [
+    [
+     "boing",
+     0.35
+    ],
+    [
+     "palmas",
+     1.4
+    ]
+   ]
+  },
+  {
+   "id": "i1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Mas Lucas percebeu uma coisa estranha."
+    }
+   ],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      0,
+      -9.6
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "desconfiado",
+     "passo": "groove",
+     "cabeca": -6
+    },
+    "NINA": {
+     "em": [
+      -2.3,
+      -7.6
+     ],
+     "giro": 8,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "groove"
+    },
+    "GUARDA": {
+     "em": [
+      2.2,
+      -7.4
+     ],
+     "giro": -8,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "groove"
+    }
+   },
+   "cam": {
+    "de": [
+     1.4,
+     -12.7,
+     1.5
+    ],
+    "ate": [
+     0.55,
+     -11.55,
+     1.45
+    ],
+    "alvo": [
+     0,
+     -9.6,
+     1.28
+    ],
+    "lente": 27,
+    "foco": [
+     0,
+     -9.6,
+     1.28
+    ],
+    "abertura": 4
+   },
+   "sobra": 0.1,
+   "sons": [
+    [
+     "scratch",
+     0.02
+    ]
+   ]
+  },
+  {
+   "id": "j1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "O monstro estava fazendo uma dança que ninguém conhecia."
+    }
+   ],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "estranha",
+     "escala": 12,
+     "humor": "serio"
+    },
+    "LUCAS": {
+     "em": [
+      -1.35,
+      -11.6
+     ],
+     "giro": 172,
+     "acao": "parado",
+     "rosto": "desconfiado",
+     "peso": 1
+    }
+   },
+   "cam": {
+    "de": [
+     -2.7,
+     -15.4,
+     1.5
+    ],
+    "ate": [
+     -2.2,
+     -14.9,
+     1.4
+    ],
+    "alvo": [
+     0.3,
+     4,
+     8.8
+    ],
+    "lente": 20,
+    "foco": [
+     0.3,
+     4,
+     8.8
+    ],
+    "abertura": 9
+   },
+   "sobra": 1.0
+  },
+  {
+   "id": "j2",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "estranha",
+     "escala": 12,
+     "humor": "serio"
+    },
+    "CAIO": {
+     "em": [
+      -7.0,
+      -7.4
+     ],
+     "giro": 200,
+     "acao": "parado",
+     "rosto": "chocado",
+     "peso": 1
+    },
+    "ALUNA": {
+     "em": [
+      -5.6,
+      -8.0
+     ],
+     "giro": 190,
+     "acao": "parado",
+     "rosto": "chocado",
+     "peso": 1
+    }
+   },
+   "cam": {
+    "de": [
+     -13,
+     -15.8,
+     8.4
+    ],
+    "ate": [
+     -8.5,
+     -17.5,
+     7
+    ],
+    "alvo": [
+     0,
+     7,
+     9.8
+    ],
+    "lente": 21,
+    "foco": [
+     0,
+     7,
+     9.8
+    ],
+    "abertura": 9,
+    "curva": "linear"
+   },
+   "junto": "dança"
+  },
+  {
+   "id": "k1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "As pessoas começaram a errar os passos, e o monstro ficou cada vez mais irritado."
+    }
+   ],
+   "atores": {
+    "NINA": {
+     "em": [
+      -4.35,
+      -9.8
+     ],
+     "giro": 0,
+     "acao": "errar",
+     "rosto": "chocado"
+    },
+    "CAIO": {
+     "em": [
+      -1.85,
+      -9.8
+     ],
+     "giro": 0,
+     "acao": "errar",
+     "rosto": "chocado"
+    },
+    "CONFEITEIRA": {
+     "em": [
+      0.65,
+      -9.8
+     ],
+     "giro": 0,
+     "acao": "errar",
+     "rosto": "chocado"
+    },
+    "GUARDA": {
+     "em": [
+      3.15,
+      -9.8
+     ],
+     "giro": 0,
+     "acao": "errar",
+     "rosto": "chocado"
+    },
+    "PROFA": {
+     "em": [
+      -3.15,
+      -7.700000000000001
+     ],
+     "giro": 0,
+     "acao": "errar",
+     "rosto": "chocado"
+    },
+    "TREINADORA": {
+     "em": [
+      -0.65,
+      -7.700000000000001
+     ],
+     "giro": 0,
+     "acao": "errar",
+     "rosto": "chocado"
+    },
+    "ALUNO": {
+     "em": [
+      1.85,
+      -7.700000000000001
+     ],
+     "giro": 0,
+     "acao": "errar",
+     "rosto": "chocado"
+    }
+   },
+   "cam": {
+    "de": [
+     -3.4,
+     -14.8,
+     2.6
+    ],
+    "ate": [
+     -1.4,
+     -14.6,
+     1.9
+    ],
+    "alvo": [
+     0,
+     -8,
+     1.0
+    ],
+    "lente": 21,
+    "foco": [
+     0,
+     -8,
+     1.0
+    ],
+    "abertura": 9
+   },
+   "sons": [
+    [
+     "plop",
+     0.5
+    ]
+   ],
+   "sobra": 0.55
+  },
+  {
+   "id": "k2",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "PREFEITO": {
+     "em": [
+      -0.5,
+      -8.8
+     ],
+     "giro": 40,
+     "acao": "errar",
+     "rosto": "chocado"
+    },
+    "CONFEITEIRA": {
+     "em": [
+      0.55,
+      -8.6
+     ],
+     "giro": -50,
+     "acao": "errar",
+     "rosto": "vergonha"
+    }
+   },
+   "cam": {
+    "de": [
+     0.9,
+     -12.2,
+     0.7
+    ],
+    "ate": [
+     0.5,
+     -11.7,
+     0.9
+    ],
+    "alvo": [
+     0,
+     -8.7,
+     1.1
+    ],
+    "lente": 23,
+    "foco": [
+     0,
+     -8.7,
+     1.1
+    ],
+    "abertura": 9
+   },
+   "junto": "passos",
+   "sons": [
+    [
+     "boing",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "k3",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "escala": 12,
+     "gesto": "cintura",
+     "humor": [
+      [
+       0,
+       "serio"
+      ],
+      [
+       0.35,
+       "bravo"
+      ]
+     ],
+     "cabeca": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "bate_pe": 1
+    }
+   },
+   "cam": {
+    "de": [
+     6.4,
+     -13.6,
+     12.0
+    ],
+    "ate": [
+     3.6,
+     -10.6,
+     13.4
+    ],
+    "alvo": [
+     0,
+     8,
+     15.6
+    ],
+    "lente": 25,
+    "foco": [
+     0,
+     8,
+     15.6
+    ],
+    "abertura": 9,
+    "alvo2": [
+     0,
+     7.6,
+     16.4
+    ]
+   },
+   "junto": "monstro",
+   "sons": [
+    [
+     "estrondo",
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "k4",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "escala": 12,
+     "gesto": "fuga",
+     "humor": "bravo",
+     "olha_z": -18,
+     "boca": 1,
+     "cabeca": 14,
+     "treme": 1.2
+    },
+    "NINA": {
+     "em": [
+      -1.3,
+      -9.4
+     ],
+     "giro": 180,
+     "acao": "parado",
+     "rosto": "chocado",
+     "gesto": "cobrir"
+    },
+    "GUARDA": {
+     "em": [
+      1.3,
+      -9.8
+     ],
+     "giro": 176,
+     "acao": "parado",
+     "rosto": "chocado",
+     "gesto": "cobrir"
+    }
+   },
+   "cam": {
+    "de": [
+     0.5,
+     -14.0,
+     0.8
+    ],
+    "ate": [
+     0.2,
+     -13.2,
+     0.9
+    ],
+    "alvo": [
+     0,
+     3,
+     8.8
+    ],
+    "lente": 18,
+    "foco": [
+     0,
+     3,
+     8.8
+    ],
+    "abertura": 9,
+    "tremor": 0.02
+   },
+   "junto": "mais",
+   "sons": [
+    [
+     "rugido",
+     0.05
+    ],
+    [
+     "multidao",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "l1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Desesperado, Lucas decidiu inventar sua própria dança."
+    }
+   ],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      0,
+      -8.6
+     ],
+     "giro": 4,
+     "acao": "parado",
+     "rosto": "chocado",
+     "gesto": "cabeca",
+     "treme": 1.5
+    }
+   },
+   "cam": {
+    "de": [
+     -0.7,
+     -10.6,
+     1.6
+    ],
+    "ate": [
+     -0.25,
+     -10.1,
+     1.5
+    ],
+    "alvo": [
+     0,
+     -8.6,
+     1.35
+    ],
+    "lente": 28,
+    "foco": [
+     0,
+     -8.6,
+     1.35
+    ],
+    "abertura": 4
+   },
+   "sons": [
+    [
+     "coracao",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "l2",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "escala": 12,
+     "humor": "bravo",
+     "cabeca": 22,
+     "olha_z": -20
+    },
+    "LUCAS": {
+     "em": [
+      0,
+      -9.6
+     ],
+     "giro": 0,
+     "acao": "andar",
+     "rosto": [
+      [
+       0,
+       "chocado"
+      ],
+      [
+       0.5,
+       "genial"
+      ]
+     ]
+    }
+   },
+   "cam": {
+    "de": [
+     1.9,
+     -15.2,
+     0.5
+    ],
+    "ate": [
+     1.2,
+     -14.8,
+     0.7
+    ],
+    "alvo": [
+     0,
+     -2,
+     6.0
+    ],
+    "lente": 18,
+    "foco": [
+     0,
+     -2,
+     6.0
+    ],
+    "abertura": 9
+   },
+   "junto": "decidiu"
+  },
+  {
+   "id": "m1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Ele mexeu os braços, girou, tropeçou e caiu de bunda no chão."
+    }
+   ],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      0,
+      -10.6
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "rosto": "genial",
+     "de": 0,
+     "vel": 0.9
+    },
+    "NINA": {
+     "em": [
+      -2.8,
+      -7.8
+     ],
+     "giro": 20,
+     "acao": "parado",
+     "rosto": "surpreso",
+     "peso": 1
+    },
+    "CAIO": {
+     "em": [
+      2.8,
+      -7.6
+     ],
+     "giro": -20,
+     "acao": "parado",
+     "rosto": "surpreso",
+     "peso": 1
+    }
+   },
+   "cam": {
+    "de": [
+     -1.7,
+     -14.6,
+     0.75
+    ],
+    "ate": [
+     -0.6,
+     -14.4,
+     0.95
+    ],
+    "alvo": [
+     0,
+     -10.4,
+     1.15
+    ],
+    "lente": 24,
+    "foco": [
+     0,
+     -10.4,
+     1.15
+    ],
+    "abertura": 9
+   },
+   "sons": [
+    [
+     "ar_rapido",
+     0.1
+    ]
+   ],
+   "sobra": 0.45
+  },
+  {
+   "id": "m2",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      0,
+      -10.6
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "rosto": "risada",
+     "de": 1.12,
+     "ate": 2.05,
+     "vel": 1.25
+    }
+   },
+   "cam": {
+    "de": [
+     2.9,
+     -13.0,
+     2.6
+    ],
+    "ate": [
+     1.4,
+     -13.9,
+     2.1
+    ],
+    "alvo": [
+     0,
+     -10.6,
+     1.0
+    ],
+    "lente": 25,
+    "foco": [
+     0,
+     -10.6,
+     1.0
+    ],
+    "abertura": 9
+   },
+   "junto": "girou",
+   "sons": [
+    [
+     "ar_longo",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "m3",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      0,
+      -10.6
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "rosto": "chocado",
+     "de": 2.05,
+     "ate": 2.44,
+     "vel": 0.62
+    },
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "escala": 12,
+     "humor": "serio",
+     "cabeca": 24,
+     "olha_z": -22
+    }
+   },
+   "cam": {
+    "de": [
+     -3.4,
+     -12.8,
+     0.4
+    ],
+    "ate": [
+     -3.2,
+     -12.6,
+     0.5
+    ],
+    "alvo": [
+     0,
+     -10.2,
+     1.5
+    ],
+    "lente": 20,
+    "foco": [
+     0,
+     -10.2,
+     1.5
+    ],
+    "abertura": 9
+   },
+   "junto": "tropeçou",
+   "sons": [
+    [
+     "queda_apito",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "m4",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      0,
+      -10.6
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "rosto": "chocado",
+     "de": 2.44,
+     "vel": 1.0
+    }
+   },
+   "cam": {
+    "de": [
+     0.9,
+     -13.9,
+     0.45
+    ],
+    "ate": [
+     0.75,
+     -13.4,
+     0.5
+    ],
+    "alvo": [
+     0,
+     -10.2,
+     0.72
+    ],
+    "lente": 25,
+    "foco": [
+     0,
+     -10.2,
+     0.72
+    ],
+    "abertura": 9
+   },
+   "junto": "caiu",
+   "baques": [
+    [
+     0.27,
+     1.1
+    ]
+   ],
+   "poeira": [
+    {
+     "t": 0.27,
+     "em": [
+      0,
+      -10.25,
+      0.05
+     ],
+     "esc": 1.1
+    }
+   ],
+   "sons": [
+    [
+     "scratch",
+     0.2
+    ],
+    [
+     "impacto_leve",
+     0.27
+    ]
+   ]
+  },
+  {
+   "id": "n1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "A cidade inteira ficou em silêncio."
+    }
+   ],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      0,
+      -10.6
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "rosto": "vergonha",
+     "de": 9
+    },
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "escala": 12,
+     "humor": "serio",
+     "cabeca": 24,
+     "olha_z": -22
+    },
+    "NINA": {
+     "em": [
+      -3.0,
+      -8.4
+     ],
+     "giro": 50,
+     "acao": "parado",
+     "rosto": "chocado",
+     "peso": 1
+    },
+    "CAIO": {
+     "em": [
+      3.0,
+      -8.4
+     ],
+     "giro": -50,
+     "acao": "parado",
+     "rosto": "chocado",
+     "peso": 1
+    },
+    "GUARDA": {
+     "em": [
+      -3.6,
+      -11.2
+     ],
+     "giro": 95,
+     "acao": "parado",
+     "rosto": "chocado",
+     "peso": 1
+    },
+    "CONFEITEIRA": {
+     "em": [
+      3.6,
+      -11.2
+     ],
+     "giro": -95,
+     "acao": "parado",
+     "rosto": "chocado",
+     "peso": 1
+    },
+    "ALUNO": {
+     "em": [
+      -1.5,
+      -6.6
+     ],
+     "giro": 15,
+     "acao": "parado",
+     "rosto": "chocado",
+     "peso": 1
+    },
+    "ALUNA": {
+     "em": [
+      1.5,
+      -6.6
+     ],
+     "giro": -15,
+     "acao": "parado",
+     "rosto": "chocado",
+     "peso": 1
+    },
+    "PREFEITO": {
+     "em": [
+      0,
+      -5.6
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": "chocado",
+     "peso": 1
+    }
+   },
+   "cam": {
+    "de": [
+     -2.5,
+     -27,
+     19
+    ],
+    "ate": [
+     -1.6,
+     -24.5,
+     16
+    ],
+    "alvo": [
+     0,
+     -2,
+     6.4
+    ],
+    "lente": 21,
+    "foco": [
+     0,
+     -2,
+     6.4
+    ],
+    "abertura": 9
+   },
+   "sobra": 0.75,
+   "sons": [
+    [
+     "vento_longo",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "o1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "O monstro olhou diretamente para Lucas."
+    }
+   ],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "escala": 12,
+     "humor": [
+      [
+       0,
+       "serio"
+      ],
+      [
+       0.6,
+       "curioso"
+      ]
+     ],
+     "cabeca": [
+      [
+       0,
+       6
+      ],
+      [
+       0.45,
+       30
+      ]
+     ],
+     "inclina": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       14
+      ]
+     ],
+     "olha_z": [
+      [
+       0,
+       0
+      ],
+      [
+       0.4,
+       -24
+      ]
+     ]
+    },
+    "LUCAS": {
+     "em": [
+      0,
+      -10.6
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "rosto": "chocado",
+     "de": 9
+    }
+   },
+   "cam": {
+    "de": [
+     0.9,
+     -14.0,
+     0.5
+    ],
+    "ate": [
+     0.7,
+     -13.6,
+     0.55
+    ],
+    "alvo": [
+     0,
+     0,
+     7.2
+    ],
+    "lente": 17,
+    "foco": [
+     0,
+     0,
+     7.2
+    ],
+    "abertura": 9
+   },
+   "sons": [
+    [
+     "metal",
+     0.9
+    ]
+   ],
+   "sobra": 0.45
+  },
+  {
+   "id": "o2",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      0,
+      -10.6
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "rosto": "vergonha",
+     "de": 9,
+     "cabeca": -14
+    }
+   },
+   "cam": {
+    "de": [
+     0.4,
+     -13.2,
+     1.5
+    ],
+    "ate": [
+     0.15,
+     -12.5,
+     1.25
+    ],
+    "alvo": [
+     0,
+     -10.4,
+     0.82
+    ],
+    "lente": 29,
+    "foco": [
+     0,
+     -10.4,
+     0.82
+    ],
+    "abertura": 4
+   },
+   "junto": "para",
+   "sons": [
+    [
+     "plop",
+     0.45
+    ]
+   ]
+  },
+  {
+   "id": "p1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Então começou a imitar todos os seus movimentos."
+    }
+   ],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "escala": 12,
+     "de": 0,
+     "vel": 0.95,
+     "humor": "feliz"
+    },
+    "LUCAS": {
+     "em": [
+      -1.2,
+      -11.4
+     ],
+     "giro": 170,
+     "acao": "parado",
+     "rosto": "surpreso",
+     "peso": 1
+    }
+   },
+   "cam": {
+    "de": [
+     -3.6,
+     -17.2,
+     1.4
+    ],
+    "ate": [
+     -2.4,
+     -17.6,
+     1.6
+    ],
+    "alvo": [
+     0,
+     4,
+     8.2
+    ],
+    "lente": 20,
+    "foco": [
+     0,
+     4,
+     8.2
+    ],
+    "abertura": 9,
+    "alvo2": [
+     0,
+     4,
+     8.6
+    ]
+   },
+   "sobra": 0.45
+  },
+  {
+   "id": "p2",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "escala": 12,
+     "de": 0.95,
+     "ate": 2.1,
+     "vel": 0.85,
+     "humor": "feliz"
+    },
+    "PREFEITO": {
+     "em": [
+      -7.4,
+      -6.4
+     ],
+     "giro": 210,
+     "acao": "parado",
+     "rosto": "surpreso",
+     "peso": 1
+    },
+    "ALUNA": {
+     "em": [
+      -6.2,
+      -7.0
+     ],
+     "giro": 200,
+     "acao": "parado",
+     "rosto": "surpreso",
+     "peso": 1
+    }
+   },
+   "cam": {
+    "de": [
+     -13.6,
+     -18.4,
+     11
+    ],
+    "ate": [
+     -9.5,
+     -21,
+     9.6
+    ],
+    "alvo": [
+     0,
+     8,
+     9.6
+    ],
+    "lente": 23,
+    "foco": [
+     0,
+     8,
+     9.6
+    ],
+    "abertura": 9,
+    "curva": "linear"
+   },
+   "junto": "todos",
+   "sons": [
+    [
+     "ar_longo",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "q1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Inclusive a queda."
+    }
+   ],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "escala": 12,
+     "de": 2.02,
+     "vel": 0.62,
+     "humor": "feliz",
+     "queda": 1
+    },
+    "NINA": {
+     "em": [
+      -4.4,
+      -10.4
+     ],
+     "giro": 180,
+     "acao": "parado",
+     "rosto": "chocado",
+     "susto": 1.05,
+     "gesto": "fuga",
+     "g0": 0.55
+    },
+    "CAIO": {
+     "em": [
+      4.6,
+      -10.0
+     ],
+     "giro": 180,
+     "acao": "parado",
+     "rosto": "chocado",
+     "susto": 1.05,
+     "gesto": "fuga",
+     "g0": 0.55
+    },
+    "GUARDA": {
+     "em": [
+      6.2,
+      -8.6
+     ],
+     "giro": 180,
+     "acao": "parado",
+     "rosto": "chocado",
+     "susto": 1.05,
+     "gesto": "fuga",
+     "g0": 0.55
+    }
+   },
+   "cam": {
+    "de": [
+     3.6,
+     -20.4,
+     2.2
+    ],
+    "ate": [
+     3.0,
+     -21.4,
+     2.6
+    ],
+    "alvo": [
+     0,
+     4,
+     6.6
+    ],
+    "lente": 21,
+    "foco": [
+     0,
+     4,
+     6.6
+    ],
+    "abertura": 9,
+    "alvo2": [
+     0,
+     4,
+     4.6
+    ]
+   },
+   "minimo": 2.5,
+   "baques": [
+    [
+     1.13,
+     7
+    ],
+    [
+     1.4,
+     2.4
+    ]
+   ],
+   "poeira": [
+    {
+     "t": 1.13,
+     "em": [
+      0,
+      11,
+      0.1
+     ],
+     "esc": 9
+    },
+    {
+     "t": 1.13,
+     "em": [
+      -4.5,
+      8,
+      0.1
+     ],
+     "esc": 9
+    },
+    {
+     "t": 1.13,
+     "em": [
+      4.5,
+      8,
+      0.1
+     ],
+     "esc": 9
+    }
+   ],
+   "sons": [
+    [
+     "queda_apito",
+     0.15
+    ],
+    [
+     "explosao",
+     1.13
+    ],
+    [
+     "estrondo",
+     1.4
+    ],
+    [
+     "vidro",
+     1.75
+    ]
+   ]
+  },
+  {
+   "id": "r1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Pela primeira vez em cem anos, alguém tinha conseguido ensinar uma dança ao monstro."
+    }
+   ],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "escala": 12,
+     "de": 9,
+     "humor": "feliz"
+    },
+    "NINA": {
+     "em": [
+      -4.35,
+      -10.2
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": "risada",
+     "gesto": "comemorar"
+    },
+    "CAIO": {
+     "em": [
+      -1.85,
+      -10.2
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": "risada",
+     "gesto": "comemorar"
+    },
+    "CONFEITEIRA": {
+     "em": [
+      3.25,
+      -10.2
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": "risada",
+     "gesto": "comemorar"
+    },
+    "GUARDA": {
+     "em": [
+      3.15,
+      -10.2
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": "risada",
+     "gesto": "comemorar"
+    },
+    "PROFA": {
+     "em": [
+      -3.15,
+      -8.1
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": "risada",
+     "gesto": "comemorar"
+    },
+    "TREINADORA": {
+     "em": [
+      -3.25,
+      -8.1
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": "risada",
+     "gesto": "comemorar"
+    },
+    "ALUNO": {
+     "em": [
+      1.85,
+      -8.1
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": "risada",
+     "gesto": "comemorar"
+    },
+    "LUCAS": {
+     "em": [
+      0,
+      -10.4
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": "surpreso"
+    }
+   },
+   "cam": {
+    "de": [
+     -5.2,
+     -16.2,
+     3.6
+    ],
+    "ate": [
+     -2.6,
+     -16.6,
+     2.4
+    ],
+    "alvo": [
+     0,
+     -4,
+     3.0
+    ],
+    "lente": 20,
+    "foco": [
+     0,
+     -4,
+     3.0
+    ],
+    "abertura": 9
+   },
+   "sons": [
+    [
+     "palmas",
+     0.1
+    ],
+    [
+     "multidao",
+     0.1
+    ]
+   ],
+   "sobra": 2.6
+  },
+  {
+   "id": "r2",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      0,
+      -10.4
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "rosto": [
+      [
+       0,
+       "surpreso"
+      ],
+      [
+       0.4,
+       "risada"
+      ]
+     ],
+     "gesto": "comemorar",
+     "g0": 0.4
+    },
+    "TREINADORA": {
+     "em": [
+      -1.5,
+      -9.6
+     ],
+     "giro": 40,
+     "acao": "parado",
+     "rosto": "chocado",
+     "gesto": "cabeca"
+    }
+   },
+   "cam": {
+    "de": [
+     0.9,
+     -13.4,
+     1.3
+    ],
+    "ate": [
+     0.4,
+     -12.7,
+     1.4
+    ],
+    "alvo": [
+     -0.2,
+     -10.3,
+     1.25
+    ],
+    "lente": 27,
+    "foco": [
+     -0.2,
+     -10.3,
+     1.25
+    ],
+    "abertura": 5
+   },
+   "junto": "alguém"
+  },
+  {
+   "id": "r3",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 12,
+     "passo": "aponta",
+     "humor": "feliz"
+    },
+    "LUCAS": {
+     "em": [
+      0,
+      -9.0
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "aponta"
+    },
+    "NINA": {
+     "em": [
+      -2.6,
+      -7.4
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "aponta"
+    },
+    "CAIO": {
+     "em": [
+      2.6,
+      -7.4
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "aponta"
+    },
+    "PREFEITO": {
+     "em": [
+      -4.8,
+      -8.8
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "aponta"
+    },
+    "TREINADORA": {
+     "em": [
+      4.8,
+      -8.8
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "aponta"
+    }
+   },
+   "cam": {
+    "de": [
+     5.6,
+     -16.2,
+     0.8
+    ],
+    "ate": [
+     2.2,
+     -17.0,
+     1.2
+    ],
+    "alvo": [
+     0,
+     -2,
+     5.2
+    ],
+    "lente": 18,
+    "foco": [
+     0,
+     -2,
+     5.2
+    ],
+    "abertura": 9,
+    "curva": "linear"
+   },
+   "junto": "ensinar",
+   "sons": [
+    [
+     "multidao",
+     1.6
+    ]
+   ]
+  },
+  {
+   "id": "s1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "No dia seguinte, Lucas acordou famoso."
+    }
+   ],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      10.0,
+      -23.45
+     ],
+     "giro": 90,
+     "z": 6.1,
+     "acao": "sentar",
+     "modo": "mesa",
+     "rosto": [
+      [
+       0,
+       "dormindo"
+      ],
+      [
+       0.42,
+       "surpreso"
+      ],
+      [
+       0.7,
+       "risada"
+      ]
+     ],
+     "gesto": "abertos",
+     "g0": 0.45
+    }
+   },
+   "cam": {
+    "de": [
+     12.9,
+     -24.9,
+     7.9
+    ],
+    "ate": [
+     12.4,
+     -24.6,
+     7.7
+    ],
+    "alvo": [
+     9.9,
+     -23.2,
+     6.95
+    ],
+    "lente": 20,
+    "foco": [
+     9.9,
+     -23.2,
+     6.95
+    ],
+    "abertura": 9
+   },
+   "sons": [
+    [
+     "passaros",
+     0
+    ],
+    [
+     "sininho",
+     0.9
+    ]
+   ],
+   "sobra": 0.35
+  },
+  {
+   "id": "s2",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      12.3,
+      -23.3
+     ],
+     "giro": -48,
+     "z": 6.0,
+     "acao": "parado",
+     "rosto": "genial",
+     "gesto": "cintura"
+    }
+   },
+   "cam": {
+    "de": [
+     10.0,
+     -24.7,
+     7.35
+    ],
+    "ate": [
+     10.3,
+     -24.3,
+     7.45
+    ],
+    "alvo": [
+     12.75,
+     -23.2,
+     7.45
+    ],
+    "lente": 24,
+    "foco": [
+     12.75,
+     -23.2,
+     7.45
+    ],
+    "abertura": 9
+   },
+   "junto": "famoso"
+  },
+  {
+   "id": "t1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Mas quando abriu a janela, viu centenas de monstros esperando na praça."
+    }
+   ],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      11.0,
+      -21.25
+     ],
+     "giro": 180,
+     "z": 6.0,
+     "acao": "parado",
+     "rosto": [
+      [
+       0,
+       "risada"
+      ],
+      [
+       0.62,
+       "chocado"
+      ]
+     ],
+     "gesto": "abertos",
+     "g0": 0.12
+    }
+   },
+   "cam": {
+    "de": [
+     12.0,
+     -16.8,
+     8.1
+    ],
+    "ate": [
+     11.3,
+     -18.0,
+     7.75
+    ],
+    "alvo": [
+     11.0,
+     -21.1,
+     7.45
+    ],
+    "lente": 25,
+    "foco": [
+     11.0,
+     -21.1,
+     7.45
+    ],
+    "abertura": 9
+   },
+   "sons": [
+    [
+     "passaros",
+     0
+    ]
+   ],
+   "sobra": 0.5
+  },
+  {
+   "id": "t2",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "escala": 12,
+     "gesto": "acenar",
+     "humor": "feliz",
+     "cabeca": 16
+    },
+    "GIGA#2": {
+     "em": [
+      -9.5,
+      1
+     ],
+     "giro": 22,
+     "acao": "parado",
+     "escala": 6.2,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "gesto": "acenar"
+    },
+    "GIGA#3": {
+     "em": [
+      9.8,
+      2
+     ],
+     "giro": 6,
+     "acao": "parado",
+     "escala": 6.8,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "gesto": "acenar"
+    },
+    "GIGA#4": {
+     "em": [
+      -4.6,
+      -5.5
+     ],
+     "giro": 22,
+     "acao": "parado",
+     "escala": 5.2,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "gesto": "acenar"
+    },
+    "GIGA#5": {
+     "em": [
+      4.8,
+      -5
+     ],
+     "giro": 6,
+     "acao": "parado",
+     "escala": 5.6,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "gesto": "acenar"
+    },
+    "GIGA#6": {
+     "em": [
+      0,
+      -11.5
+     ],
+     "giro": 6,
+     "acao": "parado",
+     "escala": 4.6,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "gesto": "acenar"
+    },
+    "LUCAS": {
+     "em": [
+      11.0,
+      -21.65
+     ],
+     "giro": 180,
+     "z": 6.0,
+     "acao": "parado",
+     "rosto": "chocado",
+     "susto": 0.1
+    }
+   },
+   "cam": {
+    "de": [
+     11.75,
+     -24.5,
+     7.95
+    ],
+    "ate": [
+     11.55,
+     -23.4,
+     7.9
+    ],
+    "alvo": [
+     5.0,
+     1.0,
+     8.6
+    ],
+    "lente": 18,
+    "foco": [
+     5.0,
+     1.0,
+     8.6
+    ],
+    "abertura": 9
+   },
+   "junto": "viu",
+   "objetos": {
+    "BANDO.0": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 0
+    },
+    "BANDO.1": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 1
+    },
+    "BANDO.2": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 2
+    },
+    "BANDO.3": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 3
+    }
+   },
+   "sons": [
+    [
+     "susto",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "t3",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "escala": 12,
+     "gesto": "acenar",
+     "humor": "feliz"
+    },
+    "GIGA#2": {
+     "em": [
+      -9.5,
+      1
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "escala": 6.2,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "gesto": "acenar"
+    },
+    "GIGA#3": {
+     "em": [
+      9.8,
+      2
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "escala": 6.8,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "gesto": "acenar"
+    },
+    "GIGA#4": {
+     "em": [
+      -4.6,
+      -5.5
+     ],
+     "giro": 8,
+     "acao": "parado",
+     "escala": 5.2,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "gesto": "acenar"
+    },
+    "GIGA#5": {
+     "em": [
+      4.8,
+      -5
+     ],
+     "giro": -8,
+     "acao": "parado",
+     "escala": 5.6,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "gesto": "acenar"
+    },
+    "GIGA#6": {
+     "em": [
+      0,
+      -11.5
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "escala": 4.6,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "gesto": "acenar"
+    }
+   },
+   "cam": {
+    "de": [
+     -16,
+     -58,
+     26
+    ],
+    "ate": [
+     -9,
+     -72,
+     40
+    ],
+    "alvo": [
+     0,
+     12,
+     6
+    ],
+    "lente": 23,
+    "foco": [
+     0,
+     12,
+     6
+    ],
+    "abertura": 9,
+    "curva": "linear"
+   },
+   "junto": "esperando",
+   "objetos": {
+    "BANDO.0": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 0
+    },
+    "BANDO.1": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 1
+    },
+    "BANDO.2": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 2
+    },
+    "BANDO.3": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 3
+    }
+   },
+   "sons": [
+    [
+     "rugido",
+     0.1
+    ],
+    [
+     "multidao",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "u1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Aparentemente, o monstro tinha compartilhado a dança com todos os seus amigos."
+    }
+   ],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "escala": 12,
+     "de": 0,
+     "volta": 2.0,
+     "humor": "feliz"
+    },
+    "GIGA#2": {
+     "em": [
+      -9.5,
+      1
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 6.2,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1
+    },
+    "GIGA#3": {
+     "em": [
+      9.8,
+      2
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 6.8,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1
+    },
+    "GIGA#4": {
+     "em": [
+      -4.6,
+      -5.5
+     ],
+     "giro": 8,
+     "acao": "coreo",
+     "escala": 5.2,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1
+    },
+    "GIGA#5": {
+     "em": [
+      4.8,
+      -5
+     ],
+     "giro": -8,
+     "acao": "coreo",
+     "escala": 5.6,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1
+    },
+    "GIGA#6": {
+     "em": [
+      0,
+      -11.5
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 4.6,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1
+    }
+   },
+   "cam": {
+    "de": [
+     -1.6,
+     -21.0,
+     2.4
+    ],
+    "ate": [
+     0.9,
+     -24.0,
+     4.0
+    ],
+    "alvo": [
+     0,
+     2,
+     8.4
+    ],
+    "lente": 20,
+    "foco": [
+     0,
+     2,
+     8.4
+    ],
+    "abertura": 9,
+    "curva": "linear"
+   },
+   "objetos": {
+    "BANDO.0": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 0
+    },
+    "BANDO.1": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 1
+    },
+    "BANDO.2": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 2
+    },
+    "BANDO.3": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 3
+    }
+   },
+   "sons": [
+    [
+     "ar_longo",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "u2",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "parado",
+     "escala": 12,
+     "humor": "feliz",
+     "gesto": "explicar"
+    },
+    "GIGA#2": {
+     "em": [
+      -9.5,
+      1
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "escala": 6.2,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "de": 0,
+     "volta": 2.0
+    },
+    "GIGA#3": {
+     "em": [
+      9.8,
+      2
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "escala": 6.8,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "de": 0,
+     "volta": 2.0
+    },
+    "GIGA#4": {
+     "em": [
+      -4.6,
+      -5.5
+     ],
+     "giro": 8,
+     "acao": "inventa",
+     "escala": 5.2,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "de": 0,
+     "volta": 2.0
+    },
+    "GIGA#5": {
+     "em": [
+      4.8,
+      -5
+     ],
+     "giro": -8,
+     "acao": "inventa",
+     "escala": 5.6,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "de": 0,
+     "volta": 2.0
+    }
+   },
+   "cam": {
+    "de": [
+     5.5,
+     -20,
+     11
+    ],
+    "ate": [
+     3.0,
+     -23.5,
+     9
+    ],
+    "alvo": [
+     0.5,
+     0,
+     6.6
+    ],
+    "lente": 20,
+    "foco": [
+     0.5,
+     0,
+     6.6
+    ],
+    "abertura": 9
+   },
+   "junto": "compartilhado",
+   "objetos": {
+    "BANDO.0": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 0
+    },
+    "BANDO.1": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 1
+    },
+    "BANDO.2": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 2
+    },
+    "BANDO.3": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 3
+    }
+   }
+  },
+  {
+   "id": "v1",
+   "cena": "vila_dia",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "E agora Lucas teria que dar aulas de dança para todos eles."
+    }
+   ],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      0,
+      -17.8
+     ],
+     "giro": 8,
+     "acao": "parado",
+     "rosto": [
+      [
+       0,
+       "chocado"
+      ],
+      [
+       0.55,
+       "cansado"
+      ]
+     ],
+     "gesto": "testa",
+     "g0": 0.5
+    },
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 12,
+     "passo": "lado",
+     "humor": "feliz"
+    },
+    "GIGA#2": {
+     "em": [
+      -9.5,
+      1
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 6.2,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1
+    },
+    "GIGA#3": {
+     "em": [
+      9.8,
+      2
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 6.8,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1
+    },
+    "GIGA#4": {
+     "em": [
+      -4.6,
+      -5.5
+     ],
+     "giro": 8,
+     "acao": "coreo",
+     "escala": 5.2,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1
+    },
+    "GIGA#5": {
+     "em": [
+      4.8,
+      -5
+     ],
+     "giro": -8,
+     "acao": "coreo",
+     "escala": 5.6,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1
+    }
+   },
+   "cam": {
+    "de": [
+     1.3,
+     -21.4,
+     1.0
+    ],
+    "ate": [
+     0.8,
+     -20.9,
+     1.15
+    ],
+    "alvo": [
+     0,
+     -14,
+     2.9
+    ],
+    "lente": 18,
+    "foco": [
+     0,
+     -14,
+     2.9
+    ],
+    "abertura": 9
+   },
+   "objetos": {
+    "BANDO.0": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 0
+    },
+    "BANDO.1": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 1
+    },
+    "BANDO.2": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 2
+    },
+    "BANDO.3": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 3
+    }
+   },
+   "sons": [
+    [
+     "trombone",
+     0.9
+    ]
+   ],
+   "sobra": 2.2
+  },
+  {
+   "id": "v2",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      0,
+      -17.8
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "rosto": "risada",
+     "passo": "lado"
+    },
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 12,
+     "passo": "lado",
+     "humor": "feliz"
+    },
+    "GIGA#2": {
+     "em": [
+      -9.5,
+      1
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 6.2,
+     "passo": "lado",
+     "humor": "feliz",
+     "leve": 1
+    },
+    "GIGA#3": {
+     "em": [
+      9.8,
+      2
+     ],
+     "giro": 0,
+     "acao": "coreo",
+     "escala": 6.8,
+     "passo": "lado",
+     "humor": "feliz",
+     "leve": 1
+    },
+    "GIGA#4": {
+     "em": [
+      -4.6,
+      -5.5
+     ],
+     "giro": 8,
+     "acao": "coreo",
+     "escala": 5.2,
+     "passo": "lado",
+     "humor": "feliz",
+     "leve": 1
+    },
+    "GIGA#5": {
+     "em": [
+      4.8,
+      -5
+     ],
+     "giro": -8,
+     "acao": "coreo",
+     "escala": 5.6,
+     "passo": "lado",
+     "humor": "feliz",
+     "leve": 1
+    }
+   },
+   "cam": {
+    "de": [
+     -2.6,
+     -22.4,
+     0.8
+    ],
+    "ate": [
+     1.8,
+     -25.0,
+     2.2
+    ],
+    "alvo": [
+     0,
+     -8,
+     4.6
+    ],
+    "lente": 18,
+    "foco": [
+     0,
+     -8,
+     4.6
+    ],
+    "abertura": 9,
+    "curva": "linear"
+   },
+   "junto": "aulas",
+   "objetos": {
+    "BANDO.0": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 0
+    },
+    "BANDO.1": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 1
+    },
+    "BANDO.2": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 2
+    },
+    "BANDO.3": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 3
+    }
+   }
+  },
+  {
+   "id": "v3",
+   "cena": "vila_dia",
+   "falas": [],
+   "atores": {
+    "LUCAS": {
+     "em": [
+      0,
+      -17.8
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "rosto": "chocado",
+     "de": 2.3
+    },
+    "GIGA": {
+     "em": [
+      0,
+      8
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "escala": 12,
+     "de": 2.02,
+     "vel": 1.0,
+     "humor": "feliz"
+    },
+    "GIGA#2": {
+     "em": [
+      -9.5,
+      1
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "escala": 6.2,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "de": 2.02,
+     "vel": 1.0
+    },
+    "GIGA#3": {
+     "em": [
+      9.8,
+      2
+     ],
+     "giro": 0,
+     "acao": "inventa",
+     "escala": 6.8,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "de": 2.05,
+     "vel": 1.0
+    },
+    "GIGA#4": {
+     "em": [
+      -4.6,
+      -5.5
+     ],
+     "giro": 8,
+     "acao": "inventa",
+     "escala": 5.2,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "de": 2.08,
+     "vel": 1.0
+    },
+    "GIGA#5": {
+     "em": [
+      4.8,
+      -5
+     ],
+     "giro": -8,
+     "acao": "inventa",
+     "escala": 5.6,
+     "passo": "groove",
+     "humor": "feliz",
+     "leve": 1,
+     "de": 2.11,
+     "vel": 1.0
+    }
+   },
+   "cam": {
+    "de": [
+     0.6,
+     -24.6,
+     1.5
+    ],
+    "ate": [
+     0.4,
+     -25.4,
+     1.8
+    ],
+    "alvo": [
+     0,
+     -8,
+     4.0
+    ],
+    "lente": 18,
+    "foco": [
+     0,
+     -8,
+     4.0
+    ],
+    "abertura": 9
+   },
+   "junto": "todos",
+   "baques": [
+    [
+     0.7,
+     7
+    ],
+    [
+     0.95,
+     3
+    ]
+   ],
+   "poeira": [
+    {
+     "t": 0.7,
+     "em": [
+      0,
+      10,
+      0.1
+     ],
+     "esc": 7
+    },
+    {
+     "t": 0.7,
+     "em": [
+      -8,
+      2,
+      0.1
+     ],
+     "esc": 7
+    },
+    {
+     "t": 0.7,
+     "em": [
+      8,
+      2,
+      0.1
+     ],
+     "esc": 7
+    },
+    {
+     "t": 0.7,
+     "em": [
+      0,
+      -9,
+      0.1
+     ],
+     "esc": 7
+    }
+   ],
+   "objetos": {
+    "BANDO.0": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 0
+    },
+    "BANDO.1": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 1
+    },
+    "BANDO.2": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 2
+    },
+    "BANDO.3": {
+     "em": [
+      0,
+      0,
+      0
+     ],
+     "danca": 3
+    }
+   },
+   "sons": [
+    [
+     "explosao",
+     0.7
+    ],
+    [
+     "estrondo",
+     0.95
+    ],
+    [
+     "ba_dum_tss",
+     1.7
+    ]
+   ]
+  }
+ ]
+}

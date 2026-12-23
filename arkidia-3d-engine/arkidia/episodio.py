@@ -11,7 +11,7 @@ import zlib
 import bpy
 from mathutils import Matrix, Vector
 
-from . import acoes, aderecos, adulto, bichos, blocos, casa, malha, cidade, criaturas, figurino, lugares, magias, metropole, mundos, pecas, pessoas, quadros, reinos
+from . import acoes, aderecos, adulto, bichos, blocos, casa, coreografia, malha, cidade, criaturas, figurino, gigante, lugares, magias, metropole, mundos, pecas, pessoas, quadros, reinos, vila
 from .acoes import FPS, chaves
 from .cena_aprovacao import Ator
 from .estudio import apontar, cor
@@ -136,8 +136,13 @@ CENARIOS.update(mundos.CENARIOS)
 ATOR.update(mundos.ATOR)
 CENARIOS.update(reinos.CENARIOS)
 ATOR.update(reinos.ATOR)
+CENARIOS.update(vila.CENARIOS)
+ATOR.update(vila.ATOR)
 
 # ---- montagem -------------------------------------------------------------------------------------
+
+acoes.CORPO.update(coreografia.CORPO)
+
 
 class Grupo:
     usar_paineis = True
@@ -173,8 +178,10 @@ class Grupo:
         quem = {n for _, _, p in self.lista for n in p.get("atores", {})}
         self.atores, self.h, familias = {}, {}, {}
         self.cr = {n: (criaturas.ESPECIES.get(n) or bichos.Bicho)(n) for n in sorted(quem) if n in criaturas.ESPECIES or n.split("#")[0] in bichos.RECEITAS}
-        self.obj = {n: aderecos.criar(n) for n in sorted({n for _, _, p in self.lista for n in p.get("objetos", {})})}
-        for n in sorted(quem - {"MONSTRO", *self.cr}):
+        self.obj = {n: gigante.bando(n) if n.startswith("BANDO") else aderecos.criar(n) for n in sorted({n for _, _, p in self.lista for n in p.get("objetos", {})})}
+        self.gig = {n: gigante.Gigante(n) for n in sorted(quem) if n.split("#")[0] in gigante.NOMES}
+        self.h.update({n: g.h for n, g in self.gig.items()})
+        for n in sorted(quem - {"MONSTRO", *self.cr, *self.gig}):
             ficha = n.split("#")[0]                                      # "PIZZA#2": outra pessoa com a mesma roupa, dividindo malhas
             a = self.atores[n] = adulto.AtorAdulto(ficha, n, familias) if figurino.FICHAS[ficha].get("adulto") else Ator(figurino.FICHAS[ficha])
             self.h[n] = a.humanoide()
@@ -210,7 +217,7 @@ class Grupo:
                 if forca > 2:
                     self._poeira(f0 + q, f1, Vector([chaves(v, q / max(1, n - 1)) for v in e["em"]]).to_3d(), 2.4 * e.get("escala", 1) ** .5)
 
-    def _objeto(self, nome, o, f0, f1, e):
+    def _objeto(self, nome, o, f0, f1, e, p_batida=0):
         """Objeto solto (em, giro com chaves) ou preso a mao de alguem: {"mao": ["NINO", "R"], "ate": .5, "em": ...}."""
         for f in range(f0, f1 + 1):
             u = (f - f0) / max(1, f1 - f0)
@@ -240,6 +247,10 @@ class Grupo:
                         if q.name.startswith("Roda"):
                             q.rotation_euler.x = a.length / q["raio"]
                             q.keyframe_insert("rotation_euler", frame=f)
+            if e and "danca" in e:                                       # plateia distante: um bloco inteiro pula e balanca na batida
+                k = p_batida + (f - f0) / FPS * 124 / 60
+                o.location.z += 1.1 * abs(math.sin(math.pi * k + e["danca"] * .5)) ** 1.5
+                o.rotation_euler.z += math.radians(1.2) * math.sin(math.pi * k / 2 + e["danca"])
             if e and "esc" in e:
                 o.scale = (chaves(e["esc"], u),) * 3
                 o.keyframe_insert("scale", frame=f)
@@ -274,7 +285,7 @@ class Grupo:
                     self._raiz(nome, fs - 1, loc, giro, esc)
                 for f in range(fs, f1 + 1):
                     self._raiz(nome, f, LONGE, giro, esc)
-            est = dict(f0=f0, fase=sum(map(ord, nome)) % 7)
+            est = dict(f0=f0, fase=sum(map(ord, nome)) % 7, k0=p.get("batida", 0))
             if e["acao"] in acoes.MOVER:
                 est["tj"] = acoes.MOVER[e["acao"]](n if acoes.K24 == 1 else round(n * acoes.K24) + 2, e)
             frente = Matrix.Rotation(math.radians(giro), 3, 'Z') @ Vector((0, -1, 0))
@@ -297,10 +308,16 @@ class Grupo:
                     d = acoes.bicho(h, f, u, t, e, est)
                 else:
                     d = acoes.CORPO[e["acao"]](h, f, u, t, e, est)
+                    if e["acao"] == "inventa":                           # o giro da danca inventada e do corpo inteiro
+                        self._raiz(nome, f, loc, giro + coreografia.giro_inventa(min(e.get("ate", 99), e.get("de", 0) + t * e.get("vel", 1))), esc)
                 self.pos[nome, f] = loc + frente * ((d - zero) if d else 0) * esc
+                if nome in self.gig:
+                    self.gig[nome].cara(f, e, u, t)
+            if nome in self.gig:
+                self._peso(nome, e, f0, f1, est, loc, esc)
             if "tj" in est:
-                self.som.setdefault(p["id"], []).extend([round(q[0] / acoes.K24), "monstro" if nome == "MONSTRO" else "ponta" if e["acao"] == "ponta_pes" else "pe"] for l in "LR" for q in est["tj"].apoios[l] if 0 <= round(q[0] / acoes.K24) < n)
-            if nome == "MONSTRO" and "tj" in est:
+                self.som.setdefault(p["id"], []).extend([round(q[0] / acoes.K24), "monstro" if nome == "MONSTRO" or nome in self.gig else "ponta" if e["acao"] == "ponta_pes" else "pe"] for l in "LR" for q in est["tj"].apoios[l] if 0 <= round(q[0] / acoes.K24) < n)
+            if (nome == "MONSTRO" or nome in self.gig) and "tj" in est:
                 for l in "LR":
                     for a, _, s, *_ in est["tj"].apoios[l]:
                         fa = f0 + round(a / acoes.K24)
@@ -310,7 +327,7 @@ class Grupo:
                             c = loc + frente * (s - zero) * esc + Matrix.Rotation(math.radians(giro), 3, 'Z') @ Vector((x, 0, 0))
                             self._poeira(fa, f1, c, esc)
         for nome, o in self.obj.items():
-            self._objeto(nome, o, f0, f1, p.get("objetos", {}).get(nome))
+            self._objeto(nome, o, f0, f1, p.get("objetos", {}).get(nome), p.get("batida", 0))
         for t in p.get("poeira", []):
             self._poeira(f0 + round(t["t"] * FPS), f1, Vector(t["em"]), t.get("esc", 1.5))
         if p.get("magia"):
@@ -320,6 +337,17 @@ class Grupo:
             self.passos[f0 + round(t * FPS)] = forca
         self._camera(f0, f1, p)
         self._luz(f0, f1, p)
+
+    def _peso(self, nome, e, f0, f1, est, loc, esc):
+        """Vinte metros dancando: o chao treme na batida cheia e levanta poeira nos pes."""
+        if e["acao"] not in ("coreo", "estranha", "rebolar") or e.get("leve"):
+            return
+        k0, bps = est["k0"] + e.get("fase", 0), e.get("bpm", 124) / 60
+        for b in range(math.ceil(k0), math.floor(k0 + (f1 - f0) / FPS * bps) + 1):
+            f = f0 + round((b - k0) / bps * FPS)
+            if f0 <= f <= f1:
+                self.passos[f] = .55
+                self._poeira(f, f1, loc + Vector((esc * .22 * (1 if b % 2 else -1), 0, .1)), esc * .28)
 
     def _poeira(self, f0, f1, c, esc):
         rnd = random.Random(zlib.crc32(repr([round(x, 2) for x in c]).encode()))

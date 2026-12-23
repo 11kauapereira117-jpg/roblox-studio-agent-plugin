@@ -366,6 +366,73 @@ def batidao(clima, d):
     return x * e[:, None]
 
 
+def pista(clima, d):
+    """Musica original da pista de danca, 124 bpm em compassos de 4: bumbo, palmas, baixo em oitavas, guitarra picada, metais e refrao.
+    danca: alegre, La menor - Fa - Do - Sol. danca_torta: mesma batida com melodia que escorrega e acentos fora do lugar."""
+    torta, b = clima == "danca_torta", 60 / 124
+    x, sr = np.zeros((int((d + 2) * SR), 2)), np.random.default_rng(7)
+
+    def bota(s, t, g, pan=.5):
+        i = int(t * SR)
+        s = s[:max(0, len(x) - i)]
+        x[i:i + len(s)] += s[:, None] * np.array([1 - pan, pan]) * 2 * g
+
+    def serra(f, n, k=6):
+        q = np.arange(n) / SR
+        return sum(np.sin(2 * np.pi * f * h * q * (1 + .0012 * (h % 2))) / h for h in range(1, k + 1))
+
+    def env(n, ataque, cai, solta=.03):
+        q = np.arange(n) / SR
+        return np.minimum(1, q / ataque) * np.exp(-q * cai) * np.minimum(1, (n / SR - q) / solta).clip(0)
+    q = T(.30)
+    bumbo = np.tanh(1.6 * np.sin(2 * np.pi * (46 * q + 3.4 * (1 - np.exp(-q * 32)))) * np.exp(-q * 9)) + .25 * filtro(sr.standard_normal(len(q)), "highpass", 3000) * np.exp(-q * 160)
+    q = T(.22)
+    ru = filtro(sr.standard_normal(len(q)), "bandpass", (900, 5200))
+    palma = ru * (np.exp(-q * 26) + .7 * (q > .012) * np.exp(-(q - .012).clip(0) * 60) + .6 * (q > .024) * np.exp(-(q - .024).clip(0) * 26))
+    q = T(.16)
+    chim = filtro(sr.standard_normal(len(q)), "highpass", 7500)
+    aberto, fechado = chim * np.exp(-q * 17), chim * np.exp(-q * 75)
+    q = T(.12)
+    sino = (np.sign(np.sin(2 * np.pi * 562 * q)) + np.sign(np.sin(2 * np.pi * 845 * q))) * np.exp(-q * 30)
+    acordes = ((45, (57, 60, 64)), (41, (57, 60, 65)), (48, (55, 60, 64)), (43, (55, 59, 62))) if not torta else ((45, (57, 60, 63)), (46, (58, 61, 64)), (45, (57, 60, 63)), (44, (56, 59, 62)))
+    # refrao em colcheias, 4 compassos (0 = pausa); a segunda volta responde mais agudo
+    refrao = ((76, 0, 76, 74, 72, 0, 69, 72, 74, 0, 74, 72, 69, 0, 65, 69, 76, 0, 76, 79, 76, 0, 72, 76, 74, 74, 0, 71, 74, 0, 0, 0),
+              (81, 0, 79, 76, 0, 76, 79, 0, 81, 0, 79, 77, 0, 72, 77, 0, 79, 0, 76, 72, 0, 76, 79, 0, 79, 77, 76, 74, 71, 0, 0, 0)) if not torta else \
+             ((69, 0, 0, 75, 74, 0, 68, 0, 70, 0, 76, 0, 0, 75, 0, 70, 69, 69, 0, 0, 63, 0, 74, 0, 68, 0, 0, 71, 0, 74, 73, 0),) * 2
+    for i in range(int(d / b * 2) + 1):                                    # colcheias
+        t, c, m = i * b / 2, i // 8, i % 8
+        baixo, ac = acordes[c % 4]
+        if i % 2 == 0:
+            bota(bumbo, t, .50)
+        if i % 4 == 2:
+            bota(palma, t, .34), bota(palma, t + .008, .10, .8)
+        if torta and m in (3, 6):
+            bota(sino, t, .055, .7)
+        elif not torta and m in (0, 3, 5) and c % 2:
+            bota(sino, t, .030, .68)
+        bota(aberto if i % 2 else fechado, t, .17 if i % 2 else .08, .62), bota(fechado, t + b / 4, .06, .4)
+        f, n = hz(baixo - 12 + 12 * (i % 2)), int(b * .44 * SR)
+        bota(np.tanh(1.5 * filtro(serra(f, n, 8), "lowpass", 720) * env(n, .004, 5)), t, .24)
+        if m in (1, 3, 4, 7) if not torta else m in (0, 3, 4):             # guitarra picada
+            n = int(.09 * SR)
+            bota(filtro(sum(serra(hz(a + 12), n, 7) for a in ac), "bandpass", (700, 4500)) * env(n, .002, 26, .02), t, .075, .3)
+        if m == 0:                                                         # cordas de fundo
+            n = int(b * 4 * SR)
+            bota(filtro(sum(serra(hz(a + 12) * k, n, 4) for a in ac for k in (.997, 1.003)), "lowpass", 2400) * env(n, .12, .3, .15), t, .016, .5)
+        nota_ = refrao[(c // 4) % 2][i % 32]
+        if nota_:
+            n = int(b * .62 * SR)
+            q = np.arange(n) / SR
+            fz = hz(nota_) * (1 + (.05 * np.exp(-q * 14) if torta else -.035 * np.exp(-q * 40)))
+            fase = 2 * np.pi * np.cumsum(fz) / SR
+            s = sum(np.sin(fase * h) / h ** .8 for h in range(1, 8)) + .5 * sum(np.sin(fase * 1.005 * h) / h for h in range(1, 6))
+            bota(filtro(s, "lowpass", 3600) * env(n, .010, 5), t, .050, .58)
+    n = int(d * SR)
+    x[n:] = 0
+    x[max(0, n - 700):n] *= np.linspace(1, 0, min(700, n))[:, None]
+    return np.tanh(x * 1.05) * .9
+
+
 def musica(clima, d):
     if clima in ("disco", "perseguicao"):
         return batidao(clima, d)
@@ -432,7 +499,7 @@ def trilha_auto(rot, tempo, eventos, perfil, saida, pos):
         a, b = ini[pid], ini[rot["musica"][k + 1][0]] if k + 1 < len(rot["musica"]) else tempo["total"] / fps
         if clima:                                                        # uma emocao entra enquanto a outra sai
             a0 = max(0, a - .35)
-            x = (batidao if clima == "disco" else acervo.musica)(clima, b - a0 + .35).copy()
+            x = (batidao if clima == "disco" else pista if clima.startswith("danca") else acervo.musica)(clima, b - a0 + .35).copy()
             n = min(len(x) // 2, int(.7 * SR))
             if a0 > 0:
                 x[:n] *= np.sin(np.linspace(0, np.pi / 2, n))[:, None]
