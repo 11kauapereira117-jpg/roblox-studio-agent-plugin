@@ -30,7 +30,8 @@ def main():
                 if str(j.status) in ("Pending", "Running") and j.name.startswith("arkidia-"):
                     j.stop()
                     print("  estava ligada; mandei parar")
-            print(str(js[0].logs)[-9000:])
+            if js and str(js[0].status) in ("Completed", "Stopped", "Failed"):
+                print(str(js[0].logs)[-9000:])
         return
     if tarefa not in LIMITES:
         raise SystemExit("Tarefa desconhecida: " + tarefa)
@@ -67,8 +68,14 @@ def main():
     finally:
         if str(j.status) not in ("Completed", "Failed", "Stopped", "Deleted"):
             j.stop()
-            time.sleep(20)
-            print("Registro ate a parada:\n" + str(j.logs)[-9000:], flush=True)
+            for _ in range(12):                      # o registro so abre depois que a maquina desliga
+                time.sleep(10)
+                if str(j.status) not in ("Pending", "Running", "Stopping"):
+                    break
+            try:
+                print("Registro ate a parada:\n" + str(j.logs)[-9000:], flush=True)
+            except Exception as e:                   # nao esconde o motivo da parada
+                print("Sem registro:", e, flush=True)
     txt = ""
     for _ in range(6):                          # o registro chega um pouco depois do fim
         txt = str(j.logs)
