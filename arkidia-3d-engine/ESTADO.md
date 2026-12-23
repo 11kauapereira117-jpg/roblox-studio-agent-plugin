@@ -49,7 +49,8 @@ Meta de 20 a 35 min: NAO atingida no teste. Causas: maquinas paradas na instalac
 ## Perfil ARKIDIA_YOUTUBE_LONG (português, 16:9)
 
 - Arquitetura e velocidade aprovadas. Personagem Milo e cores da primeira prévia reprovados (infantis). A prévia em inglês fica só como histórico.
-- Aguardando a escolha do protagonista: `godot_longo/estudos/propostas.jpg` (A Téo, B Caju, C Duda). Desenho novo em `godot_longo/pessoa.gd`, rostos em `biblioteca/rostos2.json`.
+- Téo, Caju e Duda (`propostas.jpg`) reprovados: eram variações do mesmo boneco, com degradê e cara de avatar.
+- Aguardando a escolha do ESTILO: `godot_longo/estudos/quadros/` (A minimalista, B editorial, C híbrido), feitos por `estudos/cena.gd` + `estudos/figuras.gd`. Sem vídeo até a aprovação. Desenho novo em `godot_longo/pessoa.gd`, rostos em `biblioteca/rostos2.json`.
 - Depois da escolha: prévia de 10 s com o gancho do milhão de reais e da carteira.
 
 - Motor: `godot_longo/` (boneco 2D articulado em cenário 3D) + `producao/longo.py`. Perfil: `perfis/ARKIDIA_YOUTUBE_LONG.json`. Regras: `ARKIDIA_GROWTH_RULES.md`.
