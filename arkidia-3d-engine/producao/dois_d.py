@@ -19,6 +19,9 @@ def main():
         ap.add_argument("--" + n, required=True)
     ap.add_argument("--caixa")
     ap.add_argument("--tamanho", default="540x960")
+    ap.add_argument("--motor", default="godot2d")
+    ap.add_argument("--tela", default="1080x1920")
+    ap.add_argument("--so", help="so conferir: numeros de quadros soltos, sem montar")
     ap.add_argument("--partes", type=int, default=3)
     a = ap.parse_args()
     a.ep, o, T = os.path.abspath(a.ep), os.path.abspath(a.obra), {}
@@ -29,28 +32,42 @@ def main():
     tempo = json.load(open(o + "/tempo.json"))
     fonte = M + "/fontes/" + next(f for f in sorted(os.listdir(M + "/fontes")) if f.lower().endswith(".ttf"))
     n, ps, w, g = tempo["total"], [], a.partes, os.path.realpath(a.godot)
+    so = [int(x) for x in a.so.split(",")] if a.so else None
+    w = min(w, len(so)) if so else w
     for k in range(w):
         d = f"{o}/parte{k}"
         shutil.rmtree(d, ignore_errors=True)
-        shutil.copytree(M + "/godot2d", d + "/proj")
-        c = ["xvfb-run", "-a", "-s", "-screen 0 1080x1920x24", g, "--path", d + "/proj", "--rendering-driver", "opengl3", "--display-driver", "x11", "--audio-driver", "Dummy", "--write-movie", d + "/v.avi",
-             "--fixed-fps", str(tempo["fps"]), "--", "--tempo", o + "/tempo.json", "--fonte", fonte, "--saida", d + "/passos.json", "--inicio", str(n * k // w), "--fim", str(n * (k + 1) // w)]
+        shutil.copytree(f"{M}/{a.motor}", d + "/proj")
+        shutil.copy(M + "/godot2d/traco.gd", d + "/proj/traco.gd")
+        c = ["xvfb-run", "-a", "-s", f"-screen 0 {a.tela}x24", g, "--path", d + "/proj", "--rendering-driver", "opengl3", "--display-driver", "x11", "--audio-driver", "Dummy", "--write-movie", d + "/v.avi",
+             "--fixed-fps", str(tempo["fps"]), "--", "--tempo", o + "/tempo.json", "--fonte", fonte, "--roteiro", a.ep + "/roteiro.json", "--saida", d + "/passos.json", "--inicio", str(n * k // w), "--fim", str(n if so else n * (k + 1) // w)]
+        if so:
+            c += ["--lista", ",".join(map(str, so[k::w]))]
         if a.caixa:
-            c = ["docker", "run", "--rm", "--init", "--entrypoint", "", "-e", "HOME=/tmp", "-v", f"{M}:{M}:ro", "-v", f"{os.path.dirname(g)}:{os.path.dirname(g)}:ro", "-v", f"{o}:{o}", a.caixa, *c]
+            c = ["docker", "run", "--rm", "--init", "--name", f"ark_{os.getpid()}_{k}", "--entrypoint", "", "-e", "HOME=/tmp", "-v", f"{M}:{M}:ro", "-v", f"{os.path.dirname(g)}:{os.path.dirname(g)}:ro", "-v", f"{o}:{o}", a.caixa, *c]
         ps.append((k, subprocess.Popen(c, stdout=open(d + "/log", "w"), stderr=subprocess.STDOUT)))
     passos = {}
     for k, p in ps:
         d = f"{o}/parte{k}"
-        try:
-            ruim = p.wait(900)
-        except subprocess.TimeoutExpired:
-            p.kill()
-            ruim = 1
-        erros = re.findall(r".*ERROR.*", open(d + "/log").read())
+        ruim, limite = None, time.time() + 900
+        while ruim is None:                                               # erro no codigo do palco nao fecha o Godot sozinho: para na hora
+            time.sleep(.3)
+            ruim = p.poll()
+            if ruim is None and (time.time() > limite or "SCRIPT ERROR" in open(d + "/log").read()):
+                for x, y in ps:
+                    subprocess.run(["docker", "kill", f"ark_{os.getpid()}_{x}"], capture_output=True) if a.caixa else y.terminate()
+                ruim = 1
+        erros = re.findall(r".*ERROR.*(?:\n +at.*)?", open(d + "/log").read())
         if ruim or erros:
             raise SystemExit(f"parte {k} falhou: " + "; ".join(erros[:3]))
         for x, v in json.load(open(d + "/passos.json")).items():
             passos.setdefault(x, set()).update(int(q) for q in v.values())
+    if so:
+        for k in range(w):
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"{o}/parte{k}/v.avi", "-frames:v", str(len(so[k::w])), f"{o}/parte{k}/c%02d.jpg"], check=True)
+            for i, x in enumerate(so[k::w]):
+                os.replace(f"{o}/parte{k}/c{i + 1:02d}.jpg", f"{o}/conf_{x:05d}.jpg")
+        return
     T["desenho"], t = round(time.time() - t, 1), time.time()
     shutil.rmtree(o + "/todos", ignore_errors=True)
     os.makedirs(o + "/todos")

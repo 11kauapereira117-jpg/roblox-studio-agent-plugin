@@ -1,0 +1,17 @@
+{
+ "nome": "ARKIDIA_YOUTUBE_LONG",
+ "fps": 24,
+ "tamanho": "1920x1080",
+ "previa": "960x540",
+ "duracao_alvo_s": [480, 1200],
+ "motor": "godot_longo",
+ "visual": "boneco 2D articulado em cenario 3D",
+ "formato": "horizontal",
+ "idioma": "en",
+ "revisao": "pt",
+ "legenda": {"estilo": "discreta", "fonte": "Poppins SemiBold", "tamanho": 0.027, "altura": 0.065, "palavras": 7, "letras": 44, "contorno": 0.0012},
+ "som": {"corte": 0.12, "musica_sob_a_voz": 0.4, "efeitos_sob_a_voz": 0.7, "musica": 1.2},
+ "pos": {"forca": 1.0, "respiro": 3.2, "sons_por_s": 0.9},
+ "ritmo": {"cortes_por_minuto": [30, 45], "plano_maximo_s": 5, "gancho_s": 3},
+ "publicar": "somente depois da aprovacao"
+}

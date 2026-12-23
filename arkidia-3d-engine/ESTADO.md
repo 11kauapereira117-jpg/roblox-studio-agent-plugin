@@ -45,3 +45,12 @@ Meta de 20 a 35 min: NAO atingida no teste. Causas: maquinas paradas na instalac
 - ARKIDIA SHORTS: direcao do teste 3 aprovada provisoriamente (23/12/2026). Abertura animada de 10 s (`episodios/short_montanha`, gerar.py + finalizar.py): AGUARDANDO APROVACAO. Voz PROVISORIA (Kokoro): Lovable sem credito gratis; falta o bloco narrador_d7dc76e8 (Puck). So pedir quando o usuario autorizar.
 - Tempo medido: 45 min (interrupcao da sessao 11; criacao, 3 exportacoes e 5 previas 16; exportacao final 1,6; desenho 13,9 = 300 quadros a 2,6 s, 1 maquina, 4 nucleos, sem placa; o resto conferencia e montagem).
 - REGRA: aprovacao em 540x960 a 24 quadros; 1080x1920 so para episodio aprovado. Nao implementar otimizacao nova sem autorizacao.
+
+## Perfil ARKIDIA_YOUTUBE_LONG (inglês, 16:9): prévia de 10 s aguardando aprovação
+
+- Motor: `godot_longo/` (boneco 2D articulado em cenário 3D) + `producao/longo.py`. Perfil: `perfis/ARKIDIA_YOUTUBE_LONG.json`. Regras: `ARKIDIA_GROWTH_RULES.md`.
+- Bibliotecas: `godot_longo/biblioteca/` (elenco, gestos, rostos) e `godot_longo/cenario.gd` (ambientes e mobília).
+- Referência medida (TOI, 9 min 26 s): corte a cada 1,6 s em média, 33 a 44 por minuto; começa em ação com a pergunta; piada a cada 5 a 8 s; cenários e figurantes reaproveitados. Só os princípios foram usados.
+- Medido em 4 CPUs sem GPU: 245 quadros em 37,6 s de desenho (era 93,4 s com MSAA ligado, redundante porque já desenha no dobro). Total com montagem: 44,6 s, com a voz em cache.
+- Estimativa, não comprovada: 10 min de vídeo = cerca de 37 min só de desenho.
+- Voz da prévia: Kokoro em inglês, provisória. Não produzir episódio completo antes da aprovação.

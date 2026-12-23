@@ -1,0 +1,4 @@
+{
+ "milo": {"tipo": "pessoa", "papel": "protagonista: topete em forma de interrogacao, jaqueta coral", "metro": 0.0038, "centro": -230, "sombra": 0.55, "penteado": "interroga", "simbolo": "?", "pele": "f3b88b", "cabelo": "4a2f9a", "casaco": "f25f4c", "manga": "fff1dc", "camisa": "fff8ec", "faixa": "ffc93c", "calca": "34406e", "tenis": "3fb8af"},
+ "rosca": {"tipo": "rosca", "papel": "rosquinha desenhada que ganha vida", "metro": 0.00155, "centro": -110, "sombra": 0.26}
+}

@@ -207,3 +207,18 @@ def musica(clima, d):
     r[n - f:n] *= np.linspace(1, 0, f)[:, None]
     r[:f // 4] *= np.linspace(0, 1, f // 4)[:, None] if f >= 4 else 1
     return r[:n] * GANHO.get(clima, .66)
+
+
+def lapis(d):
+    """Lapis no papel: riscos curtos de vai e vem."""
+    t = T(min(d, 4))
+    return fil(ruido(len(t)), "bandpass", (1800, 6500)) * np.abs(np.sin(2 * np.pi * 4.6 * t + 1.2 * np.sin(2 * np.pi * 1.3 * t))) ** 1.5 * np.minimum(1, (t[-1] - t) / .05)
+
+
+def espada():
+    t = T(1.1)
+    x = sum(np.sin(2 * np.pi * f * t) * q(t, k) for f, k in ((2210, 4), (3370, 5), (4820, 7), (6130, 9)))
+    return sala(x * np.minimum(1, t / .015) + .8 * fil(ruido(len(t)), "highpass", 4500) * q(t, 18), .8, .25)
+
+
+SONS.update(lapis=(lapis, .10), espada=(lambda d: espada(), .10))

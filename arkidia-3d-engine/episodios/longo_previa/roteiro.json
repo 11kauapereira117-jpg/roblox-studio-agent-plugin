@@ -1,0 +1,1069 @@
+{
+ "titulo": "What if everything you drew became real?",
+ "perfil": "ARKIDIA_YOUTUBE_LONG",
+ "idioma": "en",
+ "fps": 24,
+ "fim_preto": 0,
+ "legenda": "adulto",
+ "variacao": 0,
+ "visual": "2d",
+ "traducao": [
+  "E se tudo que você desenhasse virasse real?",
+  "Você desenha uma rosquinha.",
+  "Você se inclina para morder,",
+  "mas a rosquinha",
+  "saca primeiro. (trocadilho: \"draw\" é desenhar e também sacar a arma)"
+ ],
+ "vozes": {
+  "narrador": {
+   "mistura": {
+    "am_puck": 0.6,
+    "am_michael": 0.4
+   },
+   "tom": 0
+  }
+ },
+ "musica": [
+  [
+   "a",
+   "comico",
+   0.8
+  ]
+ ],
+ "planos": [
+  {
+   "id": "a",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "What if everything you drew became real?",
+     "vel": 1.0
+    }
+   ],
+   "dir": {
+    "camera": [
+     [
+      0,
+      [
+       [
+        0.7,
+        1.22,
+        2.35
+       ],
+       [
+        0.04,
+        1.0,
+        0
+       ],
+       36
+      ]
+     ],
+     [
+      2.6,
+      [
+       [
+        0.36,
+        1.12,
+        1.86
+       ],
+       [
+        0.02,
+        0.99,
+        0
+       ],
+       35
+      ]
+     ]
+    ],
+    "atores": {
+     "milo": {
+      "lugar": [
+       [
+        0,
+        [
+         0,
+         -0.02,
+         -0.08
+        ]
+       ]
+      ],
+      "zoom": 2.2,
+      "centro": -270,
+      "pose": [
+       [
+        0,
+        "desenhar"
+       ],
+       [
+        "@became",
+        "ideia"
+       ]
+      ],
+      "rosto": [
+       [
+        0,
+        "concentrado"
+       ],
+       [
+        "@became",
+        "esperto"
+       ]
+      ]
+     }
+    },
+    "desenho": [
+     [
+      0,
+      0.05
+     ],
+     [
+      2.5,
+      0.12
+     ]
+    ]
+   },
+   "sons": [
+    [
+     "lapis",
+     0,
+     0.8,
+     1.3
+    ],
+    [
+     "plim",
+     "@became",
+     0.5,
+     null
+    ]
+   ],
+   "cena": "quarto"
+  },
+  {
+   "id": "b",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "You draw a donut.",
+     "vel": 1.0
+    }
+   ],
+   "sobra": 0.1,
+   "dir": {
+    "mao": true,
+    "camera": [
+     [
+      0,
+      [
+       [
+        0,
+        1.16,
+        0.335
+       ],
+       [
+        0,
+        0.57,
+        0.33
+       ],
+       40
+      ]
+     ],
+     [
+      1.6,
+      [
+       [
+        0,
+        1.02,
+        0.335
+       ],
+       [
+        0,
+        0.57,
+        0.33
+       ],
+       38
+      ]
+     ]
+    ],
+    "desenho": [
+     [
+      0,
+      0.12
+     ],
+     [
+      1.25,
+      1.0
+     ]
+    ],
+    "brilho": [
+     [
+      1.2,
+      0
+     ],
+     [
+      1.5,
+      1
+     ]
+    ],
+    "mao_sai": 1.25
+   },
+   "sons": [
+    [
+     "lapis",
+     0,
+     1.0,
+     1.25
+    ],
+    [
+     "magico",
+     1.2,
+     0.7,
+     0.6
+    ]
+   ],
+   "cena": "quarto"
+  },
+  {
+   "id": "c",
+   "falas": [],
+   "minimo": 1.0,
+   "dir": {
+    "camera": [
+     [
+      0,
+      [
+       [
+        -0.62,
+        1.0,
+        1.95
+       ],
+       [
+        0.0,
+        0.9,
+        0.05
+       ],
+       38
+      ]
+     ],
+     [
+      1.0,
+      [
+       [
+        -0.54,
+        0.97,
+        1.72
+       ],
+       [
+        0.0,
+        0.9,
+        0.05
+       ],
+       38
+      ]
+     ]
+    ],
+    "desenho": [
+     [
+      0,
+      1.0
+     ]
+    ],
+    "brilho": [
+     [
+      0,
+      1
+     ],
+     [
+      0.12,
+      1
+     ]
+    ],
+    "vazio": [
+     [
+      0,
+      0
+     ],
+     [
+      0.08,
+      1
+     ]
+    ],
+    "clarao": [
+     [
+      0,
+      0.5
+     ]
+    ],
+    "tremor": [
+     [
+      0.42,
+      0.018
+     ]
+    ],
+    "estouro": [
+     [
+      0,
+      [
+       0,
+       0.6,
+       0.33
+      ],
+      1.0,
+      "ff8fb8"
+     ]
+    ],
+    "atores": {
+     "milo": {
+      "lugar": [
+       [
+        0,
+        [
+         0.12,
+         -0.02,
+         -0.12
+        ]
+       ]
+      ],
+      "zoom": 2.0,
+      "centro": -250,
+      "pose": [
+       [
+        0,
+        "desenhar"
+       ],
+       [
+        0.05,
+        "espanto"
+       ]
+      ],
+      "rosto": [
+       [
+        0,
+        "concentrado"
+       ],
+       [
+        0.05,
+        "espanto"
+       ]
+      ]
+     },
+     "rosca": {
+      "lugar": [
+       [
+        0,
+        [
+         -0.25,
+         0.575,
+         0.33
+        ]
+       ]
+      ],
+      "zoom": 3,
+      "nasce": 0,
+      "pose": [
+       [
+        0,
+        "bicho_parado"
+       ]
+      ],
+      "rosto": [
+       [
+        0,
+        "alegre"
+       ]
+      ]
+     }
+    }
+   },
+   "sons": [
+    [
+     "feitico",
+     0,
+     0.6,
+     null
+    ],
+    [
+     "plop",
+     0.05,
+     1.0,
+     null
+    ],
+    [
+     "mola",
+     0.4,
+     0.6,
+     null
+    ]
+   ],
+   "cena": "quarto"
+  },
+  {
+   "id": "d",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "You lean in for a bite,",
+     "vel": 1.0
+    }
+   ],
+   "dir": {
+    "camera": [
+     [
+      0,
+      [
+       [
+        0.75,
+        0.9,
+        1.62
+       ],
+       [
+        -0.02,
+        0.76,
+        0.1
+       ],
+       36
+      ]
+     ],
+     [
+      1.6,
+      [
+       [
+        0.6,
+        0.86,
+        1.36
+       ],
+       [
+        -0.1,
+        0.75,
+        0.12
+       ],
+       33
+      ]
+     ]
+    ],
+    "desenho": [
+     [
+      0,
+      0
+     ]
+    ],
+    "vazio": [
+     [
+      0,
+      1
+     ]
+    ],
+    "atores": {
+     "milo": {
+      "lugar": [
+       [
+        0,
+        [
+         0.24,
+         -0.02,
+         -0.1
+        ]
+       ]
+      ],
+      "zoom": 2.2,
+      "centro": -250,
+      "pose": [
+       [
+        0,
+        "ideia"
+       ],
+       [
+        0.12,
+        "morder"
+       ]
+      ],
+      "rosto": [
+       [
+        0,
+        "esperto"
+       ],
+       [
+        0.15,
+        "fome"
+       ]
+      ]
+     },
+     "rosca": {
+      "lugar": [
+       [
+        0,
+        [
+         -0.22,
+         0.575,
+         0.34
+        ]
+       ]
+      ],
+      "zoom": 3,
+      "pose": [
+       [
+        0,
+        "bicho_parado"
+       ],
+       [
+        "@bite",
+        "bicho_medo"
+       ]
+      ],
+      "rosto": [
+       [
+        0,
+        "alegre"
+       ],
+       [
+        "@lean",
+        [
+         "alegre",
+         {
+          "olhar": [
+           0.8,
+           -0.6
+          ]
+         }
+        ]
+       ],
+       [
+        "@bite",
+        "medo"
+       ]
+      ]
+     }
+    }
+   },
+   "sons": [
+    [
+     "gemido",
+     0.2,
+     0.7,
+     null
+    ],
+    [
+     "susto_leve",
+     "@bite",
+     0.5,
+     null
+    ]
+   ],
+   "cena": "quarto"
+  },
+  {
+   "id": "e",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "but the donut",
+     "vel": 1.0
+    }
+   ],
+   "dir": {
+    "camera": [
+     [
+      0,
+      [
+       [
+        -0.05,
+        0.8,
+        0.98
+       ],
+       [
+        -0.2,
+        0.735,
+        0.34
+       ],
+       36
+      ]
+     ],
+     [
+      1.0,
+      [
+       [
+        -0.1,
+        0.78,
+        0.86
+       ],
+       [
+        -0.19,
+        0.735,
+        0.34
+       ],
+       34
+      ]
+     ]
+    ],
+    "desenho": [
+     [
+      0,
+      0
+     ]
+    ],
+    "vazio": [
+     [
+      0,
+      1
+     ]
+    ],
+    "atores": {
+     "milo": {
+      "lugar": [
+       [
+        0,
+        [
+         0.34,
+         -0.02,
+         -0.1
+        ]
+       ]
+      ],
+      "zoom": 2.6,
+      "centro": -250,
+      "pose": [
+       [
+        0,
+        "morder"
+       ]
+      ],
+      "rosto": [
+       [
+        0,
+        "fome"
+       ]
+      ]
+     },
+     "rosca": {
+      "lugar": [
+       [
+        0,
+        [
+         -0.22,
+         0.575,
+         0.34
+        ]
+       ]
+      ],
+      "zoom": 5,
+      "pose": [
+       [
+        0,
+        "bicho_medo"
+       ],
+       [
+        0.18,
+        "bicho_lapis"
+       ]
+      ],
+      "rosto": [
+       [
+        0,
+        "medo"
+       ],
+       [
+        0.18,
+        "bravo"
+       ]
+      ]
+     }
+    }
+   },
+   "sons": [
+    [
+     "ar_rapido",
+     0.15,
+     0.6,
+     null
+    ]
+   ],
+   "cena": "quarto"
+  },
+  {
+   "id": "f",
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "draws first.",
+     "vel": 1.0
+    }
+   ],
+   "sobra": 0.35,
+   "dir": {
+    "camera": [
+     [
+      0,
+      [
+       [
+        0.05,
+        0.82,
+        1.35
+       ],
+       [
+        -0.04,
+        0.8,
+        0.3
+       ],
+       38
+      ]
+     ],
+     [
+      "@first",
+      [
+       [
+        0.1,
+        0.84,
+        1.45
+       ],
+       [
+        0,
+        0.82,
+        0.3
+       ],
+       38
+      ]
+     ],
+     [
+      "@first+.18",
+      [
+       [
+        0.3,
+        0.95,
+        1.95
+       ],
+       [
+        0.08,
+        0.88,
+        0.1
+       ],
+       39
+      ]
+     ]
+    ],
+    "desenho": [
+     [
+      0,
+      0
+     ]
+    ],
+    "vazio": [
+     [
+      0,
+      1
+     ]
+    ],
+    "tremor": [
+     [
+      "@first",
+      0.03
+     ]
+    ],
+    "clarao": [
+     [
+      "@first",
+      0.35
+     ]
+    ],
+    "riscos": [
+     [
+      "@first+.1",
+      "@first+.55"
+     ]
+    ],
+    "estouro": [
+     [
+      "@first",
+      [
+       -0.02,
+       0.78,
+       0.34
+      ],
+      0.6,
+      "ffc93c"
+     ]
+    ],
+    "atores": {
+     "milo": {
+      "lugar": [
+       [
+        0,
+        [
+         0.36,
+         -0.02,
+         -0.1
+        ]
+       ]
+      ],
+      "zoom": 2.2,
+      "centro": -250,
+      "pose": [
+       [
+        0,
+        "morder"
+       ],
+       [
+        "@first+.06",
+        "rendido"
+       ]
+      ],
+      "rosto": [
+       [
+        0,
+        "fome"
+       ],
+       [
+        "@first+.04",
+        [
+         "panico",
+         {
+          "vesgo": 0.3
+         }
+        ]
+       ]
+      ]
+     },
+     "rosca": {
+      "lugar": [
+       [
+        0,
+        [
+         -0.24,
+         0.575,
+         0.34
+        ]
+       ]
+      ],
+      "zoom": 3,
+      "pose": [
+       [
+        0,
+        "bicho_lapis"
+       ],
+       [
+        0.06,
+        "bicho_risca"
+       ],
+       [
+        0.18,
+        "bicho_lapis"
+       ],
+       [
+        0.3,
+        "bicho_risca"
+       ],
+       [
+        "@first",
+        "bicho_espada"
+       ]
+      ],
+      "rosto": [
+       [
+        0,
+        "bravo"
+       ],
+       [
+        "@first",
+        "ataque"
+       ]
+      ]
+     }
+    }
+   },
+   "sons": [
+    [
+     "lapis",
+     0,
+     1.2,
+     0.45
+    ],
+    [
+     "espada",
+     "@first",
+     1.0,
+     null
+    ],
+    [
+     "impacto_leve",
+     "@first",
+     0.8,
+     null
+    ]
+   ],
+   "cena": "quarto"
+  },
+  {
+   "id": "g",
+   "falas": [],
+   "minimo": 1.45,
+   "dir": {
+    "camera": [
+     [
+      0,
+      [
+       [
+        1.75,
+        1.12,
+        1.75
+       ],
+       [
+        0.12,
+        0.76,
+        -0.12
+       ],
+       42
+      ]
+     ],
+     [
+      1.45,
+      [
+       [
+        1.95,
+        1.15,
+        1.9
+       ],
+       [
+        0.2,
+        0.76,
+        -0.2
+       ],
+       42
+      ]
+     ]
+    ],
+    "desenho": [
+     [
+      0,
+      0
+     ]
+    ],
+    "vazio": [
+     [
+      0,
+      1
+     ]
+    ],
+    "atores": {
+     "milo": {
+      "lugar": [
+       [
+        0,
+        [
+         0.42,
+         0.045,
+         -0.25
+        ]
+       ],
+       [
+        0.5,
+        [
+         0.66,
+         0.045,
+         -0.8
+        ]
+       ]
+      ],
+      "zoom": 1.7,
+      "centro": -225,
+      "pose": [
+       [
+        0,
+        "rendido"
+       ],
+       [
+        0.05,
+        [
+         "rendido",
+         {
+          "pulo": 46,
+          "abre": 26
+         }
+        ]
+       ],
+       [
+        0.32,
+        "rendido"
+       ]
+      ],
+      "rosto": [
+       [
+        0,
+        "panico"
+       ]
+      ]
+     },
+     "rosca": {
+      "lugar": [
+       [
+        0,
+        [
+         -0.24,
+         0.575,
+         0.34
+        ]
+       ],
+       [
+        1.3,
+        [
+         0.22,
+         0.575,
+         0.42
+        ]
+       ]
+      ],
+      "zoom": 2.4,
+      "pose": [
+       [
+        0,
+        [
+         "bicho_espada",
+         {
+          "pula": 1
+         }
+        ]
+       ]
+      ],
+      "rosto": [
+       [
+        0,
+        "ataque"
+       ]
+      ]
+     }
+    }
+   },
+   "sons": [
+    [
+     "mola",
+     0.05,
+     0.6,
+     null
+    ],
+    [
+     "queda_apito",
+     0.1,
+     0.7,
+     null
+    ],
+    [
+     "mola",
+     0.38,
+     0.5,
+     null
+    ],
+    [
+     "mola",
+     0.7,
+     0.5,
+     null
+    ],
+    [
+     "ba_dum_tss",
+     1.0,
+     0.8,
+     null
+    ]
+   ],
+   "cena": "quarto"
+  }
+ ],
+ "teste": true
+}
