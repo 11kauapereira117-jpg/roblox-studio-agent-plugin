@@ -1,13 +1,88 @@
 {
- "origem": {"estudio": "Lovable", "projeto": "bd1558d5-42ba-4ff3-9197-1f331cad373f", "modelo": "google/gemini-3.8-flash-tts", "formato": "24 kHz, mono, 16 bits"},
+ "origem": {
+  "estudio": "Lovable",
+  "projeto": "bd1558d5-42ba-4ff3-9197-1f331cad373f",
+  "modelo": "google/gemini-3.8-flash-tts",
+  "formato": "24 kHz, mono, 16 bits"
+ },
  "vozes": {
-  "narrador": {"voz": "Puck", "papel": "voz oficial da ARKIDIA", "estilo": "Native Brazilian Portuguese. Male charismatic content creator, age 20 to 28, telling a funny crazy story to friends in a viral TikTok. Fast pace, about 1.15 times normal reading, constant energy, varied intonation, natural irony, almost no pauses between sentences. Natural, never robotic, childish, advertising, theatrical, or like an audiobook."},
-  "lucas": {"voz": "Zubenelgenubi", "papel": "Lucas e todos os clones", "estilo": "Native Brazilian Portuguese. Laid-back young man, about 21, slightly sarcastic, natural street-casual delivery."},
-  "chefe": {"voz": "Algenib", "papel": "chefe", "estilo": "Native Brazilian Portuguese. Adult man speaking naturally on the phone, impatient, indignant and confused."}
+  "narrador": {
+   "voz": "Puck",
+   "papel": "voz oficial da ARKIDIA",
+   "estilo": "Native Brazilian Portuguese. Male charismatic content creator, age 20 to 28, telling a funny crazy story to friends in a viral TikTok. Fast pace, about 1.15 times normal reading, constant energy, varied intonation, natural irony, almost no pauses between sentences. Natural, never robotic, childish, advertising, theatrical, or like an audiobook."
+  },
+  "lucas": {
+   "voz": "Zubenelgenubi",
+   "papel": "Lucas e todos os clones",
+   "estilo": "Native Brazilian Portuguese. Laid-back young man, about 21, slightly sarcastic, natural street-casual delivery."
+  },
+  "chefe": {
+   "voz": "Algenib",
+   "papel": "chefe",
+   "estilo": "Native Brazilian Portuguese. Adult man speaking naturally on the phone, impatient, indignant and confused."
+  },
+  "jovem": {
+   "voz": "Fenrir",
+   "papel": "rapaz ou adolescente",
+   "estilo": "Native Brazilian Portuguese. Teenage boy, about 17, quick, cheeky, natural street-casual delivery."
+  },
+  "garota": {
+   "voz": "Leda",
+   "papel": "garota ou adolescente",
+   "estilo": "Native Brazilian Portuguese. Teenage girl, about 17, lively, ironic, natural casual delivery."
+  },
+  "homem": {
+   "voz": "Orus",
+   "papel": "homem adulto",
+   "estilo": "Native Brazilian Portuguese. Adult man, about 45, firm and dry, comic timing, natural conversation."
+  },
+  "mulher": {
+   "voz": "Kore",
+   "papel": "mulher adulta",
+   "estilo": "Native Brazilian Portuguese. Adult woman, about 38, direct and lightly sarcastic, natural conversation."
+  },
+  "idoso": {
+   "voz": "Charon",
+   "papel": "senhor de idade",
+   "estilo": "Native Brazilian Portuguese. Kind, slightly hoarse old man, about 72, unhurried but lively, natural."
+  },
+  "idosa": {
+   "voz": "Gacrux",
+   "papel": "senhora de idade",
+   "estilo": "Native Brazilian Portuguese. Old lady, about 70, warm and sharp-tongued, natural."
+  }
  },
  "perfis": {
-  "tiktok_facebook": {"velocidade": {"narrador": 1.12, "lucas": 1.05, "chefe": 1.05}, "pausa_maxima": 0.17, "volume_lufs": -14, "duracao_alvo_s": [110, 130]},
-  "youtube": {"velocidade": {"narrador": 1.04, "lucas": 1.0, "chefe": 1.0}, "pausa_maxima": 0.38, "volume_lufs": -14}
+  "tiktok_facebook": {
+   "velocidade": {
+    "narrador": 1.12,
+    "lucas": 1.05,
+    "chefe": 1.05,
+    "outros": 1.08
+   },
+   "pausa_maxima": 0.17,
+   "volume_lufs": -14,
+   "duracao_alvo_s": [
+    110,
+    130
+   ]
+  },
+  "youtube": {
+   "velocidade": {
+    "narrador": 1.04,
+    "lucas": 1.0,
+    "chefe": 1.0,
+    "outros": 1.02
+   },
+   "pausa_maxima": 0.38,
+   "volume_lufs": -14
+  }
  },
- "regras": ["O narrador nao le as falas dos personagens.", "Clones usam a mesma voz do Lucas.", "Guardar sempre o audio original: correcoes de ritmo nao gastam creditos.", "Pausa longa so antes de piada ou revelacao."]
+ "regras": [
+  "O narrador nao le as falas dos personagens.",
+  "Clones usam a mesma voz do Lucas.",
+  "Guardar sempre o audio original: correcoes de ritmo nao gastam creditos.",
+  "Pausa longa so antes de piada ou revelacao.",
+  "Personagem sem voz propria usa uma das vozes gerais: jovem, garota, homem, mulher, idoso, idosa."
+ ]
 }

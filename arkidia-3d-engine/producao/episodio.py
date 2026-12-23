@@ -199,19 +199,20 @@ def lotes(planos):
     return r
 
 
-PESO = {"sala_noite": .75, "quarto_noite": .7, "cozinha_noite": .65}      # custo de um quadro perto do da rua, medido no GitHub
+PESO = {"sala_noite": .75, "quarto_noite": .7, "cozinha_noite": .65, "escritorio_dia": .8, "escritorio_noite": .65, "restaurante_dia": .85, "restaurante_noite": .85, "concessionaria_dia": .85, "quadra_dia": .95, "mansao_dia": .95}      # custo de um quadro perto do da rua, medido no GitHub
+PREPARO = {"avenida": 30, "quadra": 6}           # custo extra de exportar multidao e carros em cada maquina, em quadros
 ABRIR, CORTE = 14, 3                          # custo, em quadros, de abrir o Godot e de cada corte
 
 
 def dividir(planos, maquinas):
     """Reparte os planos entre maquinas, um cenario por maquina, para todas terminarem quase juntas."""
     def custo(ps):
-        return sum((p["quadros"] + CORTE) * PESO.get(p["cena"], 1) for p in ps) + ABRIR
+        return sum((p["quadros"] + CORTE) * PESO.get(p["cena"], 1) for p in ps) + ABRIR + PREPARO.get(ps[0]["cena"].split("_")[0], 0) if ps else 0
 
     def partir(ps, n):
         r = [[] for _ in range(min(n, len(ps)))]
         for p in sorted(ps, key=lambda p: -p["quadros"]):
-            min(r, key=lambda x: custo(x) if x else 0).append(p)
+            min(r, key=custo).append(p)
         return r
     cenas = {}
     for p in planos:

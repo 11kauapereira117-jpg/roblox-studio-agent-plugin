@@ -30,6 +30,7 @@ jobs:
       lotes: ${{ steps.p.outputs.lotes }}
       episodio: ${{ steps.q.outputs.episodio }}
       tamanho: ${{ steps.q.outputs.tamanho }}
+      etapa: ${{ steps.q.outputs.etapa }}
     steps:
       - uses: actions/checkout@v4
       - id: q
@@ -39,8 +40,7 @@ jobs:
           import json, os, re
           p = json.load(open(os.environ["MOTOR"] + "/pedidos/producao.json"))
           assert re.fullmatch(r"[a-z0-9_]{1,40}", p["episodio"]) and p["tamanho"] in ("720x1280", "1080x1920", "1920x1080")
-          for k in ("episodio", "tamanho"):
-              print(f"{k}={p.get(k, '')}")
+          print(f"episodio={p['episodio']}\ntamanho={p['tamanho']}\netapa={'previa' if p.get('etapa') == 'previa' else 'final'}")
           P
       - uses: actions/cache@v4
         with:
@@ -75,7 +75,7 @@ jobs:
       contents: write                 # guarda cada plano pronto num rascunho de release
     strategy:
       fail-fast: false
-      max-parallel: 18
+      max-parallel: 20
       matrix:
         l: ${{ fromJSON(needs.preparar.outputs.lotes) }}
     name: lote ${{ matrix.l.n }} ${{ matrix.l.cena }} (${{ matrix.l.quadros }} quadros)
@@ -99,8 +99,9 @@ jobs:
           TAM: ${{ needs.preparar.outputs.tamanho }}
           IDS: ${{ matrix.l.ids }}
           N: ${{ matrix.l.n }}
+          PASSO: ${{ needs.preparar.outputs.etapa == 'previa' && 'previa' || 'lote' }}
         run: |
-          sudo --preserve-env=GH_TOKEN,GITHUB_REPOSITORY,GITHUB_OUTPUT,GITHUB_STEP_SUMMARY env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 python3 -u "$MOTOR/producao/github.py" lote "$EP" "$TAM" "$IDS" "$N"
+          sudo --preserve-env=GH_TOKEN,GITHUB_REPOSITORY,GITHUB_OUTPUT,GITHUB_STEP_SUMMARY env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 python3 -u "$MOTOR/producao/github.py" "$PASSO" "$EP" "$TAM" "$IDS" "$N"
           sudo chmod -R a+rX "$ARKIDIA_PASTA"
       - uses: actions/upload-artifact@v4
         with:
@@ -135,17 +136,19 @@ jobs:
         with: {pattern: chaves-*, path: /tmp/arkidia/chaves, merge-multiple: true}
       - env:
           GH_TOKEN: ${{ github.token }}
+          PASSO: ${{ needs.preparar.outputs.etapa == 'previa' && 'folha' || 'montar' }}
         run: |
-          sudo --preserve-env=GH_TOKEN,GITHUB_REPOSITORY,GITHUB_OUTPUT,GITHUB_STEP_SUMMARY env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 python3 -u "$MOTOR/producao/github.py" montar "${{ needs.preparar.outputs.episodio }}" "${{ needs.preparar.outputs.tamanho }}"
+          sudo --preserve-env=GH_TOKEN,GITHUB_REPOSITORY,GITHUB_OUTPUT,GITHUB_STEP_SUMMARY env ARKIDIA_PASTA="$ARKIDIA_PASTA" PIP_BREAK_SYSTEM_PACKAGES=1 python3 -u "$MOTOR/producao/github.py" "$PASSO" "${{ needs.preparar.outputs.episodio }}" "${{ needs.preparar.outputs.tamanho }}"
           sudo chmod -R a+rX "$ARKIDIA_PASTA"
       - uses: actions/upload-artifact@v4
         with:
-          name: video-${{ needs.preparar.outputs.episodio }}
+          name: ${{ needs.preparar.outputs.etapa == 'previa' && 'previa' || 'video' }}-${{ needs.preparar.outputs.episodio }}
           path: /tmp/arkidia/final
           compression-level: 0
           retention-days: 30
 
       - name: Guardar o MP4 no rascunho de release
+        if: ${{ needs.preparar.outputs.etapa != 'previa' }}
         env:
           GH_TOKEN: ${{ github.token }}
           EP: ${{ needs.preparar.outputs.episodio }}

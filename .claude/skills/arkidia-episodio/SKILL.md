@@ -1,0 +1,18 @@
+---
+name: arkidia-episodio
+description: Produz um episodio da ARKIDIA do roteiro ao MP4 (historia, narracao, previa, render no GitHub, conferencia). Usar quando o usuario mandar um roteiro ou pedir um episodio, correcao de plano ou nova voz.
+---
+
+Ler `arkidia-3d-engine/REGRAS.md` e `arkidia-3d-engine/producao/HISTORIA.md` (secao "Estilo adulto"). Nao ler o codigo do motor nem pesquisar referencias de novo.
+Anotar a hora em que o roteiro chegou: o tempo informado e o total ate a entrega.
+
+1. **Historia**: escrever `arkidia-3d-engine/episodios/EP/historia.json` (`"estilo": "adulto"`). So texto e deixas; cameras e poses sao automaticas.
+   `python producao/diretor.py episodios/EP/historia.json` acusa erro de lugar, pessoa, gesto ou espaco em segundos.
+2. **Voz**: `python producao/audio.py pedido EP` escreve a mensagem; enviar igual ao Lovable (projeto em `perfis/narracao.json`). Quando terminar, ler cada
+   `media/EP/b64/NOME.txt` e `sha256.txt` com o leitor de arquivos (respostas grandes ficam salvas em tool-results) e rodar
+   `ARKIDIA_OUVIDO=... python producao/audio.py receber EP PASTA_DAS_RESPOSTAS`.
+3. **Previa**: `pedidos/producao.json` = `{"episodio":"EP","tamanho":"1080x1920","etapa":"previa","pedido":N}`, commit e push. Baixar o artefato `previa-EP`:
+   `problemas.txt` e folhas com 3 instantes por plano. Corrigir pela historia (`{plano medio}`, `{mostra X}`, trocar gesto); `"semente"` troca todas as cameras.
+   Reexaminar so os corrigidos: `"so": ["p12ab34"]`. A previa pode rodar enquanto a voz e gravada: usa voz provisoria.
+4. **Final**: mesmo arquivo com `"etapa":"final","examinado":true`. Planos ja prontos sao reaproveitados.
+5. Baixar o artefato `video-EP`, conferir duracao, som e folha de quadros, entregar o MP4, a capa vertical, a descricao e o tempo total. Nao publicar sem aprovacao.

@@ -32,3 +32,28 @@ Lugares: cidade_dia cidade_festa rua_dia rua_noite corredor_noite sala_noite qua
 
 Regras que a direcao garante: camera nunca atravessa parede nem pessoa, nunca pelas costas em plano fechado, nada de cenario aberto dentro de casa, sem repetir angulo, altura e movimento dos ultimos planos, palco novo a cada volta ao mesmo lugar, gestos largos com espaco. O contato fisico e medido em cada maquina durante a producao (linha "Contato fisico" no resumo).
 Mudou um cenario? Refaca o mapa: `blender -b -P godot/mapear.py -- rua_noite biblioteca/mapas/rua_noite.json`.
+
+## Estilo adulto (TikTok e Facebook): `"estilo": "adulto"`
+
+Compilado por `diretor.py`. Modelo completo em `episodios/ensaio/historia.json`.
+
+```json
+{"estilo": "adulto", "titulo": "...", "variacao": 0, "semente": 0,
+ "personagens": {"NOME": {"base": "LUCAS", "roupa": "terno"}},
+ "vozes": {"bruna": {"ator": "BRUNA", "voz": "garota"}},
+ "cenas": [{"lugar": "escola_dia", "entra": "BRUNA senta tedio; PROFESSOR bravo olha:BRUNA", "povo": 4, "musica": "malandro",
+   "texto": ["Narrador comum. {BRUNA chocado} Corte e reacao nesta palavra.", "bruna: Fala dela, com boca sincronizada."]}]}
+```
+
+- Cada item de "texto" e uma frase falada. `{...}` corta e muda algo; `|` so corta. Sem marca, corta sozinho a cada 5 palavras.
+- Pessoa: `NOME [acao] [rosto ou rosto>rosto] [gesto] [olha:OUTRO] [segura:OBJETO]`; tambem `sai`, `duplica`, `aparece`, `some`, `treme`, `solta`, `fundo`.
+- Outras: `plano TIPO`, `mostra NOME...`, `som NOME`, `musica CLIMA`, `povo N [acao]`, `pausa S`, `objeto NOME lado fundo [altura giro]`, `firme`.
+- Lugares (_dia, _tarde, _noite): avenida, ap, loja, restaurante, quadra, escritorio, concessionaria, mansao, escola, magia, hospital, floresta, praca.
+- Acoes: parado, andar, correr, dancar, senta[:mesa|jogar|largado|digitar|sol]. Sentam ate: ap 3, restaurante 2, escritorio 7, mansao 5, escola 4, magia 3, hospital 4, floresta 2, praca 2.
+- Rostos: neutro, tedio, sarcasmo, sorriso, risada, genial, surpreso, chocado, bravo, indignado, desconfiado, cansado, vergonha, falando, dormindo.
+- Gestos: abertos, abracar, acenar, apontar, bandeja, bater, boca, bolso, cabeca, caixa, celular, cintura, cobrir, cochichar, comemorar, cruzar, dar, dar_esq, empurrar, explicar, freio, fuga, guarda, mao, medo, ombros, pensar, psiu, puxar, sacola, segurar, sorrateiro, telefone, testa, tocar.
+- Planos: detalhe, perto, medio, inteiro, aberto, aereo. Musicas: malandro, corre, tensao_comica, festa, nenhuma.
+- Objetos: BANDEJA, BOLA, CAIXA, CARRAO, CARRO, CEL, CHAVE, CONTA, CONTROLE, DINHEIRO, LIVRO, MOTO, ONDA, PIZZA, PROVA, SACOLA, UNIFORME, VARINHA.
+- Sons: apito, brilho, buzina, caixa_reg, campainha, celular, chute, cidade, clonar, coracao_bip, desbloqueio, escritorio, feitico, folha, game, grilos, impacto_leve, janela, magico, martelo, moedas, monitor, moto, motor, multidao, murmurio, palmas, pano, passaros, passos_piso, piscina, plim, porta, risca, scratch, sino, suspiro, susto_leve, tecla, vento_curto.
+- Elenco pronto: LUCAS, LOJA, PIZZA, MOTO, FUT, FUT2, SOCIAL, SOCIAL2, EMPRESA, CHEF, OBRA, MEDICO, DJ, PRAIA, PRAIA2, MOLETOM, MOLETOM2, CHEFE, VENDEDORA, GARCOM; BRUNA, CAIO, ALUNO, ALUNA, ALUNO2, MAGO, MAGA, MESTRE, CARLA, RENATA, MARCOS, PROFESSOR, MEDICA, ENFERMEIRO, SEGURANCA, CAIXA_M, VO, VOVO, ZE, DUDA, THEO, LIA, PEDRINHO; figurantes FIG1 a FIG6.
+- Pessoa nova por receita: `idade`, `pele`, `cabelo`, `cor_cabelo`, `roupa`, `cores`, `acessorios`; ver exemplos em `biblioteca/personagens.json`.

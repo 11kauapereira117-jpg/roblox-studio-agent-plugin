@@ -25,6 +25,7 @@ MODOS = ("mesa", "jogar", "largado", "digitar", "sol")
 NA_MAO = {"celular": "CEL", "tocar": "CEL", "telefone": "CEL", "caixa": "CAIXA", "bandeja": "BANDEJA"}
 DUAS = {"CAIXA", "PIZZA", "UNIFORME", "DINHEIRO", "CONTROLE"}
 OBJETOS = {"CEL", "CONTROLE", "UNIFORME", "CAIXA", "PIZZA", "BANDEJA", "BOLA", "CONTA", "DINHEIRO", "CHAVE", "ONDA", "SACOLA", "LIVRO", "PROVA", "VARINHA", "CARRO", "CARRAO", "MOTO"}
+LARGOS = {"abertos", "comemorar", "empurrar"}
 FORTES = {"chocado", "surpreso", "genial", "indignado"}
 IDADE = {"adolescente": .92, "idoso": .95}
 VOZ = {"narrador": "narrador"}
@@ -33,7 +34,7 @@ VOZ = {"narrador": "narrador"}
 _CL = [(x, y, 180) for y in (.28, -1.42) for x in (-2.7, -.9, .9, 2.7)]
 LUGARES = {
     "avenida": dict(zona=(-8.4, 8.4, -20, 12), fora=1, som="cidade", seg=[(7.63, 3.0, -90, .15)], calcada=1),
-    "ap": dict(zona=(-2.6, 2.8, -2.3, -.1), som=None, assentos=[(0, .61, 0), (-.72, .61, 0), (.72, .61, 0)], modo="mesa", olhar=(0, 75), grupo=3),
+    "ap": dict(zona=(-2.6, 2.8, -2.3, -.1), som=None, assentos=[(-.74, .61, 0), (.74, .61, 0), (0, .61, 0)], modo="mesa", olhar=(0, 75), grupo=3),
     "loja": dict(zona=(-3.4, 3.4, -5.0, 7.6), som="murmurio"),
     "restaurante": dict(zona=(-4, 4, -3.4, 2.6), som="murmurio", assentos=[(-.95, 0, 90), (.95, 0, -90)], grupo=2),
     "quadra": dict(zona=(-6.5, 6.5, -11, 8), fora=1, som="cidade"),
@@ -47,7 +48,7 @@ LUGARES = {
     "praca": dict(zona=(-3.0, 3.0, -7, 2.6), fora=1, som="passaros", assentos=[(-3.9, -2.0, 90), (-3.9, -1.2, 90), (3.9, -2.0, -90), (3.9, -1.2, -90), (-2.6, 9.6, 0), (-1.8, 9.6, 0)], grupo=2),
 }
 # enquadramento: altura do quadro (m), quanto o alvo fica abaixo dos olhos, faixa de lente
-QUADRO = {"detalhe": (.62, .01, (44, 54)), "perto": (.95, .14, (36, 46)), "medio": (1.45, .36, (27, 34)), "inteiro": (2.45, .72, (21, 27)), "aberto": (4.2, .55, (17, 22)), "aereo": (12, 1.2, (20, 24))}
+QUADRO = {"detalhe": (.84, .05, (40, 50)), "perto": (1.10, .17, (33, 43)), "medio": (1.45, .36, (27, 34)), "inteiro": (2.45, .72, (21, 27)), "aberto": (4.2, .55, (17, 22)), "aereo": (12, 1.2, (20, 24))}
 ABRE = {"detalhe": 3, "perto": 3.4, "medio": 4.5, "inteiro": 6, "aberto": 9, "aereo": 11}
 
 
@@ -152,12 +153,12 @@ class Diretor:
         if n == 1:
             return 0, 0, 0
         if n == 2:
-            return (i - .5) * 1.0, 0, 52
+            return (i - .5) * 1.16, 0, 52
         if n == 3:
-            return (i - 1) * .95, -.30 * abs(i - 1), 30
+            return (i - 1) * 1.12, -.34 * abs(i - 1), 30
         f, c = divmod(i, 3)
         m = min(3, n - 3 * f)
-        return (c - (m - 1) / 2) * .98 + .22 * (f % 2), f * 1.0 - .25 * (abs(c - (m - 1) / 2) > .6), 16
+        return (c - (m - 1) / 2) * 1.10 + .22 * (f % 2), f * 1.05 - .25 * (abs(c - (m - 1) / 2) > .6), 16
 
     def ponto(self, c, E, lado, fundo):
         a, f = math.radians(E), frente(E)
@@ -227,7 +228,7 @@ class Diretor:
             for i, q in enumerate(em_pe):
                 la, _, dentro = self.slot(i, n)
                 self.lugar_de[q] = (*ps[i], m.piso(*ps[i]))
-                self.base[q] = self.E - dentro * ((la > .1) - (la < -.1))
+                self.base[q] = self.E - (0 if corre else dentro * ((la > .1) - (la < -.1)))
         self.palcos.append((self.cen, self.centro))
 
     # ---- medidas de quem esta em cena -------------------------------------------------------------
@@ -308,7 +309,15 @@ class Diretor:
                     return False
                 x, y, _ = self.tela(c, al, le, (p[0], p[1], h + .23 * k))
                 _, yq, _ = self.tela(c, al, le, (p[0], p[1], h - .16 * k))
-                if abs(x) > (.70 if t in ("detalhe", "perto", "medio") else .82) or y > (1.12 if t == "detalhe" else .90) or yq < -.42:
+                if y > (1.12 if t == "detalhe" else .90) or yq < -.42:
+                    return False
+                g = self.rosto_em(n)                                        # o rosto inteiro, e nao so o centro da cabeca, dentro do quadro
+                f, l = frente(g), frente(g + 90)
+                for s in (-1, 1):
+                    x, _, _ = self.tela(c, al, le, (p[0] + f[0] * .19 * k + l[0] * s * .23 * k, p[1] + f[1] * .19 * k + l[1] * s * .23 * k, h))
+                    if abs(x) > (1.04 if t == "detalhe" else .94):
+                        return False
+                if abs(volta(math.degrees(math.atan2(c[0] - p[0], -(c[1] - p[1]))) - g)) > (68 if len(quem) == 1 else 104):
                     return False
         return True
 
@@ -370,6 +379,9 @@ class Diretor:
                     if not achou:
                         continue
                     al = [cx, cy, zal]
+                    if len(quem) == 1:                                       # mira no rosto, que fica adiante do centro da cabeca
+                        al[0] += frente(base)[0] * .15 * k
+                        al[1] += frente(base)[1] * .15 * k
                 f, g = [al[i] - de[i] for i in range(3)], min(1, dur / 1.8)
                 ate, al2, le2 = list(de), list(al), le
                 s = rnd.choice((-1, 1))
@@ -396,6 +408,8 @@ class Diretor:
                 nota = rnd.random() * 1.1 - 2.4 * sum(q[1:3] == c[1:3] for q in u[-3:]) - 1.2 * sum(q[3] == mv for q in u[-2:]) - .9 * sum(q[2] == el for q in u[-2:]) - 1.5 * sum(q == c for q in u[-10:])
                 nota += (1.0 if ombro and "ombro" not in [q[0] for q in u[-4:]] else 0) - (.9 if el == "alta" and t in ("detalhe", "perto") else 0) - .06 * max(0, l0 - le2)
                 nota -= sum(self.partido(c_, a_, l_, quem, ombro) for c_, a_, l_ in ((de, al, le), (ate, al2, le2)))
+                if len(quem) > 1:                                            # quem fica de costas nao conta a historia
+                    nota -= sum(2.2 * max(0, abs(volta(math.degrees(math.atan2(de[0] - self.lugar_de[n][0], -(de[1] - self.lugar_de[n][1]))) - self.rosto_em(n))) - 70) / 45 for n in quem)
                 if len(quem) == 1:
                     nota -= .02 * max(0, abs(volta(a - base)) - 40)
                 op.append((nota, len(op), c, de, ate, al, al2, le, le2))
@@ -583,7 +597,7 @@ class Diretor:
             o = e.get("segura") or NA_MAO.get(e.get("gesto"))
             if o:
                 nome = o if o not in obs else f"{o}.{sum(k.split('.')[0] == o for k in obs) + 1}"
-                obs[nome] = {"mao": [n, "RL" if o.split(".")[0] in DUAS else "R"], **({"gira": 0} if o.split(".")[0] in DUAS | {"BANDEJA"} else {}), **({"desvio": [0, 0, .06]} if o.startswith("BANDEJA") else {})}
+                obs[nome] = {"mao": [n, "RL" if o.split(".")[0] in DUAS else "R"], **({"gira": 0} if o.split(".")[0] in DUAS | {"BANDEJA", "PROVA"} else {}), **({"desvio": [0, 0, .06]} if o.startswith("BANDEJA") else {})}
         for n, q in self.uma.items():
             self.efeito(p, n, q, obs)
         if self.povo:
@@ -644,6 +658,8 @@ class Diretor:
                 g = dado("pose", n, *self.centro).choice(("bolso", "cruzar", "cintura", "bolso", None))
         if e.get("segura") and g is None:
             g = "caixa" if e["segura"].split(".")[0] in DUAS else "segurar"
+        if g in LARGOS and any(q != n and q in self.atores and math.dist(q_[:2], (x, y)) < 1.45 for q, q_ in self.lugar_de.items()):
+            g = "explicar" if e["acao"] in ("parado", "sentar") else None        # braco aberto bateria em quem esta do lado
         if g:
             r["gesto"] = g
         if e.get("treme") or F[-1] in ("chocado",):

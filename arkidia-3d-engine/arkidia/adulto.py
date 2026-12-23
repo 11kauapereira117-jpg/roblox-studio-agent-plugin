@@ -381,7 +381,7 @@ class Adulto(Personagem):
         m = Malha()
         self._vol(m, 0, -.10, -.86, .94, .98, .30, 2.6, 0)
         for q in (-1, 1):
-            self._vol(m, q * .90, -.30, -.42, .12, .62, .56, 2.4, 0)
+            self._vol(m, q * .925, -.16, -.30, .095, .46, .80, 2.6, 0)
         self._ob(m, "Barba", [mat("tecido", cor, .9)])
 
     def _p_chapeu_mago(self, cor):

@@ -2,6 +2,8 @@
 
 github.py preparar EPISODIO TAMANHO   narracao e a divisao dos planos entre as maquinas (saida "lotes" do job)
 github.py lote EPISODIO TAMANHO IDS N exporta e renderiza varios planos do mesmo cenario, com a mesma qualidade do episodio aprovado
+github.py previa EPISODIO TAMANHO IDS N   tres quadros pequenos por plano e o exame de contato e de camera, antes de gastar com o render final
+github.py folha EPISODIO TAMANHO      junta a previa numa folha de contato por cenario e no relatorio de problemas
 github.py montar EPISODIO TAMANHO     confere todos os quadros e entrega o MP4"""
 import argparse
 import glob
@@ -23,7 +25,7 @@ PEDIDO = os.environ.get("ARKIDIA_PEDIDO", colab.MOTOR + "/pedidos/producao.json"
 COFRE = os.environ.get("ARKIDIA_COFRE", "")    # quem renderiza em outra placa guarda os planos a parte: a imagem nao e identica
 SOLTO = None                                   # com placa de video: fila que comprime, envia e examina enquanto a placa segue desenhando
 PENDENTE = []
-MAQUINAS = 18                                  # o GitHub gratuito libera 20 ao mesmo tempo
+MAQUINAS = 20                                  # o que o GitHub gratuito libera ao mesmo tempo
 
 
 def args(ep, tamanho):
@@ -164,6 +166,16 @@ def preparar(ep, tamanho):
     json.dump(planos, open(a.pasta + "/pedidos.json", "w"))
     json.dump(prontos, open(a.pasta + "/prontos.json", "w"))
     ja = {p["id"] for p in prontos}
+    if json.load(open(PEDIDO)).get("etapa") == "previa":            # so o que mudou desde a ultima previa ou render vai para o exame
+        so = json.load(open(PEDIDO)).get("so")                      # "so": ["p12ab34"] examina apenas esses planos
+        a_ver = [p for p in planos if p["id"] not in ja and (not so or p["id"] in so)]
+        grupos = {}
+        for p in a_ver:
+            grupos.setdefault(p["cena"], []).append(p["id"])
+        lotes = [(c, x[k::n]) for c, x in grupos.items() for n in [max(1, round(len(x) / 6))] for k in range(n)]
+        saida("lotes", json.dumps([dict(n=i + 1, cena=c, quadros=len(x), ids=",".join(x)) for i, (c, x) in enumerate(lotes)]))
+        resumo(f"Previa: {len(a_ver)} planos em {len(lotes)} maquinas.")
+        return
     if tamanho == "1920x1080":                                      # deitado, comodo custa o mesmo que a rua (medido)
         episodio.PESO.clear()
     lotes = episodio.dividir([p for p in planos if p["id"] not in ja], MAQUINAS) if len(ja) < len(planos) else []
@@ -213,10 +225,13 @@ def lote(ep, tamanho, ids, n):
                             "--planos", ",".join(ids)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)      # contato fisico, enquanto renderiza
         ruins = [x for x in r.stdout.splitlines() if "REPROVADO" in x]
         resumo("Contato fisico: " + ("\n".join(ruins) or f"{len(ids)} planos aprovados") + ("" if ruins or not r.returncode else " (o exame nao terminou)"))
+    exame = not json.load(open(PEDIDO)).get("examinado")              # a previa ja examinou: a maquina inteira fica para o desenho
     if falta:
         ids = [p["id"] for p in falta]
         with ThreadPoolExecutor(1) as ex:
-            if SOLTO:
+            if not exame:
+                pass
+            elif SOLTO:
                 PENDENTE.extend(SOLTO.submit(examinar, ids[k:k + 3]) for k in range(0, len(ids), 3))
             else:
                 ex.submit(examinar, ids)
@@ -224,6 +239,55 @@ def lote(ep, tamanho, ids, n):
     s, q = time.time() - t2 - (0 if SOLTO else sum(envio)), sum(p["quadros"] for p in falta)
     resumo(f"Lote {n} {cena}: {len(ps) - len(falta)} planos prontos de antes, {len(falta)} renderizados, {q} quadros em {s:.0f} s ({s / max(1, q):.2f} s por quadro), "
            f"instalacao {t1 - t:.0f} s, exportacao {t2 - t1:.0f} s, envio {sum(envio):.0f} s, {dia.s['placa']}")
+
+
+def previa(ep, tamanho, ids, n):
+    g, a = args(ep, tamanho)
+    tempo, ids = json.load(open(a.pasta + "/tempo.json")), ids.split(",")
+    cena, onde = next(p["cena"] for p in tempo["planos"] if p["id"] == ids[0]), W + "/chaves"
+    os.makedirs(onde, exist_ok=True)
+    t = time.time()
+    instalar(g)
+    base = [a.blender, "-b", "--python-exit-code", "1", "-P"]
+    com = ["--", "--roteiro", a.roteiro, "--tempo", a.pasta + "/tempo.json", "--grupo", cena, "--planos", ",".join(ids)]
+    exame = subprocess.Popen(base + [colab.MOTOR + "/godot/validar_episodio.py", *com], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    episodio.exportar(a, tempo, [cena], ids)
+    d = f"{a.pasta}/cenas/{cena}"
+    qs = [x + round((y - x) * u) for _, x, y in json.load(open(d + "/planos.json")) for u in (.12, .5, .9)]
+    w, h = (int(v) // 3 for v in tamanho.split("x"))
+    r = episodio.motor.godot(a, d, "xvfb", W + "/p.avi", W + "/p.json", f"{w}x{h}", "--lista", ",".join(map(str, qs)), "--aquecer", "3", "--perfil", "alto")
+    val = [i for i, x in enumerate(r["valido"]) if x]
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", W + "/p.avi", "-vf", "select='" + "+".join(f"eq(n,{i})" for i in val) + "'", "-fps_mode", "passthrough", "-start_number", "0", f"{onde}/{int(n):02d}_%03d.jpg"], check=True)
+    saiu = exame.communicate(timeout=900)[0]
+    ruins = [x for x in saiu.splitlines() if "REPROVADO" in x]
+    if exame.returncode and not ruins:
+        ruins = [f"{cena}: o exame nao terminou. " + " ".join(saiu.splitlines()[-2:])]
+    json.dump(dict(n=int(n), cena=cena, ids=[q[0] for q in json.load(open(d + "/planos.json"))], ruins=ruins + r["erros"]), open(f"{onde}/{int(n):02d}.json", "w"), ensure_ascii=False)
+    resumo(f"Previa {n} {cena}: {len(ids)} planos em {time.time() - t:.0f} s. " + ("\n".join(ruins) or "Nenhum problema."))
+
+
+def folha(ep, tamanho):
+    """Folhas na ordem do episodio, 8 planos por linha, tres instantes de cada um."""
+    _, a = args(ep, tamanho)
+    ordem = {p["id"]: i for i, p in enumerate(json.load(open(a.pasta + "/tempo.json"))["planos"])}
+    T, ruins, fora = [], [], W + "/final"
+    os.makedirs(fora, exist_ok=True)
+    for f in sorted(glob.glob(W + "/chaves/*.json")):
+        x = json.load(open(f))
+        ruins += x["ruins"]
+        T += [(ordem[i], i, [f"{W}/chaves/{x['n']:02d}_{3 * k + j:03d}.jpg" for j in range(3)]) for k, i in enumerate(x["ids"])]
+    T.sort()
+    if not shutil.which("ffmpeg"):
+        do_cache(colab.carregar())
+    for q in range(0, len(T), 12):
+        ps = T[q:q + 12]
+        ent = [v for _, _, fs in ps for f in fs for v in ("-i", f)]
+        fil = "".join(f"[{3 * k + j}]scale=216:-2" + (f",drawtext=text='{o + 1} {i}':x=5:y=5:fontsize=18:fontcolor=yellow:box=1:boxcolor=black" if j == 0 else "") + f"[a{k}_{j}];" for k, (o, i, _) in enumerate(ps) for j in range(3))
+        fil += "".join("".join(f"[a{k}_{j}]" for j in range(3)) + f"vstack=3[c{k}];" for k in range(len(ps)))
+        fil += "".join(f"[c{k}]" for k in range(len(ps))) + (f"hstack={len(ps)}" if len(ps) > 1 else "null")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *ent, "-filter_complex", fil, "-frames:v", "1", "-q:v", "4", f"{fora}/folha_{q // 12 + 1:02d}.jpg"], check=True)
+    open(fora + "/problemas.txt", "w").write("\n".join(ruins) + "\n" if ruins else "")
+    resumo(f"{len(T)} planos na previa. " + ("Problemas:\n" + "\n".join(ruins) if ruins else "Nenhum problema encontrado."))
 
 
 def montar(ep, tamanho):
@@ -260,6 +324,6 @@ def montar(ep, tamanho):
 
 if __name__ == "__main__":
     try:
-        globals()[{"preparar": "preparar", "lote": "lote", "montar": "montar"}[sys.argv[1]]](*sys.argv[2:])
+        globals()[{"preparar": "preparar", "lote": "lote", "previa": "previa", "folha": "folha", "montar": "montar"}[sys.argv[1]]](*sys.argv[2:])
     except episodio.Parada as e:
         raise SystemExit(str(e))

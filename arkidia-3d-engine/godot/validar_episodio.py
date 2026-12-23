@@ -6,6 +6,8 @@ import os
 import sys
 
 import bpy
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -26,12 +28,41 @@ for p in rot["planos"]:
     p["labios"] = tempo[p["id"]].get("labios", {})
 t = episodio.Grupo(rot, {i: p["quadros"] for i, p in tempo.items()}, a.grupo)
 ruim = False
+bpy.context.scene.render.resolution_x, bpy.context.scene.render.resolution_y = 1080, 1920
+
+
+def olho(p, quadros):
+    """O que a camera enxerga do assunto: rosto fora do quadro ou tapado por alguma coisa na maior parte do plano."""
+    cena, nome = bpy.context.scene, p.get("cam", {}).get("foco")
+    h = t.h.get(nome) if isinstance(nome, str) else None
+    if h is None or "cabeca" not in h.o or p["atores"].get(nome, {}).get("salto"):
+        return []
+    fora = tapado = 0
+    for f in quadros:
+        cena.frame_set(f)
+        o = h.o["cabeca"]
+        M = h.rig.matrix_world @ h.rig.pose.bones[o].matrix @ h.rig.data.bones[o].matrix_local.inverted()
+        c = cena.camera.matrix_world.translation
+        topo = h.rig.data.bones[o].head_local
+        q = M @ (topo + Vector((0, -.22, .24)))
+        v = world_to_camera_view(cena, cena.camera, q)
+        fora += not (.06 < v.x < .94 and .30 < v.y < 1.0 and v.z > 0)
+        d = q - c
+        bate, _, _, _, ob, _ = cena.ray_cast(bpy.context.evaluated_depsgraph_get(), c + d.normalized() * .06, d.normalized(), distance=max(.01, d.length - .42))
+        tapado += bate and not any(m.material and "vidro" in m.material.name.lower() for m in ob.material_slots)
+    n = len(quadros)
+    return ([f"rosto de {nome} fora do quadro em {fora} de {n} amostras"] if fora * 2 >= n else []) + ([f"rosto de {nome} tapado em {tapado} de {n} amostras"] if tapado * 2 >= n else [])
+
+
 for x, y, p in t.lista:
     if not p.get("atores"):
         continue
     t.nome = f"{a.grupo} plano {p['id']}"
     t.piso = {n: 0 if e.get("modo") == "moto" else e.get("z", 0) for n, e in p["atores"].items() if not isinstance(e.get("z", 0), list)}       # a rua fica 7 cm abaixo da calcada; na moto o z e o do banco
     t.funde = [set(q) for q in p.get("funde", [])]
+    for m in olho(p, [x + round((y - x) * k) for k in (.05, .35, .65, .95)]) if rot.get("legenda") == "adulto" else []:
+        ruim = True
+        print("[ARKIDIA] REPROVADO", t.nome, m)
     try:
         contato.validar(t, [x, x + (y - x) // 3, x + 2 * (y - x) // 3, y])
     except RuntimeError as e:

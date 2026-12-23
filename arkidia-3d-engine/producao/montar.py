@@ -632,7 +632,7 @@ def main():
     fps, preto = tempo["fps"], rot.get("fim_preto", 0)
     r = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", pasta + "/planos.txt", "-i", pasta + "/trilha.wav", "-vf",
                           f"setpts=N/{fps}/TB,ass={pasta}/legendas.ass:fontsdir={FONTES},tpad=stop_duration={preto}:color=black,format=yuv420p", "-af", "loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000",
-                          "-c:v", "libx264", "-preset", "veryfast" if W > H else "medium", "-crf", "18" if W > H else "17", "-r", str(fps), "-profile:v", "high", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+                          "-c:v", "libx264", "-preset", "veryfast" if W > H else "faster", "-crf", "18" if W > H else "16", "-r", str(fps), "-profile:v", "high", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                           "-t", str(tempo["total"] / fps + preto), saida])
     if r.returncode:
         raise SystemExit("falha no FFmpeg")
