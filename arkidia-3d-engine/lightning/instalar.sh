@@ -2,7 +2,7 @@
 # Prepara o Studio uma vez so (na maquina gratuita, sem placa). Tudo fica na pasta permanente; repetir nao baixa nada de novo.
 set -e
 export ARKIDIA_PASTA="$HOME/arkidia" DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1
-M="$HOME/projeto/arkidia-3d-engine"
+M="$HOME/arkidia_projeto/arkidia-3d-engine"
 mkdir -p "$ARKIDIA_PASTA"
 sudo apt-get update -qq
 sudo apt-get install -y -qq vulkan-tools mesa-vulkan-drivers >/dev/null

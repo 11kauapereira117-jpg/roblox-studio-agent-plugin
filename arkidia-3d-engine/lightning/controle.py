@@ -9,7 +9,7 @@ from lightning_sdk import Machine, Studio
 from lightning_sdk.teamspace import Teamspace
 
 NOME, MAXIMO = "arkidia", 40 * 60              # segundos de placa por tarefa de validacao
-PASTA = "projeto/arkidia-3d-engine/lightning"
+PASTA = "arkidia_projeto/arkidia-3d-engine/lightning"
 REPO, COMMIT = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_SHA"]
 
 
@@ -29,17 +29,16 @@ def main():
     for x in achados:
         print("Studio:", x.name, x.status, x.machine, flush=True)
     if sys.argv[1:] == ["olhar"]:                # so le: nada e ligado nem alterado
-        for x in achados:
-            print([(f.path, getattr(f, "size", None)) for f in x.list_files("")][:40], flush=True)
         return
     s = next((x for x in achados if x.name == NOME), achados[0] if len(achados) == 1 else None)
     if s is None:
         raise SystemExit("Nao sei qual Studio usar.")
     try:
         t = time.time()
-        s.start(Machine.CPU)
+        if str(s.status) != "Running":
+            s.start(Machine.CPU)
         print(f"Maquina gratuita ligada em {time.time() - t:.0f} s", flush=True)
-        if rodar(s, f"cd ~ && ([ -d projeto ] || git clone -q --filter=blob:none https://github.com/{REPO} projeto) && cd projeto && git fetch -q origin {COMMIT} && git checkout -qf {COMMIT} && git log --oneline -1") \
+        if rodar(s, f"ls -A ~ | head -40; cd ~ && ([ -d arkidia_projeto ] || git clone -q --filter=blob:none https://github.com/{REPO} arkidia_projeto) && cd arkidia_projeto && git fetch -q origin {COMMIT} && git checkout -qf {COMMIT} && git log --oneline -1") \
                 or rodar(s, f"bash ~/{PASTA}/instalar.sh 2>&1 | tail -40; exit ${{PIPESTATUS[0]}}"):
             raise SystemExit("A instalacao falhou.")
         s.stop()

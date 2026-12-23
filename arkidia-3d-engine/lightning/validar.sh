@@ -1,7 +1,7 @@
 #!/bin/bash
 # Prova se a placa renderiza de verdade: Blender exporta, Godot grava 120 quadros, FFmpeg monta. Sai com 3 se cair na CPU.
 export ARKIDIA_PASTA="$HOME/arkidia"
-M="$HOME/projeto/arkidia-3d-engine"; T="$ARKIDIA_PASTA/validar"
+M="$HOME/arkidia_projeto/arkidia-3d-engine"; T="$ARKIDIA_PASTA/validar"
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader || { echo "SEM PLACA"; exit 3; }
 echo "CPU: $(nproc) | $(free -g | awk '/Mem/{print $2}') GB de memoria"; df -h "$HOME" | tail -1
 ls /usr/share/vulkan/icd.d /etc/vulkan/icd.d 2>/dev/null | tr '\n' ' '; echo; ldconfig -p | grep -E "GLX_nvidia|EGL_nvidia" || echo "sem bibliotecas graficas da NVIDIA"
