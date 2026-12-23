@@ -26,4 +26,4 @@ jobs:
         run: |
           [ -n "$LIGHTNING_API_KEY" ] || { echo "Falta o segredo LIGHTNING_API_KEY; nada foi ligado."; exit 0; }
           pip install -q lightning-sdk==2026.12.16
-          python3 -u arkidia-3d-engine/lightning/controle.py
+          python3 -u arkidia-3d-engine/lightning/controle.py "$(python3 -c "import json;print(json.load(open('arkidia-3d-engine/pedidos/lightning.json'))['tarefa'])")"

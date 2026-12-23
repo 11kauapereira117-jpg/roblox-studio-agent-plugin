@@ -25,11 +25,16 @@ def main():
     if len(ts) != 1:
         raise SystemExit(f"Esperava um espaco so, achei: {[x.name for x in ts]}")
     espaco = ts[0]
-    try:
-        s = Studio(NOME, teamspace=espaco)
-    except Exception as e:  # noqa: BLE001 - ainda nao existe
-        print("Criando o Studio:", type(e).__name__, flush=True)
-        s = Studio.create(NOME, teamspace=espaco)
+    achados = list(espaco.studios)
+    for x in achados:
+        print("Studio:", x.name, x.status, x.machine, flush=True)
+    if sys.argv[1:] == ["olhar"]:                # so le: nada e ligado nem alterado
+        for x in achados:
+            print([(f.path, getattr(f, "size", None)) for f in x.list_files("")][:40], flush=True)
+        return
+    s = next((x for x in achados if x.name == NOME), achados[0] if len(achados) == 1 else None)
+    if s is None:
+        raise SystemExit("Nao sei qual Studio usar.")
     try:
         t = time.time()
         s.start(Machine.CPU)
