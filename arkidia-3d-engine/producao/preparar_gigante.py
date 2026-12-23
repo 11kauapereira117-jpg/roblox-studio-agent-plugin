@@ -118,7 +118,7 @@ for s, l in ((1, "L"), (-1, "R")):
 # crista: espinhos da testa ate a cauda, sobre a superficie das costas
 from mathutils.bvhtree import BVHTree
 arv = BVHTree.FromPolygons(V, [f for f, m in zip(F, MI) if m == 0])
-for i in range(11):
+for i in range(9):                                                      # para antes da cauda: mais abaixo o espinho atravessa o corpo
     u = i / 10
     a = math.radians(66 - 118 * u)
     centro = Vector((0, -.22 + .20 * min(1, u * 1.6), 1.36 - .45 * u))
