@@ -376,6 +376,22 @@ class Adulto(Personagem):
             m.caminho([P0.frente(s * .02, -.245, .05), P0.frente(s * .22, -.24, .07), P0.frente(s * .40, -.37, .04)], [(0, .020), (.4, .024), (1, .006)], H, 0, 10, 18, achatar=.7)
         self._ob(m, "Bigode", [mat("liso", cor, .6)])
 
+    def _p_barba(self, cor):
+        """Barba cheia que acompanha o queixo; a boca fica livre."""
+        m = Malha()
+        self._vol(m, 0, -.10, -.86, .94, .98, .30, 2.6, 0)
+        for q in (-1, 1):
+            self._vol(m, q * .90, -.30, -.42, .12, .62, .56, 2.4, 0)
+        self._ob(m, "Barba", [mat("tecido", cor, .9)])
+
+    def _p_chapeu_mago(self, cor):
+        m = Malha()
+        self._vol(m, 0, .02, .74, 1.62, 1.62, .07, 2.2, 0)
+        self._vol(m, 0, .02, .86, 1.12, 1.14, .14, 2.3, 1)
+        r = P0._cab["r"].x                                              # cone macio que dobra para tras
+        m.caminho([P0.mundo(q) for q in ((0, .02, .84), (0, .06, 1.45), (0, .24, 2.10), (.10, .62, 2.62))], [(0, 1.08 * r), (.35, .70 * r), (.7, .34 * r), (1, .05 * r)], H, 0, 28, 26, up=(0, 1, 0))
+        self._ob(m, "Chapeu", [mat("tecido", cor, .85), mat("tecido", "D9B26A", .7)])
+
     def _p_colar_flor(self):
         m = Malha()
         for i in range(18):

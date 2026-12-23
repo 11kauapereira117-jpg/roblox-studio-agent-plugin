@@ -9,7 +9,7 @@ import zlib
 import bpy
 from mathutils import Matrix, Vector
 
-from . import acoes, aderecos, adulto, casa, cidade, criaturas, figurino, metropole, pecas, quadros
+from . import acoes, aderecos, adulto, casa, cidade, criaturas, figurino, lugares, metropole, pecas, pessoas, quadros
 from .acoes import FPS, chaves
 from .cena_aprovacao import Ator
 from .estudio import apontar, cor
@@ -19,6 +19,8 @@ from .pecas import mat
 LONGE = Vector((0, 0, -100))
 FACES = {"alegre": ("piscar", "boca", "olhar"), "atento": ("piscar", "boca", "olhar"), "pavor": ("piscar", "boca"), "triste": ("piscar", "boca", "lagrima"),
          "consolo": ("boca",), "vazio": ("piscar", "boca", "olhar"), "alivio": ("piscar", "boca", "olhar"), "duvida": ("piscar", "boca", "olhar")}
+# expressoes do elenco adulto traduzidas para o rosto do elenco infantil
+INFANTIL = dict(neutro="alegre", tedio="duvida", sarcasmo="alegre", sorriso="alegre", risada="alegre", genial="atento", surpreso="atento", chocado="pavor", bravo="duvida", indignado="duvida", desconfiado="duvida", cansado="triste", vergonha="triste", falando="alegre", dormindo="alivio")
 BOCA = {"alegre": .55, "atento": .5, "pavor": .85, "triste": .1, "consolo": .4, "vazio": 1, "alivio": .5, "duvida": .3}
 
 
@@ -126,6 +128,8 @@ ATOR = {"estudio_dia": ((0, "FFFFFF", 1), (0, "FFFFFF", 1)), "rua_dia": ((0, "FF
 
 CENARIOS.update(metropole.CENARIOS)
 ATOR.update(metropole.ATOR)
+CENARIOS.update(lugares.CENARIOS)
+ATOR.update(lugares.ATOR)
 
 # ---- montagem -------------------------------------------------------------------------------------
 
@@ -135,9 +139,11 @@ class Grupo:
     def __init__(self, rot, tempo, nome):
         """tempo: {id do plano: quadros}."""
         self.nome, self.planos, self.pes, self.lista = nome, [], [], []
+        pessoas.registrar(rot.get("personagens", {}))
         cen, hora = nome.split("_")
         self.usar_paineis = cen == "corredor"
         quadros.PALCO = bool(rot.get("palco"))
+        lugares.VARIACAO = rot.get("variacao", 0)
         self.ajustes, self.luzes, self.pisca = CENARIOS[cen](hora)
         self.kits = list(bpy.context.scene.collection.children)
         self.base = {n: o.data.energy for n, o in self.luzes.items()}
@@ -237,9 +243,12 @@ class Grupo:
                 for f in (f0, f1):
                     self._raiz(nome, f, LONGE, 0)
                 continue
-            esc, loc, giro = e.get("escala", 1), Vector((*e["em"], e.get("z", 0))), e.get("giro", 0)
+            fi = figurino.FICHAS.get(nome.split("#")[0], {})
+            if fi.get("curva"):                                          # idoso e adolescente: postura propria
+                e = dict(e, inclina=[[a, b + fi["curva"]] for a, b in e["inclina"]] if isinstance(e.get("inclina"), list) else e.get("inclina", 0) + fi["curva"])
+            esc, loc, giro = e.get("escala", fi.get("escala", 1)), Vector((*e["em"], e.get("z", 0))), e.get("giro", 0)
             if e["acao"] == "sentar":
-                loc.z += acoes.ASSENTO - h.rig.data.bones["LeftUpperLeg"].head_local.z
+                loc.z += acoes.ASSENTO - h.rig.data.bones["LeftUpperLeg"].head_local.z * esc
             for f in (f0, f1):
                 self._raiz(nome, f, loc, giro, esc)
             for f in range(f0, f1 + 1) if "salto" in e else ():           # arrastado ou jogado: deslocamento e escala com chaves
@@ -390,7 +399,9 @@ class Grupo:
             if nome in adulto.CARAS and isinstance(a, adulto.AtorAdulto):
                 a.rosto(nome, **self._cara(p, n, e, nome, u, t))
                 continue
-            b = chaves(e.get("boca", BOCA[nome]), u)
+            nome = INFANTIL.get(nome, nome)
+            L = p.get("labios", {}).get(n)
+            b = L[min(len(L) - 1, int(t * 15))] if L else chaves(e.get("boca", BOCA[nome]), u)
             if n in p.get("falando", []):
                 b = .15 + .85 * abs(math.sin(t * 13) * math.sin(t * 5.3 + .4))
             fase = (t + sum(map(ord, n)) * .37) % 2.7
