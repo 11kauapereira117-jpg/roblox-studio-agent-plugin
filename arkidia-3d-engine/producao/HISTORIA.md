@@ -45,6 +45,7 @@ Compilado por `diretor.py`. Modelo completo em `episodios/ensaio/historia.json`.
    "texto": ["Narrador comum. {BRUNA chocado} Corte e reacao nesta palavra.", "bruna: Fala dela, com boca sincronizada."]}]}
 ```
 
+- `"evitar": {"p12ab34": 1}`: plano reprovado na previa ganha a proxima melhor camera, sem mexer nos outros.
 - Cada item de "texto" e uma frase falada. `{...}` corta e muda algo; `|` so corta. Sem marca, corta sozinho a cada 5 palavras.
 - Pessoa: `NOME [acao] [rosto ou rosto>rosto] [gesto] [olha:OUTRO] [segura:OBJETO]`; tambem `sai`, `duplica`, `aparece`, `some`, `treme`, `solta`, `fundo`.
 - Outras: `plano TIPO`, `mostra NOME...`, `som NOME`, `musica CLIMA`, `povo N [acao]`, `pausa S`, `objeto NOME lado fundo [altura giro]`, `firme`.

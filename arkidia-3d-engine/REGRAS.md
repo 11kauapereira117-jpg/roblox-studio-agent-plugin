@@ -39,7 +39,7 @@ montagem acelerada, humor seco, legenda pequena. Usar so a linguagem; nunca pers
 
 - Godot desenha, Blender exporta e examina. O motor Blender completo fica como reserva.
 - Nada pago, sem cartao. Lightning AI nao e usado comercialmente enquanto a permissao nao estiver confirmada.
-- Voz gravada no Lovable so com credito gratuito, em UM pedido (`producao/audio.py`). Arquivo de som do Lovable nao tem link: vem em base64 com sha256.
+- Voz gravada no Lovable so com credito gratuito, em UM pedido com script pronto (o robo deles gastou 1,82 dos 1,88 creditos do dia so planejando; ver comentario em audio.py). Voz que faltou entra em `narracao/provisorio/` ate o credito renovar (`producao/audio.py`). Arquivo de som do Lovable nao tem link: vem em base64 com sha256.
 - Tempo sempre contado do pedido ate a entrega, incluindo filas.
 - Previa antes do render final. O render so refaz planos cuja imagem mudou.
 
@@ -54,3 +54,8 @@ montagem acelerada, humor seco, legenda pequena. Usar so a linguagem; nunca pers
 
 Fontes: docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features, docs.github.com/en/actions/reference/limits,
 lightning.ai/pages/terms-of-service, lovable.dev/product-terms, lovable.dev/terms, github.com/pycaret/pycaret-git-actions (copia dos termos).
+
+## Investigado e descartado (nao testar de novo sem motivo novo)
+- Mac do GitHub (placa Metal/Vulkan), 23/12/2026: 4 maquinas pedidas, nenhuma comecou em 20 min e o GitHub cancelou. Fila imprevisivel: nao serve para producao.
+- Artefatos do Actions nao abrem na sessao (endereco bloqueado): tudo que a sessao precisa ler vai para o rascunho de release `video-EP`.
+- Plano reprovado na previa: `"evitar": {"id_do_plano": 1}` na historia troca so aquela camera; 2, 3... tentam outras.

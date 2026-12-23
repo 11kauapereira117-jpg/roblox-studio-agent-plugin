@@ -60,21 +60,26 @@ def pedido(ep):
         print("NADA A PEDIR: todos os blocos ja estao gravados.")
         return
     letras = sum(len(x) for b in falta for x in b["linhas"])
-    vozes = "\n".join(f"- {q}: voice {N['vozes'][q]['voz']}. {N['vozes'][q]['estilo']}" for q in dict.fromkeys(b["quem"] for b in falta))
-    textos = "\n".join(f"=== {b['arquivo']} ({b['quem']}) ===\n" + "\n".join(b["linhas"]) for b in falta)
-    print(f"""New narration job, separate folder media/{ep}. Do NOT touch existing audio and do NOT edit the app or its pages. Do all three steps in this one turn.
+    regra = "Every line is a separate phrase: natural pause of about 0.4 second between lines, no long pause inside a line. Pause tags are never spoken. Read exactly the text, no additions."
+    partes = []
+    for b in falta:
+        v = N["vozes"][b["quem"]]
+        partes.append(f"cat > $T/{b['arquivo']}.txt <<'FIM'\n" + "\n<short pause>\n".join(b["linhas"]) + "\nFIM\n"
+                      f"echo {v['voz']} > $T/{b['arquivo']}.voz\ncat > $T/{b['arquivo']}.estilo <<'FIM'\n{v['estilo']} {regra}\nFIM")
+    # O robo do estudio gastou 1,8 credito planejando e chamando ferramentas para gravar 90 s de voz (23/12/2026). Com o script pronto ele so executa.
+    print(f"""Check the credit balance once. If the free balance is below 1 credit, do nothing and reply with the balance and when it renews. Otherwise run the script below EXACTLY as is, in ONE shell call in the project root (timeout 600, foreground). It is complete: do not read skills or files, do not plan, do not rewrite it, do not edit the app, do not explain. It only uses Lovable's own speech model with free credits ({letras} characters, {len(falta)} files). Never enable paid usage. Then reply only with the last lines it printed.
 
-STEP 1: check the workspace credit balance and the listed price of Lovable's OWN speech generation ({N['origem']['modelo']}; NOT ElevenLabs, NOT any connected key). Total text is about {letras} characters in {len(falta)} files. Use ONLY free credits. If the free balance does not cover ALL files, generate NOTHING and reply with the balance, the cost and when free credits renew. Never enable paid usage or top-ups.
-
-STEP 2 (only if it all fits): generate the {len(falta)} files in parallel, one take each, no retries for taste, as lossless WAV media/{ep}/NAME.wav.
-
-STEP 3 (same turn, needed for delivery): convert each WAV to 16-bit mono FLAC at its own sample rate (ffmpeg -compression_level 12) and write its base64, on ONE line with no line breaks and nothing else, to media/{ep}/b64/NAME.txt. Write media/{ep}/b64/sha256.txt with one line per FLAC: "<sha256 of the FLAC bytes>  NAME". Reply with the paths, durations and credits spent.
-
-VOICES
-{vozes}
-In ALL files every line is a separate phrase: short natural pause of about 0.4 second between lines, no long pause inside a line. Do NOT speak labels or file names. Read exactly the text, no additions.
-
-{textos}""")
+```bash
+T=/tmp/{ep}; D=media/{ep}; mkdir -p $T $D/b64
+{chr(10).join(partes)}
+um() {{ n=$1; [ -s $D/b64/$n.txt ] && return
+for k in 1 2 3; do lovable audio generate --model {N['origem']['modelo']} --prompt-file $T/$n.txt --set voice="$(cat $T/$n.voz)" --set speech_style="$(cat $T/$n.estilo)" --out $T/$n.wav && break; sleep 8; done
+ffmpeg -y -loglevel error -i $T/$n.wav -map_metadata -1 -ac 1 -sample_fmt s16 -c:a flac -compression_level 12 $T/$n.flac && base64 -w0 $T/$n.flac > $D/b64/$n.txt; }}
+export -f um; export T D
+printf '%s\\n' {' '.join(b['arquivo'] for b in falta)} | xargs -P3 -I@ bash -c 'um @'
+for f in $D/b64/*.txt; do n=$(basename $f .txt); [ $n = sha256 ] || echo "$(base64 -d $f | sha256sum | cut -d' ' -f1)  $n"; done > $D/b64/sha256.txt
+git add $D && git commit -qm "Narration {ep}"; cat $D/b64/sha256.txt
+```""")
 
 
 def integro(b):
