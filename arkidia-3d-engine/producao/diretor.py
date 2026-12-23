@@ -33,7 +33,7 @@ VOZ = {"narrador": "narrador"}
 # zona: onde o palco pode ficar; olhar: (centro, folga) das direcoes boas para a camera, quando o lugar tem um lado sem cenario
 _CL = [(x, y, 180) for y in (.28, -1.42) for x in (-2.7, -.9, .9, 2.7)]
 LUGARES = {
-    "avenida": dict(zona=(-8.4, 8.4, -20, 12), fora=1, som="cidade", seg=[(7.63, 3.0, -90, .15)], calcada=1),
+    "avenida": dict(zona=(6.7, 8.4, -20, 12), fora=1, som="cidade", seg=[(7.63, 3.0, -90, .15)], calcada=1),
     "ap": dict(zona=(-2.6, 2.8, -2.3, -.1), som=None, assentos=[(-.74, .61, 0), (.74, .61, 0), (0, .61, 0)], modo="mesa", olhar=(0, 75), grupo=3),
     "loja": dict(zona=(-3.4, 3.4, -5.0, 7.6), som="murmurio"),
     "restaurante": dict(zona=(-4, 4, -3.4, 2.6), som="murmurio", assentos=[(-.95, 0, 90), (.95, 0, -90)], grupo=2),
@@ -399,10 +399,16 @@ class Diretor:
                     ate[2] += (.16 if t in ("detalhe", "perto") else .42) * g * (1 if el == "baixa" else -1)
                 if forte and t in ("detalhe", "perto") and mv == "entra" and dur > .8:      # estalo de zoom na reacao
                     le, le2 = le * .78, le
-                if anda:                                                         # passa pelo elenco: confere tambem onde a caminhada termina
-                    pass
                 if not self.serve([(de, al, le), (ate, al2, le2)], quem, t, ombro):
                     continue
+                if anda:                                                     # a camera anda junto: nada pode passar entre ela e quem caminha
+                    f, d = frente(self.base[anda]), ACOES[self.atores[anda]["acao"]] * 24 * dur
+                    def segue(q):
+                        w = [f[0] * d * q, f[1] * d * q]
+                        a, b = [de[0] + w[0], de[1] + w[1], de[2]], self.lugar_de[anda]
+                        return self.mapa.cabe_camera(a) and all(self.mapa.ve(a, (b[0] + w[0] + e * f[1], b[1] + w[1] - e * f[0], self.olhos(anda) + z)) for e in (-.25, 0, .25) for z in (0, -.7))
+                    if not all(segue(q / 8) for q in range(9)):
+                        continue
                 c = (t if not ombro else "ombro", round(volta(a) / 25), el, mv)
                 u = self.usos
                 nota = rnd.random() * 1.1 - 2.4 * sum(q[1:3] == c[1:3] for q in u[-3:]) - 1.2 * sum(q[3] == mv for q in u[-2:]) - .9 * sum(q[2] == el for q in u[-2:]) - 1.5 * sum(q == c for q in u[-10:])
@@ -597,7 +603,7 @@ class Diretor:
             o = e.get("segura") or NA_MAO.get(e.get("gesto"))
             if o:
                 nome = o if o not in obs else f"{o}.{sum(k.split('.')[0] == o for k in obs) + 1}"
-                obs[nome] = {"mao": [n, "RL" if o.split(".")[0] in DUAS else "R"], **({"gira": 0} if o.split(".")[0] in DUAS | {"BANDEJA", "PROVA"} else {}), **({"desvio": [0, 0, .06]} if o.startswith("BANDEJA") else {})}
+                obs[nome] = {"mao": [n, "RL" if o.split(".")[0] in DUAS else "R"], **({"gira": 0} if o.split(".")[0] in DUAS | {"BANDEJA", "PROVA"} else {}), **({"desvio": [0, 0, .06 if o.startswith("BANDEJA") else -.24]} if o.startswith(("BANDEJA", "PROVA")) else {})}
         for n, q in self.uma.items():
             self.efeito(p, n, q, obs)
         if self.povo:

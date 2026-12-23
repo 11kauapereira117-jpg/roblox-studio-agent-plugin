@@ -286,7 +286,7 @@ def folha(ep, tamanho):
         fil += "".join("".join(f"[a{k}_{j}]" for j in range(3)) + f"vstack=3[c{k}];" for k in range(len(ps)))
         fil += "".join(f"[c{k}]" for k in range(len(ps))) + (f"hstack={len(ps)}" if len(ps) > 1 else "null")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *ent, "-filter_complex", fil, "-frames:v", "1", "-q:v", "4", f"{fora}/folha_{q // 12 + 1:02d}.jpg"], check=True)
-    open(fora + "/problemas.txt", "w").write("\n".join(ruins) + "\n" if ruins else "")
+    open(fora + "/problemas.txt", "w").write("\n".join(ruins or ["Nenhum problema encontrado."]) + "\n")
     resumo(f"{len(T)} planos na previa. " + ("Problemas:\n" + "\n".join(ruins) if ruins else "Nenhum problema encontrado."))
 
 

@@ -37,8 +37,9 @@ def olho(p, quadros):
     h = t.h.get(nome) if isinstance(nome, str) else None
     if h is None or "cabeca" not in h.o or p["atores"].get(nome, {}).get("salto"):
         return []
-    fora = tapado = 0
+    antes, fora, tapado = cena.camera, 0, 0
     for f in quadros:
+        cena.camera = next(cam for a, b, cam in t.planos if a <= f <= b)
         cena.frame_set(f)
         o = h.o["cabeca"]
         M = h.rig.matrix_world @ h.rig.pose.bones[o].matrix @ h.rig.data.bones[o].matrix_local.inverted()
@@ -50,7 +51,7 @@ def olho(p, quadros):
         d = q - c
         bate, _, _, _, ob, _ = cena.ray_cast(bpy.context.evaluated_depsgraph_get(), c + d.normalized() * .06, d.normalized(), distance=max(.01, d.length - .42))
         tapado += bate and not any(m.material and "vidro" in m.material.name.lower() for m in ob.material_slots)
-    n = len(quadros)
+    cena.camera, n = antes, len(quadros)
     return ([f"rosto de {nome} fora do quadro em {fora} de {n} amostras"] if fora * 2 >= n else []) + ([f"rosto de {nome} tapado em {tapado} de {n} amostras"] if tapado * 2 >= n else [])
 
 
