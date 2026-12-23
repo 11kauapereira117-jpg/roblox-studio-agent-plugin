@@ -82,9 +82,27 @@ def guardar_pacotes(g):
         os.remove(f)
 
 
+def completar_pacotes(a, g):
+    """A imagem das maquinas muda e o cache fica com pacotes a menos: aqui eles sao baixados uma vez e seguem com a obra para todas."""
+    debs, d = glob.glob(W + "/pacotes/*.deb"), a.pasta + "/pacotes"
+    seco = ["apt-get", "install", "-y", "-qq", "--no-install-recommends", "--no-download", "-s"]
+    os.makedirs(d + "/partial", exist_ok=True)
+    try:
+        baixar(["apt-get", "update", "-qq"])
+        baixar(["apt-get", "install", "-y", "-qq", "--no-install-recommends", "--download-only", "-o", f"Dir::Cache::archives={d}", *debs])
+    except episodio.Parada as e:
+        print("Pacotes a completar:", e, flush=True)
+    shutil.rmtree(d + "/partial", ignore_errors=True)
+    for f in glob.glob(d + "/lock"):
+        os.remove(f)
+    novos = glob.glob(d + "/*.deb")
+    r = subprocess.run([*seco, *debs, *novos], capture_output=True, text=True)
+    print(f"Pacotes: {len(debs)} no cache, {len(novos)} completados, {'conjunto fechado' if not r.returncode else r.stderr[-300:]}", flush=True)
+
+
 def do_cache(g):
     """True se tudo foi instalado do cache. Falhou (imagem do GitHub mudou): segue pelo caminho normal."""
-    debs = glob.glob(W + "/pacotes/*.deb")
+    debs = glob.glob(W + "/pacotes/*.deb") + glob.glob(W + "/obra/pacotes/*.deb")
     if not debs:
         return False
     # 23/12/2026: numa maquina este passo levou 14 min e em outra 3,5 (normal: 15 s). Nada aqui pode esperar rede, trava do apt ou paginas de manual.
@@ -152,6 +170,7 @@ def preparar(ep, tamanho):
         g.preparar()
     t1 = time.time()
     os.makedirs(a.pasta, exist_ok=True)
+    completar_pacotes(a, g)
     tag = cofre(ep, tamanho)
     if guardados(tag) is None:
         gh("release", "create", tag, "--draft", "--title", f"Quadros prontos: {ep}", "--notes", "Planos ja renderizados. Uso interno do ARKIDIA - Producao.")

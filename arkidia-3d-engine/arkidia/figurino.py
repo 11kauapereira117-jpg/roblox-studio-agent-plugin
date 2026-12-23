@@ -150,6 +150,7 @@ class Personagem:
         bloco(m, 0, 0, a, b, z0, z1, H, r=.115, q=.060, passo=.02,
               forma=lambda t: (1 + .015 * math.sin(math.pi * t), 1 + .015 * math.sin(math.pi * t)))
         P0._cab.update(c=Vector((0, 0, (z0 + z1) / 2)), r=Vector((a, b, (z1 - z0) / 2)), bvh=_bvh(m))
+        self.cabeca = dict(P0._cab)
         bloco(m, 0, 0, .12, .11, z0 - .05, z0 + .03, {"UpperTorso": .5, "Head": .5}, r=.08, q=.01)
         self._ob(m, "Cabeca", [self.pele], 60)
 
@@ -375,6 +376,7 @@ class Rosto:
     def __init__(self, p):
         self.p, self.n, self.objs = p, 0, []
         c = p.cfg
+        P0._cab.update(p.cabeca)                                     # a medida e a desta cabeca: com adulto em cena, os olhos da crianca sumiam
         self.preto = mat("liso", "15100F", .45)
         self.branco = mat("liso", "FBF6EC", .35)
         self.boca = mat("liso", "4A1418", .5)
