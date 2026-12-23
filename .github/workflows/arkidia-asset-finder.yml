@@ -41,6 +41,11 @@ on:
         type: boolean
         default: false
 
+      video:
+        description: "importar: renderizar o video de 5 s (lento; desligue para so trazer o modelo)"
+        type: boolean
+        default: true
+
 permissions:
   contents: read
 
@@ -150,12 +155,14 @@ jobs:
         run: |
           blender -b --python-exit-code 1 -P "$MOTOR/scripts/importar_modelo.py" -- --saida "$RUNNER_TEMP/modelo"
       - name: Renderizar 120 frames (5 s)
+        if: inputs.video
         env:
           ANIMACAO: ${{ inputs.animacao }}
         run: |
           blender -b "$RUNNER_TEMP/modelo/modelo.blend" --python-exit-code 1 \
             -P "$MOTOR/scripts/renderizar_modelo.py" -- --frames "$RUNNER_TEMP/frames" --animacao "$ANIMACAO"
       - name: Validar frames e exportar MP4
+        if: inputs.video
         run: |
           "$MOTOR/scripts/exportar_mp4.sh" "$RUNNER_TEMP/frames" "$RUNNER_TEMP/modelo/video.mp4"
       - name: Resumo
