@@ -22,6 +22,7 @@ def main():
     ap.add_argument("--motor", default="godot2d")
     ap.add_argument("--tela", default="1080x1920")
     ap.add_argument("--so", help="so conferir: numeros de quadros soltos, sem montar")
+    ap.add_argument("--palco", help="cena do motor, quando nao e a principal")
     ap.add_argument("--partes", type=int, default=3)
     a = ap.parse_args()
     a.ep, o, T = os.path.abspath(a.ep), os.path.abspath(a.obra), {}
@@ -39,14 +40,14 @@ def main():
         shutil.rmtree(d, ignore_errors=True)
         shutil.copytree(f"{M}/{a.motor}", d + "/proj")
         shutil.copy(M + "/godot2d/traco.gd", d + "/proj/traco.gd")
-        c = ["xvfb-run", "-a", "-s", f"-screen 0 {a.tela}x24", g, "--path", d + "/proj", "--rendering-driver", "opengl3", "--display-driver", "x11", "--audio-driver", "Dummy", "--write-movie", d + "/v.avi",
+        c = ["xvfb-run", "-a", "-s", f"-screen 0 {a.tela}x24", g, "--path", d + "/proj", *([f"res://{a.palco}.tscn"] if a.palco else []), "--rendering-driver", "opengl3", "--display-driver", "x11", "--audio-driver", "Dummy", "--write-movie", d + "/v.avi",
              "--fixed-fps", str(tempo["fps"]), "--", "--tempo", o + "/tempo.json", "--fonte", fonte, "--roteiro", a.ep + "/roteiro.json", "--saida", d + "/passos.json", "--inicio", str(n * k // w), "--fim", str(n if so else n * (k + 1) // w)]
         if so:
             c += ["--lista", ",".join(map(str, so[k::w]))]
         if a.caixa:
             c = ["docker", "run", "--rm", "--init", "--name", f"ark_{os.getpid()}_{k}", "--entrypoint", "", "-e", "HOME=/tmp", "-v", f"{M}:{M}:ro", "-v", f"{os.path.dirname(g)}:{os.path.dirname(g)}:ro", "-v", f"{o}:{o}", a.caixa, *c]
         ps.append((k, subprocess.Popen(c, stdout=open(d + "/log", "w"), stderr=subprocess.STDOUT)))
-    passos = {}
+    passos, pular = {}, {}
     for k, p in ps:
         d = f"{o}/parte{k}"
         ruim, limite = None, time.time() + 900
@@ -60,11 +61,13 @@ def main():
         erros = re.findall(r".*ERROR.*(?:\n +at.*)?", open(d + "/log").read())
         if ruim or erros:
             raise SystemExit(f"parte {k} falhou: " + "; ".join(erros[:3]))
-        for x, v in json.load(open(d + "/passos.json")).items():
+        ps_ = json.load(open(d + "/passos.json"))
+        pular[k] = ps_.pop("_pular", 0)                                  # quadros gravados enquanto o cenario era fotografado
+        for x, v in ps_.items():
             passos.setdefault(x, set()).update(int(q) for q in v.values())
     if so:
         for k in range(w):
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"{o}/parte{k}/v.avi", "-frames:v", str(len(so[k::w])), f"{o}/parte{k}/c%02d.jpg"], check=True)
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"{o}/parte{k}/v.avi", "-vf", f"trim=start_frame={pular[k]},setpts=PTS-STARTPTS", "-frames:v", str(len(so[k::w])), f"{o}/parte{k}/c%02d.jpg"], check=True)
             for i, x in enumerate(so[k::w]):
                 os.replace(f"{o}/parte{k}/c{i + 1:02d}.jpg", f"{o}/conf_{x:05d}.jpg")
         return
@@ -73,7 +76,7 @@ def main():
     os.makedirs(o + "/todos")
     ds, ini = [], 0
     for k in range(w):                                                    # desenhado no dobro e reduzido: contorno liso
-        ds.append(subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", f"{o}/parte{k}/v.avi", "-vf", f"scale={a.tamanho.replace('x', ':')}:flags=area", "-q:v", "1", "-frames:v", str(n * (k + 1) // w - n * k // w),
+        ds.append(subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", f"{o}/parte{k}/v.avi", "-vf", f"trim=start_frame={pular[k]},setpts=PTS-STARTPTS,scale={a.tamanho.replace('x', ':')}:flags=area", "-q:v", "1", "-frames:v", str(n * (k + 1) // w - n * k // w),
                                     "-start_number", str(n * k // w + 1), o + "/todos/%05d.jpg"]))
     if any(p.wait() for p in ds):
         raise SystemExit("falha ao separar quadros")

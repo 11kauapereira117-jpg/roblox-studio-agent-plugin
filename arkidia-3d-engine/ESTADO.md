@@ -60,7 +60,8 @@ Meta de 20 a 35 min: NAO atingida no teste. Causas: maquinas paradas na instalac
 - Estimativa, não comprovada: 10 min de vídeo = cerca de 37 min só de desenho.
 - Voz da prévia: Kokoro em inglês, provisória. Não produzir episódio completo antes da aprovação.
 
-## YouTube Long: direcao artistica (atual)
-- Milo, Teo/Caju/Duda e os estilos A/B/C: REPROVADOS. Nao voltar a eles.
-- Direcao APROVADA (principios): cabeca circular de ~1/3 da altura, rosto so com sobrancelha/olho/boca pequena agrupados, contorno ~2% da cabeca em azul-marinho, uma cor por personagem, animais e cenario mais detalhados que as pessoas, sombra longa.
-- Proposta unica em avaliacao: `godot_longo/estudos/{dupla,sofa}.gd`, quadro `quadros/D_protagonista_sofa.jpg`. So imagem parada; ainda nao esta ligada ao diretor `palco.gd`.
+## YouTube Long: identidade visual OFICIAL (aprovada)
+- Padrao permanente no perfil `perfis/ARKIDIA_YOUTUBE_LONG.json` (chave `identidade`), referencia `godot_longo/estudos/quadros/D_protagonista_sofa.jpg`. Milo, Teo/Caju/Duda e A/B/C: REPROVADOS, nao voltar.
+- Personagens articulados: `godot_longo/oficial.gd`. Direcao: `godot_longo/sala.gd` (roteiro com `"palco": "sala"`): a sala e fotografada uma vez por camera; dupla e sombra sao desenhadas em todo quadro.
+- Previa `episodios/previa_oficial` (14,75 s, 960x540, 24 qps): cerca de 75 s de roteiro pronto a MP4, em 4 CPUs. Aguarda aprovacao da animacao e da voz (`producao/voz_pt.py`, Supertonic 3 voz 5). Kokoro em portugues: REPROVADA.
+- Falta: novos cenarios e figurantes no estilo oficial, andar, trilhas separadas para dublagem.

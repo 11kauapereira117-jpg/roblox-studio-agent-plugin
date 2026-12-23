@@ -26,7 +26,7 @@ def resolver(rot, tempo):
 
         def r(x):
             if isinstance(x, str) and x.startswith("@"):
-                w, _, soma = x[1:].partition("+")
+                w, soma = re.match(r"([^+-]+)([+-].*)?$", x[1:]).groups()
                 t = next((t for d, t in ditas if d == limpa(w) and t >= t0 - .05), None)
                 if t is None:
                     raise SystemExit(f"plano {p['id']}: a palavra {w!r} nao e dita")
@@ -59,6 +59,8 @@ def main():
     subprocess.run([a.python, M + "/producao/voz.py", ep + "/roteiro.json", o, a.voz + "/kokoro-v1.0.onnx", a.voz + "/voices-v1.0.bin"], check=True, capture_output=not a.so)
     json.dump(resolver(rot, json.load(open(o + "/tempo.json"))), open(ep + "/roteiro.json", "w"), ensure_ascii=False, indent=1)
     cmd = [sys.executable, M + "/producao/dois_d.py", ep, "--obra", o, "--python", a.python, "--voz", a.voz, "--godot", a.godot, "--motor", "godot_longo", "--tela", "1920x1080", "--tamanho", a.tamanho, "--partes", a.partes]
+    if rot.get("palco"):
+        cmd += ["--palco", rot["palco"]]
     if a.caixa:
         cmd += ["--caixa", a.caixa]
     if a.so:

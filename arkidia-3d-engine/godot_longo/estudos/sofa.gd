@@ -1,4 +1,4 @@
-extends "res://cena.gd"
+extends "res://estudos/cena.gd"
 # Quadro de referencia da direcao aprovada: sala brasileira texturizada + dupla em 2D. Uso: -- x arquivo.png
 const TX := "shader_type spatial; uniform int tipo; uniform vec3 a:source_color; uniform vec3 b:source_color; varying vec3 p; varying vec3 v; varying vec3 n;
 float h(vec2 x){return fract(sin(dot(x,vec2(127.1,311.7)))*43758.5453);} float r(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);} float fb(vec2 x){return r(x)*.5+r(x*2.1)*.27+r(x*4.3)*.15+r(x*8.7)*.08;}
@@ -44,7 +44,7 @@ func _ready() -> void:
 	var im := get_viewport().get_texture().get_image(); im.resize(1920, 1080, Image.INTERPOLATE_LANCZOS); im.save_png(a[1]); get_tree().quit()
 
 func _foco() -> void:                                              # fundo desfoca com a distancia; a dupla e desenhada depois, nitida
-	var q := QuadMesh.new(); q.size = Vector2(2, 2); var sh := Shader.new(); sh.code = "shader_type spatial; render_mode unshaded, depth_test_disabled, cull_disabled, shadows_disabled, fog_disabled; uniform sampler2D t: hint_screen_texture, filter_linear, repeat_disable; uniform sampler2D z: hint_depth_texture, filter_nearest; void vertex(){POSITION=vec4(VERTEX.xy,1.,1.);} float D(vec2 u,mat4 i){vec4 w=i*vec4(vec3(u,texture(z,u).r)*2.-1.,1.);return -w.z/w.w;} void fragment(){float d=D(SCREEN_UV,INV_PROJECTION_MATRIX);float k=clamp((d-3.55)*.75,0.,1.)*.0042;vec3 c=vec3(0.);float s=0.;for(int j=0;j<40;j++){float a=float(j)*2.39996;float r=sqrt(float(j)/40.);vec2 u=SCREEN_UV+vec2(cos(a),sin(a)*1.777)*r*k;float w=D(u,INV_PROJECTION_MATRIX)>3.5||k<.0001?1.:.02;c+=texture(t,u).rgb*w;s+=w;}ALBEDO=c/s;ALPHA=1.;}"
+	var q := QuadMesh.new(); q.size = Vector2(2, 2); var sh := Shader.new(); sh.code = "shader_type spatial; render_mode unshaded, depth_test_disabled, cull_disabled, shadows_disabled, fog_disabled; uniform sampler2D t: hint_screen_texture, filter_linear, repeat_disable; uniform sampler2D z: hint_depth_texture, filter_nearest; uniform float ini=3.55; void vertex(){POSITION=vec4(VERTEX.xy,1.,1.);} float D(vec2 u,mat4 i){vec4 w=i*vec4(vec3(u,texture(z,u).r)*2.-1.,1.);return -w.z/w.w;} void fragment(){float d=D(SCREEN_UV,INV_PROJECTION_MATRIX);float k=clamp((d-ini)*.75,0.,1.)*.0042;vec3 c=vec3(0.);float s=0.;for(int j=0;j<40;j++){float a=float(j)*2.39996;float r=sqrt(float(j)/40.);vec2 u=SCREEN_UV+vec2(cos(a),sin(a)*1.777)*r*k;float w=D(u,INV_PROJECTION_MATRIX)>ini-.05||k<.0001?1.:.02;c+=texture(t,u).rgb*w;s+=w;}ALBEDO=c/s;ALPHA=1.;}"
 	var m := ShaderMaterial.new(); m.shader = sh; m.render_priority = -20; var n := peca(q, Vector3(0, .8, 0), m); n.extra_cull_margin = 100; n.cast_shadow = 0
 
 func _dupla() -> void:
@@ -58,8 +58,8 @@ func _dupla() -> void:
 
 func _sala() -> void:
 	ambiente("a9a6cf", .50); var md := tx(0, "8a5a38", "5d3a24"); var mc := tx(0, "c99a66", "a87444")
-	cx(Vector3(0, -.03, .5), Vector3(8, .06, 7), tx(1, "b07a4c", "7d4f2f")); cx(Vector3(0, 1.75, -1.5), Vector3(8, 3.5, .1), tx(3, "8f9ab8", "7884a6"))
-	cx(Vector3(0, .42, -1.43), Vector3(8, .84, .04), tx(4, "e4d8c2", "cdbfa6")); cx(Vector3(0, .86, -1.41), Vector3(8, .05, .08), tx(0, "efe5d2", "ddd0b8")); cx(Vector3(0, .07, -1.40), Vector3(8, .14, .06), tx(0, "efe5d2", "ddd0b8"))
+	cx(Vector3(0, -.03, .5), Vector3(16, .06, 7), tx(1, "b07a4c", "7d4f2f")); cx(Vector3(0, 1.75, -1.5), Vector3(16, 3.5, .1), tx(3, "8f9ab8", "7884a6"))
+	cx(Vector3(0, .42, -1.43), Vector3(16, .84, .04), tx(4, "e4d8c2", "cdbfa6")); cx(Vector3(0, .86, -1.41), Vector3(16, .05, .08), tx(0, "efe5d2", "ddd0b8")); cx(Vector3(0, .07, -1.40), Vector3(16, .14, .06), tx(0, "efe5d2", "ddd0b8"))
 	var tp := CylinderMesh.new(); tp.top_radius = 1.45; tp.bottom_radius = 1.45; tp.height = .014; tp.radial_segments = 72; peca(tp, Vector3(.05, .007, .95), tx(5, "eadbbd", "3f6f7a"))
 	# sofa de linho
 	var li := tx(2, "e0d2b8", "c2b193"); var l2 := tx(2, "d3c4a8", "b5a485"); var ve := mat(Color("a8987c"))
@@ -100,5 +100,5 @@ func _sala() -> void:
 	# sol entrando por uma janela fora do quadro: grade projetada na parede
 	var s := DirectionalLight3D.new(); s.rotation = Vector3(-.46, .62, 0); s.light_color = Color("ffd49a"); s.light_energy = .92; s.shadow_enabled = true; s.shadow_blur = 1.4; s.directional_shadow_max_distance = 9; s.directional_shadow_mode = 0; add_child(s)
 	var ori := Node3D.new(); add_child(ori); ori.rotation = s.rotation; var cen := Vector3(.1, .95, -.3) + ori.basis.z * 2.9
-	for q in [[0, 1.9, 6, 2.0], [0, -2.05, 6, 2.0], [-2.35, 0, 3, 2.2], [2.45, 0, 3, 2.2], [-.28, 0, .07, 2.2], [.42, 0, .07, 2.2], [0, .28, 3, .06]]:
+	for q in [[0, 1.9, 20, 2.0], [0, -2.05, 20, 2.0], [-5.35, 0, 9, 2.2], [5.45, 0, 9, 2.2], [-.28, 0, .07, 2.2], [.42, 0, .07, 2.2], [0, .28, 3, .06]]:
 		var n := cx(cen + ori.basis.x * q[0] + ori.basis.y * q[1], Vector3(q[2], q[3], .03), mat(Color.WHITE), s.rotation); n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY

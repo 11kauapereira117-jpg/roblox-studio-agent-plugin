@@ -222,3 +222,26 @@ def espada():
 
 
 SONS.update(lapis=(lapis, .10), espada=(lambda d: espada(), .10))
+
+
+def borracha(d):
+    """Borracha esticando: rangido que sobe com a tensao."""
+    d = min(d, 2.5)
+    t = T(d)
+    f = 150 + 330 * (t / d) ** 1.6 + 26 * np.sin(2 * np.pi * 7 * t)
+    return fil(np.sign(np.sin(fase(f))) * (.45 + .55 * np.abs(np.sin(2 * np.pi * (9 + 10 * t / d) * t))), "bandpass", (350, 2600)) * np.minimum(1, t / .08) * np.minimum(1, (d - t) / .02)
+
+
+def ganido(k=1.0):
+    t = T(.34)
+    f = (620 + 420 * np.sin(np.pi * t / .34)) * k
+    return sala(sum(np.sin(n * fase(f)) / n ** 1.5 for n in range(1, 5)) * np.sin(np.pi * t / .34) ** .7, .5, .12)
+
+
+def latido():
+    t = T(.17)
+    f = 330 + 330 * np.sin(np.pi * t / .17)
+    return sala(np.tanh(2.2 * sum(np.sin(n * fase(f)) / n for n in range(1, 7)) + .5 * fil(ruido(len(t)), "bandpass", (600, 3000))) * np.sin(np.pi * t / .17) ** .6, .5, .12)
+
+
+SONS.update(borracha=(borracha, .10), ganido=(lambda d: ganido(), .13), latido=(lambda d: latido(), .22), rosnadinho=(lambda d: urro(3.2, min(d, 1.4)), .20))
