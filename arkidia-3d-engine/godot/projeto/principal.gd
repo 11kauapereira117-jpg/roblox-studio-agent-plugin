@@ -548,7 +548,7 @@ func mostrar(f: int) -> void:
 	soltar_sombras(q.get("pes", []))
 	cam.global_transform = matriz(q.camera)
 	cam.fov = q.fov
-	soltar_magia(q.get("luzes_magia", []), q.get("solidos", []), ordem[mini(i, ordem.size() - 1)] / 30.0)
+	soltar_magia(q.get("luzes_magia", []), q.get("solidos", []), ordem[mini(i, ordem.size() - 1)] / float(d.fps))
 	for k in luzes.size():
 		luzes[k].global_transform = matriz(q.luzes[k])
 		luzes[k].light_energy = potencia(d.luzes[k].tipo, q.watts[k]) * float(a.ganho)

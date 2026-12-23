@@ -1,3 +1,11 @@
+# Teste de 10 s (23/12/2026)
+
+`episodios/teste_10s`: 540x960, 24 q/s, 240 quadros, salao magico, personagens e efeitos existentes, 4 nucleos sem placa de video.
+Producao completa, medida: 62 s (voz 1 com cache, exportacao 13, render 38 em 2 processos, montagem 10). Voz nova: cerca de 9 s a mais.
+Do inicio ate a versao final, com 1 previa e 1 correcao: 4 min 37 s. Limite: 10 min. Meta ideal: 5 min.
+Marcacao e cameras deste teste foram escritas a mao: o diretor automatico ainda nao gera magia 3D. Voz provisoria (Kokoro).
+Nao medido: episodio longo, cena de feira ou castelo em video e 1080x1920 neste visual.
+
 # Estado do projeto em 23/12/2026 (pausa pedida pelo usuario)
 
 **PAUSADO.** Direcao artistica em redefinicao: havera dois perfis visuais distintos sobre a mesma infraestrutura.

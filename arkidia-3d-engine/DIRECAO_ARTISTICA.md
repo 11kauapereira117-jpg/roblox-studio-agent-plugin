@@ -1,3 +1,9 @@
+# Padrao visual 3D APROVADO em 23/12/2026 (congelado)
+
+Referencia: imagens de `biblioteca/direcao_artistica/padrao_3d/`. Codigo: `"visual": "rico"` no roteiro
+(`arkidia/avatar.py`, `pintura.py`, `kits.py`, `reinos.py`, `magias.py`, `bichos.py`, `biblioteca/avatares.json`, `biblioteca/kits/`).
+Nao alterar personagens, cenarios, materiais nem efeitos sem pedido do usuario. O que vem abaixo e o padrao anterior, mantido como historico.
+
 # Direcao artistica (aprovada)
 
 Extraida de quatro videos de referencia (576x1024, 30 fps, 652 s, 361 cortes detectados). Servem de padrao de
