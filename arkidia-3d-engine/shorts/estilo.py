@@ -46,8 +46,7 @@ def molde(chave, fn):
             me.transform(o.matrix_world)
             partes.setdefault(o.data.materials[0], bmesh.new()).from_mesh(me)
             ev.to_mesh_clear()
-        for o in list(k.col.objects):
-            bpy.data.objects.remove(o)
+        bpy.data.batch_remove(list(k.col.objects))
         bpy.data.collections.remove(k.col)
         _moldes[chave] = []
         for m, bm in partes.items():

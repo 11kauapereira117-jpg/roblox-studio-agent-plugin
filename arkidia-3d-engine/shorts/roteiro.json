@@ -144,6 +144,54 @@
     ],
     "abertura": 16
    }
+  },
+  {
+   "id": "R",
+   "cena": "shortrua_dia",
+   "falas": [],
+   "atores": {
+    "KAU": {
+     "em": [
+      -0.55,
+      0
+     ],
+     "giro": 184,
+     "acao": "parado",
+     "rosto": "pavor",
+     "cabeca": -20,
+     "vira": 6,
+     "inclina": -5
+    },
+    "MACHADO": {
+     "em": [
+      0,
+      39
+     ],
+     "acao": "olhar",
+     "cabeca": 10,
+     "tomba": 9,
+     "boca": 18
+    }
+   },
+   "cam": {
+    "de": [
+     0.35,
+     -4.9,
+     1.0
+    ],
+    "alvo": [
+     0.2,
+     20,
+     7.2
+    ],
+    "lente": 21,
+    "foco": [
+     -1.2,
+     1,
+     1.2
+    ],
+    "abertura": 14
+   }
   }
  ]
 }

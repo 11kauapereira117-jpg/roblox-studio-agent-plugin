@@ -24,5 +24,7 @@ Meta de 20 a 35 min: NAO atingida no teste. Causas: maquinas paradas na instalac
 - Uso comercial diario do GitHub Actions: risco nao resolvido (ver REGRAS.md).
 
 ## Shorts: nova direcao artistica (AGUARDANDO APROVACAO)
-Perfil separado em `shorts/` (estilo.py, exportar.py, roteiro.json). O motor, o perfil do Lucas e as bibliotecas nao mudaram: tudo e registrado em tempo de execucao.
-Tres imagens de teste em `shorts/aprovacao/`. Nada mais deve ser produzido antes da aprovacao. Criaturas e personagens ainda nao foram testados em movimento; o caracol e um cenario parado, falta dar juntas a ele.
+- Teste 1 (A, B, C): REPROVADO. Motivo: massinha, brinquedo, pastel, tudo arredondado. Nao voltar a esse visual (shorts/estilo.py fica so pelas funcoes `molde` e `por`).
+- Teste 2 (`shorts/cena_teste.py`, imagem `shorts/aprovacao/teste2_rua_colosso.jpg`): aguardando resposta. Parametro: frames dos videos enviados (cinetoke e avidadodiego).
+- Nao ha frames de Yoshi, Goopie, Poderirvem nem Biel Edicoes salvos: pedir ao usuario se precisar.
+- Pendente se aprovado: a cena tem ~2350 chamadas de desenho (teste 1: ~1050), por causa dos predios detalhados; aliviar antes de virar episodio. Criatura articulada mas nao testada em movimento.
