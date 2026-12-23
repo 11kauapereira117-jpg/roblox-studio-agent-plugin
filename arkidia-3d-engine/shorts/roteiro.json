@@ -1,0 +1,149 @@
+{
+ "fps": 30,
+ "planos": [
+  {
+   "id": "A",
+   "cena": "shortcidade_dia",
+   "falas": [],
+   "atores": {
+    "TAMI": {
+     "em": [
+      0.95,
+      -3.9
+     ],
+     "giro": 4,
+     "acao": "andar",
+     "rosto": "alegre",
+     "vira": -22,
+     "cabeca": -6,
+     "boca": 0.7
+    },
+    "GUTO": {
+     "em": [
+      -3.1,
+      0.8
+     ],
+     "giro": 40,
+     "acao": "andar",
+     "rosto": "alegre"
+    },
+    "BEL": {
+     "em": [
+      -2.3,
+      0.4
+     ],
+     "giro": 30,
+     "acao": "andar",
+     "rosto": "alegre"
+    },
+    "RUI": {
+     "em": [
+      -1.2,
+      8
+     ],
+     "giro": 160,
+     "acao": "andar",
+     "rosto": "alegre"
+    }
+   },
+   "cam": {
+    "de": [
+     1.1,
+     -9.4,
+     0.9
+    ],
+    "alvo": [
+     -0.35,
+     0,
+     3.1
+    ],
+    "lente": 24,
+    "foco": "TAMI",
+    "abertura": 9
+   }
+  },
+  {
+   "id": "B",
+   "cena": "shortmonstro_tarde",
+   "falas": [],
+   "atores": {
+    "TAMI": {
+     "em": [
+      -0.55,
+      2.0
+     ],
+     "giro": 176,
+     "acao": "parado",
+     "rosto": "pavor",
+     "cabeca": -24,
+     "treme": 1
+    },
+    "COLOSSO": {
+     "em": [
+      0,
+      46
+     ],
+     "acao": "olhar",
+     "cabeca": 12,
+     "boca": 12
+    }
+   },
+   "cam": {
+    "de": [
+     0.9,
+     -6.2,
+     0.55
+    ],
+    "alvo": [
+     0,
+     20,
+     13.6
+    ],
+    "lente": 19,
+    "foco": [
+     0,
+     3,
+     3
+    ],
+    "abertura": 11
+   }
+  },
+  {
+   "id": "C",
+   "cena": "shortcaracol_dia",
+   "falas": [],
+   "atores": {
+    "TAMI": {
+     "em": [
+      -0.3,
+      -22.6
+     ],
+     "z": 12.95,
+     "giro": -20,
+     "escala": 0.62,
+     "acao": "parado",
+     "rosto": "alegre"
+    }
+   },
+   "cam": {
+    "de": [
+     -30,
+     -76,
+     37
+    ],
+    "alvo": [
+     0.5,
+     -4,
+     13.6
+    ],
+    "lente": 29,
+    "foco": [
+     0,
+     0,
+     12
+    ],
+    "abertura": 16
+   }
+  }
+ ]
+}

@@ -22,3 +22,7 @@ Meta de 20 a 35 min: NAO atingida no teste. Causas: maquinas paradas na instalac
 - Ultimos 10 s de "A prova" com voz provisoria (bloco narrador_1f0d876d), por falta de credito gratis no Lovable. Pedido em formato de script ainda nao testado.
 - Olhos das criancas em cena com adultos, coque e crespo: corrigidos e vistos em ficha; sem conferencia em video final.
 - Uso comercial diario do GitHub Actions: risco nao resolvido (ver REGRAS.md).
+
+## Shorts: nova direcao artistica (AGUARDANDO APROVACAO)
+Perfil separado em `shorts/` (estilo.py, exportar.py, roteiro.json). O motor, o perfil do Lucas e as bibliotecas nao mudaram: tudo e registrado em tempo de execucao.
+Tres imagens de teste em `shorts/aprovacao/`. Nada mais deve ser produzido antes da aprovacao. Criaturas e personagens ainda nao foram testados em movimento; o caracol e um cenario parado, falta dar juntas a ele.
