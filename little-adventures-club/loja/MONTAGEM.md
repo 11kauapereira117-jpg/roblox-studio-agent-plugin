@@ -1,5 +1,7 @@
 # Montagem da nova loja na Payhip
 
+> Design aprovado em 23/12/2026. Montagem será feita pelo celular: ver `guia-celular/index.html`.
+
 Roteiro para quem for operar o Store Builder (Claude no navegador do computador, ou a dona/o dono da marca). Referência visual: `previa/index.html`. Imagens: pasta `imagens/`.
 
 ## Regras
