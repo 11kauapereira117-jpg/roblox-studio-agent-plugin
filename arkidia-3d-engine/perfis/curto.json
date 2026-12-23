@@ -1,0 +1,37 @@
+{
+ "nome": "ARKIDIA curto - TikTok e Facebook (visual em blocos)",
+ "fps": 30,
+ "tamanho": "1080x1920",
+ "previa": "540x960",
+ "duracao_alvo_s": [
+  105,
+  135
+ ],
+ "narracao": "narracao.json#tiktok_facebook",
+ "visual": "blocos",
+ "formato": "vertical",
+ "idioma": "pt",
+ "legenda": {
+  "estilo": "pop",
+  "fonte": "Lilita One",
+  "tamanho": 0.125,
+  "altura": 0.27,
+  "palavras": 2,
+  "letras": 13
+ },
+ "som": {
+  "corte": 0.16,
+  "musica_sob_a_voz": 0.4,
+  "efeitos_sob_a_voz": 0.66
+ },
+ "pos": {
+  "forca": 1.0,
+  "respiro": 1.7,
+  "sons_por_s": 0.9
+ },
+ "roteirista": {
+  "palavras_por_plano": 5.2,
+  "povo": 1
+ },
+ "publicar": "somente depois da aprovacao"
+}

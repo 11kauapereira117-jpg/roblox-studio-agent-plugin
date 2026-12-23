@@ -394,6 +394,54 @@ def musica(clima, d):
     return sala(filtro(x, "highpass", 45) * e, 1.8, .30)
 
 
+def trilha_auto(rot, tempo, eventos, perfil, saida, pos):
+    """Diretor de som: narracao, dialogos, musica e efeitos em faixas separadas; a voz abre espaco, o susto cala a musica um instante antes."""
+    import acervo
+    fps = tempo["fps"]
+    dur = tempo["total"] / fps + rot.get("fim_preto", 0)
+    N = int(dur * SR) + SR
+    F = {k: np.zeros((N, 2)) for k in ("narracao", "dialogos", "musica", "efeitos")}
+
+    def por(b, x, t, g=1.0):
+        i = max(0, int(t * SR))
+        x = (x if x.ndim == 2 else np.stack([x, x], 1))[:max(0, N - i)]
+        F[b][i:i + len(x)] += x * g
+    m = perfil["som"]
+    for q in tempo["planos"]:
+        for f in q["falas"]:
+            x = sf.read(f"{sys.argv[2]}/falas/{f['arquivo']}")[0]
+            x = np.tanh(x * (.17 / np.sqrt((x[np.abs(x) > .02] ** 2).mean())))
+            if rot["vozes"][f["quem"]].get("efeito") == "ligacao":
+                x = som_jovem.ligacao(x)
+            por("narracao" if f["quem"] == "narrador" else "dialogos", x, q["inicio"] + f["t"])
+        for fr, tipo in eventos.get(q["id"], [])[:14]:
+            por("efeitos", passo_gigante() if tipo == "monstro" else passo(), q["inicio"] + fr / fps, .45 if tipo == "monstro" else .10)
+    for t, nome, g, d in pos["sons"]:
+        x, v = acervo.tocar(nome, d or 3)
+        por("efeitos", np.asarray(x), t, v * g)
+    ini = {q["id"]: q["inicio"] for q in tempo["planos"]}
+    for k, (pid, clima, g) in enumerate(rot["musica"]):
+        a, b = ini[pid], ini[rot["musica"][k + 1][0]] if k + 1 < len(rot["musica"]) else tempo["total"] / fps
+        if clima:
+            por("musica", acervo.musica(clima, b - a), a, g)
+    porta = np.ones(N)
+    for t, d in pos["silencios"]:                                        # silencio curto: a imagem respira antes da revelacao
+        a, b, r = int(max(0, t) * SR), int((t + d) * SR), int(.06 * SR)
+        porta[a:b] = np.minimum(porta[a:b], .06)
+        porta[max(0, a - r):a] = np.minimum(porta[max(0, a - r):a], np.linspace(1, .06, r)[-len(porta[max(0, a - r):a]):] if a else 1)
+        porta[b:b + r] = np.minimum(porta[b:b + r], np.linspace(.06, 1, r)[:len(porta[b:b + r])])
+    e = np.sqrt(filtro(((F["narracao"] + F["dialogos"]) ** 2).mean(1), "lowpass", 4, 1).clip(0))
+    e = np.minimum(1, e / .07)
+    F["musica"] *= (porta * (1 - (1 - m["musica_sob_a_voz"]) * e))[:, None]
+    F["efeitos"] *= (1 - (1 - m["efeitos_sob_a_voz"]) * e)[:, None]
+    n = int(dur * SR)
+    os.makedirs(os.path.dirname(os.path.abspath(saida)), exist_ok=True)
+    for k in F:
+        F[k] = F[k][:n]
+        sf.write(f"{saida[:-4]}_faixa_{k}.flac", np.clip(F[k], -1, 1), SR, subtype="PCM_16")
+    return np.tanh(sum(F.values()) * 1.15)
+
+
 def trilha_jovem(rot, tempo, eventos, perfil, saida):
     """Quatro faixas separadas (narracao, dialogos, musica, efeitos), voz sempre na frente. Devolve a mistura."""
     fps = tempo["fps"]
@@ -552,6 +600,44 @@ def ass_adulto(tempo, arq, tam, L):
     open(arq, "w").write("\n".join(r) + "\n")
 
 
+def ass_pop(tempo, arq, tam, L):
+    """Legenda animada: uma ou duas palavras por vez, grandes, com contorno, entrando com um salto. Palavra forte em cor."""
+    import lexico
+    W, H = tam
+    n = round(min(W, H) * L["tamanho"])
+    r = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "ScaledBorderAndShadow: yes", "", "[V4+ Styles]",
+         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+         f"Style: P,{L['fonte']},{n},&H00FFFFFF,&H00FFFFFF,&H00180C08,&H70000000,0,0,0,0,100,100,1,0,1,{n * .085:.1f},{n * .045:.1f},5,20,20,20,1",
+         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+
+    def h(t):
+        c = round(t * 100)
+        return f"{c // 360000}:{c // 6000 % 60:02d}:{c // 100 % 60:02d}.{c % 100:02d}"
+    quente, frio, B = {"susto", "luta", "pressa", "raiva", "vitoria"}, {"medo", "magia", "misterio", "tristeza"}, []
+    for q in tempo["planos"]:
+        for f in q["falas"]:
+            g = [[]]
+            for w in f["palavras"]:
+                b = g[-1]
+                if b and (len(b) >= L["palavras"] or sum(len(x[0]) + 1 for x in b) + len(w[0]) > L["letras"] or b[-1][0][-1] in ".,!?:;"):
+                    g.append([])
+                g[-1].append(w)
+            B += [(q["inicio"] + f["t"] + b[0][1], q["inicio"] + f["t"] + b[-1][2], " ".join(x[0] for x in b), f["quem"]) for b in g]
+    for i, (a, b, t, quem) in enumerate(B):
+        prox = B[i + 1][0] if i + 1 < len(B) else b + .3
+        b = prox if prox - b < .30 else b + .10
+        t = t.strip(".,:;\"'").upper().replace("{", "").replace("}", "")
+        if not t:
+            continue
+        e = lexico.emocao(t)
+        cor = "&H3CE0FF&" if e in quente else "&HFFE65A&" if e in frio else "&HFFFFFF&" if quem == "narrador" else "&HB8F0B4&"
+        k = min(1, L["letras"] * 1.12 / max(1, len(t))) * (1.12 if e in quente else 1)
+        s0, s1, s2 = round(72 * k), round(112 * k), round(100 * k)
+        gira = (-2.5, 2, 0, 1.5, -1.5)[i % 5] if e else 0
+        r.append(f"Dialogue: 0,{h(a)},{h(b)},P,,0,0,0,,{{\\pos({W // 2},{round(H * (1 - L['altura']))})\\frz{gira}\\c{cor}\\fscx{s0}\\fscy{s0}\\t(0,70,\\fscx{s1}\\fscy{s1})\\t(70,140,\\fscx{s2}\\fscy{s2})}}{t}")
+    open(arq, "w").write("\n".join(r) + "\n")
+
+
 def ass(tempo, arq, tam):
     """A palavra falada em destaque e com um pequeno salto. Em pe: ate 3 palavras grandes. Deitado: ate 5, menores, embaixo."""
     W, H = tam
@@ -614,7 +700,14 @@ def main():
         lista.append((v, q["quadros"]))
         eventos[q["id"]] = json.load(open(onde[q["id"]] + "/passos.json"))
     perfil = json.load(open(f"{PERFIS}/{rot['perfil']}.json")) if rot.get("perfil") else None
-    x = trilha_jovem(rot, tempo, eventos, perfil, saida) if perfil else trilha(rot, tempo, eventos)
+    if perfil and perfil.get("pos"):
+        import pos
+        plano_pos = pos.planejar(rot, tempo, perfil)
+        json.dump(plano_pos, open(pasta + "/pos.json", "w"), ensure_ascii=False, indent=1)
+        x = trilha_auto(rot, tempo, eventos, perfil, saida, plano_pos)
+    else:
+        plano_pos = None
+        x = trilha_jovem(rot, tempo, eventos, perfil, saida) if perfil else trilha(rot, tempo, eventos)
     sf.write(pasta + "/trilha.wav", x, SR)
     with ThreadPoolExecutor(4) as ex:                                    # cada plano tem de ter exatamente os seus quadros
         medidas = list(ex.map(lambda v: medir(v[0]), lista))
@@ -623,10 +716,13 @@ def main():
         raise SystemExit("planos com quadros a mais ou a menos: " + ", ".join(ruins))
     W, H = medidas[0][:2]
     n = sum(m[2] for m in medidas)
+    if plano_pos:
+        videos = pos.aplicar(tempo, plano_pos["efeitos"], {q["id"]: v for q, (v, _) in zip(tempo["planos"], lista)}, f"{pasta}/pos_{W}x{H}", (W, H))
+        lista = [(videos[q["id"]], q["quadros"]) for q in tempo["planos"]]
     open(pasta + "/planos.txt", "w").write("".join(f"file '{os.path.abspath(v)}'\n" for v, _ in lista))
     srt(tempo, saida[:-4] + ".srt")
     if perfil:
-        ass_adulto(tempo, pasta + "/legendas.ass", (W, H), perfil["legenda"])
+        (ass_pop if perfil["legenda"].get("estilo") == "pop" else ass_adulto)(tempo, pasta + "/legendas.ass", (W, H), perfil["legenda"])
     else:
         ass(tempo, pasta + "/legendas.ass", (W, H))
     fps, preto = tempo["fps"], rot.get("fim_preto", 0)

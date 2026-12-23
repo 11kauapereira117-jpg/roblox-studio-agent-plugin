@@ -1,0 +1,13 @@
+{
+ "ESPINHO": {"forma": "espinho", "altura": 7.0, "corpo": "1E2430", "ponta": "39465C", "olho": "5CFF6A", "voz": "rugido"},
+ "BRASA": {"forma": "espinho", "altura": 7.0, "corpo": "3A1A18", "ponta": "E2572B", "olho": "FFD23C", "voz": "rugido"},
+ "VULTO": {"forma": "vulto", "altura": 3.0, "corpo": "14131C", "ponta": "241F33", "olho": "FFFFFF", "voz": "gemido"},
+ "OLHUDO": {"forma": "olhudo", "altura": 2.4, "corpo": "7A3FA0", "ponta": "A86AD0", "olho": "FFC83C", "voz": "gemido"},
+ "GOSMA": {"forma": "gosma", "altura": 1.5, "corpo": "4CC46A", "ponta": "8BE89A", "olho": "FFFFFF", "voz": "gemido"},
+ "GOLEM": {"forma": "blocao", "altura": 5.0, "corpo": "6C7A6A", "ponta": "8E9C86", "olho": "FFB03C", "voz": "rugido"},
+ "ROBOZAO": {"forma": "blocao", "altura": 4.4, "corpo": "8A97A8", "ponta": "E2572B", "olho": "4FE3FF", "voz": "rugido", "antena": 1},
+ "PORTA": {"forma": "porta", "altura": 2.35, "corpo": "6A3B27", "ponta": "E2A03C", "olho": "FFE9A8", "voz": "porta_abre", "pacote": "suspense", "coisa": 1},
+ "PORTAL": {"forma": "portal", "altura": 2.7, "corpo": "4A3A7A", "ponta": "7A5FD0", "olho": "6AF0FF", "voz": "feitico", "pacote": "magia", "coisa": 1},
+ "BAU": {"forma": "bau", "altura": 1.0, "corpo": "8A5531", "ponta": "F2C22E", "olho": "FFE27A", "voz": "tranca", "pacote": "brilho", "coisa": 1},
+ "ORBE": {"forma": "orbe", "altura": 1.5, "corpo": "3A3F5C", "ponta": "8AA0FF", "olho": "8CF7FF", "voz": "brilho", "pacote": "magia", "coisa": 1}
+}

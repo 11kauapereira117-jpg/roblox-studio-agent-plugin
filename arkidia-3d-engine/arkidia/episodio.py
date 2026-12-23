@@ -9,7 +9,7 @@ import zlib
 import bpy
 from mathutils import Matrix, Vector
 
-from . import acoes, aderecos, adulto, blocos, casa, malha, cidade, criaturas, figurino, lugares, metropole, pecas, pessoas, quadros
+from . import acoes, aderecos, adulto, bichos, blocos, casa, malha, cidade, criaturas, figurino, lugares, metropole, mundos, pecas, pessoas, quadros
 from .acoes import FPS, chaves
 from .cena_aprovacao import Ator
 from .estudio import apontar, cor
@@ -130,6 +130,8 @@ CENARIOS.update(metropole.CENARIOS)
 ATOR.update(metropole.ATOR)
 CENARIOS.update(lugares.CENARIOS)
 ATOR.update(lugares.ATOR)
+CENARIOS.update(mundos.CENARIOS)
+ATOR.update(mundos.ATOR)
 
 # ---- montagem -------------------------------------------------------------------------------------
 
@@ -164,7 +166,7 @@ class Grupo:
         self.fim = f - 1
         quem = {n for _, _, p in self.lista for n in p.get("atores", {})}
         self.atores, self.h, familias = {}, {}, {}
-        self.cr = {n: criaturas.ESPECIES[n](n) for n in sorted(quem & set(criaturas.ESPECIES))}
+        self.cr = {n: (criaturas.ESPECIES.get(n) or bichos.Bicho)(n) for n in sorted(quem) if n in criaturas.ESPECIES or n.split("#")[0] in bichos.RECEITAS}
         self.obj = {n: aderecos.criar(n) for n in sorted({n for _, _, p in self.lista for n in p.get("objetos", {})})}
         for n in sorted(quem - {"MONSTRO", *self.cr}):
             ficha = n.split("#")[0]                                      # "PIZZA#2": outra pessoa com a mesma roupa, dividindo malhas
@@ -339,7 +341,7 @@ class Grupo:
             apontar(cam, alvo)
             cam.rotation_euler.rotate_axis('Z', math.radians(c.get("giro", 0) + 30 * abalo * j(6, 1.7)))
             cam.data.lens = l0 + (l1 - l0) * e
-            pf = Vector(foco) if isinstance(foco, list) else self.pos[foco, f] + Vector((0, 0, {"MONSTRO": 2, "JURADO": 2, "MONTANHA": 20, "VISITA": .3}.get(foco, 1.4))) if foco else alvo
+            pf = Vector(foco) if isinstance(foco, list) else self.pos[foco, f] + Vector((0, 0, {"MONSTRO": 2, "JURADO": 2, "MONTANHA": 20, "VISITA": .3}.get(foco, self.cr[foco].altura * .6 * p.get("atores", {}).get(foco, {}).get("escala", 1) if foco in self.cr and hasattr(self.cr[foco], "altura") else 1.4))) if foco else alvo
             cam.data.dof.focus_distance = max(.3, (pf - loc).length - (.22 if isinstance(foco, str) else 0))
             for q, n in ((cam, "location"), (cam, "rotation_euler"), (cam.data, "lens"), (cam.data.dof, "focus_distance")):
                 q.keyframe_insert(n, frame=f)

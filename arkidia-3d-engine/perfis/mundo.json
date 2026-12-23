@@ -1,0 +1,42 @@
+{
+ "nome": "ARKIDIA mundo - YouTube internacional (visual em blocos)",
+ "fps": 30,
+ "tamanho": "1920x1080",
+ "previa": "960x540",
+ "duracao_alvo_s": [
+  480,
+  720
+ ],
+ "narracao": "narracao.json#youtube",
+ "visual": "blocos",
+ "formato": "horizontal",
+ "idioma": "en",
+ "legenda": {
+  "estilo": "pop",
+  "fonte": "Lilita One",
+  "tamanho": 0.066,
+  "altura": 0.1,
+  "palavras": 5,
+  "letras": 26
+ },
+ "som": {
+  "corte": 0.1,
+  "musica_sob_a_voz": 0.42,
+  "efeitos_sob_a_voz": 0.7
+ },
+ "pos": {
+  "forca": 0.6,
+  "respiro": 5.0,
+  "sons_por_s": 0.45
+ },
+ "roteirista": {
+  "palavras_por_plano": 9.0,
+  "povo": 1,
+  "protagonista": "YOU"
+ },
+ "dublagem": [
+  "pt",
+  "es"
+ ],
+ "publicar": "somente depois da aprovacao"
+}

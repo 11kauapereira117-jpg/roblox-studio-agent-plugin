@@ -19,7 +19,16 @@ ROSTOS = ("neutro", "tedio", "sarcasmo", "sorriso", "risada", "genial", "surpres
 _ac = open(f"{MOTOR}/arkidia/acoes.py").read()
 GESTOS = set(re.findall(r"^def g_(\w+)", _ac, re.M))
 SONS = set(re.findall(r'"(\w+)": \(', open(f"{MOTOR}/producao/som_jovem.py").read())) | {"grilos"}
-CLIMAS = ("malandro", "corre", "tensao_comica", "festa", "nenhuma")
+_AC = open(f"{MOTOR}/producao/acervo.py").read()
+SONS |= set(re.findall(r'"(\w+)": \((?:lambda|[a-z_]+,)', _AC)) | {f[:-4] for f in os.listdir(f"{MOTOR}/biblioteca/som/efeitos")}
+CLIMAS = ("malandro", "corre", "tensao_comica", "festa", "nenhuma", *sorted(f[:-4] for f in os.listdir(f"{MOTOR}/biblioteca/som/musica") if f.endswith(".ogg")))
+BICHOS = json.load(open(f"{MOTOR}/biblioteca/criaturas.json"))
+MODOS_BICHO = ("surge", "respira", "encara", "ronda", "ataca", "ruge", "danca", "foge")
+PACOTES = ("impacto", "susto", "piada", "magia", "correria", "brilho", "suspense", "triste", "raiva")
+# voz gratuita (Kokoro, Apache 2.0) por idioma e tipo: provisoria enquanto a oficial nao for gravada
+VOZ_LIVRE = {"pt": {"narrador": {"pm_alex": 1.0}, "jovem": {"pm_alex": .7, "pf_dora": .3}, "garota": {"pf_dora": 1.0}, "mulher": {"pf_dora": 1.0}, "homem": {"pm_santa": .6, "pm_alex": .4}, "idoso": {"pm_santa": 1.0}, "idosa": {"pf_dora": .8, "pm_santa": .2}},
+             "en": {"narrador": {"am_michael": .6, "am_fenrir": .4}, "jovem": {"am_puck": 1.0}, "garota": {"af_heart": 1.0}, "mulher": {"af_bella": 1.0}, "homem": {"am_onyx": 1.0}, "idoso": {"bm_george": 1.0}, "idosa": {"bf_emma": 1.0}}}
+TOM = {"idosa": -1.5, "garota": .8, "jovem": 1.0, "idoso": -1.0}
 ACOES = {"parado": 0, "andar": .036, "correr": .11, "dancar": 0}
 MODOS = ("mesa", "jogar", "largado", "digitar", "sol")
 NA_MAO = {"celular": "CEL", "tocar": "CEL", "telefone": "CEL", "caixa": "CAIXA", "bandeja": "BANDEJA"}
@@ -47,6 +56,14 @@ LUGARES = {
     "floresta": dict(zona=(-2.0, 2.0, -6.5, 8), fora=1, som="passaros", assentos=[(-2.70, 2.2, 90), (-2.70, 3.1, 90)], grupo=2),
     "praca": dict(zona=(-3.0, 3.0, -7, 2.6), fora=1, som="passaros", assentos=[(-3.9, -2.0, 90), (-3.9, -1.2, 90), (3.9, -2.0, -90), (3.9, -1.2, -90), (-2.6, 9.6, 0), (-1.8, 9.6, 0)], grupo=2),
 }
+LUGARES.update({
+    "nave": dict(zona=(-1.4, 1.4, -8, 7), som=None, olhar=(0, 180), alto=3.3),
+    "caverna": dict(zona=(-2.6, 2.6, -6.5, 6.5), som=None, alto=7),
+    "dormitorio": dict(zona=(-.9, 1.6, -2.4, 1.6), som=None, olhar=(0, 72), alto=2.7),
+    "praia": dict(zona=(-4, 4, -7, 5), fora=1, som=None),
+    "ilha": dict(zona=(-3.6, 3.6, -4.6, 4.2), fora=1, som=None),
+})
+NOVOS = {"nave", "caverna", "dormitorio", "praia", "ilha"}                       # so existem no visual em blocos
 # enquadramento: altura do quadro (m), quanto o alvo fica abaixo dos olhos, faixa de lente
 QUADRO = {"detalhe": (.84, .05, (40, 50)), "perto": (1.10, .17, (33, 43)), "medio": (1.45, .36, (27, 34)), "inteiro": (2.45, .72, (21, 27)), "aberto": (4.2, .55, (17, 22)), "aereo": (12, 1.2, (20, 24))}
 ABRE = {"detalhe": 3, "perto": 3.4, "medio": 4.5, "inteiro": 6, "aberto": 9, "aereo": 11}
@@ -84,6 +101,12 @@ class Diretor:
         r = []
         for c in filter(None, (x.strip() for x in txt.split(";"))):
             q, *v = c.split()
+            if q.split("#")[0] in BICHOS:
+                ruim = [w for w in v if w not in MODOS_BICHO + ("atras", "perto", "longe", "sai", "pequeno")]
+                if ruim:
+                    raise Erro(f"{onde}: {q} nao sabe {ruim[0]!r}. Sabe: {', '.join(MODOS_BICHO)}, atras, perto, longe, pequeno, sai")
+                r.append(("bicho", [q, next((w for w in v if w in MODOS_BICHO), None), v]))
+                continue
             if q.split("#")[0] in self.elenco:
                 e = {}
                 for w in v:
@@ -98,7 +121,7 @@ class Diretor:
                         e["gesto"] = w
                     elif w in ("sai", "duplica", "aparece", "some", "solta", "treme", "fundo"):
                         e[w] = 1
-                    elif k == "olha" and (val.split("#")[0] in self.elenco or val == "todos"):
+                    elif k == "olha" and (val.split("#")[0] in self.elenco or val == "todos" or val in BICHOS):
                         e["olha"] = val
                     elif k == "segura" and val.split(".")[0] in OBJETOS:
                         e["segura"] = val
@@ -113,6 +136,8 @@ class Diretor:
                 r.append((q, v))
             elif q == "povo" and v and v[0].isdigit():
                 r.append((q, [int(v[0]), next((w for w in v[1:] if w in ACOES), None)]))
+            elif q == "efeito" and v and v[0] in PACOTES:
+                r.append((q, v[0]))
             elif q == "pausa" and v:
                 r.append((q, float(v[0])))
             elif q == "objeto" and len(v) >= 3 and v[0].split(".")[0] in OBJETOS:              # objeto NOME lado fundo [altura giro], em relacao ao palco
@@ -223,10 +248,10 @@ class Diretor:
                 if passos and not all(passos):
                     continue
                 f = frente(E)
-                d = next((k * .25 for k in range(3, 26) if not m.ve((*c, 1.5), (c[0] + f[0] * k * .25, c[1] + f[1] * k * .25, 1.5))), 6.5)
+                d = next((k * .25 for k in range(3, 42 if corre and self.blocos else 26) if not m.ve((*c, 1.5), (c[0] + f[0] * k * .25, c[1] + f[1] * k * .25, 1.5))), 10.5 if corre and self.blocos else 6.5)
                 fundo = next((k * .5 for k in range(2, 26) if not m.ve((*c, 1.5), (c[0] - f[0] * k * .5, c[1] - f[1] * k * .5, 1.5))), 13)
                 novo = min([math.dist(c, q) for l, q in self.palcos if l == self.cen] or [4])
-                nota = min(d, 3.6 + corre) * 1.1 + min(fundo, 7) * .22 + min(novo, 5) * .5 + rnd.random()
+                nota = min(d, (4.4 if self.blocos and corre else 3.6) + corre) * 1.1 + min(fundo, 7) * .22 + min(novo, 5) * .5 + rnd.random()
                 if melhor is None or nota > melhor[0]:
                     melhor = nota, c, E, ps
             if melhor is None:
@@ -310,6 +335,8 @@ class Diretor:
             for n, q in self.lugar_de.items():
                 if n in self.atores and math.dist(c[:2], q[:2]) < (.48 if n == perto_ok else .90 if self.blocos else .68) and c[2] < self.olhos(n) + .55:
                     return False
+            if any(math.dist(c[:2], e["em"]) < e["H"] * .42 + .4 for e in self.bichos.values()):
+                return False
             for n in quem:
                 p, h, k = self.lugar_de[n], self.olhos(n), self.escala(n)
                 if not self.livre_ate(c, n):
@@ -476,6 +503,8 @@ class Diretor:
         self.cen, _, hora = self.lugar.partition("_")
         if self.cen not in LUGARES or hora not in ("dia", "tarde", "noite"):
             raise Erro(f"{onde}: lugar {self.lugar!r} nao existe. Existem: {', '.join(LUGARES)} com _dia, _tarde ou _noite")
+        if self.cen in NOVOS and not self.blocos:
+            raise Erro(f"{onde}: {self.cen} so existe no visual em blocos")
         self.mapa = Mapa(self.cen + "_dia")
         linhas = [self.partir(l, f"{onde}, linha {n + 1}") for n, l in enumerate(c["texto"])]
         entra = self.deixas(c.get("entra", ""), onde)
@@ -489,6 +518,7 @@ class Diretor:
         corre = max([ACOES.get(e.get("acao"), 0) * 24 * 2.2 for n, e in todas if isinstance(e, dict)] or [0])
         sem = (self.h["titulo"], self.lugar, *gente, c["texto"][0][:40], i, self.h.get("semente", 0))
         self.armar(pe, sent, min(corre, 5), sem)
+        self.bichos = {}
         self.atores, self.povo, self.nova, self.ultimo, self.objs, self.uma = {}, c.get("povo") and [c["povo"], None], True, [], {}, {}
         if c.get("musica"):
             self.clima = c["musica"]
@@ -527,6 +557,14 @@ class Diretor:
                 self.povo = v
             elif q == "plano":
                 p["_tipo"] = v[0]
+            elif q == "efeito":
+                p.setdefault("efeitos", []).append([v])
+            elif q == "bicho":
+                if "sai" in v[2]:
+                    self.bichos.pop(v[0], None)
+                else:
+                    self.chamar(v[0], v[1], v[2])
+                    p.setdefault("_bicho", v[0])
             elif q == "mostra":
                 p["_quem"] = list(self.atores) if v == ["todos"] else v
             elif q == "pausa":
@@ -537,6 +575,74 @@ class Diretor:
                 x, y = self.ponto(self.centro, self.E, v[1], v[2])
                 self.objs[v[0]] = dict(em=[round(x, 3), round(y, 3), round(self.mapa.piso(x, y) + (v[3] if len(v) > 3 else 0), 3)], rot=[0, 0, round(self.E + (v[4] if len(v) > 4 else 0), 1)])
         return mudou
+
+    def chamar(self, n, acao, v):
+        """Poe a criatura em frente a quem esta em cena (ou atras, se pedido), do tamanho que cabe no lugar."""
+        L, r = LUGARES[self.cen], BICHOS[n.split("#")[0]]
+        if n in self.bichos:
+            self.bichos[n]["acao"] = acao or "respira"
+            return
+        teto = L.get("alto", 99 if L.get("fora") else 2.6)
+        esc = min(1, teto * .92 / r["altura"]) * (.55 if "pequeno" in v else 1)
+        coisa = r.get("coisa")
+        H, lado = r["altura"] * esc, 180 if "atras" in v or coisa else 0
+        longe = (2.6 if coisa else H * 1.15 + 2.2) * (.75 if "perto" in v else 1.5 if "longe" in v else 1)
+        melhor = None
+        for d in range(0, 180 if coisa else 80, 10):
+            for s in (1, -1):
+                f = frente(self.E + lado + s * d)
+                for k in range(int(longe * 4), 4 if coisa else 6, -1):
+                    x, y = self.centro[0] + f[0] * k / 4, self.centro[1] + f[1] * k / 4
+                    dentro = self.mapa.em(x, y) is not None
+                    if not L.get("fora") and not (dentro and all(self.mapa.livre(x + a, y + b, .2 if coisa else .3, False) for a in (-H * .18, H * .18) for b in (-H * .12, H * .12))):
+                        continue
+                    if not self.mapa.ve((*self.centro, 1.6), (x, y, min(2.7, H * .6))) and k > 8:
+                        continue
+                    if any(math.dist((x, y), e["em"]) < 1.6 for e in self.bichos.values()) or any(math.dist((x, y), q[:2]) < 1.1 for q in self.lugar_de.values()):
+                        continue
+                    nota = k / 4 - d * .03 + (1.0 if not dentro or self.mapa.livre(x, y, .4, False) else 0)
+                    if melhor is None or nota > melhor[0]:
+                        melhor = nota, x, y
+                    break
+        if melhor is None:
+            raise Erro(f"{self.lugar}: nao ha espaco para {n}")
+        _, x, y = melhor
+        z = self.mapa.piso(x, y) if self.mapa.em(x, y) is not None else 0
+        self.bichos[n] = dict(em=[round(x, 3), round(y, 3)], z=round(z, 3), giro=round(math.degrees(math.atan2(self.centro[0] - x, -(self.centro[1] - y))), 1), escala=round(esc, 3), acao=acao or "surge", H=H)
+
+    def camera_bicho(self, n, dur, sem):
+        """A criatura inteira no quadro, de baixo para cima, com quem esta em cena pequeno na frente dela."""
+        rnd, b, L = dado("bicho", *sem), self.bichos[n], LUGARES[self.cen]
+        x, y, H = *b["em"], b["H"]
+        base, op = math.degrees(math.atan2(self.centro[0] - x, -(self.centro[1] - y))), []
+        D0 = math.dist((x, y), self.centro)
+        for az in (4, -4, 12, -12, 22, -22, 34, -34, 50, -50):
+            for q in (1.55, 1.3, 1.1, .9, .7, .5):
+                for z in (.55, 1.1, 2.3 if L.get("fora") else 1.9):
+                    D, f = max(1.6, D0 * q + (.6 if q > 1 else 0)), frente(base + az)
+                    de = [x + f[0] * D, y + f[1] * D, z + b["z"]]
+                    if not (self.mapa.cabe_camera(de) and (L.get("fora") or self.mapa.em(de[0], de[1]) is not None)) or any(math.dist(de[:2], p[:2]) < .8 for p in self.lugar_de.values()):
+                        continue
+                    if not self.mapa.ve(de, (x, y, min(2.7, H * .7))):
+                        continue
+                    le = 24 * D / (H * (1.42 if self.deitado else 1.30))
+                    cheio = min(1, le / 15)                                      # 1: cabe inteira; menos: so a parte de cima
+                    le = max(15, min(48, le))
+                    al = [x, y, b["z"] + H * (.52 if cheio == 1 else .62)]
+                    tapa = sum(abs(self.tela(de, al, le, (p[0], p[1], self.olhos(m)))[0]) < .30 and self.tela(de, al, le, (p[0], p[1], self.olhos(m)))[1] > -.25 and math.dist(de[:2], p[:2]) < D for m, p in self.lugar_de.items() if m in self.atores)
+                    junto = sum(abs(self.tela(de, al, le, (p[0], p[1], self.olhos(m)))[0]) < .95 and -1.05 < self.tela(de, al, le, (p[0], p[1], self.olhos(m)))[1] < -.1 for m, p in self.lugar_de.items() if m in self.atores and math.dist(de[:2], p[:2]) < D)
+                    c = ("bicho", round(volta(base + az) / 12), z, round(D))
+                    op.append((2.2 * cheio + 1.1 * min(1, junto) - 1.6 * tapa - .010 * abs(az) - (.5 if z > 1.5 else 0) - 1.4 * sum(u == c for u in self.usos[-8:]) + rnd.random() * .7, len(op), c, de, al, le))
+        if not op:
+            return None
+        op.sort(reverse=True)
+        self.usos.append(op[0][2])
+        _, _, _, de, al, le = op[min(self.troca, len(op) - 1)]
+        q = min(1, dur / 2) * .10
+        ate = [de[i] + (al[i] - de[i]) * q * (1 if i < 2 else .25) for i in range(3)]
+        if not self.mapa.cabe_camera(ate) or any(math.dist(ate[:2], p[:2]) < .7 for p in self.lugar_de.values()):
+            ate = list(de)
+        return dict(de=[round(v, 3) for v in de], ate=[round(v, 3) for v in ate], alvo=[round(v, 3) for v in al], lente=round(le, 1), foco=n, abertura=11, giro=round(rnd.uniform(-4, 4), 1))
 
     def linha(self, quem, W, C, onde):
         voz, txt = self.h.get("vozes", {}).get(quem, {}), " ".join(W)
@@ -569,8 +675,12 @@ class Diretor:
             cab["sobra"] = extra
 
     def plano(self, p, mudou, fala, dur, sem):
-        A, rnd = self.atores, dado("plano", *sem)
+        A, rnd, b = self.atores, dado("plano", *sem), p.pop("_bicho", None)
         quem, tipo = p.pop("_quem", None), p.pop("_tipo", None)
+        if quem and quem[0] in self.bichos:
+            b, quem = quem[0], None
+        elif quem or tipo:
+            b = None
         if quem and any(q not in A for q in quem):
             raise Erro(f"mostra {quem}: nao esta em cena ({', '.join(A)})")
         if not A:
@@ -615,7 +725,9 @@ class Diretor:
             tipo = op[0] if rnd.random() < .55 else rnd.choice(op)
         anda = next((n for n in quem if A[n]["acao"] in ("andar", "correr")), None)
         self.troca = self.h.get("evitar", {}).get(p["id"], 0)
-        p["cam"] = self.camera(quem, tipo, forte, dur, sem, p.pop("_firme", 0), anda)
+        cb = self.camera_bicho(b, dur, sem) if b else None
+        p["cam"] = cb or self.camera(quem, tipo, forte, dur, sem, p.pop("_firme", 0), anda)
+        p.pop("_firme", 0)
         self.ultimo = quem
         p["atores"], obs = {}, {k: dict(v) for k, v in self.objs.items()}
         for n, e in A.items():
@@ -624,6 +736,12 @@ class Diretor:
             if o:
                 nome = o if o not in obs else f"{o}.{sum(k.split('.')[0] == o for k in obs) + 1}"
                 obs[nome] = {"mao": [n, "RL" if o.split(".")[0] in DUAS else "R"], **({"gira": 0} if o.split(".")[0] in DUAS | {"BANDEJA", "PROVA"} else {}), **({"desvio": [0, 0, .06 if o.startswith("BANDEJA") else -.24]} if o.startswith(("BANDEJA", "PROVA")) else {})}
+        for n, e in self.bichos.items():
+            p["atores"][n] = {**{k: e[k] for k in ("em", "z", "giro", "escala")}, "acao": "parado", "bicho": e["acao"]}
+        for n in [n for n, e in self.bichos.items() if e["acao"] == "foge"]:
+            self.bichos.pop(n)
+        for e in self.bichos.values():                                    # surge e ataca acontecem uma vez; depois ela so respira ou encara
+            e["acao"] = {"surge": "encara", "ataca": "respira", "ruge": "encara"}.get(e["acao"], e["acao"])
         for n, q in self.uma.items():
             self.efeito(p, n, q, obs)
         if self.povo:
@@ -766,12 +884,17 @@ class Diretor:
         self.clima = "malandro"
         for i, c in enumerate(self.h["cenas"]):
             self.cena(i, c)
+        lg = self.h.get("idioma", "pt")
+        livre = VOZ_LIVRE[lg] if self.blocos else {}
         base = {"mistura": {"pm_alex": 1.0}, "tom": 0}
-        v = {"narrador": base, **{k: {**base, **({"efeito": d["efeito"]} if d.get("efeito") else {})} for k, d in self.h.get("vozes", {}).items()}}
+        v = {"narrador": {"mistura": livre["narrador"], "tom": 0} if livre else base}
+        for k, d in self.h.get("vozes", {}).items():
+            tipo = d.get("voz", "jovem")
+            v[k] = {**({"mistura": livre.get(tipo, livre["jovem"]), "tom": TOM.get(tipo, 0)} if livre else base), **({"efeito": d["efeito"]} if d.get("efeito") else {})}
         falta = {f["quem"] for p in self.planos for f in p["falas"]} - set(v)
         if falta:
             raise Erro(f"voz sem ficha em 'vozes': {', '.join(sorted(falta))}")
-        return dict(titulo=self.h["titulo"], perfil=self.h.get("perfil", "tiktok_facebook"), fps=30, fim_preto=0, legenda="adulto", variacao=self.h.get("variacao", 0), **({"visual": "blocos"} if self.blocos else {}), **({"personagens": self.h["personagens"]} if self.h.get("personagens") else {}),
+        return dict(titulo=self.h["titulo"], perfil=self.h.get("perfil", ("mundo" if self.deitado else "curto") if self.blocos else "tiktok_facebook"), **({"idioma": self.h["idioma"]} if self.h.get("idioma", "pt") != "pt" else {}), fps=self.h.get("fps", 30), fim_preto=0, legenda="adulto", variacao=self.h.get("variacao", 0), **({"visual": "blocos"} if self.blocos else {}), **({"personagens": self.h["personagens"]} if self.h.get("personagens") else {}),
                     vozes=v, musica=self.musica, planos=self.planos)
 
     def variedade(self):
