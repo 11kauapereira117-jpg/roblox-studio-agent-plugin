@@ -1,0 +1,30 @@
+name: ARKIDIA - Lightning
+
+# Teste da placa de video no plano gratuito da Lightning AI. Precisa do segredo LIGHTNING_API_KEY.
+on:
+  push:
+    branches: [claude/clever-curie-sh23fc]
+    paths: ["arkidia-3d-engine/pedidos/lightning.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arkidia-lightning
+  cancel-in-progress: false
+
+jobs:
+  validar:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          LIGHTNING_API_KEY: ${{ secrets.LIGHTNING_API_KEY }}
+          LIGHTNING_TEAMSPACE: ${{ vars.LIGHTNING_TEAMSPACE }}
+          PIP_BREAK_SYSTEM_PACKAGES: "1"
+        run: |
+          [ -n "$LIGHTNING_API_KEY" ] || { echo "Falta o segredo LIGHTNING_API_KEY; nada foi ligado."; exit 0; }
+          pip install -q lightning-sdk==2026.12.16
+          python3 -u arkidia-3d-engine/lightning/controle.py

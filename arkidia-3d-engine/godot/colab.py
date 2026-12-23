@@ -37,6 +37,8 @@ def preparar():
 def main():
     drive = sys.argv[1]
     preparar()
+    if drive == "--so-instalar":
+        return
     os.makedirs(drive, exist_ok=True)
     pasta = os.path.join(blender.PASTA, "godot_teste")
     falhas = 0
