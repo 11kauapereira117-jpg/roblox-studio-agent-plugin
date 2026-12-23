@@ -156,6 +156,27 @@ def conta(k):
             k.caixa((-.012, -.02 * math.sin((.075 - .036 * j) * 9) + q * .004, .075 - .036 * j), (.06 - .012 * (j % 3), .002, .006), t, 0)
 
 
+def livro(k):
+    k.caixa((0, 0, .02), (.24, .32, .05), mat("liso", "7A2A2A", .6), .008)
+    k.caixa((.008, 0, .02), (.235, .30, .038), mat("liso", "F4EAD0", .8), .004)
+    k.caixa((0, 0, .046), (.10, .10, .004), mat("metal", "D9B26A", .3), 0, (0, 0, 45))
+
+
+def prova(k):
+    """Folha de prova com nota, virada para quem segura e para a camera."""
+    k.caixa((0, 0, .09), (.21, .004, .29), mat("liso", "FBFAF4", .8), 0)
+    for s in (-1, 1):
+        for j in range(5):
+            k.caixa((-.01, s * .003, .16 - .035 * j), (.15 - .02 * (j % 2), .001, .008), mat("liso", "5A6270", .8), 0)
+        k.anel((.055, s * .004, .195), .026, .0035, mat("liso", "D8322C", .5), (90, 0, 0))
+
+
+def varinha(k):
+    k.cilindro((0, 0, .12), .011, .36, mat("madeira", "4A2C1C", .5), .005, 0, lados=10)
+    k.cilindro((0, 0, -.03), .016, .09, mat("madeira", "7A4A2C", .5), lados=12)
+    k.bola((0, 0, .31), .024, mat("luz", "FFE89A", forca=3), 0, 0, 2)
+
+
 def dinheiro(k):
     for j in range(5):
         k.caixa((0, 0, .014 + .026 * j), (.20, .095, .023), mat("liso", "5FA56A", .8), .003, (0, 0, 7 * math.sin(j * 2)))
@@ -282,6 +303,6 @@ def moto(k, n="0"):
 
 
 COM_NUMERO = ("CARRO", "MOTO")
-NOVAS = dict(CEL=cel, CONTROLE=controle, UNIFORME=uniforme, CAIXA=caixa, PIZZA=pizza, BANDEJA=bandeja, BOLA=bola, CONTA=conta, DINHEIRO=dinheiro, CHAVE=chave, ONDA=onda,
+NOVAS = dict(CEL=cel, LIVRO=livro, PROVA=prova, VARINHA=varinha, CONTROLE=controle, UNIFORME=uniforme, CAIXA=caixa, PIZZA=pizza, BANDEJA=bandeja, BOLA=bola, CONTA=conta, DINHEIRO=dinheiro, CHAVE=chave, ONDA=onda,
              CARRO=carro, CARRAO=carrao, MOTO=moto)
 PECAS.update(NOVAS)

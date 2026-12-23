@@ -330,6 +330,35 @@ def bip(freqs, passo, dur=.09):
     return x
 
 
+def piados(d):
+    """Passaros ao longe: assobios curtos espalhados."""
+    x = np.zeros(int(max(.4, d) * SR) + SR)
+    for t in np.sort(RND.uniform(0, max(.3, d), int(d * 2) + 1)):
+        for j in range(RND.integers(2, 5)):
+            u, f = T(.07), RND.uniform(2600, 4200)
+            i = int((t + .11 * j) * SR)
+            x[i:i + len(u)] += np.sin(2 * np.pi * (f * u + 2600 * u ** 2)) * np.sin(np.pi * u / .07)
+    return x[:int(max(.4, d) * SR)]
+
+
+def magico(d):
+    """Brilhos soltos no ar do salao de magia."""
+    x = np.zeros(int(max(.4, d) * SR) + 2 * SR)
+    for t in np.sort(RND.uniform(0, max(.3, d), int(d * 3) + 1)):
+        y = corda(hz(int(RND.choice((84, 88, 91, 95, 96, 100)))), .8)
+        x[int(t * SR):int(t * SR) + len(y)] += y * RND.uniform(.3, 1)
+    return x[:int(max(.4, d) * SR)]
+
+
+def aplauso(d):
+    d = min(max(.6, d), 2.2)
+    x = np.zeros(int(d * SR) + SR)
+    for t in RND.uniform(0, d, int(d * 60)):
+        y = fil(ruido(900), "bandpass", (900, 3600)) * q(T(900 / SR), 160)
+        x[int(t * SR):int(t * SR) + len(y)] += y * RND.uniform(.3, 1)
+    return x[:int(d * SR)]
+
+
 SONS = {                                                        # nome: (funcao da duracao restante, volume)
     "clonar": (clonar, .46), "plim": (plim, .20), "risca": (risca, .24), "tecla": (lambda d: cliques((0, .09)), .16), "celular": (celular, .24), "game": (game, .075),
     "cidade": (cidade, .13), "buzina": (buzina, .14), "multidao": (vozerio, .15), "murmurio": (vozerio, .10), "moto": (lambda d: motor(105, 80, d), .34), "motor": (lambda d: motor(48, 62, d), .34),
@@ -340,7 +369,11 @@ SONS = {                                                        # nome: (funcao 
     "apito": (lambda d: np.sin(2 * np.pi * 2350 * T(.35) + 5 * np.sin(2 * np.pi * 34 * T(.35))) * np.minimum(1, (.35 - T(.35)) / .03), .10), "escritorio": (lambda d: cliques(tuple(np.sort(RND.uniform(0, max(.3, d), int(d * 7) + 2))), 1900, 200), .06),
     "vento_curto": (lambda d: varre(.4), .20), "desbloqueio": (lambda d: bip((1320, 1760), .06, .07), .12), "coracao_bip": (lambda d: bip((1000, 1000), .28, .11), .11), "scratch": (risca, .20),
     "brilho": (lambda d: sala(sum(np.pad(corda(hz(m), .5), (2400 * i, 14400 - 2400 * i)) for i, m in enumerate((84, 88, 91, 96, 100))), 1.0, .4), .10),
-    "passos_piso": (lambda d: cliques(tuple(np.arange(.1, max(.2, d), .38)), 240, 60), .22), "porta": (impacto_leve, .30)}
+    "passos_piso": (lambda d: cliques(tuple(np.arange(.1, max(.2, d), .38)), 240, 60), .22), "porta": (impacto_leve, .30),
+    "sino": (lambda d: sala(sum(np.pad(corda(hz(m), .9), (9600 * i, 28800 - 9600 * i)) for i, m in enumerate((88, 84, 86, 79))), 1.1, .4), .16),
+    "feitico": (lambda d: sala(sum(np.pad(corda(hz(m), .35), (1500 * i, 12000 - 1500 * i)) for i, m in enumerate((72, 76, 79, 84, 88, 91, 96))), 1.2, .5), .16),
+    "magico": (magico, .05), "passaros": (piados, .05), "monitor": (lambda d: bip((980,) * max(1, int(d / .95)), .95, .07), .035), "folha": (lambda d: fil(ruido(int(.28 * SR)), "highpass", 2200) * np.sin(np.pi * T(.28) / .28) ** 2, .10),
+    "palmas": (lambda d: aplauso(d), .16)}
 
 
 def ligacao(x):

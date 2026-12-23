@@ -1,0 +1,38 @@
+name: ARKIDIA - Ensaio Mac
+
+# Mede se a placa de video dos Mac gratuitos do GitHub desenha os quadros do Godot. Disparo: mudar arkidia-3d-engine/pedidos/mac.json
+on:
+  push:
+    branches: [claude/clever-curie-sh23fc]
+    paths: ["arkidia-3d-engine/pedidos/mac.json"]
+
+permissions:
+  contents: write                     # ler o rascunho de release com as cenas
+
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+        driver: [metal, vulkan]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          system_profiler SPDisplaysDataType SPHardwareDataType | grep -E "Chipset|Metal|Cores|Memory|Resolution" || true
+          gh release download ensaio-mac --repo "$GITHUB_REPOSITORY" --pattern mac.tar.gz && tar -xzf mac.tar.gz
+          curl -sSL -o g.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_macos.universal.zip && unzip -q g.zip
+          cp -r arkidia-3d-engine/godot/projeto proj
+          sed -i '' 's/viewport_width=720/viewport_width=1080/;s/viewport_height=1280/viewport_height=1920/;s/fps=24/fps=30/' proj/project.godot
+          mkdir -p out
+          for c in floresta_tarde magia_noite; do
+            perl -e 'alarm 280; exec @ARGV' ./Godot.app/Contents/MacOS/Godot --path "$PWD/proj" --rendering-driver ${{ matrix.driver }} --audio-driver Dummy --write-movie "$PWD/out/$c.avi" --fixed-fps 30 -- --cena "$PWD/$c" --saida "$PWD/out/$c.json" --inicio 1 --fim 40 --aquecer 12 --perfil alto 2>&1 | grep -vE "^\s*$" | cut -c1-300 | tail -15
+          done
+          ls -la out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "mac-${{ matrix.os }}-${{ matrix.driver }}", path: out, retention-days: 3}

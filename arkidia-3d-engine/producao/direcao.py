@@ -607,7 +607,11 @@ class Diretor:
 
 
 def compilar(arq, saida):
-    d = Diretor(json.load(open(arq)))
+    h = json.load(open(arq))
+    if h.get("estilo") == "adulto":
+        import diretor
+        return diretor.compilar(arq, saida)
+    d = Diretor(h)
     r = d.rodar()
     json.dump(r, open(saida, "w"), ensure_ascii=False, indent=1)
     return d

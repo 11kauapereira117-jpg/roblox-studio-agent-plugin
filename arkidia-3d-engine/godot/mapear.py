@@ -49,10 +49,11 @@ def main():
     for j in range(ny):
         for i in range(nx):
             q = Vector((x0 + (i + .5) * P, y0 + (j + .5) * P, 0))
-            for bit, zs in FAIXAS:
-                if any(b.find_nearest(q + Vector((0, 0, z)), .075)[0] is not None for z in zs):
-                    M[j, i] |= bit
             h = b.ray_cast(q + Vector((0, 0, .22)), Vector((0, 0, -1)), .45)
+            piso = max(0, h[0].z) if h[0] is not None else 0                # calcada alta: as faixas contam a partir dela
+            for bit, zs in FAIXAS:
+                if any(b.find_nearest(q + Vector((0, 0, z + piso)), .075)[0] is not None for z in zs):
+                    M[j, i] |= bit
             if h[0] is None:
                 M[j, i] |= 8
             else:
