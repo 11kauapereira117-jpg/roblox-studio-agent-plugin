@@ -51,6 +51,10 @@ class Medidor(threading.Thread):
             g = subprocess.run(["nvidia-smi", "--query-gpu=utilization.gpu,memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout.split(",")
             self.v.append((int(g[0]), int(g[1]), 100 * (1 - (p - self.antes[1]) / max(1, t - self.antes[0])), (m["MemTotal"] - m["MemAvailable"]) / 2**20))
             self.antes = t, p
+            u = self.v[-60:]
+            if len(u) == 60 and max(x[0] for x in u) < 2 and max(x[2] for x in u) < 4:      # 2 minutos sem ninguem trabalhar
+                print("TRAVOU. Programas abertos:\n" + subprocess.run(["ps", "-eo", "pid,stat,etime,args"], capture_output=True, text=True).stdout[-3000:], flush=True)
+                os._exit(4)
 
     def texto(self):
         c = list(zip(*self.v))

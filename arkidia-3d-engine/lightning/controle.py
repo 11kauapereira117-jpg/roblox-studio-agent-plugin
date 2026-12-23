@@ -44,7 +44,7 @@ def main():
     if len(ts) != 1:
         raise SystemExit(f"Esperava um espaco so, achei: {[x.name for x in ts]}")
     cmd = (f"cd /root && git clone -q --filter=blob:none https://github.com/{REPO} p 2>/dev/null && cd p && git checkout -q {COMMIT} 2>/dev/null"
-           f" && (timeout {limite - 60} {rodar} 2>&1); echo FIM_CODIGO=$?")
+           f" && (timeout {limite - 60} {rodar} </dev/null 2>&1); echo FIM_CODIGO=$?")
     t = time.time()
     j = Job.run(f"arkidia-{tarefa}-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}", cmd, machine=Machine.T4, image=IMAGEM, teamspace=ts[0], env=dict(AMBIENTE, GITHUB_REPOSITORY=REPO), secrets=segredos, max_run_attempts=1)
     print("Tarefa criada:", j.name, flush=True)
