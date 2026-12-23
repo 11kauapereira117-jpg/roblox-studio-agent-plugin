@@ -1,0 +1,11 @@
+{"id":"can-you-help-fox","voice":"af_heart","duration":25.5,
+"lines":[
+ {"id":"hook","at":0.25,"text":"Can you help Fox find the tall pine?"},
+ {"id":"start","at":3.7,"text":"Start here, and stay between the lines."},
+ {"id":"oops","at":7.3,"text":"Oops! Dead end."},
+ {"id":"which","at":9.0,"text":"Which way would you go?"},
+ {"id":"solve","at":13.5,"text":"Down, around, and through the woods."},
+ {"id":"yes","at":16.6,"text":"Yes! Fox made it!"},
+ {"id":"more","at":18.7,"text":"Find more mazes and puzzles in My First Fox Adventure."},
+ {"id":"cta","at":22.1,"text":"Download it, print it, and play!"}],
+"sfx":[["step",0.2],["step",0.5],["step",0.8],["step",1.1],["step",1.4],["pop",1.7],["paper",3.0],["pencil",5.2,1.5],["boing",7.2],["tick",10.8],["tick",11.7],["tick",12.6],["pencil",13.5,2.9],["ding",16.5],["sparkle",16.7],["paper",18.4],["pop",19.6],["sparkle",22.2],["pop",22.5]]}
