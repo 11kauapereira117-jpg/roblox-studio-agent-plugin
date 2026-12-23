@@ -9,12 +9,14 @@ A Payhip bloqueia acesso automatizado (Cloudflare), então **links, checkout e a
 
 ## Melhorar em seguida
 4. **Mostre o miolo.** Para PDF, a dúvida é "o que vem dentro?". Use 5 a 7 imagens (a Payhip aceita 9): labirinto, colorir, letras, mapa, certificado, versão econômica.
-5. **Amostra grátis.** Não aparece nenhuma menção a ela nos prints do produto pago. Coloque o link no começo da descrição.
+5. **Amostra grátis.** Não aparece nenhuma menção a ela nos prints do produto pago. Coloque o link https://payhip.com/b/kFgSI no começo da descrição (já incluído no texto abaixo). Na página da amostra, faça o caminho inverso: um link para o livro completo, https://payhip.com/b/kyYx6.
 6. **Moeda.** O preço está em euro e o público principal é dos EUA. Avalie dólar (decisão sua; não alterei nada).
 
 ## Descrição pronta para colar (use **B** nos subtítulos)
 
 > 🦊 Help Fox follow the clues through the forest, one page at a time!
+>
+> Want to try it first? Print 5 activities for free: https://payhip.com/b/kFgSI
 >
 > My First Fox Adventure is a printable activity book for ages 4–6, with 40 screen-free activities for home, homeschool or preschool.
 >
@@ -35,9 +37,9 @@ A Payhip bloqueia acesso automatizado (Cloudflare), então **links, checkout e a
 >
 > Please note: this is a digital product. Nothing will be shipped.
 
-*Tradução:* Ajude a Raposa a seguir as pistas pela floresta, uma página por vez! Livro de atividades para imprimir, 4 a 6 anos, 40 atividades sem telas para casa, homeschool ou pré-escola. O que tem dentro: 40 atividades (labirintos, contagem, alfabetização inicial, colorir e lógica), mapa, certificado e gabarito. O que você baixa: PDFs em A4 e US Letter, versões colorida e econômica. Como funciona: compre e baixe; imprima as páginas que quiser; pegue um lápis e explore! Produto digital, nada será enviado pelo correio.
+*Tradução:* Ajude a Raposa a seguir as pistas pela floresta, uma página por vez! Quer experimentar antes? Imprima 5 atividades grátis. Livro de atividades para imprimir, 4 a 6 anos, 40 atividades sem telas para casa, homeschool ou pré-escola. O que tem dentro: 40 atividades (labirintos, contagem, alfabetização inicial, colorir e lógica), mapa, certificado e gabarito. O que você baixa: PDFs em A4 e US Letter, versões colorida e econômica. Como funciona: compre e baixe; imprima as páginas que quiser; pegue um lápis e explore! Produto digital, nada será enviado pelo correio.
 
 ## Teste você mesmo (3 minutos)
 - [ ] Abrir o link do produto em aba anônima no celular
-- [ ] Abrir o link da amostra e baixar o PDF
+- [ ] Abrir https://payhip.com/b/kFgSI em aba anônima e baixar o PDF
 - [ ] Tocar em "Buy Now" e ver se cartão/PayPal aparecem (sem pagar)

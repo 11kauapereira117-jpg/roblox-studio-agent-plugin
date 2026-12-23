@@ -1,6 +1,9 @@
 # Lote 1: textos de publicação (aguardando aprovação)
 
-Link do produto: `https://payhip.com/b/kyYx6` (lido nos seus prints; abra uma vez no celular antes de postar, pois não consegui testá-lo daqui).
+Livro completo: `https://payhip.com/b/kyYx6` · Amostra grátis: `https://payhip.com/b/kFgSI` (abra os dois no celular antes de postar, pois não consigo testá-los daqui).
+
+**Primeiro comentário sugerido (Facebook, vídeos 1 e 2):** Want to try it first? Print 5 activities for free 👉 https://payhip.com/b/kFgSI
+> *Tradução:* Quer experimentar antes? Imprima 5 atividades grátis.
 Horários em Brasília. São ponto de partida, não resultado medido: 15h = 13h em Nova York e 18h em Londres; 22h = 20h em Nova York.
 
 ## 1. `video-01-screen-free-adventure.mp4` · Facebook + Instagram Reels · 15h

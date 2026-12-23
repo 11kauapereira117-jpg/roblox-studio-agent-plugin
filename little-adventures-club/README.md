@@ -4,6 +4,7 @@
 |---|---|
 | `entregas/` | Arquivos finais e textos por lote |
 | `HISTORICO.md` | O que foi produzido e publicado |
+| `LINKS.md` | Links oficiais do livro e da amostra |
 | `AUDITORIA-LOJA.md` | Diagnóstico da loja |
 | `engine/content/*.json` | Roteiro, voz, tempos e efeitos de cada vídeo |
 | `engine/public/brand/` | Capa, banner e mascote oficiais |
