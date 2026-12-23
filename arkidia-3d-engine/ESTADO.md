@@ -59,3 +59,8 @@ Meta de 20 a 35 min: NAO atingida no teste. Causas: maquinas paradas na instalac
 - Medido em 4 CPUs sem GPU: 245 quadros em 37,6 s de desenho (era 93,4 s com MSAA ligado, redundante porque já desenha no dobro). Total com montagem: 44,6 s, com a voz em cache.
 - Estimativa, não comprovada: 10 min de vídeo = cerca de 37 min só de desenho.
 - Voz da prévia: Kokoro em inglês, provisória. Não produzir episódio completo antes da aprovação.
+
+## YouTube Long: direcao artistica (atual)
+- Milo, Teo/Caju/Duda e os estilos A/B/C: REPROVADOS. Nao voltar a eles.
+- Direcao APROVADA (principios): cabeca circular de ~1/3 da altura, rosto so com sobrancelha/olho/boca pequena agrupados, contorno ~2% da cabeca em azul-marinho, uma cor por personagem, animais e cenario mais detalhados que as pessoas, sombra longa.
+- Proposta unica em avaliacao: `godot_longo/estudos/{dupla,sofa}.gd`, quadro `quadros/D_protagonista_sofa.jpg`. So imagem parada; ainda nao esta ligada ao diretor `palco.gd`.
