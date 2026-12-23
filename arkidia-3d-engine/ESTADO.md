@@ -1,5 +1,7 @@
 # Teste de 10 s (23/12/2026)
 
+> **Perfil 3D pausado e preservado** a pedido do canal. Teste em andamento: perfil 2D articulado em `godot2d/` (ver README de lá).
+
 `episodios/teste_10s`: 540x960, 24 q/s, 240 quadros, salao magico, personagens e efeitos existentes, 4 nucleos sem placa de video.
 Producao completa, medida: 62 s (voz 1 com cache, exportacao 13, render 38 em 2 processos, montagem 10). Voz nova: cerca de 9 s a mais.
 Do inicio ate a versao final, com 1 previa e 1 correcao: 4 min 37 s. Limite: 10 min. Meta ideal: 5 min.
