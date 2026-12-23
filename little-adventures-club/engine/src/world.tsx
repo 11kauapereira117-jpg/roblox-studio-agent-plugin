@@ -14,12 +14,12 @@ export const Forest: React.FC<{t: number; cam?: number; h?: number; children?: R
     <circle cx={800 - cam * 0.03} cy={g - 560} r={120} fill="#f3a57f" />
     <path transform={`translate(${-cam * 0.08} 0)`} d={`M-100 ${g - 330}Q250 ${g - 560} 600 ${g - 380}T1500 ${g - 420}V${h}H-100Z`} fill="#9fcfc4" />
     <path transform={`translate(${-cam * 0.16} 0)`} d={`M-100 ${g - 210}Q200 ${g - 400} 520 ${g - 270}T1100 ${g - 330}T1900 ${g - 260}V${h}H-100Z`} fill="#58ab9f" />
-    <g transform={`translate(${-cam * 0.28} 0)`}>{Array.from({length: 13}, (_, i) => <Pine key={i} x={-60 + i * 128 + rnd(i) * 50} y={g - 245 - rnd(i, 2) * 60} s={3.6 + rnd(i, 3) * 2.6} />)}</g>
-    <g transform={`translate(${-cam * 0.5} 0)`}>{Array.from({length: 22}, (_, i) => <circle key={i} cx={-120 + i * 95} cy={g - 60 + rnd(i) * 40} r={95 + rnd(i, 2) * 50} fill={["#0d6b64", "#157a6e", "#c9a93a"][i % 7 === 3 ? 2 : i % 2]} />)}</g>
+    <g transform={`translate(${-cam * 0.28} 0)`}>{Array.from({length: 22}, (_, i) => <Pine key={i} x={-60 + i * 128 + rnd(i) * 50} y={g - 245 - rnd(i, 2) * 60} s={3.6 + rnd(i, 3) * 2.6} />)}</g>
+    <g transform={`translate(${-cam * 0.5} 0)`}>{Array.from({length: 38}, (_, i) => <circle key={i} cx={-120 + i * 95} cy={g - 60 + rnd(i) * 40} r={95 + rnd(i, 2) * 50} fill={["#0d6b64", "#157a6e", "#c9a93a"][i % 7 === 3 ? 2 : i % 2]} />)}</g>
     <path d={`M-10 ${g}Q270 ${g - 50} 540 ${g}T1090 ${g - 10}V${h}H-10Z`} fill="#6fae3f" /><path d={`M-10 ${g + 60}Q300 ${g + 10} 600 ${g + 70}T1090 ${g + 50}V${g + 190}Q700 ${g + 240} 400 ${g + 190}T-10 ${g + 210}Z`} fill="#eecb8c" />
-    <g transform={`translate(${-cam} 0)`}>{Array.from({length: 9}, (_, i) => <Mushroom key={i} x={60 + i * 330 + rnd(i) * 80} y={g + 20 - rnd(i, 4) * 20} s={1.8 + rnd(i, 5) * 1.6} />)}</g>
+    <g transform={`translate(${-cam} 0)`}>{Array.from({length: 19}, (_, i) => <Mushroom key={i} x={60 + i * 330 + rnd(i) * 80} y={g + 20 - rnd(i, 4) * 20} s={1.8 + rnd(i, 5) * 1.6} />)}</g>
     {children}
-    {front ? <g transform={`translate(${-cam * 1.3} 0)`}>{Array.from({length: 10}, (_, i) => <Fern key={i} x={-40 + i * 290} y={h + 60} s={1 + rnd(i) * 0.5} r={-22 + rnd(i, 2) * 40 + 3 * Math.sin(t * 1.4 + i)} c={i % 2 ? "#0f6f66" : "#2a9d8c"} />)}</g> : null}
+    {front ? <g transform={`translate(${-cam * 1.3} 0)`}>{Array.from({length: 26}, (_, i) => <Fern key={i} x={-40 + i * 290} y={h + 60} s={1 + rnd(i) * 0.5} r={-22 + rnd(i, 2) * 40 + 3 * Math.sin(t * 1.4 + i)} c={i % 2 ? "#0f6f66" : "#2a9d8c"} />)}</g> : null}
     {Array.from({length: 9}, (_, i) => { const x = rnd(i) * W + 50 * Math.sin(t * 0.8 + i), y = g - 100 - rnd(i, 3) * 700 + 40 * Math.sin(t * 1.1 + i * 2); return <g key={i} opacity={0.45 + 0.45 * Math.sin(t * 3 + i)}><circle cx={x} cy={y} r={20} fill="#ffe06a" opacity={0.35} /><circle cx={x} cy={y} r={8} fill="#ffe98f" /></g>; })}
   </svg></AbsoluteFill>;
 };
@@ -48,10 +48,10 @@ export const Cover3D: React.FC<{x: number; y: number; w: number; ry?: number; rz
     {Array.from({length: 7}, (_, i) => <div key={i} style={{position: "absolute", inset: 0, background: i ? "#fffaf0" : C.book, borderRadius: 12, border: i ? "1px solid #e3d5b8" : `4px solid ${C.navy}`, transform: `translateZ(${-28 + i * 4}px)`}} />)}
     <Img src={staticFile("brand/cover.png")} style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: 12, border: `5px solid ${C.navy}`, boxSizing: "border-box", boxShadow: "18px 30px 40px #0a1b3655"}} /></div></div>;
 /** Shared closing scene */
-export const Outro: React.FC<{t: number; at: number; forty: number; cta: number}> = ({t, at, forty, cta}) => {
+export const Outro: React.FC<{t: number; at: number; forty: number; cta: number; title?: React.ReactNode; chips?: string[]; label?: string}> = ({t, at, forty, cta, title = <><span style={{color: "#e4570b"}}>40</span> printable activities</>, chips = ["Ages 4–6", "A4 + US Letter", "PDF download"], label = "Get the book → tap the link"}) => {
   const p = pop(t, at + 0.1, 0.6);
   return <><div style={{position: "absolute", inset: 0, translate: `0 ${(1 - p) * 900}px`}}><Cover3D x={80} y={415 + 8 * Math.sin(t * 2)} w={610} ry={kf(t, [at, at + 1.4], [-70, 16]) + 5 * Math.sin(t * 1.3)} rz={-3} /></div>
-    <Big y={165} z={92} p={pop(t, forty, 0.5)}><span style={{color: "#e4570b"}}>40</span> printable activities</Big>
-    <div style={{position: "absolute", left: 90, right: 90, top: 285, display: "flex", gap: 22, justifyContent: "center"}}>{["Ages 4–6", "A4 + US Letter", "PDF download"].map((s, i) => <div key={s} style={{scale: String(pop(t, forty + 0.35 + i * 0.22, 0.45)), background: [C.yellow, C.turq, "#fff"][i], border: `5px solid ${C.navy}`, borderRadius: 40, padding: "8px 22px", fontFamily: "Nunito", fontWeight: 900, fontSize: 37, color: C.navy, whiteSpace: "nowrap"}}>{s}</div>)}</div>
-    <div style={{position: "absolute", left: 0, right: 0, top: 1318, display: "flex", justifyContent: "center", scale: String(pop(t, cta, 0.5) * (1 + 0.025 * Math.sin((t - cta) * 7)))}}><div style={{background: "#e4570b", color: "#fff", border: `6px solid ${C.navy}`, borderRadius: 60, padding: "12px 50px 16px", fontFamily: "Nunito", fontWeight: 900, fontSize: 60, boxShadow: `0 10px 0 ${C.navy}`}}>Get the book → tap the link</div></div></>;
+    <Big y={165} z={92} p={pop(t, forty, 0.5)}>{title}</Big>
+    <div style={{position: "absolute", left: 90, right: 90, top: 285, display: "flex", gap: 22, justifyContent: "center"}}>{chips.map((s, i) => <div key={s} style={{scale: String(pop(t, forty + 0.35 + i * 0.22, 0.45)), background: [C.yellow, C.turq, "#fff"][i], border: `5px solid ${C.navy}`, borderRadius: 40, padding: "8px 22px", fontFamily: "Nunito", fontWeight: 900, fontSize: 37, color: C.navy, whiteSpace: "nowrap"}}>{s}</div>)}</div>
+    <div style={{position: "absolute", left: 0, right: 0, top: 1318, display: "flex", justifyContent: "center", scale: String(pop(t, cta, 0.5) * (1 + 0.025 * Math.sin((t - cta) * 7)))}}><div style={{background: "#e4570b", color: "#fff", border: `6px solid ${C.navy}`, borderRadius: 60, padding: "12px 50px 16px", fontFamily: "Nunito", fontWeight: 900, fontSize: 60, boxShadow: `0 10px 0 ${C.navy}`}}>{label}</div></div></>;
 };

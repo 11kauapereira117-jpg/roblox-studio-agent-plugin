@@ -1,4 +1,4 @@
-# Lote 1: textos de publicação (aguardando aprovação)
+# Lote 1: textos de publicação (aprovado em 23/12/2026)
 
 Livro completo: `https://payhip.com/b/kyYx6` · Amostra grátis: `https://payhip.com/b/kFgSI` (abra os dois no celular antes de postar, pois não consigo testá-los daqui).
 
