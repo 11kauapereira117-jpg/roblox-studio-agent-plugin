@@ -8,8 +8,8 @@ import time
 from lightning_sdk import Job, Machine
 from lightning_sdk.teamspace import Teamspace
 
-IMAGEM = "ubuntu:24.04"
-LIMITE = 25 * 60                               # segundos de placa por tarefa
+IMAGEM = f"ghcr.io/{os.environ['GITHUB_REPOSITORY_OWNER'].lower()}/arkidia-ambiente:1"     # Dockerfile desta pasta
+LIMITE = 12 * 60                               # segundos de placa por tarefa
 FILA = 15 * 60                                 # segundos esperando uma placa livre
 REPO, COMMIT = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_SHA"]
 AMBIENTE = {"NVIDIA_DRIVER_CAPABILITIES": "all", "NVIDIA_VISIBLE_DEVICES": "all", "DEBIAN_FRONTEND": "noninteractive", "PIP_BREAK_SYSTEM_PACKAGES": "1", "HOME": "/root"}
@@ -22,8 +22,8 @@ def main():
     ts = list(Teamspace.list())                 # o objeto, e nao o nome: a chave nao enxerga a organizacao
     if len(ts) != 1:
         raise SystemExit(f"Esperava um espaco so, achei: {[x.name for x in ts]}")
-    cmd = (f"cd /root && apt-get update -qq && apt-get install -y -qq git ca-certificates sudo python3 python3-pip python3-venv procps >/dev/null 2>&1 && git clone -q --filter=blob:none https://github.com/{REPO} arkidia_projeto && cd arkidia_projeto && git checkout -q {COMMIT}"
-           f" && (timeout {LIMITE - 60} bash -c 'bash arkidia-3d-engine/lightning/instalar.sh && bash arkidia-3d-engine/lightning/{tarefa}.sh' 2>&1); echo FIM_CODIGO=$?")
+    cmd = (f"cd /root && git clone -q --filter=blob:none https://github.com/{REPO} p 2>/dev/null && cd p && git checkout -q {COMMIT} 2>/dev/null"
+           f" && (timeout {LIMITE - 60} bash arkidia-3d-engine/lightning/{tarefa}.sh 2>&1); echo FIM_CODIGO=$?")
     t = time.time()
     j = Job.run(f"arkidia-{tarefa}-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}", cmd, machine=Machine.T4, image=IMAGEM, teamspace=ts[0], env=AMBIENTE, max_run_attempts=1)
     print("Tarefa criada:", j.name, flush=True)

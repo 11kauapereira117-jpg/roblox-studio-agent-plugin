@@ -1,0 +1,30 @@
+name: ARKIDIA - Imagem
+
+# Monta o ambiente pronto (Blender, Godot, FFmpeg, voz) e guarda no registro de imagens do GitHub. So roda quando a receita muda.
+on:
+  push:
+    branches: [claude/clever-curie-sh23fc]
+    paths: ["arkidia-3d-engine/lightning/Dockerfile", ".github/workflows/arkidia-imagem.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  imagem:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          TOKEN: ${{ github.token }}
+          IMG: ghcr.io/${{ github.repository_owner }}/arkidia-ambiente
+        run: |
+          IMG=$(echo "$IMG" | tr A-Z a-z)
+          echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker build --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" -f arkidia-3d-engine/lightning/Dockerfile -t "$IMG:1" arkidia-3d-engine
+          docker images "$IMG"
+          docker push -q "$IMG:1"
+          docker logout ghcr.io
+          docker manifest inspect "$IMG:1" >/dev/null && echo "IMAGEM PUBLICA" || echo "IMAGEM PRIVADA"
