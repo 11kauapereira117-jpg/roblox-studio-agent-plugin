@@ -21,12 +21,10 @@ def rodar(s, cmd):
 
 
 def main():
-    espaco = os.environ.get("LIGHTNING_TEAMSPACE")
-    if not espaco:
-        ts = [f"{t.owner.name}/{t.name}" for t in Teamspace.list()]
-        if len(ts) != 1:
-            raise SystemExit(f"Preciso saber qual espaco usar: {ts}")
-        espaco = os.environ["LIGHTNING_TEAMSPACE"] = ts[0]
+    ts = list(Teamspace.list())                 # o objeto, e nao o nome: a chave nao enxerga a organizacao
+    if len(ts) != 1:
+        raise SystemExit(f"Esperava um espaco so, achei: {[x.name for x in ts]}")
+    espaco = ts[0]
     try:
         s = Studio(NOME, teamspace=espaco)
     except Exception as e:  # noqa: BLE001 - ainda nao existe
