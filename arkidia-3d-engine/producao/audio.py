@@ -68,7 +68,7 @@ STEP 1: check the workspace credit balance and the listed price of Lovable's OWN
 
 STEP 2 (only if it all fits): generate the {len(falta)} files in parallel, one take each, no retries for taste, as lossless WAV media/{ep}/NAME.wav.
 
-STEP 3 (same turn, needed for delivery): convert each WAV to 16-bit mono FLAC at its own sample rate (ffmpeg -compression_level 12) and write its base64, on ONE line with no line breaks and nothing else, to media/{ep}/b64/NAME.txt. If a text is longer than 900000 characters, split it into NAME.1.txt, NAME.2.txt... Write media/{ep}/b64/sha256.txt with one line per FLAC: "<sha256 of the FLAC bytes>  NAME". Reply with the paths, durations and credits spent.
+STEP 3 (same turn, needed for delivery): convert each WAV to 16-bit mono FLAC at its own sample rate (ffmpeg -compression_level 12) and write its base64, on ONE line with no line breaks and nothing else, to media/{ep}/b64/NAME.txt. Write media/{ep}/b64/sha256.txt with one line per FLAC: "<sha256 of the FLAC bytes>  NAME". Reply with the paths, durations and credits spent.
 
 VOICES
 {vozes}
@@ -77,15 +77,23 @@ In ALL files every line is a separate phrase: short natural pause of about 0.4 s
 {textos}""")
 
 
+def integro(b):
+    """O FLAC traz o MD5 das amostras: decodifica e compara. Vale como prova quando a lista de sha256 nao veio."""
+    with tempfile.TemporaryDirectory() as t:
+        open(t + "/a.flac", "wb").write(b)
+        x = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", t + "/a.flac", "-f", "s16le", "-"], capture_output=True)
+    return b[:4] == b"fLaC" and x.returncode == 0 and hashlib.md5(x.stdout).digest() == b[26:42]
+
+
 def textos(pastas):
-    """Todo base64 de FLAC (comeca com fLaC) dentro dos arquivos das pastas, sozinho ou no meio de uma resposta."""
+    """(nome do arquivo, base64) de todo base64 de FLAC (comeca com fLaC) dentro dos arquivos das pastas, sozinho ou no meio de uma resposta."""
     for d in pastas:
         for raiz, _, nomes in os.walk(d):
             for n in sorted(nomes):
                 a = os.path.join(raiz, n)
                 if os.path.getsize(a) < 60e6:
                     for t in re.findall(rb"ZkxhQ[A-Za-z0-9+/]+={0,2}", open(a, "rb").read()):
-                        yield t
+                        yield n.rsplit(".", 1)[0], t
 
 
 def receber(ep, pastas):
@@ -102,15 +110,17 @@ def receber(ep, pastas):
                 if os.path.getsize(os.path.join(a, n)) < 2e6:
                     certos.update({h.decode(): x.decode() for h, x in re.findall(rb"\b([0-9a-f]{64})\s+\*?(?:\S*/)?(\w+?)(?:\.flac)?(?=\s|\\n|\"|$)", open(os.path.join(a, n), "rb").read())})
     nomes = {b["arquivo"] for b in B}
-    for t in textos(pastas):
+    for arq, t in textos(pastas):
         try:
             b = base64.b64decode(t + b"=" * (-len(t) % 4))
         except ValueError:
             continue
-        n = certos.get(sha(b))
+        n = certos.get(sha(b)) or (arq if arq in nomes and integro(b) else None)
         if n in nomes:
             open(f"{d}/originais/{n}.flac", "wb").write(b)
-    falta = [b["arquivo"] for b in B if not os.path.isfile(f"{d}/originais/{b['arquivo']}.flac")]
+    # provisorio/NOME.flac deixa a producao andar quando o estudio parou no meio; "pedido" continua pedindo a voz oficial
+    onde = {b["arquivo"]: next((x for x in (f"{d}/{p}/{b['arquivo']}.flac" for p in ("originais", "provisorio")) if os.path.isfile(x)), None) for b in B}
+    falta = [k for k, x in onde.items() if not x]
     if falta:
         raise SystemExit("Faltam ou chegaram corrompidos: " + ", ".join(falta))
     modelos = next(p for p in (os.environ.get("ARKIDIA_OUVIDO", ""), "/tmp/arkidia/voz/ouvido") if os.path.isdir(p))
@@ -118,7 +128,7 @@ def receber(ep, pastas):
     for b in B:
         v = P["velocidade"].get(b["quem"], P["velocidade"]["outros"])
         with tempfile.TemporaryDirectory() as t:
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"{d}/originais/{b['arquivo']}.flac", "-af", f"rubberband=tempo={v}:pitchq=quality:formant=preserved:transients=smooth", "-ar", "48000", "-ac", "1", t + "/a.wav"], check=True)
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", onde[b["arquivo"]], "-af", f"rubberband=tempo={v}:pitchq=quality:formant=preserved:transients=smooth", "-ar", "48000", "-ac", "1", t + "/a.wav"], check=True)
             a, sr = sf.read(t + "/a.wav")
         a = encurtar(a, sr, P["pausa_maxima"], [])
         ws, certo = ouvido.alinhar(" ".join(b["linhas"]), a, sr)

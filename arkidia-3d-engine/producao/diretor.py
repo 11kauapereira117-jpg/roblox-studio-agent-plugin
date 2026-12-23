@@ -35,7 +35,7 @@ _CL = [(x, y, 180) for y in (.28, -1.42) for x in (-2.7, -.9, .9, 2.7)]
 LUGARES = {
     "avenida": dict(zona=(6.7, 8.4, -20, 12), fora=1, som="cidade", seg=[(7.63, 3.0, -90, .15)], calcada=1),
     "ap": dict(zona=(-2.6, 2.8, -2.3, -.1), som=None, assentos=[(-.74, .61, 0), (.74, .61, 0), (0, .61, 0)], modo="mesa", olhar=(0, 75), grupo=3),
-    "loja": dict(zona=(-3.4, 3.4, -5.0, 7.6), som="murmurio"),
+    "loja": dict(zona=(-2.0, 2.0, -4.4, -1.4), som="murmurio", olhar=(0, 72)),
     "restaurante": dict(zona=(-4, 4, -3.4, 2.6), som="murmurio", assentos=[(-.95, 0, 90), (.95, 0, -90)], grupo=2),
     "quadra": dict(zona=(-6.5, 6.5, -11, 8), fora=1, som="cidade"),
     "escritorio": dict(zona=(-4.6, 5, -3.2, 3.6), som="escritorio", assentos=[(1.0, .4, 90), (3.0, .4, -90), (1.0, 1.4, 90), (3.0, 1.4, -90), (2.0, 2.70, 0), (1.0, -.6, 90), (3.0, -.6, -90)], grupo=7),
@@ -344,6 +344,8 @@ class Diretor:
                 for q in self.lugar_de:
                     if q in self.atores and q != quem[0] and .8 < math.dist(self.lugar_de[q][:2], P[0][:2]) < 2.2 and (self.atores[quem[0]].get("olha") == q or self.atores[q].get("olha") == quem[0]):
                         jeitos += [(s, "olhos", mv, q) for s in (-1, 1) for mv in ("entra", "lado")]
+            if len(quem) == 1 and str(self.atores[quem[0]].get("segura", "")).split(".")[0] in ("CAIXA", "PIZZA", "UNIFORME"):
+                jeitos = [q for q in jeitos if q[1] != "baixa"]                  # de baixo, a caixa tapa o rosto
             for az, el, mv, ombro in jeitos:
                 le = rnd.uniform(l0, l1)
                 a = base + az
@@ -420,8 +422,12 @@ class Diretor:
                     nota -= .02 * max(0, abs(volta(a - base)) - 40)
                 op.append((nota, len(op), c, de, ate, al, al2, le, le2))
             if op:
-                _, _, c, de, ate, al, al2, le, le2 = max(op)
-                self.usos.append(c)
+                op.sort(reverse=True)
+                c = op[0][2]
+                self.usos.append(c)                                          # a troca de um plano reprovado nao muda a camera dos outros
+                for _ in range(self.troca):                                  # reprovado na previa: proxima camera de outro lado ou altura
+                    op = [q for q in op if (q[2][1], q[2][2]) != (op[0][2][1], op[0][2][2])] or op[1:] or op
+                _, _, c, de, ate, al, al2, le, le2 = op[0]
                 if firme:
                     ate, al2, le = de, al, le2
                 g = rnd.uniform(2, 5.5) * rnd.choice((-1, 1)) if c[0] in ("medio", "inteiro", "aberto") and rnd.random() < .55 else rnd.uniform(-1, 1)
@@ -595,6 +601,7 @@ class Diretor:
             op = [t for t in op if t != a] or op
             tipo = op[0] if rnd.random() < .55 else rnd.choice(op)
         anda = next((n for n in quem if A[n]["acao"] in ("andar", "correr")), None)
+        self.troca = self.h.get("evitar", {}).get(p["id"], 0)
         p["cam"] = self.camera(quem, tipo, forte, dur, sem, p.pop("_firme", 0), anda)
         self.ultimo = quem
         p["atores"], obs = {}, {k: dict(v) for k, v in self.objs.items()}
@@ -622,7 +629,7 @@ class Diretor:
                     f, q = frente(self.base[n]), self.lugar_de[n]
                     d = ACOES[A[n]["acao"]] * 24 * dur
                     x = q[0] + f[0] * d, q[1] + f[1] * d
-                    if self.mapa.livre(x[0] + f[0] * d * 1.2, x[1] + f[1] * d * 1.2, .36) and self.mapa.livre(*x, .36):
+                    if all(self.mapa.livre(x[0] + f[0] * k * .2, x[1] + f[1] * k * .2, .45) for k in range(int(d * 1.7 / .2) + 1)):
                         self.lugar_de[n] = (*x, self.mapa.piso(*x))
         self.nova = False
 
