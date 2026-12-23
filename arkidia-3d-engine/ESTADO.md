@@ -46,7 +46,11 @@ Meta de 20 a 35 min: NAO atingida no teste. Causas: maquinas paradas na instalac
 - Tempo medido: 45 min (interrupcao da sessao 11; criacao, 3 exportacoes e 5 previas 16; exportacao final 1,6; desenho 13,9 = 300 quadros a 2,6 s, 1 maquina, 4 nucleos, sem placa; o resto conferencia e montagem).
 - REGRA: aprovacao em 540x960 a 24 quadros; 1080x1920 so para episodio aprovado. Nao implementar otimizacao nova sem autorizacao.
 
-## Perfil ARKIDIA_YOUTUBE_LONG (inglês, 16:9): prévia de 10 s aguardando aprovação
+## Perfil ARKIDIA_YOUTUBE_LONG (português, 16:9)
+
+- Arquitetura e velocidade aprovadas. Personagem Milo e cores da primeira prévia reprovados (infantis). A prévia em inglês fica só como histórico.
+- Aguardando a escolha do protagonista: `godot_longo/estudos/propostas.jpg` (A Téo, B Caju, C Duda). Desenho novo em `godot_longo/pessoa.gd`, rostos em `biblioteca/rostos2.json`.
+- Depois da escolha: prévia de 10 s com o gancho do milhão de reais e da carteira.
 
 - Motor: `godot_longo/` (boneco 2D articulado em cenário 3D) + `producao/longo.py`. Perfil: `perfis/ARKIDIA_YOUTUBE_LONG.json`. Regras: `ARKIDIA_GROWTH_RULES.md`.
 - Bibliotecas: `godot_longo/biblioteca/` (elenco, gestos, rostos) e `godot_longo/cenario.gd` (ambientes e mobília).

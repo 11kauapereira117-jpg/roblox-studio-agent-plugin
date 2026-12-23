@@ -16,7 +16,7 @@ def antes(rot):
         erro.append("regra 7: o primeiro plano precisa falar o gancho")
     if [p["id"] for p, q in zip(P, P[1:]) if p["dir"]["camera"][0] == q["dir"]["camera"][0]]:
         erro.append("enquadramento repetido em planos seguidos")
-    if sum(bool(p.get("falas")) for p in P) > len(rot.get("traducao", [])):
+    if rot["idioma"] != "pt" and sum(bool(p.get("falas")) for p in P) > len(rot.get("traducao", [])):
         aviso.append("falta traducao em portugues para revisao")
     if not rot.get("teste"):                                              # episodio completo: o que depende do dono do canal
         for k, n in (("titulos", "regra 6: titulos para validar"), ("thumbnail", "regra 6: ideia de thumbnail"), ("playlist", "regra 12: playlist"), ("proximo", "regra 13: episodio recomendado na tela final")):

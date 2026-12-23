@@ -1,0 +1,8 @@
+{
+ "A": {"nome": "TÉO", "ideia": "Esperto que sempre acha um atalho", "fundo": ["8fa39a", "c7b9a0"], "corte": "aberta", "cabelo_tipo": "onda", "rosto": [48, 53, 2.35, 0.13], "nariz": true, "pele": "c98f68", "cabelo": "33283a", "roupa": "c2873c", "camisa": "ece2d2", "calca": "3f4657", "tenis": "8c4a3f",
+  "pose": {"pes": [-20, 23], "cabeca": 0.05, "vira": 0.35, "e": [-13, 80, 1, "bolso"], "d": [48, -10, 1, "lapis", -0.2]}, "cara": "ironia"},
+ "B": {"nome": "CAJU", "ideia": "Sossegado até tudo dar errado", "fundo": ["a08a86", "bfa995"], "corte": "ziper", "largo": 1.10, "cabelo_tipo": "gorro", "rosto": [50, 50, 2.15, 0.06], "pele": "e3b48c", "cabelo": "4a3230", "gorro": "b4503f", "roupa": "3e5f56", "detalhe": "dfb560", "calca": "56505c", "tenis": "d9cdbb",
+  "pose": {"pes": [-22, 20], "cabeca": -0.08, "vira": -0.3, "e": [-60, 24, -1, "aberta", 0.35], "d": [60, 24, 1, "aberta", -0.35]}, "cara": "tedio"},
+ "C": {"nome": "DUDA", "ideia": "Confiança demais, plano de menos", "fundo": ["8c93aa", "b7a99d"], "corte": "trico", "largo": 0.94, "cabelo_tipo": "cachos", "rosto": [46, 49, 2.05, 0.10], "nariz": true, "pele": "8a5a44", "cabelo": "2c2230", "sobrancelha": "231a28", "roupa": "7f3f56", "detalhe": "e2cda6", "calca": "4a5d78", "tenis": "e6dccb",
+  "pose": {"pes": [-17, 24], "cabeca": 0.04, "vira": 0.25, "e": [-19, 66, 1, "punho", -1.0], "d": [66, 2, 1, "aponta", 0.1]}, "cara": "felicidade"}
+}
