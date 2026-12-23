@@ -87,7 +87,17 @@ def do_cache(g):
     debs = glob.glob(W + "/pacotes/*.deb")
     if not debs:
         return False
-    r = subprocess.run(["apt-get", "install", "-y", "-qq", "--no-install-recommends", *debs], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, env=dict(os.environ, NEEDRESTART_SUSPEND="1", DEBIAN_FRONTEND="noninteractive"))
+    # 23/12/2026: numa maquina este passo levou 14 min e em outra 3,5 (normal: 15 s). Nada aqui pode esperar rede, trava do apt ou paginas de manual.
+    t = time.time()
+    subprocess.run("systemctl stop --no-block unattended-upgrades apt-daily.timer apt-daily-upgrade.timer apt-daily.service apt-daily-upgrade.service; rm -f /var/lib/man-db/auto-update", shell=True, stderr=subprocess.DEVNULL)
+    cmd = ["apt-get", "install", "-y", "-qq", "--no-install-recommends", "--no-download", "-o", "DPkg::Lock::Timeout=60", *debs]
+    try:
+        r = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, timeout=150, env=dict(os.environ, NEEDRESTART_SUSPEND="1", DEBIAN_FRONTEND="noninteractive"))
+    except subprocess.TimeoutExpired:
+        print("Pacotes do cache travaram por 150 s:", subprocess.run("ps -eo etimes,args --sort=-etimes | grep -E 'apt|dpkg' | head -5", shell=True, capture_output=True, text=True).stdout, flush=True)
+        subprocess.run(["dpkg", "--configure", "-a"], timeout=300)
+        return False
+    print(f"Pacotes do cache: {time.time() - t:.0f} s", flush=True)
     if r.returncode:
         print("Pacotes do cache nao serviram:", r.stderr[-200:], flush=True)
     return not r.returncode

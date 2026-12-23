@@ -48,9 +48,19 @@ def olho(p, quadros):
         q = M @ (topo + Vector((0, -.22, .24)))
         v = world_to_camera_view(cena, cena.camera, q)
         fora += not (.06 < v.x < .94 and .30 < v.y < 1.0 and v.z > 0)
-        d = q - c
-        bate, _, _, _, ob, _ = cena.ray_cast(bpy.context.evaluated_depsgraph_get(), c + d.normalized() * .06, d.normalized(), distance=max(.01, d.length - .42))
-        tapado += bate and not any(m.material and "vidro" in m.material.name.lower() for m in ob.material_slots)
+        dg = bpy.context.evaluated_depsgraph_get()
+        for ponto in ((-.12, -.24, .28), (.12, -.24, .28), (0, -.24, .12)):          # olhos e boca
+            d = M @ (topo + Vector(ponto)) - c
+            r, o0, falta = d.normalized(), c + d.normalized() * .06, d.length - .10
+            while falta > 0:
+                bate, onde, _, _, ob, _ = cena.ray_cast(dg, o0, r, distance=falta)
+                if not bate or not (ob.name.startswith(nome + "_") or any(m.material and "vidro" in m.material.name.lower() for m in ob.material_slots)):
+                    break
+                falta -= (onde - o0).length + .01                                       # cabelo, oculos e a propria mao nao contam
+                o0 = onde + r * .01
+            if falta > 0 and bate:
+                tapado += 1
+                break
     cena.camera, n = antes, len(quadros)
     return ([f"rosto de {nome} fora do quadro em {fora} de {n} amostras"] if fora * 2 >= n else []) + ([f"rosto de {nome} tapado em {tapado} de {n} amostras"] if tapado * 4 >= n else [])
 
