@@ -18,11 +18,11 @@
  "legenda": {
   "estilo": "discreta",
   "fonte": "Poppins SemiBold",
-  "tamanho": 0.027,
-  "altura": 0.065,
-  "palavras": 7,
-  "letras": 44,
-  "contorno": 0.0012
+  "tamanho": 0.054,
+  "altura": 0.055,
+  "palavras": 6,
+  "letras": 30,
+  "contorno": 0.0036
  },
  "som": {
   "corte": 0.12,

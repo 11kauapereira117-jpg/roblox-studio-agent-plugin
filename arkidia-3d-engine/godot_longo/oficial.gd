@@ -140,8 +140,9 @@ func _cabeca_dele() -> void:
 		"grito": var q := bola(b + Vector2(0, 2), Vector2(8.5, 5 + 6 * ab), 30); pinta(q, M); dentro(q, bola(b + Vector2(0, 11 + 6 * ab), Vector2(8, 8), 24), Color("d9675c"))
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 
+func _raiz() -> Vector2: return C() * Vector2(-8, -20)
 func _rabo() -> void:
-	var o := C() * Vector2(-8, -20); var an: float = d.rabo + d.abana * sin(t * 21) * .32
+	var o := _raiz(); var an: float = d.rabo + d.abana * sin(t * 21) * .32
 	draw_set_transform_matrix(Transform2D(an, o) * Transform2D(0, Vector2(128, 20))); var q := cp([-128, -14, -152, -14, -172, -28, -176, -48, -166, -58, -162, -46, -160, -34, -148, -28, -128, -32]); vulto(q, CA, 5); pelos(q, 50, 3, CE, Vector2(-.7, -.7)); dentro(q, cp([-180, -46, -176, -62, -162, -62, -160, -46, -168, -42]), CR); draw_set_transform_matrix(Transform2D.IDENTITY)
 
 func _chinelo(o: Vector2, v: Vector2, est: float, parte: int) -> void:   # parte 0 inteiro, -1 metade da tira, 1 metade do calcanhar; est: borracha esticada
@@ -168,6 +169,8 @@ func _cao() -> void:
 		var g: float = d.patas[0 if i < 0 else 1] + sin(t * 2.9 + i) * 1.2; var a := Vector2(i * 17, -96); var j := Vector2(i * 40, -101 - g * .5); var b := Vector2(i * 47, -76 - g); vulto(fita(a, j, b, 9.5, 8.5, 7.5), CA, 5); pelos_fita(a, j, b, 7.5, 26, 20 + i)
 		var m := cp([i * 38, -80 - g, i * 47, -84 - g, i * 56, -78 - g, i * 57, -66 - g, i * 47, -61 - g, i * 38, -67 - g]); vulto(m, CR, 4); for k in 2: fio([i * (44 + k * 6), -69 - g, i * (44 + k * 6), -63 - g], M, 1.5)
 	vulto(cp([-25, -116, 0, -107, 25, -116, 25, -107, 0, -98, -25, -107]), Color("e8b93e"), 4); vulto(bola(Vector2(sin(t * 4) * .8, -95), Vector2(6, 6.5), 22), Color("f0d27a"), 3); fio([-2, -96, 2, -94], M, 1.2)
+	_cao_cabeca()
+func _cao_cabeca() -> void:
 	var R := K(); var vi: float = d.vira * 6
 	for i in [-1, 1]:                                               # orelhas balancam a partir da raiz
 		draw_set_transform_matrix(R * Transform2D(-i * d.orelha + sin(t * 2.6 + i) * .02, Vector2(i * 28, -56)) * Transform2D(0, Vector2(-i * 28, 56)))

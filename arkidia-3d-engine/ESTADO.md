@@ -64,4 +64,8 @@ Meta de 20 a 35 min: NAO atingida no teste. Causas: maquinas paradas na instalac
 - Padrao permanente no perfil `perfis/ARKIDIA_YOUTUBE_LONG.json` (chave `identidade`), referencia `godot_longo/estudos/quadros/D_protagonista_sofa.jpg`. Milo, Teo/Caju/Duda e A/B/C: REPROVADOS, nao voltar.
 - Personagens articulados: `godot_longo/oficial.gd`. Direcao: `godot_longo/sala.gd` (roteiro com `"palco": "sala"`): a sala e fotografada uma vez por camera; dupla e sombra sao desenhadas em todo quadro.
 - Previa `episodios/previa_oficial` (14,75 s, 960x540, 24 qps): cerca de 75 s de roteiro pronto a MP4, em 4 CPUs. Aguarda aprovacao da animacao e da voz (`producao/voz_pt.py`, Supertonic 3 voz 5). Kokoro em portugues: REPROVADA.
-- Falta: novos cenarios e figurantes no estilo oficial, andar, trilhas separadas para dublagem.
+- HISTORIAS COMPLETAS (roteiro com `"palco": "historia"`): `godot_longo/historia.gd` (diretor), `gente.gd` (elenco de corpo inteiro: protagonista, vizinho, caramelo de quatro patas; `ang` 0 frente, 90 lado, 180 costas), `mundo.gd` (sala com porta que abre, rua, praca), `movimentos.json` (biblioteca permanente; em `acoes`: `[nome, segundo ou "@palavra", velocidade]`).
+- Fotos dos cenarios ficam em cache (`obra/fotos_cache`); so refaz a camera que mudou. `pan` nunca pode passar da borda: largura da foto = ultimo numero da `camera`.
+- Exemplo: `episodios/teste_60s` (`encenacao.py` gera o `roteiro.json`). 59,5 s em cerca de 197 s de render, 4 CPUs.
+- Voz Supertonic 3: codigo MIT; PESOS OpenRAIL-M (README oficial). Texto integral da licenca dos pesos ainda NAO lido (huggingface.co bloqueado na rede): ler antes de publicar com ela.
+- Falta: aprovacao do teste de 60 s e da voz; trilhas separadas para dublagem; mais cenarios e figurantes; episodio longo nunca foi testado.

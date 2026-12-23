@@ -11,6 +11,12 @@ if(tipo==3){c=mix(a,b,smoothstep(.25,.8,fb(u*2.2)))*(.94+.12*fb(u*60.));}
 if(tipo==4){float s=fract(u.x/.115);float k=h(vec2(floor(u.x/.115),3.));c=mix(a,b,.35*k+.5*fb(vec2(u.x*55.,u.y*4.)));c*=mix(.52,1.,smoothstep(0.,.07,min(s,1.-s)));}
 if(tipo==5){float d=length(v.xz);float z=d*15.+.35*abs(fract(atan(v.z,v.x)*11.)-.5);float k=mod(floor(z),4.);c=k<1.?a:(k<2.?b:(k<3.?mix(a,vec3(.75,.32,.2),.7):a*.86));c*=.82+.3*fb(v.xz*90.);}
 if(tipo==6){float z=fract(u.y*13.+abs(fract(u.x*7.)-.5)*1.3);c=mix(a,b,smoothstep(.46,.5,z)-smoothstep(.96,1.,z));c*=(1.+sin(u.x*900.)*sin(u.y*900.)*.06)*(.88+.2*fb(u*60.));}
+if(tipo==7){vec2 q=u/.46;vec2 i=floor(q);vec2 e=min(fract(q),1.-fract(q));c=mix(a,b,.6*h(i)+.5*fb(u*5.))*(.86+.24*fb(u*46.));c*=mix(.66,1.,smoothstep(.0,.03,min(e.x,e.y)));}
+if(tipo==8){float w=fb(vec2(u.x*42.,u.y*13.)+fb(u*3.)*4.);c=mix(a,b,smoothstep(.25,.75,w))*(.82+.36*fb(u*1.3));}
+if(tipo==9){float w=abs(sin(u.x*17.));float l=fract(u.y*5.);c=mix(a,b,h(vec2(floor(u.x*5.41),floor(u.y*5.))))*(.62+.42*w)*mix(.62,1.,smoothstep(0.,.16,l));}
+if(tipo==10){vec3 q=v*7.;float w=r(q.xy+q.z*1.7)*.55+r(q.zy*2.1+q.x)*.45;float w2=r(q.xz*4.+q.y*3.)*.6+r(q.xy*5.)*.4;c=mix(b,a,smoothstep(.32,.62,w*.6+w2*.4))*(.80+.30*smoothstep(-.3,.6,n.y));}
+if(tipo==11){float y=u.y/.62+.26*sin(u.x*4.2);float k=step(.5,fract(y));vec2 q=u/.052;float p2=h(floor(q));vec2 e=min(fract(q),1.-fract(q));c=mix(a,b,k)*(.86+.22*p2)*mix(.78,1.,smoothstep(0.,.14,min(e.x,e.y)));}
+if(tipo==12){c=mix(a,b,fb(u*2.))*(.86+.26*h(floor(u*70.)));}
 ALBEDO=c;if(tipo!=1)ROUGHNESS=.92;SPECULAR=.25;}"
 var sht: Shader
 func tx(t: int, a: String, b: String) -> ShaderMaterial:
@@ -44,7 +50,7 @@ func _ready() -> void:
 	var im := get_viewport().get_texture().get_image(); im.resize(1920, 1080, Image.INTERPOLATE_LANCZOS); im.save_png(a[1]); get_tree().quit()
 
 func _foco() -> void:                                              # fundo desfoca com a distancia; a dupla e desenhada depois, nitida
-	var q := QuadMesh.new(); q.size = Vector2(2, 2); var sh := Shader.new(); sh.code = "shader_type spatial; render_mode unshaded, depth_test_disabled, cull_disabled, shadows_disabled, fog_disabled; uniform sampler2D t: hint_screen_texture, filter_linear, repeat_disable; uniform sampler2D z: hint_depth_texture, filter_nearest; uniform float ini=3.55; void vertex(){POSITION=vec4(VERTEX.xy,1.,1.);} float D(vec2 u,mat4 i){vec4 w=i*vec4(vec3(u,texture(z,u).r)*2.-1.,1.);return -w.z/w.w;} void fragment(){float d=D(SCREEN_UV,INV_PROJECTION_MATRIX);float k=clamp((d-ini)*.75,0.,1.)*.0042;vec3 c=vec3(0.);float s=0.;for(int j=0;j<40;j++){float a=float(j)*2.39996;float r=sqrt(float(j)/40.);vec2 u=SCREEN_UV+vec2(cos(a),sin(a)*1.777)*r*k;float w=D(u,INV_PROJECTION_MATRIX)>ini-.05||k<.0001?1.:.02;c+=texture(t,u).rgb*w;s+=w;}ALBEDO=c/s;ALPHA=1.;}"
+	var q := QuadMesh.new(); q.size = Vector2(2, 2); var sh := Shader.new(); sh.code = "shader_type spatial; render_mode unshaded, depth_test_disabled, cull_disabled, shadows_disabled, fog_disabled; uniform sampler2D t: hint_screen_texture, filter_linear, repeat_disable; uniform sampler2D z: hint_depth_texture, filter_nearest; uniform float ini=3.55; uniform float fundo=.75; void vertex(){POSITION=vec4(VERTEX.xy,1.,1.);} float D(vec2 u,mat4 i){vec4 w=i*vec4(vec3(u,texture(z,u).r)*2.-1.,1.);return -w.z/w.w;} void fragment(){float d=D(SCREEN_UV,INV_PROJECTION_MATRIX);float k=clamp((d-ini)*fundo,0.,1.)*.0042;vec3 c=vec3(0.);float s=0.;for(int j=0;j<40;j++){float a=float(j)*2.39996;float r=sqrt(float(j)/40.);vec2 u=SCREEN_UV+vec2(cos(a),sin(a)*1.777)*r*k;float w=D(u,INV_PROJECTION_MATRIX)>ini-.05||k<.0001?1.:.02;c+=texture(t,u).rgb*w;s+=w;}ALBEDO=c/s;ALPHA=1.;}"
 	var m := ShaderMaterial.new(); m.shader = sh; m.render_priority = -20; var n := peca(q, Vector3(0, .8, 0), m); n.extra_cull_margin = 100; n.cast_shadow = 0
 
 func _dupla() -> void:
@@ -58,8 +64,8 @@ func _dupla() -> void:
 
 func _sala() -> void:
 	ambiente("a9a6cf", .50); var md := tx(0, "8a5a38", "5d3a24"); var mc := tx(0, "c99a66", "a87444")
-	cx(Vector3(0, -.03, .5), Vector3(16, .06, 7), tx(1, "b07a4c", "7d4f2f")); cx(Vector3(0, 1.75, -1.5), Vector3(16, 3.5, .1), tx(3, "8f9ab8", "7884a6"))
-	cx(Vector3(0, .42, -1.43), Vector3(16, .84, .04), tx(4, "e4d8c2", "cdbfa6")); cx(Vector3(0, .86, -1.41), Vector3(16, .05, .08), tx(0, "efe5d2", "ddd0b8")); cx(Vector3(0, .07, -1.40), Vector3(16, .14, .06), tx(0, "efe5d2", "ddd0b8"))
+	cx(Vector3(0, -.03, .5), Vector3(16, .06, 7), tx(1, "b07a4c", "7d4f2f")); faixa(1.05, 2.1, -1.5, .1, tx(3, "8f9ab8", "7884a6")); cx(Vector3(0, 2.8, -1.5), Vector3(16, 1.4, .1), tx(3, "8f9ab8", "7884a6")); _porta()
+	faixa(.42, .84, -1.43, .04, tx(4, "e4d8c2", "cdbfa6")); faixa(.86, .05, -1.41, .08, tx(0, "efe5d2", "ddd0b8")); faixa(.07, .14, -1.40, .06, tx(0, "efe5d2", "ddd0b8"))
 	var tp := CylinderMesh.new(); tp.top_radius = 1.45; tp.bottom_radius = 1.45; tp.height = .014; tp.radial_segments = 72; peca(tp, Vector3(.05, .007, .95), tx(5, "eadbbd", "3f6f7a"))
 	# sofa de linho
 	var li := tx(2, "e0d2b8", "c2b193"); var l2 := tx(2, "d3c4a8", "b5a485"); var ve := mat(Color("a8987c"))
@@ -102,3 +108,19 @@ func _sala() -> void:
 	var ori := Node3D.new(); add_child(ori); ori.rotation = s.rotation; var cen := Vector3(.1, .95, -.3) + ori.basis.z * 2.9
 	for q in [[0, 1.9, 20, 2.0], [0, -2.05, 20, 2.0], [-5.35, 0, 9, 2.2], [5.45, 0, 9, 2.2], [-.28, 0, .07, 2.2], [.42, 0, .07, 2.2], [0, .28, 3, .06]]:
 		var n := cx(cen + ori.basis.x * q[0] + ori.basis.y * q[1], Vector3(q[2], q[3], .03), mat(Color.WHITE), s.rotation); n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+
+# --- porta da sala: vao na parede (x de -3.25 a -2.35), porta_ que gira de verdade e o quintal do outro lado
+var porta_: Node3D
+func faixa(y: float, h: float, z: float, d: float, m: Material) -> void: cx(Vector3(-5.625, y, z), Vector3(4.75, h, d), m); cx(Vector3(2.825, y, z), Vector3(10.35, h, d), m)
+func _porta() -> void:
+	var b := tx(0, "efe5d2", "ddd0b8"); for x in [-3.285, -2.315]: cx(Vector3(x, 1.06, -1.42), Vector3(.09, 2.12, .14), b)
+	cx(Vector3(-2.8, 2.14, -1.42), Vector3(1.10, .10, .15), b); porta_ = Node3D.new(); porta_.position = Vector3(-3.24, 0, -1.44); add_child(porta_); var c := tx(0, "39727c", "2d5c66"); var c2 := tx(0, "4a8791", "3a6f79")
+	var l := [cx(Vector3(.44, 1.03, 0), Vector3(.88, 2.05, .05), c)]
+	for q in [[.24, 1.52, .72], [.64, 1.52, .72], [.24, .56, .80], [.64, .56, .80]]: for z in [-.028, .028]: l.append(cx(Vector3(q[0], q[1], z), Vector3(.30, q[2], .014), c2))
+	for z in [-.055, .055]: l.append(bola(Vector3(.81, 1.0, z), .036, "e8b93e")); l.append(tubo(Vector3(.81, 1.0, z * .6), .026, .026, .03, "b98a2a", Vector3(PI / 2, 0, 0)))
+	l.append(bola(Vector3(.44, 1.62, .03), .013, "2b2a35"))
+	for x in l: remove_child(x); porta_.add_child(x)
+	cx(Vector3(-2.8, -.04, -3.2), Vector3(5, .06, 3.3), tx(7, "d8ccb8", "b9ab97")); cx(Vector3(-2.8, .5, -4.9), Vector3(9, 1.1, .1), tx(3, "e0a35f", "cd8c4b")); cx(Vector3(-2.8, 1.07, -4.9), Vector3(9, .07, .2), tx(3, "f2ead9", "ddd0b8"))
+	var ce := cx(Vector3(-2.8, 3, -7), Vector3(16, 7, .1), mat(Color("7fb4cc"), .18)); ce.cast_shadow = 0
+	for q in [[-3.6, 1.5, -5.6, .9], [-2.4, 1.7, -5.9, 1.0], [-1.5, 1.4, -5.5, .7]]: bola(Vector3(q[0], q[1], q[2]), q[3], "5f8f5a")
+	lampada(Vector3(-2.8, 1.9, -2.6), "ffe9c0", 1.6, 3.5)

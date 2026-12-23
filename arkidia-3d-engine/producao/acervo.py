@@ -245,3 +245,17 @@ def latido():
 
 
 SONS.update(borracha=(borracha, .10), ganido=(lambda d: ganido(), .13), latido=(lambda d: latido(), .22), rosnadinho=(lambda d: urro(3.2, min(d, 1.4)), .20))
+
+
+def assobio():
+    """Assobio de quem disfarca: cinco notas curtas com vibrato e ar."""
+    r = np.zeros(int(1.7 * SR))
+    for t0, a, d in ((0, 1175, .20), (.24, 1397, .16), (.44, 1568, .30), (.82, 1318, .18), (1.04, 1175, .46)):
+        t = T(d)
+        s = np.sin(fase(a * (1 + .012 * np.sin(2 * np.pi * 6 * t)) - 90 * np.exp(-t * 40))) * np.minimum(1, t / .03) * np.minimum(1, (d - t) / .05)
+        i = int(t0 * SR)
+        r[i:i + len(s)] += s
+    return r
+
+
+SONS.update(assobio=(lambda d: assobio(), .07))
