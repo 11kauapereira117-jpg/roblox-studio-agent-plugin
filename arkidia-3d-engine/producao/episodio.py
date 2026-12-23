@@ -132,6 +132,8 @@ def planejar(a, tempo, tamanho):
         cen = q["cena"].split("_")[0]
         cod[cen] = cod.get(cen) or codigo(cen)
         img = {k: v for k, v in P[q["id"]].items() if k not in ("falas", "sons", "minimo", "sobra", "zoom")}
+        if q.get("labios"):
+            img["labios"] = q["labios"]
         r.append(dict(id=q["id"], cena=q["cena"], quadros=q["quadros"], chave=sha(json.dumps(img, sort_keys=True), q["quadros"], tempo["fps"], cod[cen], tamanho, a.perfil)))
     return r
 
@@ -168,7 +170,7 @@ def exportar(a, tempo, cenas, ids=None):
         d = f"{a.pasta}/cenas/{g}"
         rot = json.load(open(a.roteiro))
         t = {p["id"]: p["quadros"] for p in tempo["planos"]}
-        k = sha(json.dumps([[{x: y for x, y in p.items() if x != "falas"}, t[p["id"]]] for p in rot["planos"] if p["cena"] == g and (not ids or p["id"] in ids)], sort_keys=True), codigo(g.split("_")[0]))
+        k = sha(json.dumps([[{x: y for x, y in p.items() if x != "falas"}, t[p["id"]], *[q["labios"] for q in tempo["planos"] if q["id"] == p["id"] and q.get("labios")]] for p in rot["planos"] if p["cena"] == g and (not ids or p["id"] in ids)], sort_keys=True), codigo(g.split("_")[0]))
         if os.path.isfile(d + "/chave") and open(d + "/chave").read() == k:
             continue
         shutil.rmtree(d, ignore_errors=True)

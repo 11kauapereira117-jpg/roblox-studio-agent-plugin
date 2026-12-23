@@ -66,11 +66,13 @@ def godot(a, cena, tela, avi, med, tamanho, *extra):
     txt = open(conf).read().replace("viewport_width=720", "viewport_width=" + w).replace("viewport_height=1280", "viewport_height=" + h)
     if "fsr" in extra:                                                # desenha com 77% do tamanho e reconstroi: 29% menos tempo em 1920x1080, medido na CPU
         txt = txt.replace("anti_aliasing/quality/msaa_3d=0\n", "anti_aliasing/quality/msaa_3d=0\nscaling_3d/mode=1\nscaling_3d/scale=0.77\n")
+    fps = json.load(open(cena + "/cena.json"))["fps"]
+    txt = txt.replace("movie_writer/fps=24", f"movie_writer/fps={fps}")
     open(conf, "w").write(txt)
     for v in (avi, med):
         if os.path.exists(v):
             os.remove(v)
-    cmd = comando(tela, [a.godot, "--path", proj, "--rendering-driver", "vulkan", "--audio-driver", "Dummy", "--write-movie", avi, "--fixed-fps", "24"])
+    cmd = comando(tela, [a.godot, "--path", proj, "--rendering-driver", "vulkan", "--audio-driver", "Dummy", "--write-movie", avi, "--fixed-fps", str(fps)])
     txt = rodar([*cmd, "--", "--cena", cena, "--saida", med, *extra], a.limite)
     if not os.path.isfile(med):
         raise RuntimeError("O Godot nao terminou:\n" + "\n".join(txt.splitlines()[-25:]))

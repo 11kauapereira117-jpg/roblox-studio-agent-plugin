@@ -349,12 +349,17 @@ class Adulto(Personagem):
         m, r = Malha(), P0._cab["r"]
         for s in (-1, 1):
             c = P0.frente(s * .36, .10, .05)
-            m.superelipsoide((c.x, c.y - .004, c.z), .068, .010, .050, 4, H, 0, 28, 12)
-            m.superelipsoide((c.x, c.y + .003, c.z), .076, .009, .058, 4, H, 1, 28, 12)
+            if lente:
+                m.superelipsoide((c.x, c.y - .004, c.z), .068, .010, .050, 4, H, 0, 28, 12)
+                m.superelipsoide((c.x, c.y + .003, c.z), .076, .009, .058, 4, H, 1, 28, 12)
+            else:                                                     # de grau: so a armacao, para os olhos aparecerem
+                volta = [math.radians(a) for a in range(0, 361, 15)]
+                quad = lambda v, r: math.copysign(abs(v) ** .5, v) * r
+                m.caminho([(c.x + quad(math.cos(a), .074), c.y - .006, c.z + quad(math.sin(a), .058)) for a in volta], [(0, .0065), (1, .0065)], H, 1, 8, 72)
             m.caminho([(s * .160, -r.y * .98, c.z + .02), (s * (r.x + .016), -r.y * .70, c.z + .02), (s * (r.x + .016), .02, c.z + .02)], [(0, .008), (1, .008)], H, 1, 8, 16)
         c = P0.frente(0, .12, .07)
         m.superelipsoide((c.x, c.y, c.z), .022, .009, .010, 3, H, 1, 16, 8)
-        self._ob(m, "Oculos", [mat("liso", lente, .06), mat("liso", aro, .3)])
+        self._ob(m, "Oculos", [mat("liso", lente or "0E1014", .06), mat("liso", aro, .3)])
 
     def _p_fone(self, cor):
         m, r = Malha(), P0._cab["r"]
@@ -481,8 +486,8 @@ class RostoAdulto(Rosto):
 
 # ---- Elenco -----------------------------------------------------------------------------------------------------
 
-_CABELO = dict(                                                       # degrade baixo nos lados e topete texturizado
-    volumes=[(0, .12, .90, 1.035, .98, .26), (0, .58, .30, 1.03, .54, .62), (.955, .22, .50, .085, .70, .40, 3.6), (-.955, .22, .50, .085, .70, .40, 3.6), (0, -.10, 1.08, .86, .86, .24, 2.3)],
+_CABELO = dict(rug_cabelo=.55,                                                       # degrade baixo nos lados e topete texturizado
+    volumes=[(0, .12, .90, 1.035, .98, .26), (0, .58, .30, 1.03, .54, .62), (.955, .22, .50, .085, .70, .40, 3.6), (-.955, .22, .50, .085, .70, .40, 3.6), (0, -.10, 1.08, .86, .86, .24, 2.3), (0, .74, .86, .97, .40, .36)],
     mechas=[([(-.62, .30, 1.10), (-.72, -.60, 1.50), (-.56, -1.18, 1.46), (-.30, -1.22, 1.02)], .082, .7),
             ([(-.30, .30, 1.15), (-.34, -.62, 1.66), (-.12, -1.26, 1.58), (.16, -1.26, 1.06)], .088, .7),
             ([(.05, .30, 1.15), (.06, -.62, 1.72), (.30, -1.24, 1.62), (.56, -1.18, 1.10)], .088, .7),
@@ -510,7 +515,7 @@ for _n, _k in {
     "FUT": dict(camisa="F2C22E", manga="F2C22E", curta=1, shorts=1, meia="1F5FA8", calca="1F5FA8", tec_calca="malha", tenis="E9502C", detalhe="1E8A4C", pecas=[("letra", "10", 0, .97, .20, "1E8A4C"), ("letra", "10", 0, .96, .34, "1E8A4C", 1)]),
     "FUT2": dict(camisa="2E5FC2", manga="2E5FC2", curta=1, shorts=1, meia="F4F4F4", calca="F4F4F4", tec_calca="malha", tenis="15171C", detalhe="F4F4F4", pecas=[("letra", "7", 0, .97, .20, "FFFFFF"), ("letra", "7", 0, .96, .34, "FFFFFF", 1)]),
     "SOCIAL": dict(camisa="A9C4E2", manga="A9C4E2", calca="3A4254", tec_calca="tecido", tenis="4A2E20", detalhe="6B4630", sola="2A1C16", pecas=[("gola", "A9C4E2")]),
-    "SOCIAL2": dict(camisa="6E2436", manga="6E2436", calca="1F2026", tec_calca="tecido", tenis="1B1B1F", detalhe="3A3A40", sola="101014", pecas=[("gola", "6E2436"), ("oculos", "BFD3DC", "1B1B1F")]),
+    "SOCIAL2": dict(camisa="6E2436", manga="6E2436", calca="1F2026", tec_calca="tecido", tenis="1B1B1F", detalhe="3A3A40", sola="101014", pecas=[("gola", "6E2436"), ("oculos", None, "1B1B1F")]),
     "EMPRESA": dict(camisa="F5F3EE", manga="222B45", calca="222B45", tec_calca="tecido", tenis="17171B", detalhe="2A2A30", sola="0E0E12", pecas=[("terno", "222B45"), ("gola", "F5F3EE", 0), ("gravata", "C23A34")]),
     "CHEF": dict(camisa="F7F6F1", manga="F7F6F1", calca="3B3E46", tec_calca="tecido", tenis="1E1F24", detalhe="C23A34", pecas=[("gola", "F7F6F1", 0), ("avental", "C23A34"), "touca"]),
     "OBRA": dict(camisa="8C98A4", manga="8C98A4", curta=1, calca="4A5A74", tenis="A06A34", detalhe="3A2A20", sola="3A2A20", pecas=[("colete", "F07A1E"), ("capacete_obra", "F5C32C")]),

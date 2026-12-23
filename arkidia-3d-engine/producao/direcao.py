@@ -596,7 +596,9 @@ class Diretor:
         falta = {f["quem"] for p in self.planos for f in p["falas"]} - set(v)
         if falta:
             raise Erro(f"voz sem ficha em 'vozes': {', '.join(sorted(falta))}")
-        return dict(titulo=self.h["titulo"], fps=24, formato="horizontal" if self.deitado else "vertical", palco=1, idioma=self.lingua, vozes=v, fim_preto=self.h.get("fim_preto", 1.0), musica=self.musica, planos=self.planos)
+        perfil = self.h.get("perfil")
+        fps = json.load(open(f"{MOTOR}/perfis/{perfil}.json"))["fps"] if perfil else 24
+        return dict(titulo=self.h["titulo"], **(dict(perfil=perfil) if perfil else {}), fps=fps, formato="horizontal" if self.deitado else "vertical", palco=1, idioma=self.lingua, vozes=v, fim_preto=self.h.get("fim_preto", 1.0), musica=self.musica, planos=self.planos)
 
     def variedade(self):
         u = [q for q in self.usos if q[0] != "longe"]

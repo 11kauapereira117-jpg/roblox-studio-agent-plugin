@@ -93,6 +93,23 @@ def repartir(p, partes, falas, q, fps):
     return r
 
 
+def labios(rot, planos, pasta):
+    """Plano com "fala": NOME ganha a abertura da boca medida no audio, 15 vezes por segundo."""
+    quem, trilho = {p["id"]: p["fala"] for p in rot["planos"] if "fala" in p}, []
+    for q in planos:
+        trilho += [(q["inicio"] + f["t"], pasta + "/falas/" + f["arquivo"]) for f in q["falas"]]
+        if q["id"] not in quem:
+            continue
+        ini, arq = trilho[-1]                                       # a fala em curso comecou neste plano ou num anterior
+        a = sf.read(arq)[0]
+        e = np.sqrt(np.convolve(a * a, np.ones(2400) / 2400, "same"))
+        n, v = int(q["quadros"] / rot["fps"] * 15) + 2, []
+        for i in range(n):
+            j = int((q["inicio"] + i / 15 - ini) * SR)
+            v.append(float(e[j]) if 0 <= j < len(e) else 0)
+        q["labios"] = {quem[q["id"]]: [round(min(1, max(0, (x - .02) / .19)) ** .75, 2) for x in v]}
+
+
 def main():
     rot, pasta, modelo, vozes = json.load(open(sys.argv[1])), *sys.argv[2:5]
     os.makedirs(pasta + "/falas", exist_ok=True)
@@ -141,6 +158,7 @@ def main():
         for x, n in zip([p, *partes], repartir(p, partes, falas, q, rot["fps"])):
             planos.append(dict(id=x["id"], cena=x["cena"], quadros=n, inicio=total / rot["fps"], falas=falas if x is p else []))
             total += n
+    labios(rot, planos, pasta)
     json.dump(dict(fps=rot["fps"], total=total, planos=planos), open(pasta + "/tempo.json", "w"), ensure_ascii=False, indent=1)
     print(f"[ARKIDIA] {len(planos)} planos, {total / rot['fps']:.1f} s" + (f", palavras confirmadas no audio: {np.mean(certas):.0%}" if certas else ""))
 

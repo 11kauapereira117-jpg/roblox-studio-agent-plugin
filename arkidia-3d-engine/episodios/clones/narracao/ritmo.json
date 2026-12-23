@@ -1,0 +1,4 @@
+[{"arquivo":"01","plano":"a01","quem":"narrador"},{"arquivo":"02","plano":"b01","quem":"lucas"},{"arquivo":"03","plano":"c01","quem":"narrador","guardar":[[16.4,0.25]]},
+{"arquivo":"04","plano":"d01","quem":"chefe","guardar":[[0.8,0.3]]},{"arquivo":"05","plano":"e01","quem":"narrador"},{"arquivo":"06","plano":"f01","quem":"lucas"},{"arquivo":"07","plano":"g01","quem":"narrador"},
+{"arquivo":"08","plano":"h01","quem":"lucas"},{"arquivo":"09","plano":"i01","quem":"narrador","guardar":[[1.0,0.75],[20.8,0.32]]},{"arquivo":"10","plano":"j01","quem":"lucas"},{"arquivo":"11","plano":"k01","quem":"lucas"},
+{"arquivo":"12","plano":"l01","quem":"narrador","guardar":[[20.2,0.4]]},{"arquivo":"13","plano":"m01","quem":"narrador"}]

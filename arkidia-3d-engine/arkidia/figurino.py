@@ -331,7 +331,7 @@ class Personagem:
             vol(*v)
         for pts, r, ach in c["mechas"]:
             m.caminho([P0.mundo(p) for p in pts], [(0, r * .9), (.35, r), (.75, r * .72), (1, .012)], H, seg=12, count=20, achatar=ach, up=(0, 0, 1))
-        cor_c = mat("liso", c["cor_cabelo"], .34)
+        cor_c = mat("liso", c["cor_cabelo"], c.get("rug_cabelo", .34))
         o = m.objeto(self.nome + "_Cabelo", [cor_c], self.col)
         bpy.context.view_layer.objects.active = o
         r = o.modifiers.new("Unir", 'REMESH')

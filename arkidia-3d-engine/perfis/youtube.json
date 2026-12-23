@@ -1,0 +1,26 @@
+{
+ "nome": "ARKIDIA cinematografico - YouTube",
+ "fps": 30,
+ "tamanho": "1920x1080",
+ "narracao": "narracao.json#youtube",
+ "legenda": {
+  "fonte": "Poppins SemiBold",
+  "tamanho": 0.03,
+  "altura": 0.075,
+  "palavras": 7,
+  "letras": 40
+ },
+ "som": {
+  "corte": 0.1,
+  "musica_sob_a_voz": 0.42,
+  "efeitos_sob_a_voz": 0.7
+ },
+ "direcao": {
+  "corte_medio_s": [
+   2.5,
+   5.0
+  ],
+  "ritmo": "mesma identidade vocal, narrativa mais cinematografica, planos mais longos",
+  "publicar": "somente depois da aprovacao"
+ }
+}

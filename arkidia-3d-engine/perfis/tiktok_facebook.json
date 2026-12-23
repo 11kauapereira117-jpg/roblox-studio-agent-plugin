@@ -1,0 +1,81 @@
+{
+ "nome": "ARKIDIA jovem e adulto - TikTok e Facebook",
+ "fps": 30,
+ "tamanho": "1080x1920",
+ "duracao_alvo_s": [
+  110,
+  135
+ ],
+ "narracao": "narracao.json#tiktok_facebook",
+ "legenda": {
+  "fonte": "Poppins SemiBold",
+  "tamanho": 0.066,
+  "altura": 0.245,
+  "palavras": 4,
+  "letras": 22
+ },
+ "som": {
+  "corte": 0.16,
+  "musica_sob_a_voz": 0.46,
+  "efeitos_sob_a_voz": 0.62
+ },
+ "direcao": {
+  "publico": "adolescentes e jovens adultos",
+  "elenco": "arkidia/adulto.py (proporcoes adultas; clones com o mesmo rosto, diferentes por roupa, profissao e atitude)",
+  "corte_medio_s": [
+   1.0,
+   2.2
+  ],
+  "gancho": "acontecimento visual no primeiro segundo; sem tela preta, logo, introducao ou cenario vazio",
+  "camera": [
+   "alternar aberto, medio e fechado",
+   "close de reacao depois da piada",
+   "aereo para escala",
+   "carrinho e camera que segue",
+   "zoom rapido so em momento comico",
+   "ninguem olha direto para a tela sem motivo",
+   "nao repetir a mesma posicao em seguida"
+  ],
+  "humor": [
+   "reacao seca",
+   "pausa curta antes da resposta",
+   "montagem acelerada quando algo se multiplica",
+   "contraste entre fala e imagem"
+  ],
+  "som": [
+   "musica muda com a emocao",
+   "silencio antes de revelacao e piada",
+   "efeito no quadro do acontecimento",
+   "voz sempre inteligivel"
+  ],
+  "cenarios": [
+   "avenida_dia",
+   "ap_dia",
+   "ap_noite",
+   "loja_dia",
+   "restaurante_dia",
+   "quadra_dia",
+   "escritorio_dia",
+   "escritorio_noite",
+   "concessionaria_dia",
+   "mansao_dia"
+  ],
+  "evitar": [
+   "cabeca exagerada",
+   "sorriso permanente",
+   "gesto infantil ou repetido",
+   "legenda grande, colorida ou saltitante",
+   "personagem parado por muito tempo",
+   "copiar personagens ou material de outros criadores",
+   "terror quando o tema e comedia"
+  ]
+ },
+ "entrega": [
+  "MP4",
+  "thumbnail vertical",
+  "descricao",
+  "relatorio de tempo e recursos",
+  "faixas separadas: narracao, dialogos, musica, efeitos"
+ ],
+ "publicar": "somente depois da aprovacao"
+}

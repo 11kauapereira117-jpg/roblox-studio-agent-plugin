@@ -12,7 +12,11 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import butter, sosfilt
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import som_jovem  # noqa: E402
+
 SR = 48000
+PERFIS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "perfis")
 RND = np.random.default_rng(7)
 FONTES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fontes")
 
@@ -390,6 +394,57 @@ def musica(clima, d):
     return sala(filtro(x, "highpass", 45) * e, 1.8, .30)
 
 
+def trilha_jovem(rot, tempo, eventos, perfil, saida):
+    """Quatro faixas separadas (narracao, dialogos, musica, efeitos), voz sempre na frente. Devolve a mistura."""
+    fps = tempo["fps"]
+    dur = tempo["total"] / fps + rot.get("fim_preto", 0)
+    N = int(dur * SR) + SR
+    F = {k: np.zeros((N, 2)) for k in ("narracao", "dialogos", "musica", "efeitos")}
+
+    def por(b, x, t, g=1.0):
+        i = max(0, int(t * SR))
+        x = (x if x.ndim == 2 else np.stack([x, x], 1))[:max(0, N - i)]
+        F[b][i:i + len(x)] += x * g
+    P, m = {p["id"]: p for p in rot["planos"]}, perfil["som"]
+    ant = None
+    for q in tempo["planos"]:
+        p, t0, d = P[q["id"]], q["inicio"], q["quadros"] / fps
+        for f in q["falas"]:
+            x = sf.read(f"{sys.argv[2]}/falas/{f['arquivo']}")[0]
+            v = np.sqrt((x[np.abs(x) > .02] ** 2).mean())
+            x = np.tanh(x * (.17 / v))                                      # todas as vozes no mesmo volume
+            if rot["vozes"][f["quem"]].get("efeito") == "ligacao":
+                x = som_jovem.ligacao(x)
+            por("narracao" if f["quem"] == "narrador" else "dialogos", x, t0 + f["t"])
+        for n, s in p.get("sons", []):
+            if n == "grilos":
+                por("efeitos", grilos(d), t0, .14)
+            else:
+                fx, g = som_jovem.SONS[n] if n in som_jovem.SONS else (lambda _: talher(), .30)
+                por("efeitos", fx(max(.1, d - s)), t0 + s, g)
+        for fr, _ in eventos.get(q["id"], [])[:14]:
+            por("efeitos", passo(), t0 + fr / fps, .10)
+        if ant and ant != p["cena"]:
+            por("efeitos", som_jovem.varre(), t0 - .16, m["corte"])
+        ant = p["cena"]
+    ini = {q["id"]: q["inicio"] for q in tempo["planos"]}
+    for k, (pid, clima, g) in enumerate(rot["musica"]):
+        a, b = ini[pid], ini[rot["musica"][k + 1][0]] if k + 1 < len(rot["musica"]) else tempo["total"] / fps
+        if clima:
+            por("musica", som_jovem.musica(clima, b - a), a, g)
+    fala = F["narracao"] + F["dialogos"]
+    e = np.sqrt(filtro((fala ** 2).mean(1), "lowpass", 4, 1).clip(0))
+    e = np.minimum(1, e / .07)
+    F["musica"] *= (1 - (1 - m["musica_sob_a_voz"]) * e)[:, None]
+    F["efeitos"] *= (1 - (1 - m["efeitos_sob_a_voz"]) * e)[:, None]
+    n = int(dur * SR)
+    os.makedirs(os.path.dirname(os.path.abspath(saida)), exist_ok=True)
+    for k in F:
+        F[k] = F[k][:n]
+        sf.write(f"{saida[:-4]}_faixa_{k}.flac", np.clip(F[k], -1, 1), SR, subtype="PCM_16")
+    return np.tanh(sum(F.values()) * 1.15)
+
+
 def trilha(rot, tempo, eventos):
     dur = tempo["total"] / tempo["fps"] + rot.get("fim_preto", 0)
     N = int(dur * SR) + SR
@@ -461,6 +516,42 @@ def srt(tempo, arq):
     open(arq, "w").write("\n".join(f"{i}\n{h(a)} --> {h(b)}\n{t}\n" for i, (a, b, t) in enumerate(frases(tempo), 1)))
 
 
+def ass_adulto(tempo, arq, tam, L):
+    """Legenda pequena, branca e discreta: poucas palavras por vez, sombra suave, dentro da area segura."""
+    W, H = tam
+    n = round(W * L["tamanho"])
+    r = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "ScaledBorderAndShadow: yes", "", "[V4+ Styles]",
+         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+         f"Style: L,{L['fonte']},{n},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,{round(W * .13)},{round(W * .13)},{round(H * L['altura'])},1",
+         f"Style: S,{L['fonte']},{n},&H50000000,&H50000000,&H58000000,&H00000000,0,0,0,0,100,100,0,0,1,{W * .0052:.1f},0,2,{round(W * .13)},{round(W * .13)},{round(H * L['altura'])},1",
+         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+
+    def h(t):
+        c = round(t * 100)
+        return f"{c // 360000}:{c // 6000 % 60:02d}:{c // 100 % 60:02d}.{c % 100:02d}"
+    B = []
+    for q in tempo["planos"]:
+        for f in q["falas"]:
+            t0, blocos = q["inicio"] + f["t"], [[]]
+            for w in f["palavras"]:
+                b = blocos[-1]
+                if b and (len(b) == L["palavras"] or sum(len(x[0]) + 1 for x in b) + len(w[0]) > L["letras"] or b[-1][0][-1] in ".,!?:"):
+                    blocos.append([])
+                blocos[-1].append(w)
+            for i in range(len(blocos) - 1, 0, -1):                          # palavrinha sozinha no fim do bloco vai para o seguinte
+                a = blocos[i - 1]
+                if len(a) > 2 and len(a[-1][0]) <= 3 and a[-1][0][-1] not in ".,!?:" and sum(len(x[0]) + 1 for x in blocos[i]) + len(a[-1][0]) <= L["letras"] + 3:
+                    blocos[i].insert(0, a.pop())
+            B += [(t0 + b[0][1], t0 + b[-1][2], " ".join(x[0] for x in b)) for b in blocos]
+    for i, (a, b, t) in enumerate(B):
+        prox = B[i + 1][0] if i + 1 < len(B) else b + .3
+        b = prox if prox - b < .35 else b + .12
+        t = t.rstrip(".,:")
+        r.append(f"Dialogue: 0,{h(a)},{h(b)},S,,0,0,0,,{{\\blur{W * .0045:.1f}}}{t}")
+        r.append(f"Dialogue: 1,{h(a)},{h(b)},L,,0,0,0,,{t}")
+    open(arq, "w").write("\n".join(r) + "\n")
+
+
 def ass(tempo, arq, tam):
     """A palavra falada em destaque e com um pequeno salto. Em pe: ate 3 palavras grandes. Deitado: ate 5, menores, embaixo."""
     W, H = tam
@@ -522,7 +613,8 @@ def main():
             juntar(onde[q["id"]], tempo["fps"], q["quadros"])
         lista.append((v, q["quadros"]))
         eventos[q["id"]] = json.load(open(onde[q["id"]] + "/passos.json"))
-    x = trilha(rot, tempo, eventos)
+    perfil = json.load(open(f"{PERFIS}/{rot['perfil']}.json")) if rot.get("perfil") else None
+    x = trilha_jovem(rot, tempo, eventos, perfil, saida) if perfil else trilha(rot, tempo, eventos)
     sf.write(pasta + "/trilha.wav", x, SR)
     with ThreadPoolExecutor(4) as ex:                                    # cada plano tem de ter exatamente os seus quadros
         medidas = list(ex.map(lambda v: medir(v[0]), lista))
@@ -533,7 +625,10 @@ def main():
     n = sum(m[2] for m in medidas)
     open(pasta + "/planos.txt", "w").write("".join(f"file '{os.path.abspath(v)}'\n" for v, _ in lista))
     srt(tempo, saida[:-4] + ".srt")
-    ass(tempo, pasta + "/legendas.ass", (W, H))
+    if perfil:
+        ass_adulto(tempo, pasta + "/legendas.ass", (W, H), perfil["legenda"])
+    else:
+        ass(tempo, pasta + "/legendas.ass", (W, H))
     fps, preto = tempo["fps"], rot.get("fim_preto", 0)
     r = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", pasta + "/planos.txt", "-i", pasta + "/trilha.wav", "-vf",
                           f"setpts=N/{fps}/TB,ass={pasta}/legendas.ass:fontsdir={FONTES},tpad=stop_duration={preto}:color=black,format=yuv420p", "-af", "loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000",

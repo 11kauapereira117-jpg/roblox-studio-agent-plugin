@@ -21,13 +21,16 @@ from arkidia import contato, episodio  # noqa: E402
 bpy.ops.wm.read_factory_settings(use_empty=True)
 if a.planos:                                       # monta so o que vai conferir
     rot["planos"] = [p for p in rot["planos"] if p["id"] in a.planos.split(",")]
-t = episodio.Grupo(rot, {p["id"]: p["quadros"] for p in json.load(open(a.tempo))["planos"]}, a.grupo)
+tempo = {p["id"]: p for p in json.load(open(a.tempo))["planos"]}
+for p in rot["planos"]:
+    p["labios"] = tempo[p["id"]].get("labios", {})
+t = episodio.Grupo(rot, {i: p["quadros"] for i, p in tempo.items()}, a.grupo)
 ruim = False
 for x, y, p in t.lista:
     if not p.get("atores"):
         continue
     t.nome = f"{a.grupo} plano {p['id']}"
-    t.piso = {n: e.get("z", 0) for n, e in p["atores"].items() if not isinstance(e.get("z", 0), list)}       # a rua fica 7 cm abaixo da calcada
+    t.piso = {n: 0 if e.get("modo") == "moto" else e.get("z", 0) for n, e in p["atores"].items() if not isinstance(e.get("z", 0), list)}       # a rua fica 7 cm abaixo da calcada; na moto o z e o do banco
     t.funde = [set(q) for q in p.get("funde", [])]
     try:
         contato.validar(t, [x, x + (y - x) // 3, x + 2 * (y - x) // 3, y])

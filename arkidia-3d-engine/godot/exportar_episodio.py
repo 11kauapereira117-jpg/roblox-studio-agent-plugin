@@ -23,7 +23,10 @@ from arkidia import contato, episodio  # noqa: E402
 bpy.ops.wm.read_factory_settings(use_empty=True)
 if a.planos:
     rot["planos"] = [p for p in rot["planos"] if p["id"] in a.planos.split(",")]
-t = episodio.Grupo(rot, {p["id"]: p["quadros"] for p in json.load(open(a.tempo))["planos"]}, a.grupo)
+tempo = {p["id"]: p for p in json.load(open(a.tempo))["planos"]}
+for p in rot["planos"]:
+    p["labios"] = tempo[p["id"]].get("labios", {})
+t = episodio.Grupo(rot, {i: p["quadros"] for i, p in tempo.items()}, a.grupo)
 fixa, marcas = exportar.exportar(t, a.grupo, a.saida, 1, t.fim)
 json.dump([[p["id"], x, y] for x, y, p in t.lista], open(os.path.join(a.saida, "planos.json"), "w"))
 json.dump({p["id"]: hashlib.sha256(fixa.encode() + b"".join(marcas[x - 1:y])).hexdigest()[:16] for x, y, p in t.lista}, open(os.path.join(a.saida, "digitais.json"), "w"))

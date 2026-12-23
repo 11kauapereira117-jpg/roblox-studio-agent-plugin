@@ -69,3 +69,13 @@ entra no instante em que essa palavra e dita na fala do plano anterior. Serve pa
 - `arkidia/aderecos.py`: PANELA, GARFO, CHAPEU, SACOLA, CADEIRA. Em `objetos`: `{"mao": ["NINO", "LR"], "ate": .5, "em": [x, y, z], "rot": [...]}`; `"C"` prende na cabeca.
 - `arkidia/cidade.py`: cenarios `cidade_dia`, `cidade_festa` e `jantar_noite`. Figurantes em `figurino.py`: TUTA, ROSA, IARA, CHICO, PAI.
 - Acoes novas: `ponta_pes`, `dancar` (animado, duro, robo, mola), `freio`, `mesa`; `salto`, `encolhe` e `some` tiram alguem de cena.
+
+## Perfis de producao
+
+`"perfil"` no roteiro (ou na historia) escolhe o padrao de edicao, som, legenda e narracao em `perfis/`:
+- `tiktok_facebook`: jovem e adulto, 1080x1920, 30 FPS, legenda branca pequena, elenco adulto (`arkidia/adulto.py`), narracao acelerada.
+- `youtube`: horizontal, ritmo mais cinematografico, mesma identidade vocal.
+
+Voz oficial, modelo, velocidade e estilo: `perfis/narracao.json`. `producao/ritmo.py episodios/X` recalcula o ritmo a partir dos originais guardados, sem gastar creditos.
+Com perfil, a montagem entrega tambem as faixas separadas (`_faixa_narracao`, `_dialogos`, `_musica`, `_efeitos`). `"fala": "NOME"` num plano move os labios pelo audio real.
+Exemplo completo: `episodios/clones/escrever.py`.

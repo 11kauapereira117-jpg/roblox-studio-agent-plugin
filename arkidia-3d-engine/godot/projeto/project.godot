@@ -27,3 +27,8 @@ environment/subsurface_scattering/subsurface_scattering_quality=3
 environment/screen_space_reflection/half_size=false
 camera/depth_of_field/depth_of_field_bokeh_quality=3
 environment/glow/upscale_mode=1
+
+[threading]
+
+; compilar muitos materiais ao mesmo tempo esgotava as 4 linhas de trabalho e o Godot esperava para sempre
+worker_pool/max_threads=16
