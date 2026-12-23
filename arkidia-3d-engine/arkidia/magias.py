@@ -104,7 +104,7 @@ def raio(m, t, L, X):
 
 
 def explosao(m, t, L, X):
-    c, e, x, y, z = _cor(m.get("cor", "FF9A3C")), m.get("esc", 1.0), *m["em"]
+    c, e, x, y, z = _cor(m.get("cor", "FF8A1E")), m.get("esc", 1.0), *m["em"]
     k = 1 - math.exp(-3.2 * t)
     L.append([0, 0, x, y, z, *_claro(c, .5), 3.0 * math.exp(-5 * t), 3.6 * e, 3.6 * e, 0])
     L.append([4, 1, x, y, m.get("chao", 0) + .05, *c, 1.3 * math.exp(-2.4 * t), 5 * e * k, 0, 0, 0, 5 * e * k, 0])
@@ -112,8 +112,8 @@ def explosao(m, t, L, X):
     for i in range(26):                                                 # fogo que vira fumaca
         a, b, v, g = rnd.random() * TAU, rnd.uniform(-.1, 1.4), rnd.uniform(.25, 1.25) * e, rnd.random()
         q, fogo = v * k, max(0, 1 - t / (.35 + .75 * g))
-        cor = [f * fogo + h * (1 - fogo) for f, h in zip(_claro(c, .25 * g), _cor("5A4C5C"))]
-        L.append([7, i, x + cos(a) * cos(b) * q, y + sen(a) * cos(b) * q, z + sen(b) * q + .5 * t, *cor, max(0, min(1, 1.9 - 1.1 * t)) * (1 + 1.2 * fogo), *(e * (.45 + .5 * g) * (.5 + k),) * 2, g * 6])
+        cor = [f * fogo + h * (1 - fogo) for f, h in zip([v * (1 - .55 * g * (j > 0)) for j, v in enumerate(c)], _cor("5A4C5C"))]
+        L.append([7, i, x + cos(a) * cos(b) * q, y + sen(a) * cos(b) * q, z + sen(b) * q + .5 * t, *cor, max(0, min(1, 1.9 - 1.1 * t)) * (1 + 1.0 * fogo), *(e * (.45 + .5 * g) * (.5 + k),) * 2, g * 6])
     for i in range(54):
         a, b, v = rnd.random() * TAU, rnd.uniform(-.1, 1.3), rnd.uniform(1.2, 3.4) * e
         d = [cos(a) * cos(b), sen(a) * cos(b), sen(b)]
@@ -169,7 +169,7 @@ def aura(m, t, L, X):
     c, r, x, y, z = _cor(m.get("cor", "FFC83C")), m.get("raio", .9) * _suave(t / .4), *m["em"]
     L.append([4, 2, x, y, z + .03, *c, 1.4, r * 1.5, 0, 0, 0, r * 1.5, 0])
     rnd = random.Random(m.get("semente", 1) + 5)
-    for i in range(40):
+    for i in range(m.get("n", 40)):
         a, v = rnd.random() * TAU, rnd.uniform(.7, 1.5)
         u = (rnd.random() + t * v) % 1
         q = r * rnd.uniform(.85, 1.1)

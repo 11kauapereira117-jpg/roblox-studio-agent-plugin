@@ -55,7 +55,7 @@ class Bicho(Criatura):
             h = H * (.62 - .30 * q) * rnd.uniform(.8, 1.15)
             inc = 30 + 22 * rnd.random() - 12 * q
             z = H * (.10 + .52 * q)
-            self.espeto(c, (R * cos(a) + sin(math.radians(inc)) * h * .3 * cos(a), R * sin(a) + sin(math.radians(inc)) * h * .3 * sin(a), z + h * .3), H * .075, h, self.b if i % 3 == 0 else self.a, (0, inc, math.degrees(a)))
+            self.espeto(c, (R * cos(a) + sen(math.radians(inc)) * h * .3 * cos(a), R * sen(a) + sen(math.radians(inc)) * h * .3 * sen(a), z + h * .3), H * .075, h, self.b if i % 3 == 0 else self.a, (0, inc, math.degrees(a)))
         o = self.junta("olhos", (0, -H * .235, H * .56), "corpo")
         for s in (-1, 1):
             o.caixa((s * H * .078, -.02 * H, 0), (H * .085, H * .03, H * .042), self.luz, 0, (0, s * 20, 0))
@@ -73,7 +73,7 @@ class Bicho(Criatura):
         c.cilindro((0, 0, H * .36), H * .17, H * .72, self.a, H * .055, 0, lados=9)
         for i in range(9):
             a = i * 2 * math.pi / 9
-            self.espeto(c, (H * .15 * cos(a), H * .15 * sin(a), -H * .02), H * .045, H * .16, self.a, (180, 0, 0))
+            self.espeto(c, (H * .15 * cos(a), H * .15 * sen(a), -H * .02), H * .045, H * .16, self.a, (180, 0, 0))
         k = self.junta("cabeca", (0, 0, H * .76), "corpo")
         k.bola((0, 0, H * .10), (H * .085, H * .085, H * .125), self.b, 0, 0, 2)
         o = self.junta("olhos", (0, -H * .082, H * .115), "cabeca")
@@ -99,18 +99,18 @@ class Bicho(Criatura):
         p.bola((0, -H * .02, H * .11), (H * .31, H * .31, H * .215), self.a, 0, 0, 2)
         for i in range(8):
             a = i * math.pi / 4
-            g = self.junta(f"t{i}", (H * .18 * cos(a), H * .18 * sin(a), -H * .20), "corpo")
+            g = self.junta(f"t{i}", (H * .18 * cos(a), H * .18 * sen(a), -H * .20), "corpo")
             self.espeto(g, (0, 0, -H * .17), H * .045, H * .38, self.b if i % 2 else self.a, (180, 0, 0))
         for i in range(5):
             a = math.radians(30 + 30 * i)
-            self.espeto(c, (H * .34 * cos(a), H * .05, H * .34 * sin(a)), H * .04, H * .14, self.b, (0, 90 - math.degrees(a), 0))
+            self.espeto(c, (H * .34 * cos(a), H * .05, H * .34 * sen(a)), H * .04, H * .14, self.b, (0, 90 - math.degrees(a), 0))
 
     def f_gosma(self, H):
         c = self.junta("corpo")
         c.bola((0, 0, H * .36), (H * .52, H * .46, H * .50), self.a, .05, 1, 2)
         for i in range(8):
             a = i * math.pi / 4 + .3
-            c.bola((H * .42 * cos(a), H * .38 * sin(a), H * .08), (H * .20, H * .18, H * .12), self.a if i % 2 else self.b, 0, 0, 1)
+            c.bola((H * .42 * cos(a), H * .38 * sen(a), H * .08), (H * .20, H * .18, H * .12), self.a if i % 2 else self.b, 0, 0, 1)
         c.bola((-H * .18, -H * .20, H * .72), (H * .10, H * .06, H * .06), self.b, 0, 0, 1)
         o = self.junta("olhos", (0, -H * .40, H * .50), "corpo")
         for s in (-1, 1):
@@ -199,13 +199,13 @@ class Bicho(Criatura):
         c = self.junta("corpo", (0, 0, H * .52))
         for i in range(12):
             a = i * math.pi / 6
-            c.caixa((H * .44 * cos(a), 0, H * .44 * sin(a)), (H * .13, H * .13, H * .19), self.a if i % 2 else self.b, .02, (0, -math.degrees(a), 0), seg=1)
+            c.caixa((H * .44 * cos(a), 0, H * .44 * sen(a)), (H * .13, H * .13, H * .19), self.a if i % 2 else self.b, .02, (0, -math.degrees(a), 0), seg=1)
         o = self.junta("gira", (0, 0, 0), "corpo")
         o.cilindro((0, 0, 0), H * .40, .03, self.luz, None, 0, (90, 0, 0), lados=16)
         for i in range(3):
             for j in range(5):
                 a, q = i * 2.094 + j * .42, H * (.10 + .062 * j)
-                o.caixa((q * cos(a), -.03, q * sin(a)), (H * .085, .02, H * .035), self.b, 0, (0, -math.degrees(a) - 60, 0))
+                o.caixa((q * cos(a), -.03, q * sen(a)), (H * .085, .02, H * .035), self.b, 0, (0, -math.degrees(a) - 60, 0))
 
     def f_bau(self, H):
         c = self.junta("corpo")
@@ -223,7 +223,7 @@ class Bicho(Criatura):
         o.bola((0, 0, 0), H * .20, self.luz, 0, 0, 1)
         for i in range(6):
             a = i * math.pi / 3
-            o.caixa((H * .32 * cos(a), H * .32 * sin(a), 0), (H * .05,) * 3, self.b, 0, (45, 45, 0))
+            o.caixa((H * .32 * cos(a), H * .32 * sen(a), 0), (H * .05,) * 3, self.b, 0, (45, 45, 0))
 
     # ---- movimento ----
     def pose(self, f, u, t, e):
