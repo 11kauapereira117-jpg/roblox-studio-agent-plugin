@@ -52,7 +52,7 @@ def olho(p, quadros):
         bate, _, _, _, ob, _ = cena.ray_cast(bpy.context.evaluated_depsgraph_get(), c + d.normalized() * .06, d.normalized(), distance=max(.01, d.length - .42))
         tapado += bate and not any(m.material and "vidro" in m.material.name.lower() for m in ob.material_slots)
     cena.camera, n = antes, len(quadros)
-    return ([f"rosto de {nome} fora do quadro em {fora} de {n} amostras"] if fora * 2 >= n else []) + ([f"rosto de {nome} tapado em {tapado} de {n} amostras"] if tapado * 2 >= n else [])
+    return ([f"rosto de {nome} fora do quadro em {fora} de {n} amostras"] if fora * 2 >= n else []) + ([f"rosto de {nome} tapado em {tapado} de {n} amostras"] if tapado * 4 >= n else [])
 
 
 for x, y, p in t.lista:
@@ -61,7 +61,7 @@ for x, y, p in t.lista:
     t.nome = f"{a.grupo} plano {p['id']}"
     t.piso = {n: 0 if e.get("modo") == "moto" else e.get("z", 0) for n, e in p["atores"].items() if not isinstance(e.get("z", 0), list)}       # a rua fica 7 cm abaixo da calcada; na moto o z e o do banco
     t.funde = [set(q) for q in p.get("funde", [])]
-    for m in olho(p, [x + round((y - x) * k) for k in (.05, .35, .65, .95)]) if rot.get("legenda") == "adulto" else []:
+    for m in olho(p, [x + round((y - x) * k) for k in (.05, .2, .35, .5, .65, .8, .95)]) if rot.get("legenda") == "adulto" else []:
         ruim = True
         print("[ARKIDIA] REPROVADO", t.nome, m)
     try:
