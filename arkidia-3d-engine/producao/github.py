@@ -82,27 +82,28 @@ def guardar_pacotes(g):
         os.remove(f)
 
 
-def completar_pacotes(a, g):
-    """A imagem das maquinas muda e o cache fica com pacotes a menos: aqui eles sao baixados uma vez e seguem com a obra para todas."""
-    debs, d = glob.glob(W + "/pacotes/*.deb"), a.pasta + "/pacotes"
-    seco = ["apt-get", "install", "-y", "-qq", "--no-install-recommends", "--no-download", "-s"]
+def pacotes_do_dia(a, g):
+    """O cache guarda versoes antigas e a imagem das maquinas muda: o conjunto certo e baixado aqui, uma vez, e segue com a obra para todas."""
+    d, t = a.pasta + "/pacotes", time.time()
     os.makedirs(d + "/partial", exist_ok=True)
     try:
         baixar(["apt-get", "update", "-qq"])
-        baixar(["apt-get", "install", "-y", "-qq", "--no-install-recommends", "--download-only", "-o", f"Dir::Cache::archives={d}", *debs])
+        baixar(["apt-get", "install", "-y", "-qq", "--no-install-recommends", "--download-only", "-o", f"Dir::Cache::archives={d}", *pacotes(g)])
     except episodio.Parada as e:
-        print("Pacotes a completar:", e, flush=True)
+        print("Pacotes do dia:", e, flush=True)
     shutil.rmtree(d + "/partial", ignore_errors=True)
     for f in glob.glob(d + "/lock"):
         os.remove(f)
     novos = glob.glob(d + "/*.deb")
-    r = subprocess.run([*seco, *debs, *novos], capture_output=True, text=True)
-    print(f"Pacotes: {len(debs)} no cache, {len(novos)} completados, {'conjunto fechado' if not r.returncode else r.stderr[-300:]}", flush=True)
+    r = subprocess.run(["apt-get", "install", "-y", "-qq", "--no-install-recommends", "--no-download", "-s", *novos], capture_output=True, text=True)
+    if r.returncode or not novos:                                   # incompleto: as maquinas seguem pelo cache ou pela rede
+        shutil.rmtree(d, ignore_errors=True)
+    print(f"Pacotes do dia: {len(novos)} em {time.time() - t:.0f} s, {r.stderr[-300:] if r.returncode else 'conjunto completo'}", flush=True)
 
 
 def do_cache(g):
     """True se tudo foi instalado do cache. Falhou (imagem do GitHub mudou): segue pelo caminho normal."""
-    debs = glob.glob(W + "/pacotes/*.deb") + glob.glob(W + "/obra/pacotes/*.deb")
+    debs = glob.glob(W + "/obra/pacotes/*.deb") or glob.glob(W + "/pacotes/*.deb")
     if not debs:
         return False
     # 23/12/2026: numa maquina este passo levou 14 min e em outra 3,5 (normal: 15 s). Nada aqui pode esperar rede, trava do apt ou paginas de manual.
@@ -170,7 +171,7 @@ def preparar(ep, tamanho):
         g.preparar()
     t1 = time.time()
     os.makedirs(a.pasta, exist_ok=True)
-    completar_pacotes(a, g)
+    pacotes_do_dia(a, g)
     tag = cofre(ep, tamanho)
     if guardados(tag) is None:
         gh("release", "create", tag, "--draft", "--title", f"Quadros prontos: {ep}", "--notes", "Planos ja renderizados. Uso interno do ARKIDIA - Producao.")
@@ -295,6 +296,12 @@ def previa(ep, tamanho, ids, n):
     resumo(f"Previa {n} {cena}: {len(ids)} planos em {time.time() - t:.0f} s. " + ("\n".join(ruins) or "Nenhum problema."))
 
 
+def tem_ffmpeg():
+    if not shutil.which("ffmpeg") and not do_cache(colab.carregar()):
+        baixar(["apt-get", "update", "-qq"])
+        baixar(["apt-get", "install", "-y", "-qq", "ffmpeg"])
+
+
 def folha(ep, tamanho):
     """Folhas na ordem do episodio, 8 planos por linha, tres instantes de cada um."""
     _, a = args(ep, tamanho)
@@ -306,8 +313,7 @@ def folha(ep, tamanho):
         ruins += x["ruins"]
         T += [(ordem[i], i, [f"{W}/chaves/{x['n']:02d}_{3 * k + j:03d}.jpg" for j in range(3)]) for k, i in enumerate(x["ids"])]
     T.sort()
-    if not shutil.which("ffmpeg"):
-        do_cache(colab.carregar())
+    tem_ffmpeg()
     for q in range(0, len(T), 12):
         ps = T[q:q + 12]
         ent = [v for _, _, fs in ps for f in fs for v in ("-i", f)]
@@ -322,10 +328,7 @@ def folha(ep, tamanho):
 def montar(ep, tamanho):
     _, a = args(ep, tamanho)
     t = time.time()
-    g = colab.carregar()
-    if not shutil.which("ffmpeg") and not do_cache(g):
-        baixar(["apt-get", "update", "-qq"])
-        baixar(["apt-get", "install", "-y", "-qq", "ffmpeg"])
+    tem_ffmpeg()
     colab.instalar_voz(W)
     ti = time.time()
     tag, onde, planos = cofre(ep, tamanho), {}, [p for f in [a.pasta + "/prontos.json", *glob.glob(W + "/chaves/*.json")] for p in json.load(open(f))]
