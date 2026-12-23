@@ -5,10 +5,11 @@ import random
 
 import bmesh
 import bpy
-from mathutils import Matrix, Vector, noise
+from mathutils import Euler, Matrix, Vector, noise
 
 from arkidia import criaturas, episodio, figurino, metropole, pecas
 from arkidia.estudio import cor
+from arkidia.acoes import chaves
 from arkidia.malha import Malha
 from arkidia.pecas import mat
 from estilo import molde, por
@@ -354,6 +355,8 @@ class Machado(criaturas.Criatura):
     """Colosso-morro (uns 50 m com escala 1.8): crista de lajes com jardim, olhos grandes de palpebra movel, maos de pedra.
     Pedra e plantas sao so desta criatura; as proximas tem marca propria."""
 
+    L = 8.6                                                              # braco e antebraco
+
     def montar(self):
         r, C, V, R = random.Random(5), PELE(), VENTRE(), PEDRA_C()
         osso = bruto("dente_c", "EADFBE", "C9B88C", "F6EED6", 1.2, 4, .03, .7)
@@ -376,27 +379,28 @@ class Machado(criaturas.Criatura):
         tufos(c, [(r.uniform(-3, 3), -5.6 + abs(r.uniform(-1, 1)), 18.9 + r.uniform(-.4, .4)) for _ in range(16)], 2.6, .42, 21)
         for s in (-1, 1):
             n = "E" if s < 0 else "D"
-            p = self.junta("perna" + n, (0, 0, 0), "corpo")
+            p = self.junta("perna" + n)
             q, jo, to, pe = (s * 2.8, 2.6, 10.4), (s * 4.3, -.6, 6.0), (s * 4.1, 1.4, 2.4), (s * 4.3, -1.2, .9)
             carne(p, [(q, 2.4, jo, 1.8), (jo, 1.8, to, 1.45), (to, 1.4, pe, 1.3)] + [(pe, 1.0, (pe[0] + x, pe[1] - 1.7, .7), .8) for x in (-1.2, 0, 1.2)], C, .24, .12, .7, .16, s + 2)
             lasca(p, (jo[0], jo[1] - 1.2, jo[2] - .6), 2.2, 1.0, 2.3, R, 60 + s, (24, 0, 0))
             tufos(p, [(jo[0] + r.uniform(-1.4, 1.4), jo[1] - 1.0, jo[2] - .6) for _ in range(8)], 2.0, .36, 30 + s)
-            # bracos apoiados nos telhados, como quem se debruca para olhar
-            b = self.junta("braco" + n, (0, 0, 0), "corpo")
-            om, co, mao = Vector((s * 5.8, -2.4, 19.0)), Vector((s * 10.2, -3.6, 13.8)), Vector((s * 9.2, -9.6, 11.4))
-            d = Vector((-s * .10, -.86, -.35)).normalized()
-            PP = [(om, 2.3, co, 1.65), (co, 1.75, mao, 1.55), (mao, 1.7, mao + d * 1.0, 1.7)]
+            # braco modelado para baixo (-Z): a pose liga ombro, cotovelo e mao, e a mao fica onde apoiou
+            b, f, m = self.junta("braco" + n), self.junta("ante" + n), self.junta("mao" + n)
+            carne(b, [((0, 0, 0), 2.3, (0, 0, -self.L), 1.7)], C, .22, .10, .8, .17, s + 5)
+            carne(f, [((0, 0, 0), 1.8, (0, 0, -self.L), 1.5)], C, .22, .10, .8, .17, s + 8)
             for j in range(4):
-                a = mao + d * 1.3 + Vector((.98 * (j - 1.5), 0, -.1))
-                e = a + d * (1.5 + .3 * (j in (1, 2))) + Vector((.16 * (j - 1.5), 0, .25))
-                g = e + Vector((0, -.55, -1.5 - .2 * (j in (1, 2))))
+                lasca(f, (s * 1.0, .4, -.4 - 1.9 * j), 1.7 - .12 * j, 1.3, 1.9 - .2 * j, R, 80 + j + s, (0, s * 62, r.uniform(0, 40)))
+            tufos(b, [(r.uniform(-1.4, 1.4), -1.6, -r.uniform(.5, 6)) for _ in range(9)], 2.3, .40, 50 + s)
+            tufos(f, [(r.uniform(-1.2, 1.2), -1.4, -r.uniform(.5, 5)) for _ in range(9)], 2.3, .40, 54 + s)
+            d = Vector((-s * .10, -.95, -.10)).normalized()
+            PP = [((0, 0, 0), 1.7, d * 1.0, 1.7)]
+            for j in range(4):
+                a = d * 1.3 + Vector((.98 * (j - 1.5), 0, -.1))
+                e = a + d * (1.5 + .3 * (j in (1, 2))) + Vector((.16 * (j - 1.5), 0, .15))
+                g = e + Vector((.05 * (j - 1.5), -1.0, -.85))
                 PP += [(a, .66, e, .60), (e, .60, g, .50)]
-                lasca(b, g + Vector((0, -.42, -.75)), .74, .42, 1.15, R, 70 + j, (8, 0, 0))
-            carne(b, PP, C, .20, .10, .8, .17, s + 5)
-            for j in range(4):
-                q = co.lerp(mao, .02 + .26 * j) + Vector((s * .5, .2, 1.0))
-                lasca(b, q, 1.7 - .12 * j, 1.3, 1.9 - .2 * j, R, 80 + j + s, (-24, s * 22, r.uniform(0, 40)))
-            tufos(b, [co.lerp(mao, r.uniform(-.1, .85)) + Vector((r.uniform(-1.3, 1.3), -.4, -.9)) for _ in range(16)], 2.3, .40, 50 + s)
+                lasca(m, g + Vector((0, -.25, .05)), .74, .42, 1.15, R, 70 + j, (118, 0, 0))
+            carne(m, PP, C, .20, .10, .8, .17, s + 11)
         # cabeca: bloco largo, cara limpa, crista em degraus com a parte alta fora do centro
         h = self.junta("cabeca", (0, -7.0, 21.2), "corpo")
         carne(h, [((-2.0, .2, 1.2), 2.5, (2.0, .2, 1.2), 2.5), ((-2.5, -1.0, -.6), 1.8, (2.5, -1.0, -.6), 1.8), ((-1.3, -2.7, -.55), 1.30, (1.3, -2.7, -.55), 1.30), ((0, .5, -1), 2.2, (0, 2.0, -.6), 2.0)], C, .17, .07, .7, .20, 3)
@@ -407,12 +411,13 @@ class Machado(criaturas.Criatura):
             o = Vector((s * 2.0, -2.05, 1.45))
             m = Vector((-.10, -.80, -.46)).normalized()
             h.bola(o, 1.12, mat("liso", "F4DD96", .35), 0, 0, 4)
-            h.bola(o + m * .42, .90, mat("luz", "F2A019", .4, forca=.75), 0, 0, 4)
-            h.bola(o + m * .86, (.34, .50, .62), mat("liso", "0C0A10", .12), 0, 0, 3)
-            h.bola(o + m * 1.24 + Vector((.22, 0, .26)), .15, mat("luz", "FFFFFF", .4, forca=1.6), 0, 0, 2)
+            ol = self.junta("olho" + ("E" if s < 0 else "D"), tuple(o), "cabeca")
+            ol.bola(m * .42, .90, mat("luz", "F2A019", .4, forca=.75), 0, 0, 4)
+            ol.bola(m * .86, (.34, .50, .62), mat("liso", "0C0A10", .12), 0, 0, 3)
+            ol.bola(m * 1.24 + Vector((.22, 0, .26)), .15, mat("luz", "FFFFFF", .4, forca=1.6), 0, 0, 2)
             pa = self.junta("palp" + ("E" if s < 0 else "D"), tuple(o), "cabeca")      # palpebra movel e sobrancelha de laje
             criaturas.metade(pa, (1.24, 1.24, 1.24), .40, True, C, mat("liso", "1F7F74", .8), seg=20)
-            lasca(pa, (-1.35, -.62, 1.02), .85, .9, 2.8, R, 90 + s, (0, 90, 0))
+            lasca(self.junta("sobr" + ("E" if s < 0 else "D"), tuple(o), "cabeca"), (-1.35, -.62, 1.02), .85, .9, 2.8, R, 90 + s, (0, 90, 0))
         for j, (x, y, z, w, l, g) in enumerate(((0, -2.75, 1.0, 1.15, 1.5, 48), (0, -3.45, .45, .85, .95, 62), (-3.75, -1.7, .1, 1.3, 1.5, 30), (3.75, -1.7, .1, 1.3, 1.5, 30), (-3.6, -2.2, -1.1, 1.0, 1.1, 24), (3.6, -2.2, -1.1, 1.0, 1.1, 24))):
             lasca(h, (x, y, z), w, .5, l, R, 200 + j, (-g, 0, (0 if not x else 40 if x > 0 else -40)))      # placas de pedra no focinho e nas bochechas
         for j, (x, y, z, n, i) in enumerate(((-1.55, -3.55, -1.35, .85, 0), (1.45, -3.6, -1.35, .7, 1), (.55, -3.95, -1.4, .5, 2))):
@@ -427,7 +432,8 @@ class Machado(criaturas.Criatura):
             f = r.choice((0, 2))
             moita(h, (-3.5 + i + r.uniform(-.4, .4), (-1.15, 0, 1.9)[f], 2.5 + alt[i] * (.62, 1, .74)[f] * r.uniform(.45, .95)), r.uniform(.42, .85), j, 2)
         por(h, arvore(1, 3), (-.75, .6, 6.5), 20, .80), por(h, arvore(2, 3), (1.7, .7, 5.0), 130, .62), por(h, arvore(0, 3), (-2.4, .8, 4.0), 200, .55)
-        tufos(h, [(s * r.uniform(3.6, 4.5), r.uniform(-1.6, .8), r.uniform(.2, 2.4)) for s in (-1, 1) for _ in range(9)], 2.5, .42, 61, (0, -.1, -1))
+        for s in (-1, 1):
+            tufos(self.junta("franja" + ("E" if s < 0 else "D"), (s * 4.0, -.4, 2.0), "cabeca"), [(s * r.uniform(-.4, .5), r.uniform(-1.2, 1.2), r.uniform(-1.8, .4)) for _ in range(9)], 2.5, .42, 61 + s, (0, -.1, -1))
         for j in range(16):                                               # flores: pontos de cor quente
             i = r.randrange(8)
             h.bola((-3.5 + i + r.uniform(-.4, .4), -1.75 + r.uniform(-.2, .2), 2.8 + alt[i] * r.uniform(.1, .5)), .22, mat("liso", ("F7C62F", "F2645A", "FFF1DE")[j % 3], .7), 0, 0, 1)
@@ -435,18 +441,130 @@ class Machado(criaturas.Criatura):
         carne(jm, [((-2.3, -.4, -.7), 1.25, (2.3, -.4, -.7), 1.25), ((-1.25, -2.5, -.85), .95, (1.25, -2.5, -.85), .95), ((-2.3, -.6, -.5), 1.15, (-1.25, -2.5, -.8), .95), ((2.3, -.6, -.5), 1.15, (1.25, -2.5, -.8), .95)], C, .17, .06, .8, .20, 8)
         for x, n in ((-.95, .75), (1.0, .95)):
             espinho(jm, (x, -3.05, -.15), (x * 1.05, -3.15, -.15 + n), .32, osso, 5, seg=3)
-        tufos(jm, [(r.uniform(-1.7, 1.7), -2.8 + r.uniform(-.2, .5), -1.5) for _ in range(16)], 2.7, .42, 71)
+        tufos(self.junta("barba", (0, -2.7, -1.5), "mand"), [(r.uniform(-1.7, 1.7), r.uniform(-.3, .4), 0) for _ in range(16)], 2.7, .42, 71)
+        for j in range(12):                                               # pedras que estavam so pousadas em cima
+            lasca(self.junta(f"solta{j}"), (0, 0, -.5), r.uniform(.7, 1.5), r.uniform(.6, 1.1), r.uniform(.8, 1.5), R, 300 + j, (r.uniform(0, 90), 0, 0))
+
+        # encostas que escondem o corpo enquanto ela dorme: so pedra e mato por fora. Desabam uma a uma.
+        for j, (x, y, w, h, q) in enumerate(self.ENCOSTA):
+            k = self.junta(f"encosta{j}", (x, y, 0))
+            r2, bm = random.Random(40 + j), bmesh.new()
+            bmesh.ops.create_grid(bm, x_segments=13, y_segments=9, size=1)
+            for v in bm.verts:
+                a, b_ = v.co.x, v.co.y
+                g = max(0, 1 - math.hypot(a, b_) ** 1.5)
+                v.co = Vector((a * w, b_ * w * .55, h * g ** .8 * (1 + .30 * noise.noise(Vector((a * 2.4 + j * 5, b_ * 2.4, 1)))) - 1.5))
+            k.por("Encosta", bm, bruto("encosta", "6E9A3A", "4C7429", "93B84C", .6, 2.4, .12, .95), liso=0)
+            for i in range(12):
+                a, b_ = r2.uniform(-.62, .62), r2.uniform(-.75, -.05)
+                z = h * max(0, 1 - math.hypot(a, b_) ** 1.5) ** .8
+                if i % 3:
+                    lasca(k, (a * w, b_ * w * .55, z - 1.2), r2.uniform(1.6, 3.0), 1.6, r2.uniform(2.2, 4.2), R, 400 + 20 * j + i, (r2.uniform(-22, 4), a * 34, r2.uniform(-30, 30)))
+                else:
+                    moita(k, (a * w, b_ * w * .55, z), r2.uniform(.8, 1.5), i, 2)
+            por(k, arvore(j % 3, 2), (r2.uniform(-.2, .2) * w, -.10 * w, h * .86), j * 70, .8), por(k, arvore((j + 1) % 3, 2), (r2.uniform(-.5, .5) * w, -.2 * w, h * .50), j * 40, .62)
+
+    # x, y, largura, altura, segundo do filme em que desaba
+    ENCOSTA = ((0, -3.5, 12.5, 18.5, 4.55), (-8.5, -1, 11, 15.5, 4.95), (8.5, -1, 11, 16.5, 5.15), (-16, 1, 11, 11, 5.6), (16, 1, 11, 10, 5.75))
 
     def pose(self, fr, u, t, e):
-        resp = math.sin(t * 1.4)
-        self.por(fr, "corpo", (0, 0, 0))
-        self.por(fr, "cabeca", (0, 0, .08 * resp), (e.get("cabeca", 0) + resp, e.get("tomba", 0), e.get("vira", 0)), 1.30)
-        self.por(fr, "mand", rot=(e.get("boca", 6) + resp, 0, 0))
-        for s, q in zip("ED", e.get("palp", (0, 0))):
-            self.por(fr, "palp" + s, rot=(q, (-6 if s == "E" else 6), 0))
-        for n in ("perna", "braco"):
-            for s in "ED":
-                self.por(fr, n + s)
+        """Tudo com chaves [[u, valor], ...]: sobe, curva, rola (tronco); cabeca, vira, tomba; boca; palpE/D (24 aberta, 84 fechada); olhar [lado, altura];
+        maoE/D (ponto de apoio, medidas da criatura). treme: forca do tremor. solta: segundo em que as pedras rolam."""
+        v = lambda n, d=0, q=0: chaves(e.get(n, d), max(0, u - q))
+        T = e.get("t0", 0) + t
+        resp, tr = math.sin(T * 1.5), v("treme") * math.sin(T * 47)
+        rot = [v("curva") + .7 * resp, v("rola") + .5 * math.sin(T * .8), .25 * tr]
+        M = Matrix.Translation((0, 3 + v("frente"), 10 + v("sobe") + .10 * resp + .05 * tr)) @ Euler([math.radians(g) for g in rot]).to_matrix().to_4x4() @ Matrix.Translation((0, -3, -10))
+        self.por(fr, "corpo", M.translation, rot)
+        c, cv = v("cabeca") + .8 * math.sin(T * 1.5 - .6), v("vira")
+        self.por(fr, "cabeca", (0, v("pesco"), .08 * resp), (c, v("tomba"), cv), 1.30)
+        self.por(fr, "mand", rot=(v("boca", 6) + 1.2 * resp, 0, 0))
+        g = .10                                                            # as folhas chegam depois da cabeca
+        da, dv = v("cabeca", 0, g) - v("cabeca"), v("vira", 0, g) - cv
+        self.por(fr, "barba", rot=(-.6 * c + 1.6 * da + 2 * math.sin(T * 2.1), 1.2 * dv + 2 * math.sin(T * 1.7), 0))
+        for s, n in ((-1, "E"), (1, "D")):
+            self.por(fr, "franja" + n, rot=(-.8 * c + 1.4 * da + 2.5 * math.sin(T * 1.9 + s), 1.2 * dv, 0))
+            pis = max((max(0, 1 - abs(T - q) / .13) for q in e.get("pisca", [])), default=0)
+            p = v("palp" + n, 20)
+            p += (86 - p) * min(1, pis * 1.3)
+            self.por(fr, "palp" + n, rot=(p, 6 * s, 0), esc=1.16)
+            self.por(fr, "sobr" + n, rot=(8 + .22 * (p - 24) + v("sobr" + n), 6 * s, 0))
+            ol = [chaves([[a, q[i]] for a, q in e["olhar"]], u) for i in (0, 1)] if "olhar" in e else (0, 0)
+            self.por(fr, "olho" + n, rot=(-ol[1], 0, ol[0]))
+            self.por(fr, "perna" + n)
+            om = M @ Vector((s * 5.8, -2.4, 19.0))
+            mao = Vector([chaves([[a, q[i]] for a, q in e["mao" + n]], u) for i in range(3)]) if "mao" + n in e else Vector((s * 9.2, -10, 10))
+            co, pu = criaturas.ik(om, mao, self.L, self.L, Vector((s * 1.0, .75, .15)))
+            self.segmento(fr, "braco" + n, om, co), self.segmento(fr, "ante" + n, co, pu)
+            self.por(fr, "mao" + n, pu, (v("punho" + n), 0, 0))
+        ini = e.get("solta")
+        for j, (x, _, w, h, q0) in enumerate(self.ENCOSTA):
+            q = max(0, T - q0)
+            tre = .10 * v("treme") * math.sin(T * 41 + j) if T < q0 else 0
+            sm = min(1, q / 1.7)
+            self.por(fr, f"encosta{j}", (tre + (.8 if x > 0 else -.8 if x < 0 else 0) * q, 0, -2.4 * q * q), (6 * sm, (10 if x > 0 else -10 if x < 0 else 3) * sm, 0), .001 if T >= 6.58 else 1)
+        for j in range(12):                                               # queda livre a partir da crista e dos ombros
+            r = random.Random(j)
+            q = t - ini - r.uniform(0, 1.1) if ini is not None else -1
+            if q < 0:
+                self.por(fr, f"solta{j}", (0, 0, -20), esc=.001)
+                continue
+            a = Vector((r.uniform(-7, 7), r.uniform(-9, -5), r.uniform(21, 25) + v("sobe")))
+            self.por(fr, f"solta{j}", a + Vector((r.uniform(-1.5, 1.5) * q, -2.2 * q, 1.0 * q - 2.72 * q * q)), (260 * q * r.uniform(.5, 1), 190 * q, 0))
+
+    def baques(self, e, n):
+        return [(round(q * criaturas.FPS), f) for q, f in e.get("baque", [])]
+
+
+class Gaivotas(criaturas.Criatura):
+    """Bando que circula a montanha e debanda quando ela mexe. Batem asa e apontam para onde voam."""
+
+    def montar(self):
+        av, ci = mat("liso", "F2F3F0", .8), mat("liso", "8E959C", .8)
+        for j in range(14):
+            b = self.junta(f"b{j}")
+            b.caixa((0, 0, 0), (.24, .95, .20), av, 0, topo=.6), b.caixa((0, -.55, 0), (.12, .24, .08), mat("liso", "E8A32C", .6), 0)
+            for s, n in ((-1, "E"), (1, "D")):
+                a = self.junta(f"b{j}{n}", (s * .08, 0, .06), f"b{j}")
+                a.caixa((s * .50, 0, 0), (1.0, .42, .05), av, 0), a.caixa((s * 1.15, .06, 0), (.42, .28, .05), ci, 0)
+
+    def onde(self, j, T, medo):
+        r = random.Random(j)
+        R, h, w = r.uniform(11, 22), r.uniform(28, 46), r.uniform(.28, .42) * (1 if j % 3 else -1)
+        a = r.uniform(0, math.tau) + w * T
+        p = Vector((3 + R * math.cos(a), 56 + .5 * R * math.sin(a), h + math.sin(T * .9 + j)))
+        q = max(0, T - medo - r.uniform(0, .45))
+        return p + Vector((math.cos(a) * 9 + (4 if j % 2 else -4), -7, 5)) * q * min(1, q * 1.6), q
+
+    def pose(self, fr, u, t, e):
+        T, medo = e.get("t0", 0) + t, e.get("medo", 99)
+        for j in range(14):
+            p, q = self.onde(j, T, medo)
+            d = self.onde(j, T + .05, medo)[0] - p
+            self.por(fr, f"b{j}", p, (math.degrees(math.atan2(d.z, math.hypot(d.x, d.y))) * -.5, 0, math.degrees(math.atan2(d.x, -d.y))), 1.0)
+            w = math.sin(T * (17 if q else 8.5) + j * 1.7)
+            for s, n in ((-1, "E"), (1, "D")):
+                self.por(fr, f"b{j}{n}", rot=(0, -s * (8 + 34 * w), 0))
+
+
+class RuaViva(criaturas.Criatura):
+    """Arvores e carros da mesma rua, soltos para reagir: vento leve sempre, balanco quando o chao treme."""
+    ARV = ((-1, 13.5, 0), (1, 15.5, 1), (1, 47, 0), (1, 36, 1), (-1, 44, 2), (-1, 30, 1), (1, 53, 2), (-1, 52, 0))
+    CAR = ((-3.2, 9.0, 90, "2C5D8F"), (3.25, 8.6, -90, "D9A21B"), (3.55, 26, -90, "2C5D8F"), (2.2, 19.5, 58, "E4E1D8"), (-3.5, 17.5, 97, "2F6B4A"))
+
+    def montar(self):
+        for j, (s, y, i) in enumerate(self.ARV):
+            por(self.junta(f"a{j}", (s * 5.55, y, .14)), arvore(i, 4 if y < 14 else 3), (0, 0, 0), y * 40, 1.0)
+        for j, (x, y, g, c) in enumerate(self.CAR):
+            carro(self.junta(f"c{j}", (x, y, 0)), 0, 0, g, c)
+
+    def pose(self, fr, u, t, e):
+        T = e.get("t0", 0) + t
+        A = sum(f * min(1, (T - q) / .08) * math.exp(-(T - q) / d) for q, f, d in e.get("tremores", []) if T > q)
+        for j in range(len(self.ARV)):
+            self.por(fr, f"a{j}", rot=(.7 * math.sin(T * 1.6 + j) + 2.0 * A * math.sin(T * 23 + j), .9 * math.sin(T * 1.3 + j * 2) + 2.6 * A * math.sin(T * 19 + j * 2), 0))
+        for j in range(len(self.CAR)):
+            self.por(fr, f"c{j}", (0, 0, .07 * A * abs(math.sin(T * 21 + j))), (1.2 * A * math.sin(T * 21 + j), 1.6 * A * math.sin(T * 17 + j), 0))
 
 
 def nuvem(i):
@@ -503,7 +621,7 @@ def shortrua(hora):
             if y < 110:
                 por(k, predio_longe(8.4, 3 + (j * 3 + q * 2) % 2 + (q in (0, 5)), (j * 5 + q * 3) % 8), (x, y, 0), 90 if x < 0 else -90)
     for q, (w, n, i) in enumerate(((8.4, 3, 1), (7.6, 2, 5), (8.4, 3, 3), (7.6, 2, 6))):                                   # fim da rua, aos pes dele
-        por(k, predio_longe(w, n, i), (-12.4 + 8.2 * q, 61, 0), 0)
+        por(k, predio_longe(w, n, i), (-12.4 + 8.2 * q, 57, 0), 0)
     bm = bmesh.new()
     bmesh.ops.create_grid(bm, x_segments=50, y_segments=24, size=1)
     for v in bm.verts:
@@ -514,24 +632,16 @@ def shortrua(hora):
         x, y = r.uniform(-120, 120), r.uniform(-50, 5)
         z = 34 * max(0, 1 - (y / 60) ** 2) * (.75 + .5 * noise.noise(Vector((x * .013, y * .02, 3)))) - 1
         por(k, arvore(j, 1), (x, 190 + y, z - 1), j * 50, r.uniform(1.2, 2.2))
-    for s, y, i in ((-1, 13.5, 0), (1, 15.5, 1), (1, 47, 0), (1, 36, 1), (-1, 44, 2), (-1, 30, 1), (1, 57, 2), (-1, 56, 0)):
-        por(k, arvore(i, 4 if y < 14 else 3), (s * 5.55, y, .14), y * 40, 1.0)
+    for s, y, i in ((-1, 13.5, 0), (1, 15.5, 1), (1, 47, 0), (1, 36, 1), (-1, 44, 2), (-1, 30, 1), (1, 53, 2), (-1, 52, 0)):
         k.caixa((s * 5.55, y, .16), (1.1, 1.1, .05), bruto("terra", "5B4330", "3E2D20", None, 2, 8, .05), 0)
-    for s, ys in ((1, (17, 31, 45, 59)), (-1, (10.2, 24.4, 52))):
+    for s, ys in ((1, (17, 31, 45)), (-1, (10.2, 24.4, 52))):
         for y in ys:
             poste(k, s * 5.25, y, s)
     for q in (-1, -.4, .4, 1):                                             # fiacao
         for a, b in ((17, 31), (31, 45)):
             k.tubo([(5.25 + q, a + (b - a) * u / 6, 8.8 - 1.3 * 4 * (u / 6) * (1 - u / 6)) for u in range(7)], .022, FERRO(), lados=1)
-    for x, y, g, c in ((-3.2, 9.0, 90, "2C5D8F"), (3.25, 8.6, -90, "D9A21B"), (3.55, 26, -90, "2C5D8F"), (2.2, 19.5, 58, "E4E1D8"), (-3.5, 17.5, 97, "2F6B4A")):
-        carro(k, x, y, g, c)
     for j, (x, y, z, e, g) in enumerate(((-62, 230, 62, 17, 10), (70, 250, 74, 20, -8), (8, 290, 104, 25, 4), (-120, 300, 112, 24, 0), (128, 310, 126, 26, 12), (-40, 330, 160, 24, 0), (75, 330, 180, 22, 5), (20, 260, 42, 18, 0))):
         por(k, nuvem(j % 3), (x, y, z), g, e)
-    av = mat("liso", "F2F3F0", .8)                                         # gaivotas em volta da cabeca dao a escala
-    for j in range(11):
-        x, y, z = (-13, 20)[j % 2] + r.uniform(-4, 4), r.uniform(50, 60), r.uniform(30, 47)
-        for s in (-1, 1):
-            k.caixa((x + s * .36, y, z), (.85, .26, .05), av, 0, (0, s * r.uniform(-32, -12), 0))
     k.luz('SUN', 4.6, "FFE9C4", (6.0, -10, 11.5), (0, 0, 0), angle=.008)
     pecas.ceu([(0, "BFE6F5"), (.12, "7CC4F0"), (.38, "2F8FE6"), (1, "1457BE")], None, 1.0, 1.0)
     aj = dict(metropole.AR, exposicao=-.18, rebate="C6CCDA", ambiente=.60, sombra=130, acab=dict(brilho=.05, limiar=1.4, vinheta=.14, sat=1.34))
@@ -581,6 +691,6 @@ def registrar():
     figurino.Personagem._cabelo = _cabelo_mechas
     figurino.FICHAS["KAU"] = dict(nome="KAU", laminas=True, pele="B97A50", sobrancelha="22140C", cor_cabelo="3A2114", roupa="jaqueta", camisa="E9E3D2", manga="B5231D", detalhe="E3D7BC",
                                   calca="2B4470", calca_clara="5272A6", tenis="E8E4DA", mochila="27435C", volumes=[], mechas=[])
-    criaturas.ESPECIES["MACHADO"] = Machado
+    criaturas.ESPECIES.update(MACHADO=Machado, GAIVOTAS=Gaivotas, RUA=RuaViva)
     episodio.CENARIOS["shortrua"] = shortrua
     episodio.ATOR["shortrua_dia"] = ((0, "FFE6C8", 1), (0, "FFFFFF", 1))
