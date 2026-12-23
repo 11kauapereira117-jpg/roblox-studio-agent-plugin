@@ -583,8 +583,8 @@ class AtorAdulto:
     @staticmethod
     def _molde():
         if malha.LEVE:
-            from . import blocos
-            return blocos.Bloco, blocos.RostoBloco
+            from . import avatar, blocos
+            return (avatar.Avatar, avatar.RostoAvatar) if malha.LEVE == "rico" else (blocos.Bloco, blocos.RostoBloco)
         return Adulto, RostoAdulto
 
     def rosto(self, nome, **k):

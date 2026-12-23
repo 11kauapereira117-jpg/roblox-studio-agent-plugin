@@ -80,6 +80,9 @@ def ficha(nome, r):
         c = CORES.get(c, c)
         f.update(cor_cabelo=c, sobrancelha=_esc(c, .75))
     f.setdefault("iris", r.get("iris", "4A2C18"))
+    for k in ("estilo", "cor_fio", "cor_ponta"):
+        if k in r:
+            f[k] = r[k]
     ac = r.get("acessorios", [])
     nomes = [a if isinstance(a, str) else a[0] for a in ac]
     if not base or "cabelo" in r:
@@ -89,6 +92,7 @@ def ficha(nome, r):
     if not base or "roupa" in r:
         for k in ("curta", "shorts", "meia", "cargo", "tec_manga", "tec_calca", "sola", "cinto", "sem_camisa"):
             f.pop(k, None)
+        f.update(traje=r.get("roupa", "camiseta"), cores_traje=r.get("cores", ("3A6FC0", "2F3A4A")))
         f.update(ROUPAS[r.get("roupa", "camiseta")](*r.get("cores", ("3A6FC0", "2F3A4A"))))
     f["pecas"] = [*f.get("pecas", ()), *(ACESSORIOS[a if isinstance(a, str) else a[0]](a[1] if not isinstance(a, str) else f["cor_cabelo"] if a in ("bigode", "barba") else r.get("cores", ("2A2C33",))[0]) for a in ac)]
     return f

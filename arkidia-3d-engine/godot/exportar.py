@@ -19,7 +19,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.dirname(AQUI), AQUI]
 import materiais  # noqa: E402
 import ruido  # noqa: E402
-from arkidia import acoes, cena_aprovacao, malha, perfis, tinta  # noqa: E402
+from arkidia import acoes, cena_aprovacao, kits, malha, perfis, tinta  # noqa: E402
 
 EIXO = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))      # Z para cima -> Y para cima
 FPS = acoes.FPS
@@ -70,35 +70,45 @@ class Rostos:
         return o
 
 
+def _medidas(me, mats):
+    """Cor chapada nos vertices e a coordenada original da peca nas UVs a e b."""
+    co = np.empty(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get("co", co)
+    idx = np.empty(len(me.loops), np.int32)
+    me.loops.foreach_get("vertex_index", idx)
+    co = co.reshape(-1, 3)
+    flat = tinta.pintar(me, mats)
+    for nome, cols in (("a", (0, 1)), ("b", (2, 2))):
+        uv = me.uv_layers.get(nome) or me.uv_layers.new(name=nome)
+        uv.data.foreach_set("uv", co[idx][:, cols].astype(np.float32).ravel())
+    while len(me.uv_layers) > 2:
+        me.uv_layers.remove(next(u for u in me.uv_layers if u.name not in "ab"))
+    return flat
+
+
 def juntar(objs, bloco=8.0):
     """Une as pecas paradas do cenario por material e por trecho de 8 m: centenas de chamadas de desenho viram dezenas.
     A coordenada original de cada peca vai nas UVs, para a textura continuar identica."""
     dg = bpy.context.evaluated_depsgraph_get()
-    grupos, fora = {}, []
+    grupos, fora, ricos = {}, [], {}
     bloco = 24.0 if malha.LEVE else bloco
     for o in objs:
         animado, q = False, o
         while q:
             animado, q = animado or bool(q.animation_data) or q.type == 'ARMATURE', q.parent
         mats = [m for m in getattr(o.data, "materials", ())]
-        if o.type not in ('MESH', 'CURVE', 'FONT') or animado or not mats or any(m is None or any(n.type == 'TEX_IMAGE' for n in m.node_tree.nodes) for m in mats):
+        rico = malha.LEVE == "rico" and o.type == 'MESH' and not animado and mats and any(kits.e_arte(m) for m in mats) and all(kits.e_arte(m) or tinta.chapado(m) for m in mats)
+        if not rico and (o.type not in ('MESH', 'CURVE', 'FONT') or animado or not mats or any(m is None or any(n.type == 'TEX_IMAGE' for n in m.node_tree.nodes) for m in mats)):
             fora.append(o)
             continue
         ev = o.evaluated_get(dg)
         me = ev.to_mesh()
         M = ev.matrix_world.copy()
-        n = len(me.vertices)
-        co = np.empty(n * 3, np.float32)
-        me.vertices.foreach_get("co", co)
-        idx = np.empty(len(me.loops), np.int32)
-        me.loops.foreach_get("vertex_index", idx)
-        co = co.reshape(-1, 3)
-        flat = tinta.pintar(me, mats)
-        for nome, cols in (("a", (0, 1)), ("b", (2, 2))):
-            uv = me.uv_layers.get(nome) or me.uv_layers.new(name=nome)
-            uv.data.foreach_set("uv", co[idx][:, cols].astype(np.float32).ravel())
-        while len(me.uv_layers) > 2:
-            me.uv_layers.remove(next(u for u in me.uv_layers if u.name not in "ab"))
+        if rico:
+            kits.juntar(ricos, me, kits.preparar(me, o, mats, M), M, bloco)
+            ev.to_mesh_clear()
+            continue
+        flat = _medidas(me, mats)
         me.transform(M)
         if M.determinant() < 0:
             me.flip_normals()
@@ -108,15 +118,16 @@ def juntar(objs, bloco=8.0):
                 m = tinta.material()
             k = (m.name, math.floor(c.x / bloco), math.floor(c.y / bloco))
             bm = grupos.setdefault(k, (m, bmesh.new()))[1]
-            a = len(bm.faces)
+            if len(mats) > 1:                                          # face nova pode ocupar a vaga de uma apagada: marca as antigas em vez de contar
+                for f in bm.faces:
+                    f.tag = True
             bm.from_mesh(me)
             if len(mats) > 1:
-                bm.faces.ensure_lookup_table()
-                bmesh.ops.delete(bm, geom=[f for f in bm.faces[a:] if f.material_index != i], context='FACES')
+                bmesh.ops.delete(bm, geom=[f for f in bm.faces if not f.tag and f.material_index != i], context='FACES')
             for f in (bm.faces if len(mats) > 1 else ()):
                 f.material_index = 0
         ev.to_mesh_clear()
-    novos = []
+    novos = [kits.unir(m, ps, i) for i, (m, ps) in enumerate(ricos.values())]
     for (nome, x, y), (m, bm) in grupos.items():
         me = bpy.data.meshes.new(f"junto_{len(novos)}")
         bm.to_mesh(me)

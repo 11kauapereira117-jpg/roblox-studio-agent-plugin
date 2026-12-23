@@ -62,8 +62,10 @@ LUGARES.update({
     "dormitorio": dict(zona=(-.9, 1.6, -2.4, 1.6), som=None, olhar=(0, 72), alto=2.7),
     "praia": dict(zona=(-4, 4, -7, 5), fora=1, som=None),
     "ilha": dict(zona=(-3.6, 3.6, -4.6, 4.2), fora=1, som=None),
+    "feira": dict(zona=(-3.0, 3.0, -7.5, 3.0), fora=1, som="murmurio"),
+    "castelo": dict(zona=(-3.6, 3.6, -8, 3.4), fora=1, som="passaros"),
 })
-NOVOS = {"nave", "caverna", "dormitorio", "praia", "ilha"}                       # so existem no visual em blocos
+NOVOS = {"nave", "caverna", "dormitorio", "praia", "ilha", "feira", "castelo"}                       # so existem no visual em blocos
 # enquadramento: altura do quadro (m), quanto o alvo fica abaixo dos olhos, faixa de lente
 QUADRO = {"detalhe": (.84, .05, (40, 50)), "perto": (1.10, .17, (33, 43)), "medio": (1.45, .36, (27, 34)), "inteiro": (2.45, .72, (21, 27)), "aberto": (4.2, .55, (17, 22)), "aereo": (12, 1.2, (20, 24))}
 ABRE = {"detalhe": 3, "perto": 3.4, "medio": 4.5, "inteiro": 6, "aberto": 9, "aereo": 11}
@@ -71,6 +73,9 @@ ABRE = {"detalhe": 3, "perto": 3.4, "medio": 4.5, "inteiro": 6, "aberto": 9, "ae
 
 # visual em blocos: a cabeca tem 1,45 vez a largura da adulta, entao todo quadro fechado abre
 BLOCOS = {**QUADRO, "detalhe": (1.12, .03, (40, 50)), "perto": (1.55, .20, (33, 43)), "medio": (1.95, .42, (27, 34)), "inteiro": (2.75, .74, (21, 27)), "aberto": (4.8, .55, (17, 22))}
+
+# visual rico: cabeca menor e cenario que merece aparecer, entao os quadros sao mais largos
+RICO = {**QUADRO, "detalhe": (.98, .03, (40, 50)), "perto": (1.45, .22, (32, 42)), "medio": (2.0, .44, (26, 33)), "inteiro": (2.95, .72, (20, 26)), "aberto": (5.6, .40, (16, 21))}
 
 
 def frente(g):
@@ -87,9 +92,10 @@ class Diretor:
         self.h = h
         self.elenco = {**{n: {} for n in FIXOS}, **BIB, **h.get("personagens", {})}
         self.ritmo = h.get("palavras_por_plano", 5.2)
-        self.blocos, self.deitado = h.get("visual") == "blocos", h.get("formato") == "horizontal"
+        self.visual, self.deitado = h.get("visual"), h.get("formato") == "horizontal"
+        self.blocos, self.rico = self.visual in ("blocos", "rico"), self.visual == "rico"
         self.lado = 54 if self.blocos else 68                                  # quanto o rosto pode virar em relacao a lente
-        self.asp, self.quadro, self.cab = 16 / 9 if self.deitado else 9 / 16, BLOCOS if self.blocos else QUADRO, 1.32 if self.blocos else 1
+        self.asp, self.quadro, self.cab = 16 / 9 if self.deitado else 9 / 16, RICO if self.rico else BLOCOS if self.blocos else QUADRO, 1.16 if self.rico else 1.32 if self.blocos else 1
         self.planos, self.musica, self.usos, self.palcos, self.ids, self.avisos = [], [], [], [], Counter(), []
 
     def escala(self, n):
@@ -894,7 +900,7 @@ class Diretor:
         falta = {f["quem"] for p in self.planos for f in p["falas"]} - set(v)
         if falta:
             raise Erro(f"voz sem ficha em 'vozes': {', '.join(sorted(falta))}")
-        return dict(titulo=self.h["titulo"], perfil=self.h.get("perfil", ("mundo" if self.deitado else "curto") if self.blocos else "tiktok_facebook"), **({"idioma": self.h["idioma"]} if self.h.get("idioma", "pt") != "pt" else {}), fps=self.h.get("fps", 30), fim_preto=0, legenda="adulto", variacao=self.h.get("variacao", 0), **({"visual": "blocos"} if self.blocos else {}), **({"personagens": self.h["personagens"]} if self.h.get("personagens") else {}),
+        return dict(titulo=self.h["titulo"], perfil=self.h.get("perfil", ("mundo" if self.deitado else "curto") if self.blocos else "tiktok_facebook"), **({"idioma": self.h["idioma"]} if self.h.get("idioma", "pt") != "pt" else {}), fps=self.h.get("fps", 30), fim_preto=0, legenda="adulto", variacao=self.h.get("variacao", 0), **({"visual": self.visual} if self.blocos else {}), **({"personagens": self.h["personagens"]} if self.h.get("personagens") else {}),
                     vozes=v, musica=self.musica, planos=self.planos)
 
     def variedade(self):

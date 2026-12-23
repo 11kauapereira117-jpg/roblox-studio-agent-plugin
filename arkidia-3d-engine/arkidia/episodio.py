@@ -2,14 +2,16 @@
 
 Os planos que dividem cenario e hora formam um grupo e saem numa exportacao so. Grupo(rot, tempo, nome) se comporta como um
 Trecho de cena_aprovacao, entao serve para o Godot e para o Blender."""
+import json
 import math
+import os
 import random
 import zlib
 
 import bpy
 from mathutils import Matrix, Vector
 
-from . import acoes, aderecos, adulto, bichos, blocos, casa, malha, cidade, criaturas, figurino, lugares, metropole, mundos, pecas, pessoas, quadros
+from . import acoes, aderecos, adulto, bichos, blocos, casa, malha, cidade, criaturas, figurino, lugares, metropole, mundos, pecas, pessoas, quadros, reinos
 from .acoes import FPS, chaves
 from .cena_aprovacao import Ator
 from .estudio import apontar, cor
@@ -132,6 +134,8 @@ CENARIOS.update(lugares.CENARIOS)
 ATOR.update(lugares.ATOR)
 CENARIOS.update(mundos.CENARIOS)
 ATOR.update(mundos.ATOR)
+CENARIOS.update(reinos.CENARIOS)
+ATOR.update(reinos.ATOR)
 
 # ---- montagem -------------------------------------------------------------------------------------
 
@@ -144,13 +148,15 @@ class Grupo:
         pessoas.registrar(rot.get("personagens", {}))
         cen, hora = nome.split("_")
         self.usar_paineis = cen == "corredor"
-        malha.LEVE = rot.get("visual") == "blocos"
+        if rot.get("visual") == "rico":
+            pessoas.registrar(json.load(open(os.path.join(os.path.dirname(pessoas.ARQ), "avatares.json"))) | rot.get("personagens", {}))
+        malha.LEVE = rot.get("visual") if rot.get("visual") in ("blocos", "rico") else False
         if malha.LEVE:
             for n in {n.split("#")[0] for p in rot["planos"] for n in p.get("atores", {})} & set(figurino.FICHAS):
                 figurino.FICHAS[n] = blocos.adaptar(figurino.FICHAS[n])
         quadros.PALCO = bool(rot.get("palco"))
         lugares.VARIACAO = rot.get("variacao", 0)
-        self.ajustes, self.luzes, self.pisca = CENARIOS[cen](hora)
+        self.ajustes, self.luzes, self.pisca = (reinos.RICOS.get(cen, CENARIOS[cen]) if malha.LEVE == "rico" else CENARIOS[cen])(hora)
         if malha.LEVE:
             self.ajustes = dict(self.ajustes, leve=True)
         self.kits = list(bpy.context.scene.collection.children)

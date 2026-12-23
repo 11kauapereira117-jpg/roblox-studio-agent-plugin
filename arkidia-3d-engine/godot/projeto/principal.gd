@@ -117,7 +117,7 @@ func abrir(nome: String, junto := false) -> Node:
 
 func traduzido(o: Material, junto: bool) -> Material:
 	if not materiais.has(o.resource_name):
-		return o
+		return pintado(o)
 	var t: Dictionary = materiais[o.resource_name]
 	if not shaders.has(t.shader):
 		var s := Shader.new()
@@ -132,6 +132,25 @@ func traduzido(o: Material, junto: bool) -> Material:
 		var v = t.valores[k]
 		m.set_shader_parameter(k, Vector3(v[0], v[1], v[2]) if v is Array else v)
 	return m
+
+
+func pintado(o: Material) -> Material:
+	# textura pintada: mipmap para nao cintilar de longe, e folha recortada em vez de transparente
+	if o is StandardMaterial3D and o.albedo_texture != null:
+		var im: Image = o.albedo_texture.get_image()
+		if im != null and not im.has_mipmaps():
+			if im.is_compressed():
+				im.decompress()
+			im.generate_mipmaps()
+			o.albedo_texture = ImageTexture.create_from_image(im)
+			if o.emission_enabled and o.emission_texture != null:
+				o.emission_texture = o.albedo_texture
+		o.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		if o.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+			o.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+			o.alpha_scissor_threshold = 0.35
+			o.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return o
 
 
 func criar_luzes() -> void:
