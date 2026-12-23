@@ -15,8 +15,8 @@ MOTOR = os.path.dirname(AQUI)
 os.environ.setdefault("ARKIDIA_PASTA", "/opt/arkidia")
 os.environ["ARKIDIA_PEDIDO"], os.environ["ARKIDIA_COFRE"] = MOTOR + "/pedidos/lightning.json", "-gpu"
 sys.path.insert(0, MOTOR + "/producao")
-import episodio  # noqa: E402
-import github  # noqa: E402
+import github  # noqa: E402 - antes do episodio, que muda onde o Python procura o colab.py
+import episodio  # noqa: E402, I001
 
 argumentos = github.args
 
