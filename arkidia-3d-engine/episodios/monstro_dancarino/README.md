@@ -11,4 +11,5 @@ Pecas novas do motor, para qualquer episodio:
 - **Dancas** (`arkidia/coreografia.py`): `coreo` (com `passo`: groove, aponta, joelho, lado), `estranha`, `errar`, `rebolar`, `inventa`. Entram na batida da musica do episodio, para gente e para gigante.
 - **Cidade** (`arkidia/vila.py`): cenarios `vila_dia` e `banheiro_dia`.
 - **Musica** : climas `danca` e `danca_torta`, compostos pelo motor (sem licenca de terceiros).
-- Narracao: a voz desta versao e provisoria; `narracao/blocos.json` guarda os textos para a voz oficial.
+- Narracao: voz oficial Puck em `narracao/originais/puck.mp3`. Para trocar a voz de um episodio ja renderizado sem refazer a imagem:
+  `producao/encaixar.py gravacao.wav roteiro.json OBRA PASTA_OUVIDO`, depois `som.py` e `producao/montar.py`.
