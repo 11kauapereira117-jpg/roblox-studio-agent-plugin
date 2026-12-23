@@ -22,6 +22,16 @@ AMBIENTE = {"NVIDIA_DRIVER_CAPABILITIES": "all", "NVIDIA_VISIBLE_DEVICES": "all"
 def main():
     p = json.load(open(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/pedidos/lightning.json"))
     tarefa, segredos = p["tarefa"], None
+    if tarefa == "registro":                    # so le: situacao, custo e registro das ultimas tarefas; para as que sobraram ligadas
+        for ts in Teamspace.list():
+            js = sorted(ts.list_jobs(), key=lambda j: j.created_at, reverse=True)
+            for j in js:
+                print(j.name, j.status, "custo", j.total_cost, "inicio", j.started_at, "fim", j.stopped_at, flush=True)
+                if str(j.status) in ("Pending", "Running") and j.name.startswith("arkidia-"):
+                    j.stop()
+                    print("  estava ligada; mandei parar")
+            print(str(js[0].logs)[-9000:])
+        return
     if tarefa not in LIMITES:
         raise SystemExit("Tarefa desconhecida: " + tarefa)
     limite = LIMITES[tarefa]
@@ -57,6 +67,8 @@ def main():
     finally:
         if str(j.status) not in ("Completed", "Failed", "Stopped", "Deleted"):
             j.stop()
+            time.sleep(20)
+            print("Registro ate a parada:\n" + str(j.logs)[-9000:], flush=True)
     txt = ""
     for _ in range(6):                          # o registro chega um pouco depois do fim
         txt = str(j.logs)
