@@ -9,7 +9,7 @@ import zlib
 import bpy
 from mathutils import Matrix, Vector
 
-from . import acoes, aderecos, adulto, casa, cidade, criaturas, figurino, pecas, quadros
+from . import acoes, aderecos, adulto, casa, cidade, criaturas, figurino, metropole, pecas, quadros
 from .acoes import FPS, chaves
 from .cena_aprovacao import Ator
 from .estudio import apontar, cor
@@ -124,6 +124,9 @@ ATOR = {"estudio_dia": ((0, "FFFFFF", 1), (0, "FFFFFF", 1)), "rua_dia": ((0, "FF
         "cidade_dia": ((0, "FFE6C8", 1), (0, "FFFFFF", 1)), "cidade_festa": ((0, "FFE6C8", 1), (0, "FFFFFF", 1)), "jantar_noite": ((12, "DDE6FF", .8), (14, "9DB8FF", .6))}
 
 
+CENARIOS.update(metropole.CENARIOS)
+ATOR.update(metropole.ATOR)
+
 # ---- montagem -------------------------------------------------------------------------------------
 
 class Grupo:
@@ -191,7 +194,7 @@ class Grupo:
         """Objeto solto (em, giro com chaves) ou preso a mao de alguem: {"mao": ["NINO", "R"], "ate": .5, "em": ...}."""
         for f in range(f0, f1 + 1):
             u = (f - f0) / max(1, f1 - f0)
-            if not e:
+            if not e or u > e.get("some", 1):
                 o.location, o.rotation_euler = LONGE, (0, 0, 0)
             elif "mao" in e and u <= e.get("ate", 1):
                 h = self.h[e["mao"][0]]
@@ -210,6 +213,17 @@ class Grupo:
             else:
                 o.location = [chaves(q, u) for q in e["em"]]
                 o.rotation_euler = [math.radians(chaves(q, u)) for q in e.get("rot", (0, 0, 0))]
+                if "rumo" in e:                                          # velocidade constante, em m/s; as rodas acompanham
+                    a = Vector(e["rumo"]) * ((f - f0) / FPS)
+                    o.location += a
+                    for q in o.children_recursive:
+                        if q.name.startswith("Roda"):
+                            q.rotation_euler.x = a.length / q["raio"]
+                            q.keyframe_insert("rotation_euler", frame=f)
+            if e and "esc" in e:
+                o.scale = (chaves(e["esc"], u),) * 3
+                o.keyframe_insert("scale", frame=f)
+            self.pos[nome, f] = o.location.copy()
             o.keyframe_insert("location", frame=f)
             o.keyframe_insert("rotation_euler", frame=f)
 
@@ -224,6 +238,8 @@ class Grupo:
                     self._raiz(nome, f, LONGE, 0)
                 continue
             esc, loc, giro = e.get("escala", 1), Vector((*e["em"], e.get("z", 0))), e.get("giro", 0)
+            if e["acao"] == "sentar":
+                loc.z += acoes.ASSENTO - h.rig.data.bones["LeftUpperLeg"].head_local.z
             for f in (f0, f1):
                 self._raiz(nome, f, loc, giro, esc)
             for f in range(f0, f1 + 1) if "salto" in e else ():           # arrastado ou jogado: deslocamento e escala com chaves
@@ -245,13 +261,15 @@ class Grupo:
                     self._raiz(nome, f, loc - frente * zero * esc, giro, esc)
             for f in range(f0, f1 + 1):
                 u, t = (f - f0) / max(1, n - 1), (f - f0) / FPS
-                if e["acao"] in ("sentado", "deitado", "mesa"):
+                if e["acao"] in ("sentado", "deitado", "mesa", "sentar"):
+                    onde = loc + Vector(e["rumo"]) * t if "rumo" in e else loc             # em cima de um veiculo: rumo em m/s
                     at = self.atores[nome]
                     pb = at.rig.pose.bones["LowerTorso"]
                     pb.location = (0, 0, 0)
                     pb.keyframe_insert("location", frame=f)
-                    at.chave(f, getattr(acoes, e["acao"])(at, f, u, t, e, est), loc, giro)
-                    d = 0
+                    at.chave(f, getattr(acoes, e["acao"])(at, f, u, t, e, est), onde, giro)
+                    self.pos[nome, f] = onde - Vector((0, 0, loc.z - e.get("z", 0)))
+                    continue
                 elif nome == "MONSTRO":
                     d = acoes.bicho(h, f, u, t, e, est)
                 else:

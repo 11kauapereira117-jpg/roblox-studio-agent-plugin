@@ -28,6 +28,7 @@ for x, y, p in t.lista:
         continue
     t.nome = f"{a.grupo} plano {p['id']}"
     t.piso = {n: e.get("z", 0) for n, e in p["atores"].items() if not isinstance(e.get("z", 0), list)}       # a rua fica 7 cm abaixo da calcada
+    t.funde = [set(q) for q in p.get("funde", [])]
     try:
         contato.validar(t, [x, x + (y - x) // 3, x + 2 * (y - x) // 3, y])
     except RuntimeError as e:

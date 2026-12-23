@@ -178,6 +178,61 @@ def g_puxar(t):
     return {"R": (rx(-70 + 10 * b) @ ry(12), rx(-20 - 66 * b), rx(-20 * b))}
 
 
+def g_celular(t):
+    """Celular na frente do peito, olhando a tela."""
+    q = 1.5 * math.sin(t * 5)
+    return {"R": (rx(-34 + q) @ ry(6), rz(24) @ rx(-74), rx(4))}
+
+
+def g_tocar(t):
+    """Celular numa mao e dedo da outra tocando a tela."""
+    q = 9 * max(0, math.sin(t * 9))
+    return {"R": (rx(-34) @ ry(6), rz(24) @ rx(-74), rx(4)), "L": (rx(-42 - q * .3) @ ry(-4), rz(-38) @ rx(-62 - q), rx(-6))}
+
+
+def g_cruzar(t):
+    """Bracos cruzados."""
+    q = 1 * math.sin(t * 3)
+    return {"L": (rx(-36 + q) @ ry(-4), rz(-72) @ rx(-46), I3), "R": (rx(-46 - q) @ ry(4), rz(72) @ rx(-46), I3)}
+
+
+def g_bolso(t):
+    """Maos no cos da calca, desleixado."""
+    return {"L": (rx(10) @ ry(-13), rx(-26) @ ry(12), I3), "R": (rx(10) @ ry(13), rx(-26) @ ry(-12), I3)}
+
+
+def g_cintura(t):
+    return {"L": (rx(14) @ ry(-44), ry(80) @ rx(-14), I3), "R": (rx(14) @ ry(44), ry(-80) @ rx(-14), I3)}
+
+
+def g_testa(t):
+    """Palma na testa: nao acredito."""
+    q = 2 * math.sin(t * 3)
+    return {"R": (rx(-98 + q) @ ry(14), rz(24) @ rx(-94), rx(-10))}
+
+
+def g_mao(t):
+    """Pede a palavra: um braco erguido reto."""
+    q = 3 * math.sin(t * 4)
+    return {"R": (ry(164 + q) @ rx(-6), ry(8), I3)}
+
+
+def g_explicar(t):
+    """Fala com uma mao, palma para cima, em ritmo de conversa."""
+    q = 10 * math.sin(t * 6.5) * (.6 + .4 * math.sin(t * 2.1))
+    return {"R": (rx(-30 + q * .5) @ ry(12), rx(-66 + q) @ ry(8), rx(-14))}
+
+
+def g_bandeja(t):
+    """Bandeja apoiada na mao ao lado do ombro."""
+    return {"R": (rx(-46) @ ry(20), rx(-70), rx(30))}
+
+
+def g_caixa(t):
+    """Duas maos por baixo de uma caixa."""
+    return {"L": (rx(-34) @ ry(4), rz(-6) @ rx(-52), rx(-4)), "R": (rx(-34) @ ry(-4), rz(6) @ rx(-52), rx(-4))}
+
+
 GESTOS = {k[2:]: v for k, v in globals().items() if k.startswith("g_")}
 
 
@@ -380,6 +435,32 @@ def mesa(at, f, u, t, e, est):
         P["Head"] = ry(24 * w) @ rx(24 * w)
         P["RightUpperArm"], P["RightLowerArm"] = ry(-20 * w) @ rx(-40 + 20 * w), rx(-30 + 20 * w)
         P["LeftUpperArm"], P["LeftLowerArm"] = rx(-62) @ ry(-6), rx(-24)
+    return P
+
+
+ASSENTO = .510                                                        # altura da coxa de quem senta nos moveis de metropole.py (tampo a .385)
+
+
+def sentar(at, f, u, t, e, est):
+    """Adulto sentado. modo: mesa, jogar, largado, dirigir, moto, sol, digitar. Gestos entram por cima."""
+    v, p, inc = chaves(e.get("vira", 0), u), chaves(e.get("cabeca", 0), u), chaves(e.get("inclina", 0), u)
+    m, resp, tr = e.get("modo", "mesa"), math.sin(t * 2.8 + est["fase"]), e.get("treme", 0) * math.sin(t * 40)
+    q = math.sin(t * 23) * math.sin(t * 7 + 1)                         # dedos e solavancos
+    lean, cox, can, abre, pe = {"mesa": (6, -88, 86, 4, 2), "jogar": (12, -88, 82, 9, 6), "largado": (-13, -88, 62, 8, 14), "dirigir": (-9, -84, 44, 5, 12),
+                                "moto": (17, -66, 88, 20, -14), "sol": (-47, -90, 4, 4, 20), "digitar": (8, -88, 88, 5, 0)}[m]
+    br = {"mesa": ((-50, 10), (16, -40)), "jogar": ((-30 + 2 * q, 6), (34, -66 + 2 * q)), "largado": ((-24, 14), (30, -30)), "dirigir": ((-62, 4), (6, -20 + 2 * q)),
+          "moto": ((-64, 14), (-4, -16)), "sol": ((8, 12), (4, -24)), "digitar": ((-40, 8), (14, -52 + 5 * q))}[m]
+    b = {l: (rx(br[0][0] + resp * .6) @ ry(-s * br[0][1]), rz(-s * br[1][0]) @ rx(br[1][1]), rx(-6)) for l, s in (("L", 1), ("R", -1))}
+    if m == "largado":
+        b["R"] = (ry(74) @ rx(-10), ry(8) @ rx(-24), rx(-10))           # braco no encosto do sofa
+    if m == "sol" and not e.get("gesto"):
+        b = {l: (ry(-s * 128) @ rx(-24), ry(-s * 96) @ rx(-10), I3) for l, s in (("L", 1), ("R", -1))}     # maos atras da cabeca
+    b = _gestos(b, e, u, t)
+    P = {"LowerTorso": rx(-8 if m == "sol" else 0), "UpperTorso": rz(v * .22 + tr) @ rx(lean + inc + .8 * resp + (1.2 * q if m in ("moto", "jogar") else 0)),
+         "Head": rz(v * .78 + tr) @ rx(p - lean * .55 - inc * .4 - .8 * resp)}
+    for l, s in (("Left", 1), ("Right", -1)):
+        P[l + "UpperLeg"], P[l + "LowerLeg"], P[l + "Foot"] = rx(cox) @ rz(s * abre), rx(can + (3 * q if m == "jogar" else 0)), rx(pe)
+        P[l + "UpperArm"], P[l + "LowerArm"], P[l + "Hand"] = b[l[0]]
     return P
 
 

@@ -1,6 +1,8 @@
 """Medidas na malha final: pe deslizando, corpo abaixo do chao e penetracao em outro corpo ou no cenario."""
 import json
 
+import numpy as np
+
 import bpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -65,6 +67,14 @@ def _partes(v, p):
         yield [v[i] for i in ids], [tuple(k[i] for i in f) for f in fs]
 
 
+def _longe(x, y):
+    def cx(ms):
+        v = np.array([tuple(q) for _, v, _ in ms for q in v])
+        return v.min(0), v.max(0)
+    (a, b), (c, d) = cx(x), cx(y)
+    return bool((a > d).any() or (c > b).any())
+
+
 def validar(t, frames):
     c = bpy.context.scene
     corpos = {n: [o for o in a.p.col.objects if o.type == 'MESH' and o not in a.objs and "_Rosto_" not in o.name] for n, a in t.atores.items()}
@@ -107,6 +117,8 @@ def validar(t, frames):
         ns = list(ms)
         for i, a in enumerate(ns):
             for b in ns[i + 1:]:
+                if {a, b} in getattr(t, "funde", ()) or _longe(ms[a], ms[b]):        # duplicacao em andamento, ou longe demais para encostar
+                    continue
                 for x, y in ((a, b), (b, a)):
                     sol = [Solido(nome, vv, pp) for nome, v, p in ms[y] for vv, pp in _partes(v, p) if len(vv) > 30]
                     for nome, v, _ in ms[x]:
