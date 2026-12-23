@@ -432,7 +432,7 @@ def trilha_auto(rot, tempo, eventos, perfil, saida, pos):
         a, b = ini[pid], ini[rot["musica"][k + 1][0]] if k + 1 < len(rot["musica"]) else tempo["total"] / fps
         if clima:                                                        # uma emocao entra enquanto a outra sai
             a0 = max(0, a - .35)
-            x = acervo.musica(clima, b - a0 + .35).copy()
+            x = (batidao if clima == "disco" else acervo.musica)(clima, b - a0 + .35).copy()
             n = min(len(x) // 2, int(.7 * SR))
             if a0 > 0:
                 x[:n] *= np.sin(np.linspace(0, np.pi / 2, n))[:, None]
@@ -723,7 +723,7 @@ def main():
     perfil = json.load(open(f"{PERFIS}/{rot['perfil']}.json")) if rot.get("perfil") else None
     if perfil and perfil.get("pos"):
         import pos
-        plano_pos = pos.planejar(rot, tempo, perfil)
+        plano_pos = rot.get("pos") or pos.planejar(rot, tempo, perfil)        # o perfil 2D ja traz os sons com hora marcada
         json.dump(plano_pos, open(pasta + "/pos.json", "w"), ensure_ascii=False, indent=1)
         x = trilha_auto(rot, tempo, eventos, perfil, saida, plano_pos)
     else:

@@ -1,0 +1,12 @@
+config_version=5
+[application]
+config/name="ARKIDIA 2D"
+run/main_scene="res://palco.tscn"
+[display]
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+[editor]
+movie_writer/mjpeg_quality=0.95
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.05,0.05,0.1,1)
