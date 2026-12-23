@@ -19,6 +19,8 @@ import episodio
 
 W = os.environ["ARKIDIA_PASTA"]                # trabalho: vai inteiro de um job para o outro
 os.makedirs(W, exist_ok=True)
+PEDIDO = os.environ.get("ARKIDIA_PEDIDO", colab.MOTOR + "/pedidos/producao.json")
+COFRE = os.environ.get("ARKIDIA_COFRE", "")    # quem renderiza em outra placa guarda os planos a parte: a imagem nao e identica
 MAQUINAS = 18                                  # o GitHub gratuito libera 20 ao mesmo tempo
 
 
@@ -27,13 +29,13 @@ def args(ep, tamanho):
     g, roteiro = colab.carregar(), W + "/obra/roteiro.json"
     if not os.path.isfile(roteiro):
         roteiro = direcao.roteiro(ep)
-    a = episodio.argumentos([roteiro, "--pasta", W + "/obra", "--blender", g.blender.BLENDER, "--godot", g.GODOT, "--voz", W + "/voz", "--python", W + "/python/bin/python", "--tamanho", tamanho, "--limite", "4200", "--perfil", json.load(open(f"{colab.MOTOR}/pedidos/producao.json")).get("perfil", "alto")])
+    a = episodio.argumentos([roteiro, "--pasta", W + "/obra", "--blender", g.blender.BLENDER, "--godot", g.GODOT, "--voz", W + "/voz", "--python", W + "/python/bin/python", "--tamanho", tamanho, "--limite", "4200", "--perfil", json.load(open(PEDIDO)).get("perfil", "alto")])
     return g, a
 
 
 def refazer():
     """"refazer": ["12"] no pedido renderiza esses planos de novo mesmo sem mudanca."""
-    return json.load(open(f"{colab.MOTOR}/pedidos/producao.json")).get("refazer", [])
+    return json.load(open(PEDIDO)).get("refazer", [])
 
 
 def saida(nome, valor):
@@ -111,7 +113,7 @@ def gh(*cmd, falha=True, limite=300):
 
 def cofre(ep, tamanho):
     """Rascunho de release onde cada plano pronto fica guardado: repetir o pedido so renderiza o que mudou ou falhou."""
-    return f"quadros-{ep}-{tamanho.split('x')[0]}"
+    return f"quadros-{ep}-{tamanho.split('x')[0]}{COFRE}"
 
 
 def guardados(tag):

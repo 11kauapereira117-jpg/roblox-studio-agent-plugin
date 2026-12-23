@@ -8,22 +8,23 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write                 # planos prontos e MP4 ficam em rascunhos de release
 
 concurrency:
   group: arkidia-lightning
   cancel-in-progress: false
 
 jobs:
-  validar:
+  placa:
     runs-on: ubuntu-26.04
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - env:
           LIGHTNING_API_KEY: ${{ secrets.LIGHTNING_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
           PIP_BREAK_SYSTEM_PACKAGES: "1"
         run: |
           [ -n "$LIGHTNING_API_KEY" ] || { echo "Falta o segredo LIGHTNING_API_KEY; nada foi ligado."; exit 0; }
           pip install -q lightning-sdk==2026.12.16
-          python3 -u arkidia-3d-engine/lightning/controle.py "$(python3 -c "import json;print(json.load(open('arkidia-3d-engine/pedidos/lightning.json'))['tarefa'])")"
+          python3 -u arkidia-3d-engine/lightning/controle.py

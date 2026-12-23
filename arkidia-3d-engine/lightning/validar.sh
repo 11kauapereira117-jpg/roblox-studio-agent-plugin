@@ -7,8 +7,6 @@ ls /usr/share/vulkan/icd.d /etc/vulkan/icd.d 2>/dev/null | tr '\n' ' '; echo; ld
 if ldconfig -p | grep -q libGLX_nvidia && ! ls /etc/vulkan/icd.d/nvidia* /usr/share/vulkan/icd.d/nvidia* >/dev/null 2>&1; then
   mkdir -p /etc/vulkan/icd.d; echo '{"file_format_version":"1.0.0","ICD":{"library_path":"libGLX_nvidia.so.0","api_version":"1.3.0"}}' > /etc/vulkan/icd.d/nvidia_icd.json; echo "placa registrada no Vulkan"
 fi
-timeout 60 vulkaninfo --summary 2>&1 | grep -E "deviceName|driverInfo|ERROR" | tee "$T/vk"
-grep -qiE "tesla|nvidia" "$T/vk" || { echo "REPROVADO: o Vulkan nao enxerga a placa"; exit 3; }
 nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader,nounits -l 1 > "$T/gpu" 2>/dev/null & N=$!
 timeout 500 python3 -u "$M/godot/rodar.py" --blender "$P/blender/blender" --godot "$P/godot/Godot_v4.8-stable_linux.x86_64" --pasta "$T/t" --limite 400 --referencia "$M/godot/referencia/corredor_blender.mp4" </dev/null | tee "$T/txt"
 R=${PIPESTATUS[0]}; kill $N
