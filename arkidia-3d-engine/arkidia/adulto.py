@@ -410,9 +410,17 @@ CARAS = {
 }
 
 
+def fosco(hexa):
+    """Tinta do rosto quase sem brilho: de lado, o reflexo da pele apagava olhos, boca e sobrancelhas."""
+    m = mat("liso", hexa, .951)
+    m.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = .02
+    return m
+
+
 class RostoAdulto(Rosto):
     def __init__(self, p):
         super().__init__(p)
+        self.preto, self.boca, self.lingua, self.sobr = fosco("15100F"), fosco("4A1418"), fosco("D9615F"), fosco(p.cfg["sobrancelha"])
         P0._cab.update(p.cabeca)
 
     def _novo(self, m, mt):
@@ -422,7 +430,7 @@ class RostoAdulto(Rosto):
 
     def desenhar(self, nome, piscar=0, boca=0, olhar=0):
         k = CARAS[nome]
-        bco, iris = mat("liso", "F6F2EA", .30), mat("liso", self.p.cfg.get("iris", "4A2A16"), .25)
+        bco, iris = fosco("F6F2EA"), fosco(self.p.cfg.get("iris", "4A2A16"))
         pele, cz, rx, rz = self.p.pele, .085, .168, .150 * k["abre"]
         for s in (-1, 1):
             alt = k["palp"] * (1 - piscar) - 1.0 * piscar

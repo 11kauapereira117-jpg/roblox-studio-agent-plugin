@@ -447,10 +447,10 @@ def sentar(at, f, u, t, e, est):
     m, resp, tr = e.get("modo", "mesa"), math.sin(t * 2.8 + est["fase"]), e.get("treme", 0) * math.sin(t * 40)
     q = math.sin(t * 23) * math.sin(t * 7 + 1)                         # dedos e solavancos
     lean, cox, can, abre, pe = {"mesa": (6, -88, 86, 4, 2), "jogar": (12, -88, 82, 9, 6), "largado": (-13, -88, 62, 8, 14), "dirigir": (-9, -84, 44, 5, 12),
-                                "moto": (17, -66, 88, 20, -14), "sol": (-47, -90, 4, 4, 20), "digitar": (8, -88, 88, 5, 0)}[m]
+                                "moto": (27, -66, 88, 20, -14), "sol": (-47, -90, 4, 4, 20), "digitar": (8, -88, 88, 5, 0)}[m]
     br = {"mesa": ((-50, 10), (16, -40)), "jogar": ((-30 + 2 * q, 6), (34, -66 + 2 * q)), "largado": ((-24, 14), (30, -30)), "dirigir": ((-62, 4), (6, -20 + 2 * q)),
-          "moto": ((-64, 14), (-4, -16)), "sol": ((8, 12), (4, -24)), "digitar": ((-40, 8), (14, -52 + 5 * q))}[m]
-    b = {l: (rx(br[0][0] + resp * .6) @ ry(-s * br[0][1]), rz(-s * br[1][0]) @ rx(br[1][1]), rx(-6)) for l, s in (("L", 1), ("R", -1))}
+          "moto": ((-65.3, -3.6), (7.6, -20.7)), "sol": ((8, 12), (4, -24)), "digitar": ((-40, 8), (14, -52 + 5 * q))}[m]
+    b = {l: (rx(br[0][0] + resp * .6) @ ry(-s * br[0][1]), rz(-s * br[1][0]) @ rx(br[1][1]), rx(14 if m == "moto" else -6)) for l, s in (("L", 1), ("R", -1))}
     if m == "largado":
         b["R"] = (ry(74) @ rx(-10), ry(8) @ rx(-24), rx(-10))           # braco no encosto do sofa
     if m == "sol" and not e.get("gesto"):

@@ -285,7 +285,7 @@ def ap(hora):
     for x in (.62, 1.9, 3.18):
         k.caixa((x, 3.26, 1.62), (.07, .10, 2.06), pr, .01)
     for s in (0, 1):
-        l = [[(.62 + s * 2.56 + (1 - 2 * s) * .75 * i / 14, 3.10 + .035 * math.sin(i * 1.9), z) for i in range(15)] for z in (.08, 2.72)]
+        l = [[(.62 + s * 2.56 + (1 - 2 * s) * .75 * i / 56, 3.10 + .022 * math.sin(i * .72), z) for i in range(57)] for z in (.08, 2.72)]
         k.folha(l, mat("tecido", "D9C6A8", .9), .01)
     k.cilindro((1.9, 3.10, 2.74), .018, 3.1, pr, rot=(0, 90, 0))
     (noite_fora if noite else dia_fora)(k, 3.6, 46, -9, 2)
