@@ -11,8 +11,8 @@ Anotar a hora em que o roteiro chegou: o tempo informado e o total ate a entrega
 2. **Voz**: `python producao/audio.py pedido EP` escreve a mensagem; enviar igual ao Lovable (projeto em `perfis/narracao.json`). Quando terminar, ler cada
    `media/EP/b64/NOME.txt` e `sha256.txt` com o leitor de arquivos (respostas grandes ficam salvas em tool-results) e rodar
    `ARKIDIA_OUVIDO=... python producao/audio.py receber EP PASTA_DAS_RESPOSTAS`.
-3. **Previa**: `pedidos/producao.json` = `{"episodio":"EP","tamanho":"1080x1920","etapa":"previa","pedido":N}`, commit e push. Baixar o artefato `previa-EP`:
+3. **Previa**: `pedidos/producao.json` = `{"episodio":"EP","tamanho":"1080x1920","etapa":"previa","pedido":N}`, commit e push. Baixar do rascunho de release `video-EP` (artefatos ficam num endereco bloqueado na sessao):
    `problemas.txt` e folhas com 3 instantes por plano. Corrigir pela historia (`{plano medio}`, `{mostra X}`, trocar gesto); `"semente"` troca todas as cameras.
    Reexaminar so os corrigidos: `"so": ["p12ab34"]`. A previa pode rodar enquanto a voz e gravada: usa voz provisoria.
 4. **Final**: mesmo arquivo com `"etapa":"final","examinado":true`. Planos ja prontos sao reaproveitados.
-5. Baixar o artefato `video-EP`, conferir duracao, som e folha de quadros, entregar o MP4, a capa vertical, a descricao e o tempo total. Nao publicar sem aprovacao.
+5. Baixar o MP4 do rascunho de release `video-EP`, conferir duracao, som e folha de quadros, entregar o MP4, a capa vertical, a descricao e o tempo total. Nao publicar sem aprovacao.

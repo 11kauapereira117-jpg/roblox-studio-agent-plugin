@@ -147,8 +147,7 @@ jobs:
           compression-level: 0
           retention-days: 30
 
-      - name: Guardar o MP4 no rascunho de release
-        if: ${{ needs.preparar.outputs.etapa != 'previa' }}
+      - name: Guardar o MP4 ou a previa no rascunho de release
         env:
           GH_TOKEN: ${{ github.token }}
           EP: ${{ needs.preparar.outputs.episodio }}
