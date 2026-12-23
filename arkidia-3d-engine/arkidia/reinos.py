@@ -96,6 +96,14 @@ def fortaleza(k, x, y, z, e=1.0, pedra="C8BCA8", telha="5A4A9C"):
     k.caixa((x, y - 1.6 * e, z + 3 * e), (4.4 * e, .4 * e, 6 * e), mat("liso", "3A2A3C", .8), 0), k.cilindro((x, y - 1.6 * e, z + 6 * e), 2.2 * e, .4 * e, mat("liso", "3A2A3C", .8), None, 0, (90, 0, 0), lados=14)
     for s in (-1, 1):
         k.caixa((x + s * 5.4 * e, y - 1.7 * e, z + 5.4 * e), (1.6 * e, .16 * e, 5.4 * e), mat("liso", "C8402E", .9), 0), k.caixa((x + s * 5.4 * e, y - 1.8 * e, z + 5.6 * e), (.8 * e, .16 * e, .8 * e), ou, 0, (0, 45, 0))
+    k.caixa((x, y - .3 * e, z + .9 * e), (26.6 * e, 3.4 * e, 1.8 * e), arte("tijolo", pedra, 2.2, .95), 0), k.caixa((x, y + 5 * e, z + 15.2 * e), (15.5 * e, 9.5 * e, .6 * e), ou, 0)
+    for i in range(9):                                                  # contrafortes, janelas em arco e ameias da torre do meio
+        q = (-11.4 + 2.85 * i) * e
+        if abs(q) > 7 * e:
+            k.caixa((x + q, y - 1.7 * e, z + 3.6 * e), (.9 * e, .9 * e, 7.2 * e), arte("tijolo", pedra, 2.2, 1.05), 0, topo=.8)
+        if abs(q) < 7.2 * e:
+            k.caixa((x + q, y + .45 * e, z + 13.0 * e), (.9 * e, .3 * e, 2.0 * e), mat("luz", "FFD98A", forca=.8), 0), k.cilindro((x + q, y + .45 * e, z + 14.0 * e), .45 * e, .3 * e, mat("luz", "FFD98A", forca=.8), None, 0, (90, 0, 0), lados=8)
+            k.caixa((x + q * 1.02, y + .7 * e, z + 18.6 * e), (1.0 * e, .6 * e, 1.3 * e), m, 0)
     for dx, dy, r, h in ((-13, 0, 2.6, 13), (13, 0, 2.6, 13), (-6.8, 4, 2.0, 21), (6.8, 4, 2.0, 21), (0, 8, 3.4, 28), (-19, 6, 1.7, 9), (19, 6, 1.7, 9)):
         torre(k, x + dx * e, y + dy * e, z, r * e, h * e, pedra, telha)
 
@@ -137,6 +145,10 @@ def poste(k, x, y, luz="FFD27A", h=3.1):
 def _dourada(hora):
     """Luz de fora do visual rico: sol quente e ceu azul de verdade, com nuvens."""
     def f(k):
+        if hora == "noite":                                              # noite de fantasia: luar violeta, ceu azul-roxo claro e janelas acesas
+            k.luz('SUN', 1.9, "A8B4FF", (8, -9, 11), (0, 0, 0), angle=.03)
+            pecas.ceu([(0, "B070C8"), (.08, "7A5AC0"), (.32, "3A44A8"), (1, "161C58")], "9A7AD8", .8, 1.0)
+            return dict(exposicao=.12, rebate="8A80D0", ambiente=.85, aberto=True, acab=dict(brilho=.14, limiar=1.1, vinheta=.20, sat=1.12))
         if hora != "dia":
             return _ceu(k, hora)
         k.luz('SUN', 3.9, "FFE9C4", (-8, -9, 11), (0, 0, 0), angle=.02)
@@ -167,7 +179,9 @@ def feira(hora):
     for i, (x, y, L, a) in enumerate(((-10.5, 30, 6, 2), (10.8, 31, 6, 2), (-18, 34, 8, 3), (18.5, 35, 8, 3))):
         w, t = CASAS[(i + 2) % 6]
         casa(k, x, y, (18, -18, 12, -12)[i], L, 6, a, w, t, i + 20, False, vd)
-    fortaleza(k, 0, 78, 6, 1.25, "D8CCC0" if not noite else "8A8CB0"), k.cilindro((0, 86, 0), 44, 12, arte("grama", "FFFFFF", 6), 30, 0, lados=14), serra(k, 130)
+    fortaleza(k, 0, 78, 6, 1.25, "D8CCC0" if not noite else "8A8CB0"), k.cilindro((0, 86, 0), 44, 12, arte("grama", "8CB878" if not noite else "6A8AA0", 5), 30, 0, lados=14), serra(k, 130)
+    for i, (x, y, z, e) in enumerate(((-22, 58, 2.2, 1.7), (-13, 52, 1.2, 1.5), (12, 53, 1.2, 1.6), (21, 57, 2.0, 1.8), (-29, 66, 3.0, 2.0), (29, 66, 3.0, 2.0), (-7.5, 47.5, 0, 1.2), (7.5, 48, 0, 1.2))):
+        peca(k, ("Pine_1", "CommonTree_2")[i % 2], (x, y, z), 60 * i, e, None if i % 2 == 0 else {"Leaves_NormalTree": ("FFE08A", "FFB4C8")[i // 2 % 2]}, brilho=1.1)
     # barracas
     for i, (x, y, g) in enumerate(((-5.6, -5.4, 82), (5.7, -4.2, -80), (-5.9, -.6, 96), (6.0, 1.4, -96), (-5.8, 4.6, 88), (6.0, 6.4, -86), (-6.2, -10.4, 80), (6.2, -9.6, -84))):
         barraca(k, x, y, g, FESTA[i % 6], i)

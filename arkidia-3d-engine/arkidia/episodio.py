@@ -11,7 +11,7 @@ import zlib
 import bpy
 from mathutils import Matrix, Vector
 
-from . import acoes, aderecos, adulto, bichos, blocos, casa, malha, cidade, criaturas, figurino, lugares, metropole, mundos, pecas, pessoas, quadros, reinos
+from . import acoes, aderecos, adulto, bichos, blocos, casa, malha, cidade, criaturas, figurino, lugares, magias, metropole, mundos, pecas, pessoas, quadros, reinos
 from .acoes import FPS, chaves
 from .cena_aprovacao import Ator
 from .estudio import apontar, cor
@@ -183,7 +183,7 @@ class Grupo:
             self.h["MONSTRO"] = quadros.monstro(k, (0, 0, 0), 0)
             self.h["MONSTRO"].rig.animation_data_clear()
             self.raiz = [o for o in k.col.objects if o.parent is None]
-        self.pos, self.fumaca, self.pulsos, self.passos, self.som = {}, {}, {}, {}, {}
+        self.pos, self.fumaca, self.pulsos, self.passos, self.som, self.magica = {}, {}, {}, {}, {}, {}
         for q in self.lista:
             self._plano(*q)
 
@@ -313,6 +313,9 @@ class Grupo:
             self._objeto(nome, o, f0, f1, p.get("objetos", {}).get(nome))
         for t in p.get("poeira", []):
             self._poeira(f0 + round(t["t"] * FPS), f1, Vector(t["em"]), t.get("esc", 1.5))
+        if p.get("magia"):
+            for f in range(f0, f1 + 1):
+                self.magica[f] = magias.quadro(p["magia"], (f - f0) / FPS)
         self._camera(f0, f1, p)
         self._luz(f0, f1, p)
 
@@ -439,7 +442,7 @@ class Grupo:
         return dict(piscar=round(3 * pis) / 3, boca=round(b * 6) / 6, olhar=round(chaves(e.get("olhar", 0), u) * 30) / 30)
 
     def extra(self, f):
-        r = dict(pulso=self.pulsos.get(f, {}), poeira=self.fumaca.get(f, []))
+        r = dict(pulso=self.pulsos.get(f, {}), poeira=self.fumaca.get(f, []), **self.magica.get(f, {}))
         if malha.LEVE and not self.ajustes.get("aberto"):                # comodo leve nao calcula sombra: um disco macio prende cada pessoa ao chao
             r["pes"] = []
             for n in self.h:

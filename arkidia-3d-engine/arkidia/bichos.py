@@ -7,6 +7,8 @@ import math
 import os
 import random
 
+from mathutils import Matrix
+
 from . import malha, tinta
 from .criaturas import Criatura
 from .pecas import mat
@@ -25,10 +27,14 @@ class Bicho(Criatura):
         self.r = RECEITAS[nome.split("#")[0]]
         self.altura = self.r["altura"]
         super().__init__(nome)
-        if malha.LEVE:
-            for o in self.k.col.objects:
-                if o.type == 'MESH':
-                    tinta.unificar(o)
+        for o in [o for o in self.k.col.objects if o.type == 'MESH'] if malha.LEVE else []:
+            if malha.LEVE == "rico":
+                from . import kits
+                ms = kits.preparar(o.data, o, list(o.data.materials), Matrix())
+                for i, m in enumerate(ms):
+                    o.data.materials[i] = m
+            else:
+                tinta.unificar(o)
 
     def montar(self):
         r = self.r
@@ -114,6 +120,8 @@ class Bicho(Criatura):
         b.bola((0, 0, 0), (H * .10, H * .03, H * .05), self.preto, 0, 0, 1)
 
     def f_blocao(self, H):
+        if malha.LEVE == "rico" and not self.r.get("antena"):
+            return self.f_golem(H)
         c = self.junta("corpo", (0, 0, H * .30))
         c.caixa((0, 0, H * .22), (H * .46, H * .28, H * .40), self.a, .02 * H, seg=1)
         c.caixa((0, -H * .145, H * .24), (H * .20, H * .02, H * .14), self.luz if "antena" in self.r else self.b, 0)
@@ -131,6 +139,48 @@ class Bicho(Criatura):
             g.caixa((0, 0, -H * .13), (H * .13, H * .15, H * .28), self.b, .015 * H, seg=1), g.caixa((0, -H * .02, -H * .34), (H * .19, H * .20, H * .19), self.a, .02 * H, seg=1)
             p = self.junta("perna" + n, (s * H * .13, 0, H * .30))
             p.caixa((0, 0, -H * .14), (H * .17, H * .20, H * .28), self.b, .015 * H, seg=1)
+
+    def f_golem(self, H):
+        """Gigante de blocos de pedra encaixados, com runas acesas e cristais nas costas."""
+        from .kits import arte
+        r, rnd = self.r, random.Random(9)
+        A, B, C = (arte("pedra", t, H * .30, q) for t, q in ((r["corpo"], 1.7), (r["ponta"], 1.6), ("4A4A5A", 1.4)))
+        luz, cris = self.luz, mat("luz", r.get("cristal", "5AF0FF"), forca=1.7)
+
+        def bloco(k, c, d, m, rot=(0, 0, 0), topo=1):
+            k.caixa([v * H for v in c], [v * H for v in d], m, .022 * H, rot, topo=topo, seg=1)
+        c = self.junta("corpo", (0, 0, H * .30))
+        bloco(c, (0, 0, .05), (.34, .24, .16), C), bloco(c, (0, 0, .25), (.52, .32, .30), A, topo=1.08), bloco(c, (0, .02, .40), (.44, .28, .10), B)
+        for s in (-1, 1):
+            bloco(c, (s * .13, -.155, .31), (.23, .06, .16), B, (0, s * 4, 0)), bloco(c, (s * .30, .0, .42), (.21, .27, .15), B, (0, s * 14, s * 6)), bloco(c, (s * .33, .02, .52), (.10, .12, .10), A, (20, s * 28, 12))
+            bloco(c, (s * .10, -.13, .10), (.13, .05, .11), A, (0, -s * 6, 0))
+        c.cilindro((0, -H * .19, H * .24), H * .060, H * .03, luz, None, 0, (90, 0, 0), lados=6)
+        for a in range(3):                                               # runa: raios em volta do nucleo
+            g = math.radians(90 + 120 * a)
+            c.caixa((H * .105 * cos(g), -H * .188, H * (.24 + .105 * sen(g))), (H * .075, H * .02, H * .018), luz, 0, (0, -math.degrees(g), 0))
+        for x, y, z, h, i, j in ((-.16, .17, .42, .26, -24, -18), (.05, .19, .46, .34, -20, 6), (.20, .16, .40, .22, -26, 24), (-.04, .20, .30, .20, -48, -6)):
+            c.cilindro((x * H, y * H, z * H), H * .040, H * h, cris, H * .004, 0, (i, j, 0), lados=6)
+        k = self.junta("cabeca", (0, -H * .03, H * .45), "corpo")
+        bloco(k, (0, 0, .10), (.26, .23, .19), B, topo=.92), bloco(k, (0, -.105, .150), (.29, .07, .055), A, (8, 0, 0)), bloco(k, (0, -.02, .215), (.17, .17, .06), A, (0, 5, 0), .8)
+        bloco(k, (0, -.045, .005), (.24, .20, .07), C)
+        for s in (-1, 1):
+            bloco(k, (s * .145, 0, .10), (.05, .11, .12), A, (0, s * 8, 0))
+        o = self.junta("olhos", (0, -H * .118, H * .100), "cabeca")
+        for s in (-1, 1):
+            o.caixa((s * H * .060, 0, 0), (H * .065, H * .02, H * .036), luz, 0, (0, s * 14, 0))
+        b = self.junta("boca", (0, -H * .128, H * .030), "cabeca")
+        b.caixa((0, 0, 0), (H * .15, H * .02, H * .030), luz, 0)
+        for i in range(5):
+            b.caixa(((i - 2) * H * .032, -H * .008, H * .012 * (1 if i % 2 else -1)), (H * .020, H * .02, H * .022), B, 0)
+        for s, n in ((-1, "E"), (1, "D")):
+            g = self.junta("braco" + n, (s * H * .34, 0, H * .38), "corpo")
+            bloco(g, (s * .01, 0, -.08), (.13, .15, .17), C, (0, -s * 4, 0)), bloco(g, (s * .03, -.01, -.23), (.19, .20, .20), A, (0, s * 5, rnd.uniform(-5, 5)), 1.12), bloco(g, (s * .055, -.02, -.23), (.12, .22, .12), B)
+            g.caixa((s * H * .03, -H * .118, -H * .23), (H * .03, H * .02, H * .11), luz, 0)
+            bloco(g, (s * .03, -.03, -.40), (.21, .22, .15), B)
+            for i in range(3):
+                bloco(g, (s * .03 + (i - 1) * .068, -.10, -.485), (.058, .10, .085), A, (12, 0, 0))
+            p = self.junta("perna" + n, (s * H * .14, 0, H * .30))
+            bloco(p, (0, 0, -.07), (.17, .19, .16), C), bloco(p, (0, -.01, -.19), (.21, .23, .15), A, (0, 0, s * 5)), bloco(p, (0, -.03, -.275), (.24, .29, .06), B)
 
     # ---- coisas que aparecem como personagem: porta, portal, bau, orbe ----
     def f_porta(self, H):

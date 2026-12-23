@@ -14,6 +14,50 @@ var shaders := {}
 var por_nome := {}               # materiais que mudam no tempo (lampada que pisca)
 var fumaca: Array[MeshInstance3D] = []
 var sombras: Array[MeshInstance3D] = []
+var magia: Array[MultiMeshInstance3D] = []
+const LUZ_MAGIA := """shader_type spatial;
+render_mode unshaded, blend_premul_alpha, cull_disabled, shadows_disabled, depth_draw_never, fog_disabled;
+varying flat vec4 c; varying flat vec4 d;
+void vertex() { c = COLOR; d = INSTANCE_CUSTOM; }
+float r1(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float ru(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(r1(i), r1(i + vec2(1, 0)), f.x), mix(r1(i + vec2(0, 1)), r1(i + vec2(1, 1)), f.x), f.y); }
+void fragment() {
+	// a = quanto brilha; o = quanto cobre o fundo (sem isso a magia some no ceu claro)
+	vec2 p = UV * 2.0 - 1.0; float r = length(p); float a = 0.0, o = 0.0; vec3 k = c.rgb;
+	int q = int(d.x + .5);
+	if (q == 0) { a = pow(max(0.0, 1.0 - r), 2.2); o = a * .5; }
+	else if (q == 1) { float s = max(0.0, 1.0 - r); a = s * s * .5 + smoothstep(.10, 0.0, abs(p.x * p.y) * 6.0) * s * s * 1.4; o = a * .4; }
+	else if (q == 2) {
+		float g = atan(p.y, p.x), b = r * 1.35;
+		vec2 w = vec2(cos(g + b * 5.0 - d.z * 2.0), sin(g + b * 5.0 - d.z * 2.0)) * (1.5 + b * 1.4);
+		float n = ru(w * 2.2 + d.y) * .6 + ru(w * 5.0 - d.z) * .4;
+		float dentro = smoothstep(1.0, .93, b), meio = pow(max(0.0, 1.0 - b), 2.4);
+		float nucleo = exp(-pow((b - .97 - .06 * (n - .5)) / .030, 2.0)), halo = exp(-pow((b - .97) / .11, 2.0));
+		a = nucleo * 2.6 + halo * 1.1 + dentro * (.10 + 1.15 * smoothstep(.42, .85, n) * smoothstep(.0, .7, b) + 1.5 * meio);
+		k = mix(k, vec3(1.0), clamp(nucleo * .55 + dentro * meio * .8, 0.0, .85));
+		o = max(dentro * .88, halo * .75);
+	} else if (q == 3) {
+		float g = atan(p.y, p.x) + 3.4 * log(r + .04) - d.z * .6;
+		float b = pow(.5 + .5 * cos(g * 2.0), 2.0), n = ru(vec2(cos(g), sin(g)) * 3.0 + r * 7.0) * .6 + ru(p * 9.0) * .4;
+		float borda = smoothstep(1.0, .25, r);
+		a = borda * (b * n * 1.9 + .10) + exp(-r * r * 34.0) * 2.4 + step(.986, r1(floor(p * 90.0))) * borda * 1.5;
+		k = mix(mix(k, vec3(.10, .55, 1.0), smoothstep(.2, .9, r)), vec3(1.0, .92, .8), exp(-r * r * 16.0));
+		o = borda * .7;
+	} else if (q == 4) { a = exp(-pow((r - .86) / .05, 2.0)) * 1.3 + smoothstep(1.0, .5, r) * .25 + exp(-pow((r - .62) / .02, 2.0)) * .7 * step(1.5, d.y); o = min(.6, a * .6); }
+	else if (q == 6) {
+		// fita de agua: corpo colorido, veios que correm e as bordas brancas
+		float n = ru(vec2(p.x * 3.0, (d.y + 1.0 - UV.y) * .55 - d.z * 5.0)) * .6 + ru(vec2(p.x * 8.0, (d.y + 1.0 - UV.y) * 1.3 - d.z * 9.0)) * .4;
+		float l = smoothstep(1.0, .86, abs(p.x) + .22 * (n - .4)), e = smoothstep(.55, .92, abs(p.x) + .22 * (n - .4));
+		a = l * (.42 + .5 * n + 1.1 * e); k = mix(k, vec3(1.0), clamp(e * .75 + smoothstep(.62, .8, n) * .6, 0.0, 1.0)); o = l * .86;
+	} else if (q == 7) {
+		// bola de fogo e fumaca: d.w e a opacidade, a cor ja vem pronta
+		float n = ru(p * 2.6 + d.y * 7.3) * .6 + ru(p * 6.0 + d.y * 3.1) * .4;
+		o = smoothstep(1.0, .55, r + .55 * (n - .45)); a = o * (.62 + .75 * n - .30 * p.y);
+	} else { a = pow(max(0.0, 1.0 - abs(p.x)), 2.0) * smoothstep(1.0, .55, abs(p.y)); o = a * .6; }
+	ALBEDO = k * a * c.a * d.w;
+	ALPHA = clamp(o * min(1.0, d.w), 0.0, 1.0);
+	PREMUL_ALPHA_FACTOR = 1.0;
+}"""
 var ambiente: Environment
 var tabela := ImageTexture3D.new()
 var anim: AnimationPlayer
@@ -377,6 +421,70 @@ func soltar_sombras(lista: Array) -> void:
 			sombras[k].global_transform = Transform3D(Basis().scaled(Vector3.ONE * v[3]), Vector3(v[0], v[2], -v[1]))
 
 
+func soltar_magia(luz: Array, solidos: Array, t: float) -> void:
+	# efeitos de arkidia/magias.py: todos os brilhos em uma chamada e todos os pedacos em outra
+	if magia.is_empty() and luz.is_empty() and solidos.is_empty():
+		return
+	if magia.is_empty():
+		for k in 2:
+			var mm := MultiMesh.new()
+			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.use_colors = true
+			mm.use_custom_data = k == 0
+			if k == 0:
+				var q := QuadMesh.new()
+				q.size = Vector2(2, 2)
+				var s := Shader.new()
+				s.code = LUZ_MAGIA
+				var m := ShaderMaterial.new()
+				m.shader = s
+				q.material = m
+				mm.mesh = q
+			else:
+				var q := BoxMesh.new()
+				var m := StandardMaterial3D.new()
+				m.vertex_color_use_as_albedo = true
+				m.roughness = .85
+				q.material = m
+				mm.mesh = q
+			var o := MultiMeshInstance3D.new()
+			o.multimesh = mm
+			o.custom_aabb = AABB(Vector3.ONE * -400, Vector3.ONE * 800)
+			if k == 0:
+				o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(o)
+			magia.append(o)
+	for k in 2:
+		var lista := luz if k == 0 else solidos
+		var mm := magia[k].multimesh
+		magia[k].visible = not lista.is_empty()
+		if mm.instance_count < lista.size():
+			mm.instance_count = lista.size() + 64
+		mm.visible_instance_count = lista.size()
+		for j in lista.size():
+			var v: Array = lista[j]
+			if k == 1:
+				var b := Basis.from_euler(Vector3(deg_to_rad(v[6]), deg_to_rad(v[7]), deg_to_rad(v[8]))) * Basis.from_scale(Vector3(v[3], v[5], v[4]))
+				mm.set_instance_transform(j, Transform3D(b, Vector3(v[0], v[2], -v[1])))
+				mm.set_instance_color(j, Color(v[9], v[10], v[11]))
+				continue
+			var p := Vector3(v[2], v[4], -v[3])
+			var b: Basis
+			if v.size() == 12:
+				b = cam.global_transform.basis.orthonormalized() * Basis(Vector3.BACK, v[11]) * Basis.from_scale(Vector3(v[9], v[10], 1))
+			elif v.size() == 13:
+				var dir := Vector3(v[9], v[11], -v[10]) * .5
+				p += dir
+				var lado := dir.cross(cam.global_position - p)
+				lado = lado.normalized() if lado.length() > 1e-6 else Vector3.RIGHT
+				b = Basis(lado * v[12], dir, Vector3.BACK)
+			else:
+				b = Basis(Vector3(v[9], v[11], -v[10]), Vector3(v[12], v[14], -v[13]), Vector3.BACK)
+			mm.set_instance_transform(j, Transform3D(b, p))
+			mm.set_instance_color(j, Color(v[5], v[6], v[7], 1.0))
+			mm.set_instance_custom_data(j, Color(v[0], v[1], t, v[8]))
+
+
 func potencia(tipo: String, w: float) -> float:
 	# area conferida luz a luz contra o Blender; sol em W/m2
 	return w if tipo == "SUN" else w / (PI * PI) if tipo == "AREA" else w / (4.0 * PI * PI)
@@ -440,6 +548,7 @@ func mostrar(f: int) -> void:
 	soltar_sombras(q.get("pes", []))
 	cam.global_transform = matriz(q.camera)
 	cam.fov = q.fov
+	soltar_magia(q.get("luzes_magia", []), q.get("solidos", []), ordem[mini(i, ordem.size() - 1)] / 30.0)
 	for k in luzes.size():
 		luzes[k].global_transform = matriz(q.luzes[k])
 		luzes[k].light_energy = potencia(d.luzes[k].tipo, q.watts[k]) * float(a.ganho)
