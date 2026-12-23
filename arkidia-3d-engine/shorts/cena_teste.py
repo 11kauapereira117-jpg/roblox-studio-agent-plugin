@@ -34,7 +34,7 @@ def bruto(nome, c, c2, c3=None, esc=1.0, rel=3.0, dist=.05, rug=.85, spec=.4, es
     return _m[nome]
 
 
-ASF = lambda: bruto("asfalto2", "44474E", "33363C", "565960", 1.6, 15, .075, .9)
+ASF = lambda: bruto("asfalto2", "5E616A", "4B4E56", "72757E", 1.6, 15, .075, .9)
 PEDRA = lambda: mat("laje", "A79F93", .9, .62, "6B655C")
 CONC = lambda: bruto("concreto2", "B9B3A6", "938D81", "CBC5B8", .8, 14, .012, .9)
 TELHA = lambda: bruto("telha2", "A8492C", "7C3322", "C4633C", 1.6, 18, .01, .85)
@@ -42,8 +42,8 @@ FERRO = lambda: mat("liso", "22262B", .45)
 VIDRO = lambda i=0: mat("liso", ("1F3B4A", "2A4A58", "182F3D")[i % 3], .06)
 MAD = lambda c="6A4426": mat("madeira", c, .7, 1.2)
 
-FACH = (("tijolo", "9C4530", "F0E6D2", "24483E"), ("reboco", "D9A03C", "F3EAD6", "3B4F86"), ("reboco", "4C8C7E", "EFE7D5", "7A3B25"), ("tijolo", "B5663C", "EADFC8", "2D4A66"),
-        ("reboco", "E6D8B8", "A8603A", "2F6B4A"), ("reboco", "3F78A8", "F1EBDD", "E0B040"), ("reboco", "BF5136", "F3E6CB", "2B3F52"), ("tijolo", "7A3A30", "D8CDB8", "46635A"))
+FACH = (("tijolo", "B5432A", "F0E6D2", "24483E"), ("reboco", "EDA92B", "F3EAD6", "3B4F86"), ("reboco", "2F9C88", "EFE7D5", "7A3B25"), ("tijolo", "CC6A32", "EADFC8", "2D4A66"),
+        ("reboco", "E6D8B8", "A8603A", "2F6B4A"), ("reboco", "2F7FC4", "F1EBDD", "E0B040"), ("reboco", "D64F33", "F3E6CB", "2B3F52"), ("tijolo", "8E3A2E", "D8CDB8", "46635A"))
 LOJA = ("PADARIA", "OFICINA", "MERCADO", "BARBEARIA", "LIVRARIA", "FARMÁCIA", "SAPATARIA", "BAR DO ZÉ")
 
 
@@ -70,6 +70,23 @@ def janela(k, x, z, w, h, mold, ven, i, balcao=False):
         k.caixa((x, -1.06, zb + 1.0), (lb, .06, .06), FERRO(), 0), k.caixa((x, -1.06, zb + .2), (lb, .04, .04), FERRO(), 0)
         for q in range(int(lb / .16) + 1):
             k.caixa((x - lb / 2 + .16 * q, -1.06, zb + .58), (.028, .028, .86), FERRO(), 0)
+
+
+def predio_longe(w, n, i, d=9):
+    """Versao simples: volume, cornija, faixas de janela e terreo. Mesmas cores do predio detalhado."""
+    def fn(k):
+        _, c, cm, cv = FACH[i % len(FACH)]
+        h, m = 3.9 + 3.15 * n, max(2, round(w / 2.7))
+        par, mold, vid = mat("liso", c, .9), mat("liso", cm, .85), VIDRO()
+        k.caixa((0, d / 2, h / 2), (w, d, h), par, 0), k.caixa((0, d / 2 - .1, h + .1), (w + .2, d + .5, .5), mold, 0), k.caixa((0, -.10, 3.8), (w, .4, .3), mold, 0)
+        if i % 2:
+            k.caixa((0, 1.4, h + 1.1), (w + .2, 3.4, .16), TELHA(), 0, (30, 0, 0))
+        for q in range(n):
+            for j in range(m):
+                x, z = -w / 2 + .3 + (w - .6) * (j + .5) / m, 3.9 + 3.15 * q + 1.62
+                k.caixa((x, -.03, z), (1.40, .12, 2.06), mold, 0), k.caixa((x, -.07, z), (1.10, .10, 1.76), vid, 0)
+        k.caixa((0, -.03, 1.7), (w - 1, .12, 2.7), vid, 0), k.caixa((0, -.5, 3.1), (w * .7, 1.0, .12), mat("liso", cv, .85), 0, (18, 0, 0))
+    return molde(("plonge", w, n, i), fn)
 
 
 def predio(w, n, i, telhado=0, d=9):
@@ -226,6 +243,9 @@ ROCHA = lambda: bruto("rocha", "565A58", "2B302F", "7E857A", .5, 1.6, .20, .92, 
 MUSGO = lambda: bruto("musgo", "47602A", "26361A", "6F8638", 1.2, 3, .10, .95, .2)
 
 
+FACETADO = True                                                           # pele em facetas: videogame, nao massinha
+
+
 def carne(k, partes, m, vox=.17, rel=.20, fio=1.0, red=.34, sem=0):
     """partes: (a, ra, b, rb). Une por voxel, esculpe sulcos no sentido do osso e reduz a malha."""
     bm = bmesh.new()
@@ -261,11 +281,11 @@ def carne(k, partes, m, vox=.17, rel=.20, fio=1.0, red=.34, sem=0):
         sulco = 1 - 2 * abs(noise.noise(q))                              # crista viva entre feixes de musculo
         v.co = p + n * rel * (sulco ** 3 * .9 - .45 + .55 * noise.noise(p * .8) + .22 * noise.noise(p * 3.1))
     x = o.modifiers.new("Red", 'DECIMATE')
-    x.ratio = red
+    x.ratio = red * (.045 if FACETADO else 1)
     me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     o.modifiers.clear()
     o.data = me
-    me.shade_smooth()
+    me.shade_flat() if FACETADO else me.shade_smooth()
     me.set_sharp_from_angle(angle=math.radians(38))
     me.materials.clear(), me.materials.append(m)
     return o
@@ -301,129 +321,148 @@ def cipos(k, centro, raio, n, tam, sem=0, larg=.10):
         espinho(k, p, p + Vector((r.uniform(-.25, .25) * l, r.uniform(-.2, .1) * l, -l)), larg * r.uniform(.5, 1.0), (MUSGO(), ROCHA(), MUSGO())[j % 3], 4, (r.uniform(-.3, .3), r.uniform(-.3, .1), 0), 4)
 
 
+def lasca(k, c, w, d, h, m, sem, rot=(0, 0, 0)):
+    """Laje de pedra facetada, fincada pela base em c."""
+    r, bm = random.Random(sem), bmesh.new()
+    aneis = []
+    for z, q in ((0, 1.0), (h * .45, r.uniform(.92, 1.08)), (h * .82, r.uniform(.70, .86)), (h, r.uniform(.34, .55))):
+        dx, dy = r.uniform(-.10, .10) * w, r.uniform(-.12, .12) * d
+        aneis.append([bm.verts.new((dx + x * w * q * r.uniform(.88, 1.1), dy + y * d * q * r.uniform(.85, 1.1), z + (r.uniform(-.09, .09) * h if z else 0))) for x, y in ((-.5, -.3), (-.2, -.5), (.32, -.46), (.5, -.1), (.4, .4), (-.3, .5))])
+    for A, B in zip(aneis, aneis[1:]):
+        for i in range(6):
+            bm.faces.new((A[i], A[(i + 1) % 6], B[(i + 1) % 6], B[i]))
+    bm.faces.new(aneis[0]), bm.faces.new(aneis[-1])
+    return k.por("Lasca", bm, m, c, rot, liso=12)
+
+
+PELE = lambda: bruto("pele_c", "2FA08C", "1F7F74", "4CB99B", .55, 2.4, .07, .72, .4)
+VENTRE = lambda: bruto("ventre_c", "A9CF8E", "86B878", "C6DFA4", .6, 2.4, .06, .75, .35)
+PEDRA_C = lambda: bruto("pedra_c", "A88F6C", "7E6A52", "C9B189", .6, 2.2, .12, .92, .3)
+TUFO = lambda j=0: bruto(f"tufo{j % 2}", ("7FB83A", "A3CF45")[j % 2], ("4F8A2A", "76A834")[j % 2], ("A6D655", "C7E46A")[j % 2], 1.0, 5, .03, .8)
+
+
+def tufos(k, pts, tam, larg, sem=0, dire=(0, -.25, -1)):
+    """Folhas largas em leque, poucas e grandes, que leem de longe."""
+    r = random.Random(sem)
+    for j, p in enumerate(pts):
+        p, d = Vector(p), Vector(dire) + Vector((r.uniform(-.45, .45), r.uniform(-.3, .3), r.uniform(-.1, .35)))
+        l = tam * r.uniform(.7, 1.25)
+        espinho(k, p, p + d.normalized() * l, larg * r.uniform(.8, 1.2), TUFO(j), 4, (d.x * .2, -.18 * l, .16 * l), 4, .32)
+
+
 class Machado(criaturas.Criatura):
-    """Colosso de 27 m: magro, curvado, braços longos, lascas de basalto nas costas e um crescente de osso na testa."""
+    """Colosso-morro (uns 50 m com escala 1.8): crista de lajes com jardim, olhos grandes de palpebra movel, maos de pedra.
+    Pedra e plantas sao so desta criatura; as proximas tem marca propria."""
 
     def montar(self):
-        r, C, O, R = random.Random(5), COURO(), OSSO(), ROCHA()
+        r, C, V, R = random.Random(5), PELE(), VENTRE(), PEDRA_C()
+        osso = bruto("dente_c", "EADFBE", "C9B88C", "F6EED6", 1.2, 4, .03, .7)
         c = self.junta("corpo", (0, 0, 0))
-        P = [((0, 2.4, 12.6), 2.0, (0, 1.6, 15.2), 1.45), ((0, 1.6, 15.2), 1.45, (0, -.8, 18.6), 2.7), ((0, -.8, 18.6), 2.7, (0, -2.2, 20.4), 2.3), ((0, -2.2, 20.4), 1.9, (0, -6.2, 21.2), 1.35)]
+        P = [((0, 3.0, 10), 2.9, (0, 1.6, 14), 3.6), ((0, 1.6, 14), 3.6, (0, -1.2, 18), 4.1), ((0, -1.2, 18), 3.6, (0, -5.0, 20.2), 2.5)]
         for s in (-1, 1):
-            P += [((s * 1.2, -2.4, 19.6), 1.55, (s * 4.6, -2.4, 20.4), 1.55), ((s * 1.3, -3.2, 18.6), 1.25, (s * 2.5, -2.4, 17.4), .9), ((s * .9, 1.2, 14.4), .8, (s * 2.3, -.4, 18), 1.0), ((s * 1.0, 2.2, 12.6), 1.5, (s * 2.4, 2.5, 12.4), 1.5)]
-            for q in range(5):                                            # costelas a mostra
-                z = 17.6 - .62 * q
-                P.append(((s * 2.95 - s * .22 * q, -.4 + .3 * q, z + .7), .30, (s * .75, -3.62 + .46 * q, z - .35), .27))
-        carne(c, P, C, .17, .22, 1.0, .30)
-        for j in range(9):                                                # lascas de basalto na espinha
-            u = j / 8
-            y, z, t = -3.6 + 6.0 * u, 22.6 + 1.4 * math.sin(u * 2.2) - 6.0 * u ** 2, 1.6 + 3.6 * math.sin(math.pi * min(1, .25 + u * .8))
-            for x in (-.9, 0, .9):
-                tt = t * (1 if x == 0 else .6) * r.uniform(.85, 1.15)
-                espinho(c, (x, y, z - .8), (x * 2.3 + r.uniform(-.3, .3), y + tt * .55, z + tt * .85), .62 * r.uniform(.8, 1.2), R, 5, seg=3, chato=.55)
+            P += [((s * 1.5, -2.0, 18.8), 2.8, (s * 5.7, -2.4, 19.0), 2.5), ((s * 1.6, 2.6, 10.6), 2.2, (s * 2.8, 2.6, 10.2), 2.2)]
+        carne(c, P, C, .24, .13, .6, .16)
+        carne(c, [((0, .1, 11.6), 2.8, (0, -2.0, 15.6), 3.2), ((0, -2.0, 15.6), 3.2, (0, -3.6, 18.2), 2.4)], V, .24, .08, .6, .16, 4)
+        for j in range(8):                                                # lombada: a cidade achava que era um morro
+            u = j / 7
+            for x in (-1.9, 0, 1.9):
+                lasca(c, (x + r.uniform(-.4, .4), -3.2 + 6.6 * u, 21.2 - 6.5 * u ** 2 - abs(x) * .35), 2.2, 1.5, r.uniform(2.0, 3.4) * (1.3 if x == 0 else .9), R, j * 9 + int(x * 5), (-14 - 26 * u, x * 9, r.uniform(-20, 20)))
+        for s in (-1, 1):                                                 # ombreiras de pedra com mato em cima
+            for j, (x, y, h) in enumerate(((4.2, -2.6, 1.7), (5.9, -3.0, 2.5), (7.3, -2.2, 1.6), (5.6, -.8, 2.2))):
+                lasca(c, (s * x, y, 20.3 - .22 * (x - 4)), 2.3, 2.0, h, R, j + 40 + s, (r.uniform(-8, 8), s * (x - 4.6) * 11, r.uniform(0, 60)))
+            for j in range(5):
+                moita(c, (s * r.uniform(3.8, 7.4), r.uniform(-3.4, -.6), 21.6 + r.uniform(0, .7)), r.uniform(.6, 1.0), j + 3, 2)
+            tufos(c, [(s * r.uniform(3.6, 8.0), -4.4 + r.uniform(-.3, .5), 19.9 + r.uniform(-.8, .5)) for _ in range(16)], 2.7, .42, 7 + s)
+        tufos(c, [(r.uniform(-3, 3), -5.6 + abs(r.uniform(-1, 1)), 18.9 + r.uniform(-.4, .4)) for _ in range(16)], 2.6, .42, 21)
         for s in (-1, 1):
-            for j in range(9):
-                x, y = s * r.uniform(3.4, 6.2), r.uniform(-3.4, -.6)
-                espinho(c, (x, y, 21.0), (x + s * r.uniform(.4, 1.6), y + r.uniform(0, 1.4), 22.3 + r.uniform(0, 2.0)), r.uniform(.45, .8), R, 5, seg=3, chato=.7)
-            cipos(c, (s * 4.6, -3.1, 20.4), (.9, .6, .4), 26, 3.0, s + 4)
-        cipos(c, (0, -4.0, 20.6), (1.2, .7, .4), 26, 2.2, 9)
-        cipos(c, (0, 1.2, 12.4), (1.5, 1.1, .4), 30, 2.8, 12)
-        # pernas de passada, fincadas na rua
-        for s in (-1, 1):
-            p = self.junta("perna" + ("E" if s < 0 else "D"), (0, 0, 0), "corpo")
-            q, jo, to, pe = (s * 2.2, 2.4, 12.4), (s * 3.5, -1.2 - s * .8, 7.4), (s * 3.2, 3.0 - s * .6, 3.4), (s * 3.3, .6 - s * 1.0, .7)
-            carne(p, [(q, 1.55, jo, 1.05), ((s * 2.9, 2.4, 11), 1.0, (s * 3.4, .4, 8), .7), (jo, 1.0, to, .62), ((s * 3.6, .6, 7), .7, (s * 3.3, 2.6, 4.6), .4), (to, .66, pe, .74)]
-                  + [(pe, .62, (pe[0] + x, pe[1] - 2.0 + abs(x) * .3, .42), .38) for x in (-1.1, 0, 1.1)] + [(pe, .5, (pe[0], pe[1] + 1.5, .4), .3)], C, .15, .16, 1.3, .32, s + 2)
-            for x in (-1.1, 0, 1.1):
-                espinho(p, (pe[0] + x, pe[1] - 2.0 + abs(x) * .3, .5), (pe[0] + x * 1.25, pe[1] - 3.7, .02), .34, O, 6, (0, 0, .3))
-            espinho(p, (jo[0], jo[1] - .5, jo[2] - .2), (jo[0] + s * .3, jo[1] - 1.7, jo[2] + 1.9), .6, R, 5, seg=3)
-            cipos(p, (jo[0], jo[1] + .3, jo[2]), (.5, .5, .5), 16, 2.0, s + 20)
-        # bracos: um agarra a cornija, o outro desce para a rua
-        for s, om, co, mao, dir_ in ((-1, (-5.0, -2.4, 20.2), (-9.4, -5.0, 19.2), (-7.7, -11.6, 15.6), (.55, -.1, -1)), (1, (5.0, -2.4, 20.2), (6.4, -.6, 13.2), (4.0, -7.4, 8.4), (-.12, -.62, -.8))):
-            b = self.junta("braco" + ("E" if s < 0 else "D"), (0, 0, 0), "corpo")
-            om, co, mao, d = Vector(om), Vector(co), Vector(mao), Vector(dir_).normalized()
-            m1, m2 = om.lerp(co, .35), co.lerp(mao, .30)
-            lado = Vector((0, 1, 0)) if s < 0 else Vector((1, 0, 0))
-            PP = [(om, 1.35, co, .78), (m1 + Vector((s * .4, -.4, 0)), .95, om.lerp(co, .8), .6), (co, .92, mao, .66), (m2 + Vector((0, 0, .35)), 1.05, co.lerp(mao, .75), .55), (mao, .75, mao + d * .9, .95)]
-            pontas = []
+            n = "E" if s < 0 else "D"
+            p = self.junta("perna" + n, (0, 0, 0), "corpo")
+            q, jo, to, pe = (s * 2.8, 2.6, 10.4), (s * 4.3, -.6, 6.0), (s * 4.1, 1.4, 2.4), (s * 4.3, -1.2, .9)
+            carne(p, [(q, 2.4, jo, 1.8), (jo, 1.8, to, 1.45), (to, 1.4, pe, 1.3)] + [(pe, 1.0, (pe[0] + x, pe[1] - 1.7, .7), .8) for x in (-1.2, 0, 1.2)], C, .24, .12, .7, .16, s + 2)
+            lasca(p, (jo[0], jo[1] - 1.2, jo[2] - .6), 2.2, 1.0, 2.3, R, 60 + s, (24, 0, 0))
+            tufos(p, [(jo[0] + r.uniform(-1.4, 1.4), jo[1] - 1.0, jo[2] - .6) for _ in range(8)], 2.0, .36, 30 + s)
+            # bracos apoiados nos telhados, como quem se debruca para olhar
+            b = self.junta("braco" + n, (0, 0, 0), "corpo")
+            om, co, mao = Vector((s * 5.8, -2.4, 19.0)), Vector((s * 10.2, -3.6, 13.8)), Vector((s * 9.2, -9.6, 11.4))
+            d = Vector((-s * .10, -.86, -.35)).normalized()
+            PP = [(om, 2.3, co, 1.65), (co, 1.75, mao, 1.55), (mao, 1.7, mao + d * 1.0, 1.7)]
             for j in range(4):
-                a = mao + d * .8 + lado * (.62 * (j - 1.5))
-                e = a + d * (2.0 + .35 * (j in (1, 2))) + lado * .28 * (j - 1.5) + Vector((-s * .25, -.35, .25))
-                f = e + (d * 1.0 + Vector((s * .30, .25, -1.0))).normalized() * 1.7
-                PP += [(a, .44, e, .36), (e, .38, f, .26)]
-                pontas.append((f, e))
-            pol = mao + d * .5 - lado * 1.0
-            PP.append((pol, .36, pol + d * 1.2 - lado * .8, .24))
-            pontas.append((pol + d * 1.2 - lado * .8, pol))
-            carne(b, PP, C, .125, .14, 1.4, .30, s + 5)
-            for f, e in pontas:
-                espinho(b, f - (f - e).normalized() * .25, f + (f - e).normalized() * 1.75 + Vector((s * .1, .15, -.1)), .34, O, 6, seg=5)
-            for j in range(5):                                            # lascas no antebraco
-                p = co.lerp(mao, .08 + .13 * j) + Vector((s * .25, .3, .4))
-                espinho(b, p, p + (co - mao).normalized() * 1.1 + Vector((s * .5, .5, .9)), .34, R, 5, seg=3, chato=.6)
-            cipos(b, co, (.45, .45, .4), 18, 2.6, s + 30)
-            cipos(b, co.lerp(mao, .5), (.5, 1.2, .25), 16, 1.7, s + 40)
-        # cabeca
-        h = self.junta("cabeca", (0, -7.0, 21.6), "corpo")
-        carne(h, [((0, 1.6, .2), 1.35, (0, -1.0, .1), 1.75), ((0, -1.0, -.1), 1.5, (0, -4.0, -.95), .80), ((-1.0, -.9, -.4), .95, (-.55, -3.6, -.8), .5), ((1.0, -.9, -.4), .95, (.55, -3.6, -.8), .5),
-                  ((-1.9, -1.0, 1.0), .52, (-.25, -2.9, .62), .42), ((1.9, -1.0, 1.0), .52, (.25, -2.9, .62), .42), ((-1.7, -.3, -.5), .6, (-1.3, 1.2, -1.2), .6), ((1.7, -.3, -.5), .6, (1.3, 1.2, -1.2), .6)], C, .095, .10, 2.2, .40, 3)
+                a = mao + d * 1.3 + Vector((.98 * (j - 1.5), 0, -.1))
+                e = a + d * (1.5 + .3 * (j in (1, 2))) + Vector((.16 * (j - 1.5), 0, .25))
+                g = e + Vector((0, -.55, -1.5 - .2 * (j in (1, 2))))
+                PP += [(a, .66, e, .60), (e, .60, g, .50)]
+                lasca(b, g + Vector((0, -.42, -.75)), .74, .42, 1.15, R, 70 + j, (8, 0, 0))
+            carne(b, PP, C, .20, .10, .8, .17, s + 5)
+            for j in range(4):
+                q = co.lerp(mao, .02 + .26 * j) + Vector((s * .5, .2, 1.0))
+                lasca(b, q, 1.7 - .12 * j, 1.3, 1.9 - .2 * j, R, 80 + j + s, (-24, s * 22, r.uniform(0, 40)))
+            tufos(b, [co.lerp(mao, r.uniform(-.1, .85)) + Vector((r.uniform(-1.3, 1.3), -.4, -.9)) for _ in range(16)], 2.3, .40, 50 + s)
+        # cabeca: bloco largo, cara limpa, crista em degraus com a parte alta fora do centro
+        h = self.junta("cabeca", (0, -7.0, 21.2), "corpo")
+        carne(h, [((-2.0, .2, 1.2), 2.5, (2.0, .2, 1.2), 2.5), ((-2.5, -1.0, -.6), 1.8, (2.5, -1.0, -.6), 1.8), ((-1.3, -2.7, -.55), 1.30, (1.3, -2.7, -.55), 1.30), ((0, .5, -1), 2.2, (0, 2.0, -.6), 2.0)], C, .17, .07, .7, .20, 3)
+        carne(h, [((-1.15, -3.15, -.75), 1.02, (1.15, -3.15, -.75), 1.02)], V, .14, .04, .8, .25, 6)
+        carne(h, [((-2.3, -1.0, -1.9), .95, (2.3, -1.0, -1.9), .95), ((-1.1, -2.7, -1.9), .8, (1.1, -2.7, -1.9), .8)], mat("liso", "3B1622", .7), .16, .02, 1, .2)
         for s in (-1, 1):
-            h.bola((s * 1.10, -2.02, .10), (.66, .55, .52), mat("liso", "07090A", .6), 0, 0, 3)
-            h.bola((s * 1.12, -2.34, .10), (.44, .30, .37), mat("luz", "FF8A10", .5, forca=2.6), 0, 0, 3)
-            h.bola((s * 1.13, -2.625, .10), (.065, .06, .30), mat("liso", "0A0504", .3), 0, 0, 2)
-            for j in range(3):                                            # olhos menores
-                h.bola((s * (1.62 + .13 * j), -1.45 + .42 * j, -.30 - .22 * j), .13 - .02 * j, mat("luz", "FF9A1C", .5, forca=4.0), 0, 0, 2)
-            for j in range(9):                                            # dentes de cima, irregulares
-                u = j / 8
-                p = Vector((s * (.18 + .98 * u ** .7), -4.60 + 3.0 * u ** 1.5, -1.45 + .22 * u))
-                espinho(h, p, p + Vector((s * .05, -.10, -(.95 if j in (1, 3) else .55) * r.uniform(.8, 1.15))), .15, O, 5, (0, -.05, 0), 3)
-            # crescente de osso em forma de lamina; o lado direito esta quebrado
-            quebra = .66 if s > 0 else 1.0
-            L = [Vector((s * x, y, z)) for x, y, z in ((0, -1.9, 1.35), (1.5, -1.5, 1.75), (3.0, -.7, 2.6), (4.2, .2, 4.0), (4.9, 1.0, 5.9), (4.8, 1.5, 7.9), (4.1, 1.7, 9.4))]
-            lar, bm, ant = (.55, .95, 1.15, 1.05, .85, .52, .04), bmesh.new(), None
-            nn, sub = (5 if s > 0 else 7), 4
-            for j in range((nn - 1) * sub + 1):
-                u = j / sub
-                i0 = min(int(u), 5)
-                p = [L[max(0, min(6, i0 + w))] for w in (-1, 0, 1, 2)]
-                v = u - i0
-                pos = .5 * (2 * p[1] + (p[2] - p[0]) * v + (2 * p[0] - 5 * p[1] + 4 * p[2] - p[3]) * v * v + (3 * p[1] - p[0] - 3 * p[2] + p[3]) * v ** 3)
-                t = (p[2] - p[1]).lerp(p[3] - p[2] if p[3] != p[2] else p[2] - p[1], v).normalized()
-                fr = (Vector((0, -1, 0)) - t * -t.y).normalized()
-                up = t.cross(fr).normalized() * s
-                e = (lar[i0] * (1 - v) + lar[i0 + 1] * v) * (1 + .10 * (j % 2)) * (r.uniform(.74, .86) if j % 5 == 3 else 1)
-                q = e * .62
-                an = [bm.verts.new(pos + w) for w in (up * -e, up * -e * .25 + fr * q, up * e * .45 + fr * q * .55, up * e, up * e * .3 - fr * q * .6, up * -e * .5 - fr * q * .6)]
-                if ant:
-                    for w in range(6):
-                        bm.faces.new((ant[w], ant[(w + 1) % 6], an[(w + 1) % 6], an[w]))
-                else:
-                    bm.faces.new(an)
-                ant = an
-            bm.faces.new(ant)
-            h.por("Lamina", bm, O, liso=20)
-            for j in range(5):                                            # lascas soltas na borda da lamina
-                p = L[min(j + 1, nn - 1)]
-                espinho(h, p, p + Vector((s * r.uniform(.5, 1.1), .3, r.uniform(-.5, .5))), .30, O, 5, seg=3, chato=.5)
-        carne(h, [((0, -.6, -1.3), .8, (0, -3.7, -1.35), .5)], mat("liso", "3A0F12", .5), .12, .05, 2, .5)
-        cipos(h, (0, 1.2, -1.0), (1.1, .5, .5), 40, 2.6, 50, .12)
-        j_ = self.junta("mand", (0, -.3, -1.5), "cabeca")
-        carne(j_, [((-1.15, .2, 0), .52, (-.45, -3.5, -.55), .36), ((1.15, .2, 0), .52, (.45, -3.5, -.55), .36), ((-.45, -3.5, -.55), .40, (.45, -3.5, -.55), .40), ((0, -.4, -.35), .5, (0, -3.2, -.6), .4)], C, .09, .08, 2.4, .42, 8)
-        carne(j_, [((0, -.6, .15), .36, (0, -2.9, -.08), .26)], mat("liso", "A3322C", .4), .08, .04, 2, .5)
-        for s in (-1, 1):
-            for j in range(7):
-                u = j / 6
-                p = Vector((s * (.16 + .86 * u ** .7), -3.72 + 2.7 * u ** 1.4, -.28 + .30 * u))
-                espinho(j_, p, p + Vector((0, -.10, (.95 if j in (0, 2) else .5) * r.uniform(.85, 1.1))), .14, O, 5, seg=3)
-            espinho(j_, (s * .35, -3.7, -.8), (s * .5, -4.1, -2.3), .26, O, 5, seg=4)
+            h.bola((s * .52, -4.13, -.42), (.20, .12, .15), mat("liso", "173A36", .7), 0, 0, 2)
+            o = Vector((s * 2.0, -2.05, 1.45))
+            m = Vector((-.10, -.80, -.46)).normalized()
+            h.bola(o, 1.12, mat("liso", "F4DD96", .35), 0, 0, 4)
+            h.bola(o + m * .42, .90, mat("luz", "F2A019", .4, forca=.75), 0, 0, 4)
+            h.bola(o + m * .86, (.34, .50, .62), mat("liso", "0C0A10", .12), 0, 0, 3)
+            h.bola(o + m * 1.24 + Vector((.22, 0, .26)), .15, mat("luz", "FFFFFF", .4, forca=1.6), 0, 0, 2)
+            pa = self.junta("palp" + ("E" if s < 0 else "D"), tuple(o), "cabeca")      # palpebra movel e sobrancelha de laje
+            criaturas.metade(pa, (1.24, 1.24, 1.24), .40, True, C, mat("liso", "1F7F74", .8), seg=20)
+            lasca(pa, (-1.35, -.62, 1.02), .85, .9, 2.8, R, 90 + s, (0, 90, 0))
+        for j, (x, y, z, w, l, g) in enumerate(((0, -2.75, 1.0, 1.15, 1.5, 48), (0, -3.45, .45, .85, .95, 62), (-3.75, -1.7, .1, 1.3, 1.5, 30), (3.75, -1.7, .1, 1.3, 1.5, 30), (-3.6, -2.2, -1.1, 1.0, 1.1, 24), (3.6, -2.2, -1.1, 1.0, 1.1, 24))):
+            lasca(h, (x, y, z), w, .5, l, R, 200 + j, (-g, 0, (0 if not x else 40 if x > 0 else -40)))      # placas de pedra no focinho e nas bochechas
+        for j, (x, y, z, n, i) in enumerate(((-1.55, -3.55, -1.35, .85, 0), (1.45, -3.6, -1.35, .7, 1), (.55, -3.95, -1.4, .5, 2))):
+            espinho(h, (x, y, z), (x, y - .08, z - n), .30, osso, 5, seg=3)
+        alt = (1.8, 2.9, 4.4, 5.2, 4.0, 3.0, 2.1, 1.4)
+        for j, q in enumerate(alt):
+            x = -3.5 + 1.0 * j
+            for fila, (y, e) in enumerate(((-.9, .62), (.4, 1.0), (1.7, .74))):
+                lasca(h, (x + r.uniform(-.25, .25) + .3 * fila, y, 2.6 - .10 * (x ** 2) * .6), r.uniform(1.35, 1.75), 1.5, q * e * r.uniform(.92, 1.08), R, 100 + j * 3 + fila, (-9 + 5 * fila, x * 6.0, r.uniform(-24, 24)))
+        for j in range(15):                                               # jardim da crista
+            i = r.randrange(8)
+            f = r.choice((0, 2))
+            moita(h, (-3.5 + i + r.uniform(-.4, .4), (-1.15, 0, 1.9)[f], 2.5 + alt[i] * (.62, 1, .74)[f] * r.uniform(.45, .95)), r.uniform(.42, .85), j, 2)
+        por(h, arvore(1, 3), (-.75, .6, 6.5), 20, .80), por(h, arvore(2, 3), (1.7, .7, 5.0), 130, .62), por(h, arvore(0, 3), (-2.4, .8, 4.0), 200, .55)
+        tufos(h, [(s * r.uniform(3.6, 4.5), r.uniform(-1.6, .8), r.uniform(.2, 2.4)) for s in (-1, 1) for _ in range(9)], 2.5, .42, 61, (0, -.1, -1))
+        for j in range(16):                                               # flores: pontos de cor quente
+            i = r.randrange(8)
+            h.bola((-3.5 + i + r.uniform(-.4, .4), -1.75 + r.uniform(-.2, .2), 2.8 + alt[i] * r.uniform(.1, .5)), .22, mat("liso", ("F7C62F", "F2645A", "FFF1DE")[j % 3], .7), 0, 0, 1)
+        jm = self.junta("mand", (0, -.2, -1.7), "cabeca")
+        carne(jm, [((-2.3, -.4, -.7), 1.25, (2.3, -.4, -.7), 1.25), ((-1.25, -2.5, -.85), .95, (1.25, -2.5, -.85), .95), ((-2.3, -.6, -.5), 1.15, (-1.25, -2.5, -.8), .95), ((2.3, -.6, -.5), 1.15, (1.25, -2.5, -.8), .95)], C, .17, .06, .8, .20, 8)
+        for x, n in ((-.95, .75), (1.0, .95)):
+            espinho(jm, (x, -3.05, -.15), (x * 1.05, -3.15, -.15 + n), .32, osso, 5, seg=3)
+        tufos(jm, [(r.uniform(-1.7, 1.7), -2.8 + r.uniform(-.2, .5), -1.5) for _ in range(16)], 2.7, .42, 71)
 
     def pose(self, fr, u, t, e):
         resp = math.sin(t * 1.4)
         self.por(fr, "corpo", (0, 0, 0))
-        self.por(fr, "cabeca", (0, 0, .08 * resp), (e.get("cabeca", 0) + resp, e.get("tomba", 0), e.get("vira", 0)), 1.38)
-        self.por(fr, "mand", rot=(e.get("boca", 16) + 2 * resp, 0, 0))
+        self.por(fr, "cabeca", (0, 0, .08 * resp), (e.get("cabeca", 0) + resp, e.get("tomba", 0), e.get("vira", 0)), 1.30)
+        self.por(fr, "mand", rot=(e.get("boca", 6) + resp, 0, 0))
+        for s, q in zip("ED", e.get("palp", (0, 0))):
+            self.por(fr, "palp" + s, rot=(q, (-6 if s == "E" else 6), 0))
         for n in ("perna", "braco"):
             for s in "ED":
                 self.por(fr, n + s)
+
+
+def nuvem(i):
+    """Volume barato: poucas bolas de 320 faces, base reta, uma malha por molde."""
+    def fn(k):
+        r, m = random.Random(i), mat("liso", "D3DEEE", .95)
+        for j in range(9):
+            x = (j - 4) * .60
+            q = 1.12 - abs(x) * .27 + r.uniform(-.12, .16)
+            bm = bmesh.new()
+            bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1)
+            for v in bm.verts:
+                v.co = v.co * q * (1 + .16 * noise.noise(v.co * 1.9 + Vector((j, i, 0))))
+                v.co.z = max(v.co.z, -.30 * q)
+            k.por("N", bm, m, (x + r.uniform(-.1, .1), r.uniform(-.35, .35), q * .34), liso=0)
+    return molde(("nuvem2", i), fn)
 
 
 def shortrua(hora):
@@ -436,8 +475,9 @@ def shortrua(hora):
     for s in (-1, 1):
         k.caixa((s * 4.1, 40, .002), (.13, 120, .010), br, 0)
         k.caixa((s * 6.2, 40, .0), (2.7, 120, .30), PEDRA(), 0)
-        for y in range(-20, 96, 2):
+        for y in range(-10, 18, 2):
             k.caixa((s * 4.80, y + 1, .01), (.26, 1.97, .34), CONC(), .025, seg=1)
+        k.caixa((s * 4.80, 57, .01), (.26, 78, .34), CONC(), 0)
         for y in (3, 19, 35, 51):
             k.caixa((s * 4.45, y, .004), (.55, .9, .012), FERRO(), 0)      # bocas de lobo
     for x in range(-4, 5):
@@ -455,24 +495,27 @@ def shortrua(hora):
     for s, lst in ((-1, E), (1, D)):
         y = -9.0 if s < 0 else -11
         for w, n, i, t in lst:
-            por(k, predio(w, n, i, t), (s * 7.55, y + w / 2, .12), -90 * s if s < 0 else -90)
+            por(k, predio(w, n, i, t) if y < 17 else predio_longe(w, n, i), (s * 7.55, y + w / 2, .12), -90 * s if s < 0 else -90)
             y += w + .04
-    for j in range(34):                                                    # cidade ao fundo e morro arborizado
-        x, y, n = r.uniform(-75, 75), r.uniform(84, 130), r.randrange(4, 9)
-        if abs(x) > 9:
-            metropole.predio(k, (x, y, r.uniform(-3, 4)), r.uniform(-15, 15), 9, 9, n, j, False, False)
+    for j in range(12):                                                    # quarteiroes em volta do colosso: so a versao simples
+        for q, x in enumerate((-46, -34, -21.5, 21.5, 34, 46)):
+            y = 38 + 9.5 * j
+            if y < 110:
+                por(k, predio_longe(8.4, 3 + (j * 3 + q * 2) % 2 + (q in (0, 5)), (j * 5 + q * 3) % 8), (x, y, 0), 90 if x < 0 else -90)
+    for q, (w, n, i) in enumerate(((8.4, 3, 1), (7.6, 2, 5), (8.4, 3, 3), (7.6, 2, 6))):                                   # fim da rua, aos pes dele
+        por(k, predio_longe(w, n, i), (-12.4 + 8.2 * q, 61, 0), 0)
     bm = bmesh.new()
     bmesh.ops.create_grid(bm, x_segments=50, y_segments=24, size=1)
     for v in bm.verts:
         x, y = v.co.x * 190, v.co.y * 60
         v.co = Vector((x, y, 34 * max(0, 1 - (y / 60) ** 2) * (.75 + .5 * noise.noise(Vector((x * .013, y * .02, 3)))) - 1))
     mo = k.por("Morro", bm, bruto("morro", "5E8A34", "3C6424", "7DA243", 1.3, 3, .2), (0, 190, 0), liso=0)
-    for j in range(330):
+    for j in range(110):
         x, y = r.uniform(-120, 120), r.uniform(-50, 5)
         z = 34 * max(0, 1 - (y / 60) ** 2) * (.75 + .5 * noise.noise(Vector((x * .013, y * .02, 3)))) - 1
-        por(k, arvore(j, 2), (x, 190 + y, z - 1), j * 50, r.uniform(1.2, 2.2))
-    for s, y, i in ((-1, 11.5, 0), (1, 13.5, 1), (1, 47, 0), (1, 41, 1), (-1, 44, 2), (-1, 33, 1), (1, 52, 2)):
-        por(k, arvore(i), (s * 5.55, y, .14), y * 40, 1.0)
+        por(k, arvore(j, 1), (x, 190 + y, z - 1), j * 50, r.uniform(1.2, 2.2))
+    for s, y, i in ((-1, 13.5, 0), (1, 15.5, 1), (1, 47, 0), (1, 36, 1), (-1, 44, 2), (-1, 30, 1), (1, 57, 2), (-1, 56, 0)):
+        por(k, arvore(i, 4 if y < 14 else 3), (s * 5.55, y, .14), y * 40, 1.0)
         k.caixa((s * 5.55, y, .16), (1.1, 1.1, .05), bruto("terra", "5B4330", "3E2D20", None, 2, 8, .05), 0)
     for s, ys in ((1, (17, 31, 45, 59)), (-1, (10.2, 24.4, 52))):
         for y in ys:
@@ -482,17 +525,16 @@ def shortrua(hora):
             k.tubo([(5.25 + q, a + (b - a) * u / 6, 8.8 - 1.3 * 4 * (u / 6) * (1 - u / 6)) for u in range(7)], .022, FERRO(), lados=1)
     for x, y, g, c in ((-3.2, 9.0, 90, "2C5D8F"), (3.25, 8.6, -90, "D9A21B"), (3.55, 26, -90, "2C5D8F"), (2.2, 19.5, 58, "E4E1D8"), (-3.5, 17.5, 97, "2F6B4A")):
         carro(k, x, y, g, c)
-    te, cc = mat("tijolo", "9C4530", .9, 1, "CDBFA8"), CONC()
-    for j in range(70):                                                    # entulho da cornija agarrada
-        q = r.random()
-        t = r.uniform(.10, .55) * (1.5 if j % 9 == 0 else 1)
-        k.caixa((-6.9 + 6.2 * q ** 1.6 + r.uniform(-.3, .3), 27.4 + r.gauss(0, 2.4), t * .3 + (.15 if q < .3 else 0)), (t * 1.4, t, t * .8), (te, cc, te)[j % 3], .02, [r.uniform(0, 360) for _ in range(3)], 1)
-    for j in range(18):                                                    # pedacos ainda caindo
-        t = r.uniform(.12, .5)
-        k.caixa((r.uniform(-6.9, -5.2), 27.4 + r.gauss(0, 1.8), r.uniform(4, 13)), (t * 1.5, t, t), (te, cc)[j % 2], .02, [r.uniform(0, 360) for _ in range(3)], 1)
+    for j, (x, y, z, e, g) in enumerate(((-62, 230, 62, 17, 10), (70, 250, 74, 20, -8), (8, 290, 104, 25, 4), (-120, 300, 112, 24, 0), (128, 310, 126, 26, 12), (-40, 330, 160, 24, 0), (75, 330, 180, 22, 5), (20, 260, 42, 18, 0))):
+        por(k, nuvem(j % 3), (x, y, z), g, e)
+    av = mat("liso", "F2F3F0", .8)                                         # gaivotas em volta da cabeca dao a escala
+    for j in range(11):
+        x, y, z = (-13, 20)[j % 2] + r.uniform(-4, 4), r.uniform(50, 60), r.uniform(30, 47)
+        for s in (-1, 1):
+            k.caixa((x + s * .36, y, z), (.85, .26, .05), av, 0, (0, s * r.uniform(-32, -12), 0))
     k.luz('SUN', 4.6, "FFE9C4", (6.0, -10, 11.5), (0, 0, 0), angle=.008)
-    pecas.ceu([(0, "D5E9F2"), (.10, "A5D2EC"), (.35, "5CA6DE"), (1, "2467B4")], "FFFFFF", 1.0, .85)
-    aj = dict(metropole.AR, exposicao=-.32, rebate="B9C2CC", ambiente=.42, sombra=120, acab=dict(brilho=.06, limiar=1.3, vinheta=.20, sat=1.16))
+    pecas.ceu([(0, "BFE6F5"), (.12, "7CC4F0"), (.38, "2F8FE6"), (1, "1457BE")], None, 1.0, 1.0)
+    aj = dict(metropole.AR, exposicao=-.18, rebate="C6CCDA", ambiente=.60, sombra=130, acab=dict(brilho=.05, limiar=1.4, vinheta=.14, sat=1.34))
     return aj, metropole._luzes(k), None
 
 

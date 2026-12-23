@@ -25,6 +25,10 @@ Meta de 20 a 35 min: NAO atingida no teste. Causas: maquinas paradas na instalac
 
 ## Shorts: nova direcao artistica (AGUARDANDO APROVACAO)
 - Teste 1 (A, B, C): REPROVADO. Motivo: massinha, brinquedo, pastel, tudo arredondado. Nao voltar a esse visual (shorts/estilo.py fica so pelas funcoes `molde` e `por`).
-- Teste 2 (`shorts/cena_teste.py`, imagem `shorts/aprovacao/teste2_rua_colosso.jpg`): aguardando resposta. Parametro: frames dos videos enviados (cinetoke e avidadodiego).
-- Nao ha frames de Yoshi, Goopie, Poderirvem nem Biel Edicoes salvos: pedir ao usuario se precisar.
-- Pendente se aprovado: a cena tem ~2350 chamadas de desenho (teste 1: ~1050), por causa dos predios detalhados; aliviar antes de virar episodio. Criatura articulada mas nao testada em movimento.
+- Teste 2 (`shorts/aprovacao/teste2_rua_colosso.jpg`): direcao "muito mais proxima"; base do teste 3.
+- Referencias analisadas (videos enviados): talesbyyoshi, goopie.yt, avidadodiego, poderirvem. Falta Biel Edicoes.
+- Teste 3 (`shorts/cena_teste.py`, imagem `shorts/aprovacao/teste3_colosso_jardim.jpg`): AGUARDANDO APROVACAO. Colosso-jardim com crista de pedra e plantas.
+- REGRA: pedra e plantas sao identidade EXCLUSIVA dessa criatura; cada monstro futuro tem marca propria. Terror nao e a identidade principal.
+- Medicao teste 2 -> teste 3 (mesma maquina CPU, 1080x1920, quadros 10-14, 2 rodadas da antiga): triangulos 1.578.414 -> 569.254; pecas 1498 -> 1075; arquivo 73,0 -> 24,6 MB;
+  chamadas 2371 -> 1800; memoria de video 634 -> 606 MB; pico de RAM 4684-4920 -> 4760 MB (sem ganho); exportar 57-64 -> 21 s; mediana por quadro 2,56-2,59 -> 2,35 s.
+- Nao testado: criatura em movimento (palpebras `palp`, boca, cabeca e bracos articulados); tempo de video completo neste estilo.

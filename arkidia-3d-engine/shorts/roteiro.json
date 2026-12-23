@@ -152,43 +152,48 @@
    "atores": {
     "KAU": {
      "em": [
-      -0.55,
+      -0.32,
       0
      ],
-     "giro": 184,
+     "giro": 50,
      "acao": "parado",
      "rosto": "pavor",
-     "cabeca": -20,
-     "vira": 6,
-     "inclina": -5
+     "cabeca": -16,
+     "vira": 12,
+     "boca": 0.55
     },
     "MACHADO": {
      "em": [
-      0,
-      39
+      5.5,
+      78
      ],
+     "escala": 1.8,
      "acao": "olhar",
-     "cabeca": 10,
-     "tomba": 9,
-     "boca": 18
+     "cabeca": 13,
+     "tomba": -8,
+     "boca": 4,
+     "palp": [
+      10,
+      24
+     ]
     }
    },
    "cam": {
     "de": [
-     0.35,
-     -4.9,
-     1.0
+     0.32,
+     -3.6,
+     1.12
     ],
     "alvo": [
-     0.2,
+     0.3,
      20,
-     7.2
+     7.5
     ],
     "lente": 21,
     "foco": [
-     -1.2,
-     1,
-     1.2
+     -0.32,
+     0,
+     1.4
     ],
     "abertura": 14
    }
