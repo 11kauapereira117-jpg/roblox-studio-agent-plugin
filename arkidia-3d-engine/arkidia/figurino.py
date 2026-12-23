@@ -7,6 +7,7 @@ import bpy
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
+from . import malha
 from . import personalizar as P0
 from .malha import Malha, catmull, smooth
 from .pecas import mat
@@ -32,6 +33,20 @@ def _anel(c, a, b, r, n=5):
 def bloco(m, x, y, a, b, z0, z1, peso, r=.035, q=.022, idx=0, passo=.025, forma=None):
     """Bloco vertical chanfrado com aneis suficientes para dobrar. forma(t)->(ka, kb) modela a silhueta."""
     peso = peso if callable(peso) else (lambda z, w=peso: w)
+    if malha.LEVE:                                                    # dois aneis por canto e tres pontos por quina
+        n = max(1, round((z1 - z0 - 2 * q) / max(passo, .05)))
+        seq = [(z0, q), (z0 + q * .3, q * .3), (z0 + q, 0), *((z0 + q + (z1 - z0 - 2 * q) * i / n, 0) for i in range(1, n)), (z1 - q, 0), (z1 - q * .3, q * .3), (z1, q)]
+        ant = None
+        for z, s in seq:
+            ka, kb = forma((z - z0) / (z1 - z0)) if forma else (1, 1)
+            ids = [m.add(p, peso(z)) for p in _anel((x, y, z), a * ka - s, b * kb - s, max(.004, r - s * .5), 2)]
+            for i in range(len(ids)) if ant else ():
+                m.face((ant[i], ant[(i + 1) % 12], ids[(i + 1) % 12], ids[i]), idx)
+            if ant is None:
+                m.face(tuple(reversed(ids)), idx)
+            ant = ids
+        m.face(tuple(ant), idx)
+        return
     zs, ins = [], []
     for i in range(4):
         t = math.radians(90 * i / 3)
@@ -63,6 +78,7 @@ def bloco(m, x, y, a, b, z0, z1, peso, r=.035, q=.022, idx=0, passo=.025, forma=
 
 
 def casca(m, a, b, z0, z1, abre, peso, r=.05, idx=0, linhas=22):
+    linhas = min(linhas, 7) if malha.LEVE else linhas
     """Peca aberta na frente (jaqueta, casaco). abre(t) = meia abertura em x para t de 0 (barra) a 1 (gola)."""
     ant = None
     for j in range(linhas + 1):

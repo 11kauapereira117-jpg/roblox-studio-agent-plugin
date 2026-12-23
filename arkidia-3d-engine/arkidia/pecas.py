@@ -9,9 +9,14 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
+from . import malha
 from .estudio import cor
 
 _mats = {}
+
+
+def leve():
+    return malha.LEVE
 
 
 def limpar():
@@ -79,6 +84,9 @@ def mat(tipo, hexa="FFFFFF", rug=.6, esc=1.0, hexb=None, forca=1.0):
     p.inputs["Specular IOR Level"].default_value = .4
     if tipo == "luz":
         p.inputs["Emission Color"].default_value, p.inputs["Emission Strength"].default_value = c, forca
+        return m
+    if malha.LEVE and tipo != "listras":                               # cor chapada: um calculo por ponto, sem ruido nem relevo
+        p.inputs["Roughness"].default_value = .35 if tipo == "metal" else .12 if tipo == "vidro" else max(rug, .55)
         return m
     tc = _no(nt, "TexCoord")
     ob = tc.outputs["Object"]
@@ -226,12 +234,16 @@ class Kit:
         for v in bm.verts:
             k = topo if v.co.z > 0 else 1
             v.co = Vector((v.co.x * d[0] * k, v.co.y * d[1] * k, v.co.z * d[2]))
+        if malha.LEVE:
+            ch, seg = 0 if ch < .02 or min(d) < .05 else ch, 1
         ch = min(ch, min(d) * .45)
         if ch > 0:
             bmesh.ops.bevel(bm, geom=bm.edges[:], offset=ch, segments=seg, profile=.5, affect='EDGES')
         return self.por("Caixa", bm, m, c, rot, liso=50)
 
     def cilindro(self, c, r, h, m, r2=None, ch=.006, rot=(0, 0, 0), lados=32):
+        if malha.LEVE:
+            ch, lados = 0, min(lados, 14)
         bm = bmesh.new()
         bmesh.ops.create_cone(bm, cap_ends=True, segments=lados, radius1=r, radius2=r if r2 is None else r2, depth=h)
         if ch:
@@ -240,6 +252,7 @@ class Kit:
         return self.por("Cilindro", bm, m, c, rot)
 
     def bola(self, c, r, m, amassar=0, semente=0, sub=3):
+        sub = min(sub, 1 if (r if isinstance(r, (int, float)) else max(r)) < .22 else 2) if malha.LEVE else sub
         bm = bmesh.new()
         bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=1)
         rnd = random.Random(semente)
@@ -251,6 +264,7 @@ class Kit:
         return self.por("Bola", bm, m, c, liso=0)
 
     def tubo(self, pts, r, m, fechado=False, lados=5, suave=True):
+        lados = min(lados, 1) if malha.LEVE else lados
         cu = bpy.data.curves.new("Tubo", 'CURVE')
         cu.dimensions, cu.bevel_depth, cu.bevel_resolution, cu.use_fill_caps = '3D', r, lados, True
         s = cu.splines.new('BEZIER' if suave else 'POLY')

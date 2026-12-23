@@ -9,7 +9,7 @@ import zlib
 import bpy
 from mathutils import Matrix, Vector
 
-from . import acoes, aderecos, adulto, casa, cidade, criaturas, figurino, lugares, metropole, pecas, pessoas, quadros
+from . import acoes, aderecos, adulto, blocos, casa, malha, cidade, criaturas, figurino, lugares, metropole, pecas, pessoas, quadros
 from .acoes import FPS, chaves
 from .cena_aprovacao import Ator
 from .estudio import apontar, cor
@@ -142,9 +142,15 @@ class Grupo:
         pessoas.registrar(rot.get("personagens", {}))
         cen, hora = nome.split("_")
         self.usar_paineis = cen == "corredor"
+        malha.LEVE = rot.get("visual") == "blocos"
+        if malha.LEVE:
+            for n in {n.split("#")[0] for p in rot["planos"] for n in p.get("atores", {})} & set(figurino.FICHAS):
+                figurino.FICHAS[n] = blocos.adaptar(figurino.FICHAS[n])
         quadros.PALCO = bool(rot.get("palco"))
         lugares.VARIACAO = rot.get("variacao", 0)
         self.ajustes, self.luzes, self.pisca = CENARIOS[cen](hora)
+        if malha.LEVE:
+            self.ajustes = dict(self.ajustes, leve=True)
         self.kits = list(bpy.context.scene.collection.children)
         self.base = {n: o.data.energy for n, o in self.luzes.items()}
         kl = pecas.Kit("LUZ_ATOR")
@@ -425,4 +431,12 @@ class Grupo:
         return dict(piscar=round(3 * pis) / 3, boca=round(b * 6) / 6, olhar=round(chaves(e.get("olhar", 0), u) * 30) / 30)
 
     def extra(self, f):
-        return dict(pulso=self.pulsos.get(f, {}), poeira=self.fumaca.get(f, []))
+        r = dict(pulso=self.pulsos.get(f, {}), poeira=self.fumaca.get(f, []))
+        if malha.LEVE and not self.ajustes.get("aberto"):                # comodo leve nao calcula sombra: um disco macio prende cada pessoa ao chao
+            r["pes"] = []
+            for n in self.h:
+                rig = self.h[n].rig
+                if (n, f) in self.pos and rig.matrix_world.translation.z > -50:
+                    q = rig.matrix_world @ rig.pose.bones["LowerTorso"].head
+                    r["pes"].append([round(v, 3) for v in (q.x, q.y, self.pos[n, f].z + .012, .52 * rig.scale.x)])
+        return r

@@ -137,6 +137,8 @@ class Tradutor:
 
 def traduzir(m):
     """Shader do material, ou None se ele so usa imagens (o glTF ja leva esse caso inteiro)."""
+    if m.name == "tinta":                                    # cor por vertice (arkidia/tinta.py): o material padrao do glTF serve
+        return None
     nos = m.node_tree.nodes
     if any(n.type == 'TEX_IMAGE' for n in nos):
         return None

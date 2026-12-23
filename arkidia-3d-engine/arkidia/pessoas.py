@@ -83,9 +83,9 @@ def ficha(nome, r):
     ac = r.get("acessorios", [])
     nomes = [a if isinstance(a, str) else a[0] for a in ac]
     if not base or "cabelo" in r:
-        f.update(CABELOS[r.get("cabelo", "curto")])
+        f.update(CABELOS.get(r.get("cabelo", "curto"), CABELOS["curto"]), corte=r.get("cabelo", "curto"))
     if COBRE & set(nomes):
-        f.update(CABELOS["coberto"])
+        f.update(CABELOS["coberto"], corte="coberto")
     if not base or "roupa" in r:
         for k in ("curta", "shorts", "meia", "cargo", "tec_manga", "tec_calca", "sola", "cinto", "sem_camisa"):
             f.pop(k, None)

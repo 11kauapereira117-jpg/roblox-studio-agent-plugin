@@ -6,6 +6,9 @@ import bpy
 from mathutils import Vector
 
 
+LEVE = False          # visual em blocos: menos segmentos em tudo. Ligado por Grupo quando o roteiro pede "visual": "blocos"
+
+
 def smooth(a, b, x):
     """Smoothstep de 0 (x<=a) a 1 (x>=b)."""
     if a == b:
@@ -109,6 +112,8 @@ class Malha:
         self.loft(rings, seg)
 
     def caminho(self, pts, raios, w, mat=0, seg=16, count=22, achatar=1.0, up=(0, 0, 1)):
+        if LEVE:
+            seg, count = max(5, seg // 2), max(3, count // 3)
         """Tubo ao longo de uma bezier (pts de controle); raios: (t, r)."""
         pts = [Vector(p) for p in pts]
 
@@ -129,6 +134,8 @@ class Malha:
         self.loft(rings, seg)
 
     def superelipsoide(self, c, rx, ry, rz, n, w, mat=0, seg=48, lat=30, taper=0.0):
+        if LEVE:
+            seg, lat = max(8, seg // 3), max(5, lat // 3)
         rings = []
         for i in range(lat + 1):
             p = lerp(-math.pi / 2 * .985, math.pi / 2 * .985, i / lat)

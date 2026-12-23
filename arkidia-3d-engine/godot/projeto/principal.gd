@@ -13,6 +13,7 @@ var materiais: Dictionary
 var shaders := {}
 var por_nome := {}               # materiais que mudam no tempo (lampada que pisca)
 var fumaca: Array[MeshInstance3D] = []
+var sombras: Array[MeshInstance3D] = []
 var ambiente: Environment
 var tabela := ImageTexture3D.new()
 var anim: AnimationPlayer
@@ -54,6 +55,7 @@ func _ready() -> void:
 	cam.attributes = foco
 	criar_luzes()
 	criar_ambiente()
+	aliviar()
 	if a.has("linear"):
 		comparar_linear()
 	var antes := -1
@@ -228,6 +230,54 @@ func criar_ambiente() -> void:
 	add_child(cl)
 
 
+func leve(x: String) -> bool:
+	# perfil visual leve (ajustes.leve): cada item caro pode ser desligado sozinho, para medir. --corta ssr,ssil,...
+	return d.ajustes.get("leve", false) or ("," + String(a.get("corta", "")) + ",").contains("," + x + ",")
+
+
+func aliviar() -> void:
+	var e := ambiente
+	if d.ajustes.get("leve", false):
+		# cor chapada e viva: curva neutra, sem tabela calibrada para o visual realista
+		e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+		e.tonemap_white = 2.2
+		e.tonemap_exposure = float(a.get("expo", "1.0")) * pow(2.0, d.ajustes.exposicao)
+		e.adjustment_color_correction = null
+		e.adjustment_saturation = float(a.get("sat", "1.20"))
+		e.glow_intensity *= 0.5
+		if not d.ajustes.get("aberto", false):                    # comodo: a luz rebatida vira uma cor de ambiente
+			var noite := String(d.trecho).ends_with("_noite")
+			e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+			e.ambient_light_color = Color("8FA0D8" if noite else "FFF0DC")
+			e.ambient_light_energy = float(a.get("amb", "0.30" if noite else "0.55"))
+	if leve("ssr"):
+		e.ssr_enabled = false
+	if leve("ssil"):
+		e.ssil_enabled = false
+	if leve("sdfgi"):
+		e.sdfgi_enabled = false
+	if leve("ssao") and not a.has("ssao"):
+		e.ssao_enabled = false
+	if leve("nevoa"):
+		e.volumetric_fog_enabled = false
+	if leve("foco"):
+		cam.attributes = null
+	if leve("sombra"):
+		RenderingServer.directional_shadow_atlas_set_size(4096, true)
+		RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_LOW)
+		RenderingServer.positional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_LOW)
+		get_viewport().positional_shadow_atlas_size = 2048
+		for o in luzes:
+			if o is DirectionalLight3D:
+				o.light_angular_distance = 0.0
+				o.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+				o.directional_shadow_blend_splits = false
+			else:
+				o.shadow_enabled = a.has("sombra") and int(a.sombra) == luzes.find(o)
+	if a.has("escala3d"):
+		get_viewport().scaling_3d_scale = float(a.escala3d)
+
+
 func criar_ceu(e: Environment, c: Dictionary) -> void:
 	# mesmo degrade e mesmas nuvens de pecas.ceu; claro = brilho que ilumina, forca = brilho visto pela camera
 	var s := Shader.new()
@@ -284,6 +334,28 @@ func soltar_fumaca(lista: Array) -> void:
 			var v: Array = lista[k]
 			fumaca[k].global_transform = Transform3D(Basis().scaled(Vector3.ONE * v[3]), Vector3(v[0], v[2], -v[1]))
 			fumaca[k].mesh.material.set_shader_parameter("f", v[4])
+
+
+func soltar_sombras(lista: Array) -> void:
+	# disco macio no chao debaixo de cada pessoa: [x, y, z, raio]
+	while sombras.size() < lista.size():
+		var m := MeshInstance3D.new()
+		var q := PlaneMesh.new()
+		q.size = Vector2(2, 2)
+		var s := Shader.new()
+		s.code = "shader_type spatial; render_mode unshaded, shadows_disabled, depth_draw_never; void fragment() { ALBEDO = vec3(.05, .03, .06); ALPHA = .50 * smoothstep(1.0, .15, length(UV * 2.0 - 1.0)); }"
+		var t := ShaderMaterial.new()
+		t.shader = s
+		q.material = t
+		m.mesh = q
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(m)
+		sombras.append(m)
+	for k in sombras.size():
+		sombras[k].visible = k < lista.size()
+		if k < lista.size():
+			var v: Array = lista[k]
+			sombras[k].global_transform = Transform3D(Basis().scaled(Vector3.ONE * v[3]), Vector3(v[0], v[2], -v[1]))
 
 
 func potencia(tipo: String, w: float) -> float:
@@ -346,6 +418,7 @@ func mostrar(f: int) -> void:
 		for m in por_nome.get(n, []):
 			m.set_shader_parameter("pulso", q.pulso[n])
 	soltar_fumaca(q.get("poeira", []))
+	soltar_sombras(q.get("pes", []))
 	cam.global_transform = matriz(q.camera)
 	cam.fov = q.fov
 	for k in luzes.size():

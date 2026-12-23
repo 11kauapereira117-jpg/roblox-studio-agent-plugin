@@ -19,7 +19,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.dirname(AQUI), AQUI]
 import materiais  # noqa: E402
 import ruido  # noqa: E402
-from arkidia import acoes, cena_aprovacao, perfis  # noqa: E402
+from arkidia import acoes, cena_aprovacao, malha, perfis, tinta  # noqa: E402
 
 EIXO = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))      # Z para cima -> Y para cima
 FPS = acoes.FPS
@@ -65,7 +65,9 @@ class Rostos:
         bm.free()
         for m in mats:
             me.materials.append(m)
-        return bpy.data.objects.new(me.name, me)
+        o = bpy.data.objects.new(me.name, me)
+        tinta.unificar(o)
+        return o
 
 
 def juntar(objs, bloco=8.0):
@@ -73,6 +75,7 @@ def juntar(objs, bloco=8.0):
     A coordenada original de cada peca vai nas UVs, para a textura continuar identica."""
     dg = bpy.context.evaluated_depsgraph_get()
     grupos, fora = {}, []
+    bloco = 24.0 if malha.LEVE else bloco
     for o in objs:
         animado, q = False, o
         while q:
@@ -90,6 +93,7 @@ def juntar(objs, bloco=8.0):
         idx = np.empty(len(me.loops), np.int32)
         me.loops.foreach_get("vertex_index", idx)
         co = co.reshape(-1, 3)
+        flat = tinta.pintar(me, mats)
         for nome, cols in (("a", (0, 1)), ("b", (2, 2))):
             uv = me.uv_layers.get(nome) or me.uv_layers.new(name=nome)
             uv.data.foreach_set("uv", co[idx][:, cols].astype(np.float32).ravel())
@@ -100,6 +104,8 @@ def juntar(objs, bloco=8.0):
             me.flip_normals()
         c = M @ (sum((Vector(v) for v in o.bound_box), Vector()) / 8)
         for i, m in enumerate(mats):
+            if flat[i]:
+                m = tinta.material()
             k = (m.name, math.floor(c.x / bloco), math.floor(c.y / bloco))
             bm = grupos.setdefault(k, (m, bmesh.new()))[1]
             a = len(bm.faces)
@@ -184,6 +190,11 @@ class Digital:
                 v = np.empty(len(col) * n, tipo)
                 col.foreach_get(campo, v)
                 h.update((np.round(v, 4) + 0.0 if tipo is np.float32 else v).tobytes())
+            for t in me.color_attributes:
+                if t.name == "cor":
+                    v = np.empty(len(t.data) * 4, np.float32)
+                    t.data.foreach_get("color", v)
+                    h.update(np.round(v, 4).tobytes())
             for g in me.vertices if o.vertex_groups else ():
                 h.update(repr([(o.vertex_groups[w.group].name, round(w.weight, 3)) for w in g.groups]).encode())
             h.update(repr([(q.type, round(getattr(q, "width", 0), 4), getattr(q, "segments", 0), getattr(q, "levels", 0)) for q in o.modifiers]).encode())
@@ -289,7 +300,7 @@ def exportar(t, nome, saida, inicio, fim):
     usados |= {m for o in rostos.objs for m in o.data.materials if m}
     familias, tabela = {}, {}
     for m in sorted(usados, key=lambda q: q.name):
-        s = materiais.traduzir(m)
+        s = None if m.name == "tinta" or tinta.chapado(m) else materiais.traduzir(m)
         if s:
             cod, par = materiais.familia(s)
             n = familias.setdefault(cod, f"familia_{len(familias)}")

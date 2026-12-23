@@ -7,7 +7,7 @@ import math
 import bpy
 from mathutils import Vector
 
-from . import figurino
+from . import figurino, malha
 from . import personalizar as P0
 from .cena_aprovacao import Ator
 from .figurino import BRA, CAB, PER, TOR, Personagem, Rosto, _bvh, _peso_braco, _peso_perna, bloco, casca
@@ -40,6 +40,8 @@ def _mapa(osso, v, gordo=1.0):
 
 
 class Adulto(Personagem):
+    _mapa = staticmethod(_mapa)
+
     def __init__(self, cfg):
         super().__init__(cfg)
         self.gordo = cfg.get("gordo", 1.0)
@@ -52,7 +54,7 @@ class Adulto(Personagem):
         novo = {}
         for b in arm.edit_bones:
             n = "LowerTorso" if b.name == "HumanoidRootPart" else b.name
-            novo[b.name] = _mapa(n, b.head, self.gordo), _mapa(n, b.tail, self.gordo)
+            novo[b.name] = self._mapa(n, b.head, self.gordo), self._mapa(n, b.tail, self.gordo)
         for b in arm.edit_bones:
             b.head, b.tail = novo[b.name]
             b.align_roll((0, -1, 0))
@@ -81,7 +83,7 @@ class Adulto(Personagem):
         for v in o.data.vertices:
             p, t = Vector(), 0
             for g in v.groups:
-                p += _mapa(gs[g.group], v.co, self.gordo) * g.weight
+                p += self._mapa(gs[g.group], v.co, self.gordo) * g.weight
                 t += g.weight
             v.co = p / t
         o.data.update()
@@ -551,15 +553,15 @@ for _n, _k in {
     "MOLETOM2": dict(camisa="3E7A56", manga="3E7A56", tec_manga="malha", calca="2A2C33", tec_calca="malha", tenis="D8D2C6", detalhe="F1E9D8", pecas=[("capuz", "3E7A56"), ("bolso", "3E7A56"), ("bone", "2A2C33", "2A2C33")]),
 }.items():
     _cob = any((q if isinstance(q, str) else q[0]) in ("bone", "touca", "capacete_obra", "capacete_moto") for q in _k.get("pecas", ()))
-    ELENCO[_n] = _ficha(_n, **{**(_SOB if _cob else {}), **_k})
-ELENCO["CHEFE"] = dict(nome="CHEFE", adulto=True, pele="C98A66", sobrancelha="3A2C24", cor_cabelo="4A3A30", iris="3A2A1E", roupa="adulta", gordo=1.16, barriga=1, camisa="E9E2CF", manga="E9E2CF", curta=1,
+    ELENCO[_n] = _ficha(_n, corte="coberto" if _cob else "franja", **{**(_SOB if _cob else {}), **_k})
+ELENCO["CHEFE"] = dict(nome="CHEFE", corte="calvo", adulto=True, pele="C98A66", sobrancelha="3A2C24", cor_cabelo="4A3A30", iris="3A2A1E", roupa="adulta", gordo=1.16, barriga=1, camisa="E9E2CF", manga="E9E2CF", curta=1,
                        calca="5A4634", tec_calca="tecido", tenis="2E1F18", detalhe="B8863A", sola="1C130F", cinto="2A1A12", volumes=[(.985, .18, .10, .10, .60, .40), (-.985, .18, .10, .10, .60, .40), (0, .72, .05, .98, .36, .46)], mechas=[],
                        pecas=[("gola", "E9E2CF", 0), ("gravata", "2F6B5A"), ("bigode", "4A3A30")])
 # gente da cidade: vizinhos adultos, com cores e cabelos proprios
-ELENCO["VENDEDORA"] = dict(nome="VENDEDORA", adulto=True, pele="8E5A3C", sobrancelha="1C120D", cor_cabelo="1E120D", iris="2A170E", roupa="adulta", camisa="F5F3EE", manga="8A2F4A", calca="2A2630", tec_calca="tecido", tenis="1B1B1F", detalhe="3A3A40",
+ELENCO["VENDEDORA"] = dict(nome="VENDEDORA", corte="coque", adulto=True, pele="8E5A3C", sobrancelha="1C120D", cor_cabelo="1E120D", iris="2A170E", roupa="adulta", camisa="F5F3EE", manga="8A2F4A", calca="2A2630", tec_calca="tecido", tenis="1B1B1F", detalhe="3A3A40",
                            volumes=[(0, .06, .88, 1.08, 1.10, .36), (0, .55, .20, 1.10, .66, .86), (1.02, .16, .0, .16, .60, .92), (-1.02, .16, .0, .16, .60, .92), (0, .70, 1.30, .50, .50, .46, 2.1)], mechas=[],
                            pecas=[("terno", "8A2F4A"), ("gola", "F5F3EE", 0)])
-ELENCO["GARCOM"] = dict(nome="GARCOM", adulto=True, pele="E8B690", sobrancelha="6A4424", cor_cabelo="8A5A30", iris="3F5A4A", roupa="adulta", camisa="F7F5EF", manga="F7F5EF", calca="1D1D22", tec_calca="tecido", tenis="15151A", detalhe="2A2A30",
+ELENCO["GARCOM"] = dict(nome="GARCOM", corte="curto", adulto=True, pele="E8B690", sobrancelha="6A4424", cor_cabelo="8A5A30", iris="3F5A4A", roupa="adulta", camisa="F7F5EF", manga="F7F5EF", calca="1D1D22", tec_calca="tecido", tenis="15151A", detalhe="2A2A30",
                         volumes=[(0, .04, .88, 1.06, 1.08, .34), (0, .50, .30, 1.07, .70, .72)], mechas=[([(-.5, 0, 1.1), (-.1, -1.0, 1.45), (.5, -1.2, 1.2), (.9, -.95, .7)], .08, .7), ([(-.6, .1, 1.1), (-.6, -.8, 1.4), (-.1, -1.2, 1.3), (.4, -1.15, .9)], .08, .7)],
                         pecas=[("gola", "F7F5EF", 0), ("gravata", "15151A"), ("avental", "15151A")])
 figurino.FICHAS.update(ELENCO)
@@ -571,17 +573,24 @@ class AtorAdulto:
         self.familia = ficha
         self.g = fichas.setdefault(ficha, dict(rostos={}, base=None))
         if self.g["base"] is None:
-            self.p = self.g["base"] = Adulto(figurino.FICHAS[ficha])
+            self.p = self.g["base"] = self._molde()[0](figurino.FICHAS[ficha])
         else:
             self.p = _copia(self.g["base"], nome)
         self.rig, self.objs, self.ultimo = self.p.rig, [], None
 
     humanoide, chave = Ator.humanoide, Ator.chave
 
+    @staticmethod
+    def _molde():
+        if malha.LEVE:
+            from . import blocos
+            return blocos.Bloco, blocos.RostoBloco
+        return Adulto, RostoAdulto
+
     def rosto(self, nome, **k):
         self.ultimo = (nome, *sorted(k.items()))
         if self.ultimo not in self.g["rostos"]:
-            r = RostoAdulto(self.g["base"])
+            r = self._molde()[1](self.g["base"])
             r.desenhar(nome, **k)
             self.g["rostos"][self.ultimo] = r.objs
         self.objs = self.g["rostos"][self.ultimo]

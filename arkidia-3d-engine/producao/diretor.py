@@ -52,6 +52,10 @@ QUADRO = {"detalhe": (.84, .05, (40, 50)), "perto": (1.10, .17, (33, 43)), "medi
 ABRE = {"detalhe": 3, "perto": 3.4, "medio": 4.5, "inteiro": 6, "aberto": 9, "aereo": 11}
 
 
+# visual em blocos: a cabeca tem 1,45 vez a largura da adulta, entao todo quadro fechado abre
+BLOCOS = {**QUADRO, "detalhe": (1.12, .03, (40, 50)), "perto": (1.55, .20, (33, 43)), "medio": (1.95, .42, (27, 34)), "inteiro": (2.75, .74, (21, 27)), "aberto": (4.8, .55, (17, 22))}
+
+
 def frente(g):
     a = math.radians(g)
     return math.sin(a), -math.cos(a)
@@ -66,6 +70,9 @@ class Diretor:
         self.h = h
         self.elenco = {**{n: {} for n in FIXOS}, **BIB, **h.get("personagens", {})}
         self.ritmo = h.get("palavras_por_plano", 5.2)
+        self.blocos, self.deitado = h.get("visual") == "blocos", h.get("formato") == "horizontal"
+        self.lado = 54 if self.blocos else 68                                  # quanto o rosto pode virar em relacao a lente
+        self.asp, self.quadro, self.cab = 16 / 9 if self.deitado else 9 / 16, BLOCOS if self.blocos else QUADRO, 1.32 if self.blocos else 1
         self.planos, self.musica, self.usos, self.palcos, self.ids, self.avisos = [], [], [], [], Counter(), []
 
     def escala(self, n):
@@ -276,7 +283,7 @@ class Diretor:
         if z < .1:
             return 9, 9, z
         t = 12 / le
-        return sum(d[i] * r[i] for i in range(3)) / z / (t * 9 / 16), sum(d[i] * u[i] for i in range(3)) / z / t, z
+        return sum(d[i] * r[i] for i in range(3)) / z / (t * self.asp), sum(d[i] * u[i] for i in range(3)) / z / t, z
 
     def livre_ate(self, c, n):
         """Camera enxerga a cabeca de n: nem parede nem outra pessoa no meio."""
@@ -291,7 +298,7 @@ class Diretor:
             u = ((s[0] - c[0]) * (p[0] - c[0]) + (s[1] - c[1]) * (p[1] - c[1])) / max(1e-6, d * d)
             if .03 < u < .95:
                 z = c[2] + (h - c[2]) * u
-                if math.dist(s[:2], (c[0] + (p[0] - c[0]) * u, c[1] + (p[1] - c[1]) * u)) < .36 and z < self.olhos(q) + .28:
+                if math.dist(s[:2], (c[0] + (p[0] - c[0]) * u, c[1] + (p[1] - c[1]) * u)) < (.58 if self.blocos else .36) and z < self.olhos(q) + .28:
                     return False
         return True
 
@@ -301,23 +308,23 @@ class Diretor:
             if not m.cabe_camera(c) or not LUGARES[self.cen].get("fora") and (m.em(c[0], c[1]) is None or c[2] > 2.7):
                 return False
             for n, q in self.lugar_de.items():
-                if n in self.atores and math.dist(c[:2], q[:2]) < (.48 if n == perto_ok else .68) and c[2] < self.olhos(n) + .55:
+                if n in self.atores and math.dist(c[:2], q[:2]) < (.48 if n == perto_ok else .90 if self.blocos else .68) and c[2] < self.olhos(n) + .55:
                     return False
             for n in quem:
                 p, h, k = self.lugar_de[n], self.olhos(n), self.escala(n)
                 if not self.livre_ate(c, n):
                     return False
-                x, y, _ = self.tela(c, al, le, (p[0], p[1], h + .23 * k))
-                _, yq, _ = self.tela(c, al, le, (p[0], p[1], h - .16 * k))
-                if y > (1.12 if t == "detalhe" else .90) or yq < -.42:
+                x, y, _ = self.tela(c, al, le, (p[0], p[1], h + .23 * k * self.cab))
+                _, yq, _ = self.tela(c, al, le, (p[0], p[1], h - .16 * k * self.cab))
+                if y > (1.12 if t == "detalhe" else .90) or yq < (-.60 if self.deitado else -.42):
                     return False
                 g = self.rosto_em(n)                                        # o rosto inteiro, e nao so o centro da cabeca, dentro do quadro
                 f, l = frente(g), frente(g + 90)
                 for s in (-1, 1):
-                    x, _, _ = self.tela(c, al, le, (p[0] + f[0] * .19 * k + l[0] * s * .23 * k, p[1] + f[1] * .19 * k + l[1] * s * .23 * k, h))
+                    x, _, _ = self.tela(c, al, le, (p[0] + f[0] * .19 * k + l[0] * s * .23 * k * self.cab, p[1] + f[1] * .19 * k + l[1] * s * .23 * k * self.cab, h))
                     if abs(x) > (1.04 if t == "detalhe" else .94):
                         return False
-                if abs(volta(math.degrees(math.atan2(c[0] - p[0], -(c[1] - p[1]))) - g)) > (68 if len(quem) == 1 else 104):
+                if abs(volta(math.degrees(math.atan2(c[0] - p[0], -(c[1] - p[1]))) - g)) > (self.lado if len(quem) == 1 else 104):
                     return False
         return True
 
@@ -330,10 +337,10 @@ class Diretor:
         larg = max(math.dist(a[:2], b[:2]) for a in P for b in P) if len(P) > 1 else 0
         ordem = [t0] + [t for t in (("medio", "perto", "inteiro", "detalhe", "aberto") if len(quem) == 1 else ("inteiro", "aberto", "medio")) if t != t0]
         for t in ordem:
-            H, desce, (l0, l1) = QUADRO[t]
+            H, desce, (l0, l1) = self.quadro[t]
             k = self.escala(quem[0]) if len(quem) == 1 else 1
             senta = all(self.atores[n].get("acao") == "sentar" for n in quem)
-            H = max(H * (.8 if senta and t in ("inteiro", "aberto") else 1) * k, (larg + (.62 if t != "aberto" else 1.0)) * 16 / 9 if larg else 0)
+            H = max(H * (.8 if senta and t in ("inteiro", "aberto") else 1) * k, (larg + (.62 if t != "aberto" else 1.0) * (1.6 if self.blocos else 1)) / self.asp if larg else 0)
             zal = topo - desce * k * (.62 if senta else 1) - (max(0, H - 2.6) * .10 if larg else 0)
             op = []
             azs = [s * a for a in ((14, 24, 34, 46, 58) if len(quem) == 1 else (4, 14, 26, 40, 56)) for s in (-1, 1)]
@@ -441,6 +448,12 @@ class Diretor:
                 return cam
         if len(quem) > 1:
             return self.camera(quem[:-1], t0, forte, dur, sem, firme, anda)
+        if self.lado < 90:                                                   # lugar apertado: aceita rosto mais de lado antes de desistir
+            antes, self.lado = self.lado, self.lado + 18
+            try:
+                return self.camera(quem, t0, forte, dur, sem, firme, anda)
+            finally:
+                self.lado = antes
         raise Erro(f"{self.cen}: nenhuma camera enxerga {quem[0]} ({sem}). Mude o lugar ou a quantidade de gente.")
 
     def partido(self, c, al, le, quem, ombro):
@@ -451,7 +464,7 @@ class Diretor:
                 continue
             x, _, z = self.tela(c, al, le, (p[0], p[1], self.olhos(n)))
             if z > .1:
-                w = .34 / z / (12 / le * 9 / 16)
+                w = .34 * self.cab / z / (12 / le * self.asp)
                 if abs(x) - w < 1 < abs(x) + w:
                     r += 1.0 if z > math.dist(c[:2], self.lugar_de[quem[0]][:2]) + .2 else 2.2
         return r
@@ -758,7 +771,7 @@ class Diretor:
         falta = {f["quem"] for p in self.planos for f in p["falas"]} - set(v)
         if falta:
             raise Erro(f"voz sem ficha em 'vozes': {', '.join(sorted(falta))}")
-        return dict(titulo=self.h["titulo"], perfil=self.h.get("perfil", "tiktok_facebook"), fps=30, fim_preto=0, legenda="adulto", variacao=self.h.get("variacao", 0), **({"personagens": self.h["personagens"]} if self.h.get("personagens") else {}),
+        return dict(titulo=self.h["titulo"], perfil=self.h.get("perfil", "tiktok_facebook"), fps=30, fim_preto=0, legenda="adulto", variacao=self.h.get("variacao", 0), **({"visual": "blocos"} if self.blocos else {}), **({"personagens": self.h["personagens"]} if self.h.get("personagens") else {}),
                     vozes=v, musica=self.musica, planos=self.planos)
 
     def variedade(self):
