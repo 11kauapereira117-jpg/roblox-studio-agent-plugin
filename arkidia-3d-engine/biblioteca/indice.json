@@ -1,0 +1,54 @@
+{
+  "b073d2499a7a40528d3000bebcd65783": {
+    "animacoes": 1,
+    "articulado": null,
+    "autor": "Spinnee",
+    "autor_url": "https://sketchfab.com/Spinnee",
+    "avisos": [],
+    "categoria": "monstro",
+    "credito": "\"Owlbear\" por Spinnee (https://sketchfab.com/3d-models/b073d2499a7a40528d3000bebcd65783), licenca CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), via Sketchfab",
+    "faces": 3138,
+    "licenca": "CC BY 4.0",
+    "licenca_slug": "by",
+    "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+    "link": "https://sketchfab.com/3d-models/b073d2499a7a40528d3000bebcd65783",
+    "nome": "Owlbear",
+    "nota": null,
+    "pasta": "monstro/owlbear-b073d249",
+    "relatorio": {
+      "altura_m": 0.097,
+      "animacoes": [
+        {
+          "alvos": 1,
+          "frames": [
+            1,
+            60
+          ],
+          "move": true,
+          "nome": "Take 001"
+        }
+      ],
+      "aprovado": true,
+      "articulacao": {
+        "esqueletos": 1,
+        "ossos": 67,
+        "partes_r15": 1,
+        "vertices_sem_peso": 0
+      },
+      "avisos": [],
+      "geometria": {
+        "arestas_nao_manifold": 0,
+        "faces_degeneradas": 0,
+        "sem_material": 0,
+        "triangulos": 3138,
+        "vertices_soltos": 0
+      },
+      "graves": [],
+      "materiais": 2,
+      "texturas": 3
+    },
+    "tamanho_mb": null,
+    "texturas": 0,
+    "uid": "b073d2499a7a40528d3000bebcd65783"
+  }
+}
