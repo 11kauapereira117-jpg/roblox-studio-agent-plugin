@@ -119,9 +119,9 @@ class Diretor:
     def partir(self, linha, onde):
         """Linha -> (quem fala, palavras, {indice: deixas}). Corta nas deixas, nas barras e onde a frase respira."""
         quem, W, C = "narrador", [], {}
-        g = re.match(r"\s*([a-z_]+):\s", linha)
+        g = re.match(r"\s*((?:\{[^}]*\}\s*)*)([a-z_]+):\s", linha)
         if g:
-            quem, linha = g.group(1), linha[g.end():]
+            quem, linha = g.group(2), g.group(1) + linha[g.end():]
         for x in re.findall(r"\{[^}]*\}|\||[^\s{}|]+", linha):
             if x[0] == "{":
                 C.setdefault(len(W), []).extend(self.deixas(x[1:-1], onde))

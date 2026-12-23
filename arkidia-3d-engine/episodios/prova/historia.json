@@ -1,0 +1,40 @@
+{"estilo":"adulto","titulo":"A prova que se respondia sozinha",
+"vozes":{"caio":{"ator":"CAIO","voz":"jovem"},"mestre":{"ator":"MESTRE","voz":"idoso"},"professor":{"ator":"PROFESSOR","voz":"homem"},"medica":{"ator":"MEDICA","voz":"mulher"},"bruna":{"ator":"BRUNA","voz":"garota"}},
+"cenas":[
+{"lugar":"escola_dia","musica":"malandro","povo":5,"entra":"CAIO senta neutro; BRUNA senta sarcasmo olha:CAIO","texto":[
+ "{CAIO chocado; plano detalhe; som impacto_leve} O Caio tinha uma prova de matemática {plano aberto; mostra todos} em vinte minutos {CAIO vergonha; mostra CAIO} e não sabia nem o nome do professor."]},
+{"lugar":"praca_dia","povo":4,"entra":"BRUNA sorriso segura:PROVA olha:CAIO; CAIO desconfiado olha:BRUNA","texto":[
+ "Foi quando a Bruna mostrou um folheto: {mostra BRUNA; som folha} escola de magia, {CAIO surpreso>genial; mostra CAIO} primeira aula grátis.",
+ "caio: Grátis? {CAIO genial comemorar} Já sou bruxo."]},
+{"lugar":"magia_noite","musica":"corre","entra":"CAIO surpreso olha:MESTRE; MESTRE sarcasmo olha:CAIO; MAGO neutro olha:MESTRE","texto":[
+ "Dez minutos depois, ele estava num salão {CAIO chocado; mostra CAIO} cheio de velas voando, {MESTRE sorriso; mostra MESTRE} na frente de um mestre de chapéu pontudo.",
+ "mestre: Primeira regra: {mostra MESTRE; MESTRE bravo apontar} feitiço nenhum cura preguiça.",
+ "O Caio, claro, só ouviu {CAIO genial; mostra CAIO; som brilho} a palavra feitiço.",
+ "Ele pegou uma varinha escondido, {CAIO sarcasmo segura:VARINHA; mostra CAIO; som feitico} | voltou correndo e encostou na prova."]},
+{"lugar":"escola_tarde","povo":4,"entra":"CAIO senta surpreso segura:PROVA; BRUNA senta neutro olha:CAIO; PROFESSOR desconfiado olha:CAIO","texto":[
+ "E a prova começou {som risca; mostra CAIO} a se responder sozinha. {CAIO genial; som plim} Nota dez, {BRUNA chocado olha:CAIO; mostra BRUNA} em seis segundos.",
+ "Só que a varinha não parou na prova. {BRUNA surpreso; mostra BRUNA; som risca} A lição da Bruna se respondeu. {plano aberto; mostra todos; som risca} O quadro se respondeu. {PROFESSOR neutro; mostra PROFESSOR} O professor perguntou as horas, {PROFESSOR chocado; som impacto_leve} e a parede falou.",
+ "professor: Caio, {PROFESSOR indignado explicar} por que a minha mesa sabe a tabuada?"]},
+{"lugar":"loja_dia","musica":"festa","entra":"CAIO chocado segura:CAIXA; RENATA indignado olha:CAIO","texto":[
+ "No supermercado, {som caixa_reg} a lista de compras comprou tudo sozinha. {CAIO vergonha; mostra CAIO; som moedas} Trezentos reais {RENATA bravo cruzar; mostra RENATA} de pepino."]},
+{"lugar":"hospital_dia","entra":"MEDICA neutro olha:CAIO; CAIO cansado olha:MEDICA","texto":[
+ "No hospital, a médica perguntou onde doía, {CAIO chocado acenar; mostra CAIO; som plim} e o braço dele respondeu primeiro.",
+ "medica: Eu não estudei {MEDICA chocado} pra isso."]},
+{"lugar":"praca_tarde","povo":4,"musica":"tensao_comica","entra":"VOVO sorriso olha:CAIO; CAIO vergonha olha:VOVO; BRUNA tedio","texto":[
+ "Na praça, foi pior. {VOVO sorriso explicar; mostra VOVO} Uma senhora perguntou se ele tinha namorada. {CAIO chocado; mostra CAIO; som feitico} E a varinha respondeu. {plano aereo; mostra todos} Bem alto. {BRUNA chocado olha:CAIO; mostra BRUNA; som scratch} Com o nome da Bruna.",
+ "bruna: Como é que é?"]},
+{"lugar":"floresta_tarde","musica":"corre","entra":"CAIO correr chocado","texto":[
+ "O Caio fugiu pra floresta, {plano medio} mas cada árvore que ele passava {plano aberto} contava um segredo dele.",
+ "Então ele fez a única coisa {CAIO parado cansado; plano perto} que nunca tinha feito na vida: {CAIO vergonha cabeca; plano inteiro} voltou e pediu ajuda."]},
+{"lugar":"magia_noite","musica":"tensao_comica","entra":"MESTRE neutro olha:CAIO; CAIO vergonha segura:VARINHA olha:MESTRE","texto":[
+ "O mestre olhou pra varinha {MESTRE risada; mostra MESTRE} e riu.",
+ "mestre: Ela só para quando você responder uma pergunta sozinho. {CAIO desconfiado; mostra CAIO} Dois xis mais sete é vinte e um. {MESTRE sarcasmo explicar; mostra MESTRE} Quanto vale o xis?",
+ "O Caio suou. {CAIO chocado pensar; mostra CAIO; plano detalhe} Contou nos dedos. {MESTRE tedio cruzar; mostra MESTRE} Pediu pra ir ao banheiro.",
+ "{CAIO vergonha ombros; mostra CAIO; musica nenhuma; pausa 0.3} caio: Sete?",
+ "{mostra todos; plano aberto; pausa 0.2} Silêncio. {CAIO surpreso>sorriso; mostra CAIO; som brilho} A varinha apagou. {MESTRE sorriso; mostra MESTRE; musica festa} Ele tinha acertado. {CAIO risada comemorar; mostra CAIO; som palmas} Sem magia nenhuma."]},
+{"lugar":"escola_dia","povo":4,"musica":"malandro","entra":"CAIO sorriso cintura; PROFESSOR neutro olha:CAIO segura:PROVA","texto":[
+ "No dia seguinte, o Caio chegou na escola {CAIO genial cintura; mostra CAIO} de cabeça erguida, | pronto pra contar pra todo mundo.",
+ "Até o professor entregar {PROFESSOR sarcasmo; mostra PROFESSOR; som folha} a prova {CAIO sorriso>chocado; mostra CAIO; musica nenhuma; som scratch} de português."]},
+{"lugar":"magia_noite","entra":"CAIO vergonha olha:MESTRE; MESTRE tedio cruzar olha:CAIO","musica":"malandro","texto":[
+ "caio: Mestre, {CAIO vergonha ombros; mostra CAIO} tem segunda aula grátis? {MESTRE bravo; mostra MESTRE; pausa 0.7}"]}
+]}

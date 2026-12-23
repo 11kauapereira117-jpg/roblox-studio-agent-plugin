@@ -1,0 +1,124 @@
+[
+ {
+  "quem": "narrador",
+  "planos": [
+   "p267800_0",
+   "p02acf5_0",
+   "p575378_0",
+   "p1a28ab_0",
+   "p3fb099_0"
+  ],
+  "linhas": [
+   "O Caio tinha uma prova de matemática em vinte minutos e não sabia nem o nome do professor.",
+   "Foi quando a Bruna mostrou um folheto: escola de magia, primeira aula grátis.",
+   "Dez minutos depois, ele estava num salão cheio de velas voando, na frente de um mestre de chapéu pontudo.",
+   "O Caio, claro, só ouviu a palavra feitiço.",
+   "Ele pegou uma varinha escondido, voltou correndo e encostou na prova."
+  ],
+  "arquivo": "narrador_a99f6964"
+ },
+ {
+  "quem": "jovem",
+  "planos": [
+   "p4c1b9c_0",
+   "pa38e26_0",
+   "pe823e9_0"
+  ],
+  "linhas": [
+   "Grátis? Já sou bruxo.",
+   "Sete?",
+   "Mestre, tem segunda aula grátis?"
+  ],
+  "arquivo": "jovem_db7ce2fc"
+ },
+ {
+  "quem": "idoso",
+  "planos": [
+   "p2b6c30_0",
+   "p4fded7_0"
+  ],
+  "linhas": [
+   "Primeira regra: feitiço nenhum cura preguiça.",
+   "Ela só para quando você responder uma pergunta sozinho. Dois xis mais sete é vinte e um. Quanto vale o xis?"
+  ],
+  "arquivo": "idoso_33caa788"
+ },
+ {
+  "quem": "narrador",
+  "planos": [
+   "p800d04_0",
+   "pdd43e4_0",
+   "pbfcc14_0",
+   "p74c5f1_0"
+  ],
+  "linhas": [
+   "E a prova começou a se responder sozinha. Nota dez, em seis segundos.",
+   "Só que a varinha não parou na prova. A lição da Bruna se respondeu. O quadro se respondeu. O professor perguntou as horas, e a parede falou.",
+   "No supermercado, a lista de compras comprou tudo sozinha. Trezentos reais de pepino.",
+   "No hospital, a médica perguntou onde doía, e o braço dele respondeu primeiro."
+  ],
+  "arquivo": "narrador_bd8cc298"
+ },
+ {
+  "quem": "homem",
+  "planos": [
+   "pacff60_0"
+  ],
+  "linhas": [
+   "Caio, por que a minha mesa sabe a tabuada?"
+  ],
+  "arquivo": "homem_bbdaeaa2"
+ },
+ {
+  "quem": "mulher",
+  "planos": [
+   "pe8594f_0"
+  ],
+  "linhas": [
+   "Eu não estudei pra isso."
+  ],
+  "arquivo": "mulher_6fb0a0e8"
+ },
+ {
+  "quem": "narrador",
+  "planos": [
+   "p4a3e2a_0",
+   "pa213d6_0",
+   "p83cb1a_0",
+   "p0d4436_0",
+   "pb8798e_0"
+  ],
+  "linhas": [
+   "Na praça, foi pior. Uma senhora perguntou se ele tinha namorada. E a varinha respondeu. Bem alto. Com o nome da Bruna.",
+   "O Caio fugiu pra floresta, mas cada árvore que ele passava contava um segredo dele.",
+   "Então ele fez a única coisa que nunca tinha feito na vida: voltou e pediu ajuda.",
+   "O mestre olhou pra varinha e riu.",
+   "O Caio suou. Contou nos dedos. Pediu pra ir ao banheiro."
+  ],
+  "arquivo": "narrador_a3e42b66"
+ },
+ {
+  "quem": "garota",
+  "planos": [
+   "p2ec763_0"
+  ],
+  "linhas": [
+   "Como é que é?"
+  ],
+  "arquivo": "garota_017a93f5"
+ },
+ {
+  "quem": "narrador",
+  "planos": [
+   "pae8a55_0",
+   "p7a659f_0",
+   "p8b887b_0"
+  ],
+  "linhas": [
+   "Silêncio. A varinha apagou. Ele tinha acertado. Sem magia nenhuma.",
+   "No dia seguinte, o Caio chegou na escola de cabeça erguida, pronto pra contar pra todo mundo.",
+   "Até o professor entregar a prova de português."
+  ],
+  "arquivo": "narrador_1f0d876d"
+ }
+]
