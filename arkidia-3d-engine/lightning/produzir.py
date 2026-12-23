@@ -87,13 +87,17 @@ def main():
         if p["id"] not in ja:
             cenas.setdefault(p["cena"], []).append(p["id"])
     tempo = json.load(open(a.pasta + "/tempo.json"))
-    with ThreadPoolExecutor(3) as ex:                               # o Blender adianta os proximos cenarios enquanto a placa desenha
+    github.SOLTO = ThreadPoolExecutor(4)
+    with ThreadPoolExecutor(4) as ex:                               # o Blender adianta os proximos cenarios enquanto a placa desenha
         prontas = {c: ex.submit(episodio.exportar, a, tempo, [c], ids) for c, ids in cenas.items()}
         for n, (c, ids) in enumerate(cenas.items(), 1):
             prontas[c].result()
             etapa("espera do cenario " + c)
             github.lote(ep, tam, ",".join(ids), str(n))
             etapa("quadros de " + c)
+    for x in github.PENDENTE:
+        x.result()
+    etapa("fim dos exames e envios")
     github.montar(ep, tam)
     etapa("montagem")
     tag = f"video-{ep}-gpu"

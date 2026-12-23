@@ -21,6 +21,8 @@ W = os.environ["ARKIDIA_PASTA"]                # trabalho: vai inteiro de um job
 os.makedirs(W, exist_ok=True)
 PEDIDO = os.environ.get("ARKIDIA_PEDIDO", colab.MOTOR + "/pedidos/producao.json")
 COFRE = os.environ.get("ARKIDIA_COFRE", "")    # quem renderiza em outra placa guarda os planos a parte: a imagem nao e identica
+SOLTO = None                                   # com placa de video: fila que comprime, envia e examina enquanto a placa segue desenhando
+PENDENTE = []
 MAQUINAS = 18                                  # o GitHub gratuito libera 20 ao mesmo tempo
 
 
@@ -33,9 +35,10 @@ def args(ep, tamanho):
     return g, a
 
 
-def refazer():
-    """"refazer": ["12"] no pedido renderiza esses planos de novo mesmo sem mudanca."""
-    return json.load(open(PEDIDO)).get("refazer", [])
+def refazer(plano):
+    """"refazer": ["12"] no pedido renderiza esses planos de novo mesmo sem mudanca; ["*"] refaz todos."""
+    r = json.load(open(PEDIDO)).get("refazer", [])
+    return plano in r or "*" in r
 
 
 def saida(nome, valor):
@@ -146,7 +149,7 @@ def preparar(ep, tamanho):
     planos, prontos, nomes = episodio.planejar(a, tempo, tamanho), [], guardados(tag) or {}
     for p in planos:                                                # ja renderizado com este mesmo roteiro e motor: nem chama maquina
         p["pedido"] = p.pop("chave")
-        n = p["id"] not in refazer() and next((x for x in nomes if x.startswith(p["id"] + "_") and x.endswith(f"_{p['pedido']}.tar")), None)
+        n = not refazer(p["id"]) and next((x for x in nomes if x.startswith(p["id"] + "_") and x.endswith(f"_{p['pedido']}.tar")), None)
         if n:
             prontos.append(dict(p, arquivo=n))
     json.dump(planos, open(a.pasta + "/pedidos.json", "w"))
@@ -177,7 +180,7 @@ def lote(ep, tamanho, ids, n):
     json.dump(ps, open(f"{W}/chaves/{n}.json", "w"))
     velhos, falta = guardados(tag) or {}, []
     for p in ps:                                                    # mesma imagem com outro pedido: so troca o nome do arquivo guardado
-        x = next((x for x in velhos if p["id"] not in refazer() and x.startswith(f"{p['id']}_{p['chave']}")), None)
+        x = next((x for x in velhos if not refazer(p["id"]) and x.startswith(f"{p['id']}_{p['chave']}")), None)
         if x is None:
             falta.append(p)
         elif x != p["arquivo"]:
@@ -193,15 +196,23 @@ def lote(ep, tamanho, ids, n):
         gh("release", "upload", tag, tar, "--clobber")
         os.remove(tar)
         envio.append(time.time() - x)
-    a.tela, a.entregar = "xvfb", entregar
+    a.tela, a.entregar = "xvfb", (lambda p, q: PENDENTE.append(SOLTO.submit(entregar, p, q))) if SOLTO else entregar
     dia = argparse.Namespace(s=dict(placa="", uso=[], quadros=0), gravar=lambda: None)
+
+    def examinar(ids):
+        r = subprocess.run(["nice", "-n", "10", a.blender, "-b", "--python-exit-code", "1", "-P", colab.MOTOR + "/godot/validar_episodio.py", "--", "--roteiro", a.roteiro, "--tempo", a.pasta + "/tempo.json", "--grupo", cena,
+                            "--planos", ",".join(ids)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)      # contato fisico, enquanto renderiza
+        ruins = [x for x in r.stdout.splitlines() if "REPROVADO" in x]
+        resumo("Contato fisico: " + ("\n".join(ruins) or f"{len(ids)} planos aprovados") + ("" if ruins or not r.returncode else " (o exame nao terminou)"))
     if falta:
-        exame = subprocess.Popen([a.blender, "-b", "--python-exit-code", "1", "-P", colab.MOTOR + "/godot/validar_episodio.py", "--", "--roteiro", a.roteiro, "--tempo", a.pasta + "/tempo.json", "--grupo", cena,
-                                  "--planos", ",".join(p["id"] for p in falta)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)      # contato fisico, enquanto renderiza
-        episodio.renderizar(a, "", tamanho, falta, dia, {"tela": "xvfb", "placa": ""})
-        ruins = [x for x in exame.communicate()[0].splitlines() if "REPROVADO" in x]
-        resumo("Contato fisico: " + ("\n".join(ruins) or f"{len(falta)} planos aprovados") + ("" if ruins or not exame.returncode else " (o exame nao terminou)"))
-    s, q = time.time() - t2 - sum(envio), sum(p["quadros"] for p in falta)
+        ids = [p["id"] for p in falta]
+        with ThreadPoolExecutor(1) as ex:
+            if SOLTO:
+                PENDENTE.extend(SOLTO.submit(examinar, ids[k:k + 3]) for k in range(0, len(ids), 3))
+            else:
+                ex.submit(examinar, ids)
+            episodio.renderizar(a, "", tamanho, falta, dia, {"tela": "xvfb", "placa": ""})
+    s, q = time.time() - t2 - (0 if SOLTO else sum(envio)), sum(p["quadros"] for p in falta)
     resumo(f"Lote {n} {cena}: {len(ps) - len(falta)} planos prontos de antes, {len(falta)} renderizados, {q} quadros em {s:.0f} s ({s / max(1, q):.2f} s por quadro), "
            f"instalacao {t1 - t:.0f} s, exportacao {t2 - t1:.0f} s, envio {sum(envio):.0f} s, {dia.s['placa']}")
 
