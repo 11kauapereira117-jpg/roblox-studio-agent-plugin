@@ -91,11 +91,20 @@ def pacotes_do_dia(a, g):
         baixar(["apt-get", "install", "-y", "-qq", "--no-install-recommends", "--download-only", "-o", f"Dir::Cache::archives={d}", *pacotes(g)])
     except episodio.Parada as e:
         print("Pacotes do dia:", e, flush=True)
+    base = ["apt-get", "install", "-y", "-qq", "--no-install-recommends"]
+    for _ in range(3):                                              # instalar arquivos soltos pode pedir mais algum: completa ate fechar
+        novos = glob.glob(d + "/*.deb")
+        r = subprocess.run([*base, "--no-download", "-s", *novos], capture_output=True, text=True)
+        if not r.returncode or not novos:
+            break
+        q = subprocess.run([*base, "--print-uris", *novos], capture_output=True, text=True).stdout
+        pede = [x.split("'")[1] for x in q.splitlines() if x.startswith("'http")]
+        print("Pacotes que faltavam:", [os.path.basename(x) for x in pede][:12], flush=True)
+        for x in pede:
+            subprocess.run(["curl", "-sfL", "--retry", "3", "--max-time", "60", "-o", d + "/" + os.path.basename(x), x])
     shutil.rmtree(d + "/partial", ignore_errors=True)
     for f in glob.glob(d + "/lock"):
         os.remove(f)
-    novos = glob.glob(d + "/*.deb")
-    r = subprocess.run(["apt-get", "install", "-y", "-qq", "--no-install-recommends", "--no-download", "-s", *novos], capture_output=True, text=True)
     if r.returncode or not novos:                                   # incompleto: as maquinas seguem pelo cache ou pela rede
         shutil.rmtree(d, ignore_errors=True)
     print(f"Pacotes do dia: {len(novos)} em {time.time() - t:.0f} s, {r.stderr[-300:] if r.returncode else 'conjunto completo'}", flush=True)

@@ -1,0 +1,15 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Poppins SemiBold,150,&H40000000,&H0,&H40000000,&H0,1,0,0,0,100,100,-3,0,1,9,0,2,30,30,300,1
+Style: L,Poppins SemiBold,150,&H00FFFFFF,&H0,&H0,&H0,1,0,0,0,100,100,-3,0,1,2,0,2,30,30,300,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:10.00,S,,0,0,0,,{\blur14}A PROVA QUE\N{\fs104}se respondia sozinha
+Dialogue: 1,0:00:00.00,0:00:10.00,L,,0,0,0,,{\3a&HFF&}A PROVA QUE\N{\fs104}se respondia sozinha
