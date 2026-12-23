@@ -1,6 +1,6 @@
 {
- "nome": "ARKIDIA curto - TikTok e Facebook (visual em blocos)",
- "fps": 30,
+ "nome": "ARKIDIA curto - TikTok e Facebook (visual 3D aprovado)",
+ "fps": 24,
  "tamanho": "1080x1920",
  "previa": "540x960",
  "duracao_alvo_s": [
@@ -8,29 +8,31 @@
   135
  ],
  "narracao": "narracao.json#tiktok_facebook",
- "visual": "blocos",
+ "visual": "rico",
  "formato": "vertical",
  "idioma": "pt",
  "legenda": {
-  "estilo": "pop",
-  "fonte": "Lilita One",
-  "tamanho": 0.125,
-  "altura": 0.27,
-  "palavras": 2,
-  "letras": 13
+  "estilo": "discreta",
+  "fonte": "Poppins SemiBold",
+  "tamanho": 0.068,
+  "altura": 0.255,
+  "palavras": 3,
+  "letras": 18,
+  "contorno": 0.0036
  },
  "som": {
   "corte": 0.16,
   "musica_sob_a_voz": 0.4,
-  "efeitos_sob_a_voz": 0.66
+  "efeitos_sob_a_voz": 0.66,
+  "musica": 1.5
  },
  "pos": {
   "forca": 1.0,
-  "respiro": 1.7,
+  "respiro": 3.2,
   "sons_por_s": 0.9
  },
  "roteirista": {
-  "palavras_por_plano": 5.2,
+  "palavras_por_plano": 4.6,
   "povo": 1
  },
  "publicar": "somente depois da aprovacao"

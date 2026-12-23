@@ -29,6 +29,7 @@ PACOTES = ("impacto", "susto", "piada", "magia", "correria", "brilho", "suspense
 VOZ_LIVRE = {"pt": {"narrador": {"pm_alex": 1.0}, "jovem": {"pm_alex": .7, "pf_dora": .3}, "garota": {"pf_dora": 1.0}, "mulher": {"pf_dora": 1.0}, "homem": {"pm_santa": .6, "pm_alex": .4}, "idoso": {"pm_santa": 1.0}, "idosa": {"pf_dora": .8, "pm_santa": .2}},
              "en": {"narrador": {"am_michael": .6, "am_fenrir": .4}, "jovem": {"am_puck": 1.0}, "garota": {"af_heart": 1.0}, "mulher": {"af_bella": 1.0}, "homem": {"am_onyx": 1.0}, "idoso": {"bm_george": 1.0}, "idosa": {"bf_emma": 1.0}}}
 TOM = {"idosa": -1.5, "garota": .8, "jovem": 1.0, "idoso": -1.0}
+MAGIAS = ("portal", "vortice", "aura", "espiral", "raio", "explosao", "destrocos", "papeis", "faiscas")          # arkidia/magias.py; so no visual rico
 ACOES = {"parado": 0, "andar": .036, "correr": .11, "dancar": 0}
 MODOS = ("mesa", "jogar", "largado", "digitar", "sol")
 NA_MAO = {"celular": "CEL", "tocar": "CEL", "telefone": "CEL", "caixa": "CAIXA", "bandeja": "BANDEJA"}
@@ -146,6 +147,8 @@ class Diretor:
                 r.append((q, v[0]))
             elif q == "pausa" and v:
                 r.append((q, float(v[0])))
+            elif q == "magia" and self.rico and v and v[0] in MAGIAS and all(x.split("#")[0] in {**self.elenco, **BICHOS} for x in v[1:]):      # magia TIPO [em quem [ate quem]]
+                r.append((q, v))
             elif q == "objeto" and len(v) >= 3 and v[0].split(".")[0] in OBJETOS:              # objeto NOME lado fundo [altura giro], em relacao ao palco
                 r.append((q, [v[0], *map(float, v[1:])]))
             elif q == "firme":
@@ -458,6 +461,7 @@ class Diretor:
                 nota -= sum(self.partido(c_, a_, l_, quem, ombro) for c_, a_, l_ in ((de, al, le), (ate, al2, le2)))
                 if len(quem) > 1:                                            # quem fica de costas nao conta a historia
                     nota -= sum(2.2 * max(0, abs(volta(math.degrees(math.atan2(de[0] - self.lugar_de[n][0], -(de[1] - self.lugar_de[n][1]))) - self.rosto_em(n))) - 70) / 45 for n in quem)
+                nota += self.gosto(t, el, mv, a, quem)
                 if len(quem) == 1:
                     nota -= .02 * max(0, abs(volta(a - base)) - 40)
                 op.append((nota, len(op), c, de, ate, al, al2, le, le2))
@@ -502,6 +506,24 @@ class Diretor:
                     r += 1.0 if z > math.dist(c[:2], self.lugar_de[quem[0]][:2]) + .2 else 2.2
         return r
 
+    # ---- pontos que o diretor de cinema (cinema.py) decide de outro jeito -------------------------
+    def abrir_mapa(self):
+        return Mapa(self.cen + "_dia")
+
+    def gosto(self, t, el, mv, a, quem):
+        """Preferencia de altura, movimento e lado da camera neste plano."""
+        return 0
+
+    def limpo(self, de, b):
+        """A camera ve a criatura inteira?"""
+        return True
+
+    def tamanho(self, op, rnd, quem):
+        return op[0] if rnd.random() < .55 else rnd.choice(op)
+
+    def figurantes(self):
+        return [q for q in BIB if q.startswith("FIG")] + (["ALUNO", "ALUNA", "ALUNO2"] if self.cen == "escola" else ["MAGO", "MAGA"] if self.cen == "magia" else ["CARLA", "MARCOS", "VO", "ZE"])
+
     # ---- cenas ------------------------------------------------------------------------------------
     def cena(self, i, c):
         onde = f"cena {i + 1}"
@@ -511,7 +533,7 @@ class Diretor:
             raise Erro(f"{onde}: lugar {self.lugar!r} nao existe. Existem: {', '.join(LUGARES)} com _dia, _tarde ou _noite")
         if self.cen in NOVOS and not self.blocos:
             raise Erro(f"{onde}: {self.cen} so existe no visual em blocos")
-        self.mapa = Mapa(self.cen + "_dia")
+        self.mapa = self.abrir_mapa()
         linhas = [self.partir(l, f"{onde}, linha {n + 1}") for n, l in enumerate(c["texto"])]
         entra = self.deixas(c.get("entra", ""), onde)
         todas = entra + [d for _, _, C in linhas for k in sorted(C) for d in C[k] or []]
@@ -631,6 +653,8 @@ class Diretor:
                         continue
                     if not self.mapa.ve(de, (x, y, min(2.7, H * .7))):
                         continue
+                    if not self.limpo(de, b):
+                        continue
                     le = 24 * D / (H * (1.42 if self.deitado else 1.30))
                     cheio = min(1, le / 15)                                      # 1: cabe inteira; menos: so a parte de cima
                     le = max(15, min(48, le))
@@ -728,7 +752,7 @@ class Diretor:
             else:
                 op = ["perto", "medio", "inteiro", "detalhe"]
             op = [t for t in op if t != a] or op
-            tipo = op[0] if rnd.random() < .55 else rnd.choice(op)
+            tipo = self.tamanho(op, rnd, quem)
         anda = next((n for n in quem if A[n]["acao"] in ("andar", "correr")), None)
         self.troca = self.h.get("evitar", {}).get(p["id"], 0)
         cb = self.camera_bicho(b, dur, sem) if b else None
@@ -845,8 +869,7 @@ class Diretor:
         """Figurantes atras do palco, em lugares livres, longe da linha de visao."""
         n, ac = self.povo
         sem, c = dado("povo", self.lugar, *self.centro), p["cam"]
-        nomes = [q for q in BIB if q.startswith("FIG")] + (["ALUNO", "ALUNA", "ALUNO2"] if self.cen == "escola" else ["MAGO", "MAGA"] if self.cen == "magia" else ["CARLA", "MARCOS", "VO", "ZE"])
-        nomes = [q for q in nomes if q not in self.lugar_de]
+        nomes = [q for q in self.figurantes() if q not in self.lugar_de]
         postos = [q[:2] for q in self.lugar_de.values()]
         L = LUGARES[self.cen]
         livres = [a for a in L.get("assentos", []) if all(math.dist(a[:2], q) > .5 for q in postos)] if self.cen in ("escola", "magia") else []
@@ -908,8 +931,16 @@ class Diretor:
         return f"{len(self.planos)} planos, {len(self.palcos)} palcos, {len(set(u))} cameras diferentes, {sum(a == b for a, b in zip(u, u[1:]))} repetidas em seguida, {dict(Counter(q[0] for q in u))}"
 
 
+def novo(h):
+    """O diretor certo para a historia: visual aprovado (rico) usa as regras de cinema.py."""
+    if h.get("visual") == "rico":
+        from cinema import Cinema
+        return Cinema(h)
+    return Diretor(h)
+
+
 def compilar(arq, saida):
-    d = Diretor(json.load(open(arq)))
+    d = novo(json.load(open(arq)))
     json.dump(d.rodar(), open(saida, "w"), ensure_ascii=False, indent=1)
     return d
 

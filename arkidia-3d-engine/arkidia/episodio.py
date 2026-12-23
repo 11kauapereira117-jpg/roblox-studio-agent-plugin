@@ -208,7 +208,7 @@ class Grupo:
             if q < n:
                 self.passos[f0 + q] = forca * e.get("abalo", 1)
                 if forca > 2:
-                    self._poeira(f0 + q, f1, Vector(e["em"] if not isinstance(e["em"][0], list) else (0, 0, 0)).to_3d(), 2.4 * e.get("escala", 1) ** .5)
+                    self._poeira(f0 + q, f1, Vector([chaves(v, q / max(1, n - 1)) for v in e["em"]]).to_3d(), 2.4 * e.get("escala", 1) ** .5)
 
     def _objeto(self, nome, o, f0, f1, e):
         """Objeto solto (em, giro com chaves) ou preso a mao de alguem: {"mao": ["NINO", "R"], "ate": .5, "em": ...}."""
@@ -316,6 +316,8 @@ class Grupo:
         if p.get("magia"):
             for f in range(f0, f1 + 1):
                 self.magica[f] = magias.quadro(p["magia"], (f - f0) / FPS)
+        for t, forca in p.get("baques", []):                              # explosao, raio, queda: a camera treme no quadro exato
+            self.passos[f0 + round(t * FPS)] = forca
         self._camera(f0, f1, p)
         self._luz(f0, f1, p)
 
@@ -357,10 +359,11 @@ class Grupo:
         self.planos.append((f0, f1, cam))
 
     def _luz(self, f0, f1, p):
-        L = p.get("luz", {})
+        L, R = p.get("luz", {}), p.get("reage", [])                    # reage: [[segundo, forca, queda]], clarao que ilumina a cena inteira
+        clarao = lambda f: 1 + sum(k * math.exp(-q * ((f - f0) / FPS - a)) for a, k, q in R if (f - f0) / FPS >= a - 1e-6)
         for n, o in self.luzes.items():
             for f in range(f0, f1 + 1):
-                o.data.energy = max(1e-4, self.base[n] * L.get("base", 1) * (self._pulso(p, (f - f0) / FPS) if self._pisca(n, o) else 1))
+                o.data.energy = max(1e-4, self.base[n] * L.get("base", 1) * clarao(f) * (self._pulso(p, (f - f0) / FPS) if self._pisca(n, o) else 1))
                 o.data.keyframe_insert("energy", frame=f)
         m = {"poste": "luz_poste", "abajur": "luz_FFC27A"}.get(self.pisca)
         for f in range(f0, f1 + 1):
@@ -372,7 +375,7 @@ class Grupo:
         quem, cam = p["cam"].get("ilumina", p["cam"].get("foco")), self.planos[-1][2]
         for i, o in enumerate(self.la):
             w = L.get(("chave", "contra")[i], 1) * self.wa[i] if L.get("watts") is None else L["watts"][i]
-            for f in (range(f0, f1 + 1) if p["cam"].get("segue") else (f0, f1)):
+            for f in (range(f0, f1 + 1) if p["cam"].get("segue") or R else (f0, f1)):
                 s = Vector(quem) if isinstance(quem, list) else self.pos.get((quem, f), Vector((0, 0, 0))) + Vector((0, 0, .32 if quem == "VISITA" else 1.3))
                 d = s - Vector(p["cam"]["de"]) - (self.pos[p["cam"]["segue"], f] - self.pos[p["cam"]["segue"], f0] if p["cam"].get("segue") else Vector())
                 d.z = 0
@@ -385,7 +388,7 @@ class Grupo:
                     q.x, q.z = max(-1.3, min(1.3, q.x)), min(2.6, q.z)
                 o.location = q
                 o.rotation_euler = (s - q).to_track_quat('-Z', 'Y').to_euler()
-                o.data.energy = max(1e-4, w)
+                o.data.energy = max(1e-4, w * clarao(f))
                 o.keyframe_insert("location", frame=f)
                 o.keyframe_insert("rotation_euler", frame=f)
                 o.data.keyframe_insert("energy", frame=f)

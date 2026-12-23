@@ -397,7 +397,7 @@ def musica(clima, d):
 def trilha_auto(rot, tempo, eventos, perfil, saida, pos):
     """Diretor de som: narracao, dialogos, musica e efeitos em faixas separadas; a voz abre espaco, o susto cala a musica um instante antes."""
     import acervo
-    fps = tempo["fps"]
+    fps, lugar = tempo["fps"], {p["id"]: p["cena"] for p in rot["planos"]}
     dur = tempo["total"] / fps + rot.get("fim_preto", 0)
     N = int(dur * SR) + SR
     F = {k: np.zeros((N, 2)) for k in ("narracao", "dialogos", "musica", "efeitos")}
@@ -415,16 +415,37 @@ def trilha_auto(rot, tempo, eventos, perfil, saida, pos):
                 x = som_jovem.ligacao(x)
             por("narracao" if f["quem"] == "narrador" else "dialogos", x, q["inicio"] + f["t"])
         for fr, tipo in eventos.get(q["id"], [])[:14]:
-            por("efeitos", passo_gigante() if tipo == "monstro" else passo(), q["inicio"] + fr / fps, .45 if tipo == "monstro" else .10)
+            if tipo == "monstro":
+                por("efeitos", passo_gigante(), q["inicio"] + fr / fps, .45)
+            else:                                                        # passo gravado conforme o piso, cada um um pouco diferente
+                cen = lugar[q["id"]].split("_")[0]
+                x, v = acervo.tocar("passo_madeira" if cen in ("ap", "dormitorio", "loja", "magia") else "passo_chao", 1)
+                x = np.asarray(x)
+                k = 1 + .10 * np.sin(fr * 12.9898 + len(cen))
+                i = np.arange(0, len(x) - 1, k)
+                por("efeitos", x[i.astype(int)], q["inicio"] + fr / fps, v * (.75 if tipo == "pe" else .5))
     for t, nome, g, d in pos["sons"]:
         x, v = acervo.tocar(nome, d or 3)
         por("efeitos", np.asarray(x), t, v * g)
     ini = {q["id"]: q["inicio"] for q in tempo["planos"]}
     for k, (pid, clima, g) in enumerate(rot["musica"]):
         a, b = ini[pid], ini[rot["musica"][k + 1][0]] if k + 1 < len(rot["musica"]) else tempo["total"] / fps
-        if clima:
-            por("musica", acervo.musica(clima, b - a), a, g)
+        if clima:                                                        # uma emocao entra enquanto a outra sai
+            a0 = max(0, a - .35)
+            x = acervo.musica(clima, b - a0 + .35).copy()
+            n = min(len(x) // 2, int(.7 * SR))
+            if a0 > 0:
+                x[:n] *= np.sin(np.linspace(0, np.pi / 2, n))[:, None]
+            if k + 1 < len(rot["musica"]):
+                x[-n:] *= np.cos(np.linspace(0, np.pi / 2, n))[:, None]
+            por("musica", x, a0, g * m.get("musica", 1))
     porta = np.ones(N)
+    for a, b in pos.get("crescendos", []):                               # a musica cresce ate a revelacao
+        i, j = int(a * SR), min(N, int(b * SR))
+        porta[i:j] = np.maximum(porta[i:j], np.linspace(1, 1.55, max(0, j - i)))
+    for t, d in pos.get("cortes", []):                                   # pausa comica ou antes da virada: a musica some e volta
+        i, j, r = int(max(0, t) * SR), min(N, int((t + d) * SR)), int(.05 * SR)
+        porta[i:j] = np.minimum(porta[i:j], np.maximum(.08, 1 - np.arange(max(0, j - i)) / r))
     for t, d in pos["silencios"]:                                        # silencio curto: a imagem respira antes da revelacao
         a, b, r = int(max(0, t) * SR), int((t + d) * SR), int(.06 * SR)
         porta[a:b] = np.minimum(porta[a:b], .06)
@@ -567,10 +588,10 @@ def srt(tempo, arq):
 def ass_adulto(tempo, arq, tam, L):
     """Legenda pequena, branca e discreta: poucas palavras por vez, sombra suave, dentro da area segura."""
     W, H = tam
-    n = round(W * L["tamanho"])
+    n, fino = round(W * L["tamanho"]), L.get("contorno", 0)                    # contorno: preto, fino e nitido (perfis novos)
     r = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "ScaledBorderAndShadow: yes", "", "[V4+ Styles]",
          "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-         f"Style: L,{L['fonte']},{n},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,{round(W * .13)},{round(W * .13)},{round(H * L['altura'])},1",
+         f"Style: L,{L['fonte']},{n},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,{W * fino:.1f},0,2,{round(W * .13)},{round(W * .13)},{round(H * L['altura'])},1",
          f"Style: S,{L['fonte']},{n},&H50000000,&H50000000,&H58000000,&H00000000,0,0,0,0,100,100,0,0,1,{W * .0052:.1f},0,2,{round(W * .13)},{round(W * .13)},{round(H * L['altura'])},1",
          "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 
@@ -583,7 +604,7 @@ def ass_adulto(tempo, arq, tam, L):
             t0, blocos = q["inicio"] + f["t"], [[]]
             for w in f["palavras"]:
                 b = blocos[-1]
-                if b and (len(b) == L["palavras"] or sum(len(x[0]) + 1 for x in b) + len(w[0]) > L["letras"] or b[-1][0][-1] in ".,!?:"):
+                if b and (len(b) == L["palavras"] or sum(len(x[0]) + 1 for x in b) + len(w[0]) > L["letras"] or b[-1][0][-1] in ".,!?:" or fino and w[1] - b[-1][2] > .20):
                     blocos.append([])
                 blocos[-1].append(w)
             for i in range(len(blocos) - 1, 0, -1):                          # palavrinha sozinha no fim do bloco vai para o seguinte

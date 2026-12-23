@@ -28,6 +28,12 @@ CRIATURAS = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.
 CONTINUO = {"suspense", "triste"}
 NOITE = {"floresta": "grilos", "praca": "grilos", "praia": "grilos"}
 AMBIENTE = {"nave": "zumbido", "caverna": "amb_sombrio", "dormitorio": None, "praia": "amb_agua", "ilha": "vento_longo"}
+# acontecimento 3D (arkidia/magias.py): som do nascimento e som que fica enquanto dura
+MAGICO = {"portal": ("feitico", "zumbido"), "vortice": ("vento_longo", "vento_longo"), "aura": ("brilho", None), "espiral": ("feitico", None), "raio": ("trovao", None), "explosao": ("explosao", None),
+          "destrocos": ("pedras_rolam", None), "papeis": ("papel", None), "faiscas": ("sininho", None)}
+VIRADA = {"portal", "explosao", "raio", "vortice"}                         # merecem subida antes, silencio e pancada
+# efeito de tela so quando a palavra confirma o rosto: nada de efeito aleatorio
+CABE = {"susto": {"susto", "medo", "pressa", "luta"}, "raiva": {"raiva", "luta"}, "brilho": {"vitoria", "magia", "alegria"}, "piada": {"piada", "vergonha"}}
 TROCAS = {"susto": "flash_troca", "medo": "escurece", "misterio": "escurece", "tristeza": "escurece", "pressa": "chicote", "luta": "chicote", "magia": "clarao"}
 
 
@@ -38,7 +44,8 @@ def palavras(tempo):
 def planejar(rot, tempo, perfil):
     cfg, fps = {"forca": 1, "respiro": 1.7, "sons_por_s": .9, **perfil.get("pos", {})}, tempo["fps"]
     P, W = {p["id"]: p for p in rot["planos"]}, palavras(tempo)
-    sons, fx, silencios, ditos = [], [], [], {}
+    sons, fx, silencios, ditos, crescendos, cortes, calma = [], [], [], {}, [], [], cfg.get("calma", 9)
+    ult_pac = {}
     ult, usado, ant, ant_emo = -9.0, {}, None, None
 
     def som(t, nome, g=1.0, d=None, folga=.45):
@@ -59,9 +66,29 @@ def planejar(rot, tempo, perfil):
             sons.append((t0, AMBIENTE[cen], 1.0, d, False))
         # troca de cenario
         if ant and ant != p["cena"]:
-            tr = TROCAS.get(emo or ant_emo, ("chicote", "zoom_troca", "deslize")[zlib.crc32(q["id"].encode()) % 3])
-            fx.append(dict(efeito=tr, t=t0, d=.30, f=1, saida=tempo["planos"][i - 1]["id"], entrada=q["id"]))
-            sons.append((max(0, t0 - .16), {"escurece": "ar_longo", "flash_troca": "ar_rapido", "clarao": "feitico"}.get(tr, "vento_curto"), .8, None, False))
+            tr = TROCAS.get(emo or ant_emo)                                  # sem emocao que peca transicao: corte seco
+            if tr:
+                fx.append(dict(efeito=tr, t=t0, d=.30, f=1, saida=tempo["planos"][i - 1]["id"], entrada=q["id"]))
+            sons.append((max(0, t0 - .16), {"escurece": "ar_longo", "flash_troca": "ar_rapido", "clarao": "feitico"}.get(tr, "vento_curto"), .8 if tr else .5, None, False))
+        # acontecimento magico: subida, musica crescendo, silencio curto e pancada; depois um fundo baixo enquanto dura
+        virou = False
+        for m in p.get("magia", []):
+            nasce, fica = MAGICO[m["tipo"]]
+            if m.get("idade"):
+                if fica:
+                    sons.append((t0, fica, .55, d, False))
+                continue
+            t = t0 + m.get("t", 0)
+            if m["tipo"] in VIRADA and not virou:
+                virou = True
+                if t > 1.7:
+                    sons.append((t - 1.6, "subida", .8, None, False))
+                    silencios.append((t - .22, .28))
+                    crescendos.append((max(0, t - 3.2), t - .22))
+                fx += _pacote("impacto" if m["tipo"] != "portal" else "magia", t + .05, q["id"], cfg)
+                ult = t
+            sons.append((t + .02, nasce, 1.0 if m["tipo"] in VIRADA else .8, None, True))
+            usado[nasce] = t
         # criatura em cena: anuncio, silencio e pancada
         for n, e in p.get("atores", {}).items():
             a = e.get("bicho")
@@ -70,6 +97,7 @@ def planejar(rot, tempo, perfil):
                 if t0 > 1.7 and not CRIATURAS.get(n.split("#")[0], {}).get("coisa"):
                     sons.append((t0 - 1.6, "subida", .8, None, False))
                     silencios.append((t0 - .22, .30))
+                    crescendos.append((max(0, t0 - 3.2), t0 - .22))
                 r = CRIATURAS.get(n.split("#")[0], {})
                 sons.append((t0 + .02, r.get("voz", "rugido") if e.get("escala", 1) > .5 else "gemido", 1.0, None, False))
                 fx += _pacote(r.get("pacote", "impacto"), t0 + .05, q["id"], cfg, d if r.get("pacote") == "suspense" else None)
@@ -87,7 +115,11 @@ def planejar(rot, tempo, perfil):
             elif n == p["cam"].get("foco", n) and isinstance(r, str) and r in ("chocado", "indignado", "genial") and (i == 0 or P[tempo["planos"][i - 1]["id"]].get("atores", {}).get(n, {}).get("rosto") != r):
                 reage = reage or (t0 + .06, FORTES[r])
         pac = next((x[0] for x in p.get("efeitos", [])), None)
-        if pac:
+        if reage and (emo not in CABE[reage[1]] or t0 - ult_pac.get(reage[1], -99) < calma):       # sem motivo no texto, ou o mesmo efeito ha pouco: so a atuacao
+            reage = None
+        if virou:
+            pass
+        elif pac:
             fx += _pacote(pac, t0 + .04, q["id"], cfg)
             som(t0 + .04, PACOTES[pac][1])
             ult = t0
@@ -97,7 +129,7 @@ def planejar(rot, tempo, perfil):
         elif reage and reage[0] - ult > cfg["respiro"]:
             fx += _pacote(reage[1], reage[0], q["id"], cfg)
             som(reage[0], PACOTES[reage[1]][1])
-            ult = reage[0]
+            ult = ult_pac[reage[1]] = reage[0]
         elif emo and EMOCOES[emo][2] in ("suspense", "triste"):
             fx += _pacote(EMOCOES[emo][2], t0, q["id"], cfg, d)
         elif emo and emo in ("magia", "vitoria", "luta") and t0 - ult > cfg["respiro"] * 1.5:
@@ -111,13 +143,18 @@ def planejar(rot, tempo, perfil):
         # pausa comica ou dramatica no fim da fala
         if p.get("sobra", 0) >= .35 and d > .9:
             t = t0 + d - p["sobra"] + .05
+            vem = tempo["planos"][i + 1]["id"] if i + 1 < len(tempo["planos"]) else None
+            if emo in ("piada", "vergonha"):
+                cortes.append((t - .05, p["sobra"]))                          # a musica para para a graca aparecer
+            elif vem and any(not m.get("idade") and m["tipo"] in VIRADA for m in P[vem].get("magia", [])):
+                cortes.append((t - .05, p["sobra"]))
             if emo in ("piada", "vergonha"):
                 som(t, ("ba_dum_tss", "trombone")[len(sons) % 2], .9)
             elif emo in ("medo", "susto", "misterio"):
                 silencios.append((t, p["sobra"]))
                 som(t + .05, "coracao", .8, p["sobra"])
         ant, ant_emo = p["cena"], emo or ant_emo
-    return dict(sons=[s[:4] for s in sorted(sons, key=lambda s: s[0])], silencios=silencios, efeitos=fx)
+    return dict(sons=[s[:4] for s in sorted(sons, key=lambda s: s[0])], silencios=silencios, crescendos=crescendos, cortes=cortes, efeitos=fx)
 
 
 def _pacote(nome, t, plano, cfg, dur=None):

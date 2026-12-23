@@ -251,7 +251,7 @@ def renderizar(a, nome, tamanho, falta, dia, estado):
         for _ in range(3):
             try:
                 with Uso() as u:
-                    r = motor.godot(a, d, estado["tela"], avi, med, tamanho, "--lista", ",".join(map(str, qs)), "--aquecer", "12", "--perfil", a.perfil)
+                    r = motor.godot(a, d, estado["tela"], avi, med, tamanho, "--lista", ",".join(map(str, qs)), "--aquecer", str(getattr(a, "aquecer", 12)), "--perfil", a.perfil)
                 val = [n for n, x in enumerate(r["valido"]) if x]
                 tmp = f"{a.pasta}/bloco"
                 shutil.rmtree(tmp, ignore_errors=True)

@@ -12,17 +12,19 @@
  "formato": "horizontal",
  "idioma": "en",
  "legenda": {
-  "estilo": "pop",
-  "fonte": "Lilita One",
-  "tamanho": 0.066,
-  "altura": 0.1,
-  "palavras": 5,
-  "letras": 26
+  "estilo": "discreta",
+  "fonte": "Poppins SemiBold",
+  "tamanho": 0.036,
+  "altura": 0.09,
+  "palavras": 3,
+  "letras": 22,
+  "contorno": 0.0018
  },
  "som": {
   "corte": 0.1,
   "musica_sob_a_voz": 0.42,
-  "efeitos_sob_a_voz": 0.7
+  "efeitos_sob_a_voz": 0.7,
+  "musica": 1.5
  },
  "pos": {
   "forca": 0.6,

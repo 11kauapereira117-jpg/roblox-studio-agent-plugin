@@ -1,6 +1,6 @@
 """Mapa permanente de um cenario, para a direcao automatica (producao/direcao.py) posicionar atores e camera sem abrir o Blender.
 
-blender -b -P mapear.py -- cenario_hora saida.json     (refazer so quando o cenario mudar)
+blender -b -P mapear.py -- cenario_hora saida.json [rico]     (refazer so quando o cenario mudar; rico = visual aprovado, arquivo rico_CENARIO_dia.json)
 Cada celula de 10 cm e um digito hexadecimal: 1 = algo entre 5 e 70 cm, 2 = entre 70 cm e 1,7 m, 4 = entre 1,7 e 2,8 m, 8 = sem chao.
 chao: altura do piso em cm, de 20 em 20 cm."""
 import json
@@ -14,21 +14,23 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from arkidia import episodio, quadros  # noqa: E402
+from arkidia import episodio, malha, quadros, reinos  # noqa: E402
 
 P = .1
 FAIXAS = ((1, (.14, .25, .40, .55)), (2, (.75, .95, 1.15, 1.35, 1.55)), (4, (1.75, 1.95, 2.2, 2.45, 2.7)))
 LIMITES = {"cidade": (-6, 6, -16, 34), "rua": (-3, 6, -6, 20), "corredor": (-1.6, 1.6, -4.6, 9), "sala": (-3, 3, -5.4, 2.4), "quarto": (-2.3, 2.4, -3.4, 2), "cozinha": (-4.7, 4.7, -3.6, 1.9), "jantar": (-4, 4, -4, 4),
            "ap": (-4, 4, -5, 4.5), "loja": (-7.2, 7.2, -8, 9.2), "restaurante": (-5.2, 5.2, -4.2, 5.2), "quadra": (-10, 10, -15, 15), "escritorio": (-6.2, 6.2, -5.2, 5.4), "concessionaria": (-7, 7, -8, 6), "mansao": (-11, 11, -11, 13), "avenida": (-9.2, 9.2, -24, 26),
-           "escola": (-4.6, 4.6, -4.6, 5.2), "magia": (-5.2, 5.2, -6.2, 6.2), "hospital": (-6.2, 6.2, -5, 5.2), "floresta": (-6, 6, -11, 14), "praca": (-9, 9, -11, 14), "nave": (-3.2, 3.2, -11, 11), "caverna": (-6, 6, -10, 12), "dormitorio": (-3.3, 3.3, -5.4, 3.4), "praia": (-9, 9, -14, 12), "ilha": (-9, 9, -9, 9)}
+           "escola": (-4.6, 4.6, -4.6, 5.2), "magia": (-5.2, 5.2, -6.2, 6.2), "hospital": (-6.2, 6.2, -5, 5.2), "floresta": (-6, 6, -11, 14), "praca": (-9, 9, -11, 14), "nave": (-3.2, 3.2, -11, 11), "caverna": (-6, 6, -10, 12), "dormitorio": (-3.3, 3.3, -5.4, 3.4), "praia": (-9, 9, -14, 12), "ilha": (-9, 9, -9, 9), "feira": (-9, 9, -12, 14), "castelo": (-9, 9, -14, 14)}
 
 
 def main():
-    nome, saida = sys.argv[sys.argv.index("--") + 1:]
+    nome, saida, *vis = sys.argv[sys.argv.index("--") + 1:]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     cen, hora = nome.split("_")
     quadros.PALCO = True
-    episodio.CENARIOS[cen](hora)
+    if vis:
+        malha.LEVE = vis[0]
+    (reinos.RICOS.get(cen) if vis == ["rico"] and cen in reinos.RICOS else episodio.CENARIOS[cen])(hora)
     dg = bpy.context.evaluated_depsgraph_get()
     x0, x1, y0, y1 = LIMITES[cen]
     V, F = [], []

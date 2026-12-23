@@ -27,8 +27,9 @@ def chaves(v, u):
     return r
 
 
-def trajeto(vel, passo, apoio, n, ini, fim):
-    tj = Trajeto([(-40, vel), (n + 40, vel)], -40, n + 40)
+def trajeto(vel, passo, apoio, n, ini, fim, arranca=0):
+    """arranca: quadros parado antes de disparar; os pes batem no lugar e ganham o chao aos poucos."""
+    tj = Trajeto([(-40, 0), (arranca, 0), (arranca + 9, vel), (n + 40, vel)] if arranca else [(-40, vel), (n + 40, vel)], -40, n + 40)
     t, l = -38, "R"
     while t < n + 38:
         tj.pisar(l, t, t + apoio, ini=ini, fim=fim)
@@ -236,8 +237,36 @@ def g_caixa(t):
 GESTOS = {k[2:]: v for k, v in globals().items() if k.startswith("g_")}
 
 
+def _alem(a, b, w):
+    """Mistura que aceita passar do ponto (w > 1) e recuar (w < 0): e o que da peso ao gesto."""
+    q = a.to_quaternion().rotation_difference(b.to_quaternion())
+    v, ang = q.to_axis_angle()
+    ang = ang - 2 * math.pi if ang > math.pi else ang
+    return a @ (a.inverted() @ Matrix.Rotation(ang * w, 3, v) @ a) if abs(ang) > 1e-4 else a
+
+
+def impulso(s):
+    """Antecipacao, chegada e assentamento de um gesto; s em segundos desde o comeco dele."""
+    if s < 0:
+        return 0
+    if s < .12:
+        return -.16 * math.sin(math.pi * s / .12)
+    return smooth(.12, .27, s) * (1 + .11 * math.sin(math.pi * min(1, max(0, s - .24) / .26)))
+
+
+def susto(e, t):
+    """Tranco do corpo quando algo acontece: 0 a 1 em um decimo de segundo, solta em meio segundo."""
+    s = t - e["susto"] if "susto" in e else -1
+    return smooth(0, .10, s) * math.exp(-max(0, s - .12) * 5) if s > 0 else 0
+
+
 def _gestos(br, e, u, t):
     g = e.get("gesto")
+    if g and "ataque" in e:
+        w, m = impulso(t - e["ataque"]), GESTOS[g](t)
+        for l in m:
+            br[l] = tuple(_alem(a, b, w) for a, b in zip(br[l], m[l]))
+        return br
     if g:
         w = smooth(e.get("g0", 0) - 1e-4, e.get("g0", 0) + .18, u) if "g0" in e else 1
         for l, m in GESTOS[g](t).items():
@@ -250,11 +279,17 @@ def parado(h, f, u, t, e, est):
     resp, k = math.sin(t * 3.1 + est["fase"]), est["fase"]
     treme = e.get("treme", 0) * math.sin(t * 40)
     inc = chaves(e.get("inclina", 0), u)
-    br = _gestos({l: (rx(2 * resp) @ ry(-q * (4 + resp)), rx(-9 - 2 * resp), rx(-4)) for l, q in (("L", 1), ("R", -1))}, e, u, t)
+    s, peso = susto(e, t), e.get("peso", 0)
+    br = _gestos({l: (rx(2 * resp - 16 * s) @ ry(-q * (4 + resp + 24 * s)), rx(-9 - 2 * resp - 34 * s), rx(-4)) for l, q in (("L", 1), ("R", -1))}, e, u, t)
     pes = {}
     for l in "LR":
         y, z = h.tornozelo(l, .04 if l == "L" else -.03, 0)
         pes[l] = (h.p("pe" + l).x, y, z, 0, True)
+    if s or peso:                                                    # troca o peso de perna, respira pelo peito e recua no susto
+        b = math.sin(t * 1.35 + k)
+        h.aplicar(f, (.030 * peso * b, .055 * s, -.014 - .007 * resp - .040 * s), rz(v * .12) @ ry(2.4 * peso * b) @ rx(inc * .3 - 3 * s),
+                  rz(v * .25 + treme) @ ry(-3.2 * peso * b) @ rx(inc * .7 + 1.9 * resp - 11 * s), rz(v * .63 + treme) @ rx(p - inc * .4 - 1.4 * resp + 7 * s) @ ry(2.4 * math.sin(t * .9 + k)), br, pes)
+        return 0
     h.aplicar(f, (.012 * math.sin(t * 1.1 + k), 0, -.012 - .005 * resp), rz(v * .12) @ rx(inc * .3), rz(v * .25 + treme) @ rx(inc * .7 + 1.2 * resp),
               rz(v * .63 + treme) @ rx(p - inc * .4 - resp) @ ry(2 * math.sin(t * .9 + k)), br, pes)
     return 0
@@ -278,11 +313,12 @@ def correr(h, f, u, t, e, est):
     c, a = (max(-1, min(1, ciclo(tj, x) / .72)) for x in (q, q - 2))
     voo = abs(math.sin(math.pi * q / 7.5))
     v, g = chaves(e.get("vira", 0), u), -9 * c
+    ar = 1 - smooth(e["arranca"] - 1, e["arranca"] + 7, q) if e.get("arranca") else 0          # recua o tronco antes de disparar
     br = {}
     for l, k in (("L", 1), ("R", -1)):
         b = max(-1, min(1, k * (a + c) / 2))
         br[l] = (rx(44 * b - 4) @ ry(-k * 8), rx(-84 + 12 * b), rx(-6))
-    h.aplicar(f, (0, -tj(q), .02 - .055 * voo), rz(g) @ ry(2.5 * a) @ rx(4.5), rz(-g * 1.8 + v * .3) @ ry(-3 * a) @ rx(8.5), rz(g * .6 + v * .7) @ rx(-7 + 3 * abs(c)),
+    h.aplicar(f, (0, -tj(q), .02 - .055 * voo), rz(g) @ ry(2.5 * a) @ rx(4.5), rz(-g * 1.8 + v * .3) @ ry(-3 * a) @ rx(8.5 - 17 * ar), rz(g * .6 + v * .7) @ rx(-7 + 3 * abs(c)),
               _gestos(br, e, u, t), {l: tj.pe(h, l, q, .13, 48) for l in "LR"})
     return tj(q)
 
@@ -369,7 +405,7 @@ def freio(h, f, u, t, e, est):
     return d
 
 
-MOVER = {"ponta_pes": lambda n, e: PontaPes(n, e.get("vel", .022), e.get("passo", 9)), "andar": lambda n, e: trajeto(e.get("vel", .0285), 13, 16.5, n, 16, 38), "correr": lambda n, e: trajeto(e.get("vel", .098), 7.5, 6, n, 8, 48),
+MOVER = {"ponta_pes": lambda n, e: PontaPes(n, e.get("vel", .022), e.get("passo", 9)), "andar": lambda n, e: trajeto(e.get("vel", .0285), 13, 16.5, n, 16, 38), "correr": lambda n, e: trajeto(e.get("vel", .098), 7.5, 6, n, 8, 48, e.get("arranca", 0)),
          "rondar": lambda n, e: trajeto(e.get("vel", .034), 20, 25, n, 6, 30)}
 
 

@@ -16,8 +16,8 @@ import sys
 import zlib
 
 import diretor
-from diretor import BICHOS, LUGARES, Diretor, Erro
-from lexico import BICHO, COISA, EMOCOES, FEMININO, GESTO, HORA, LUGAR, OBJETO, PAPEL, achar, emocao, limpa, onde
+from diretor import BICHOS, LUGARES, Erro, novo
+from lexico import BICHO, COISA, EMOCOES, FEMININO, GESTO, HORA, LUGAR, MAGICO, OBJETO, PAPEL, achar, emocao, limpa, onde
 
 MOTOR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMUM = set("""a o e as os um uma uns umas de do da dos das no na nos nas em com sem por para pra que se eu tu ele ela voce nos eles elas mas foi era quando onde como ate depois antes entao agora hoje ontem todo toda todos cada seu sua meu minha isso isto aquilo
@@ -54,8 +54,11 @@ class Roteirista:
     def __init__(self, texto, perfil, titulo=None):
         self.cfg = json.load(open(f"{MOTOR}/perfis/{perfil}.json"))
         self.perfil, self.titulo, self.notas = perfil, titulo, []
+        self.rico = self.cfg.get("visual") == "rico"
+        self.prontos = {**diretor.BIB, **(json.load(open(f"{MOTOR}/biblioteca/avatares.json")) if self.rico else {})}
         self.nova, self.vozes, self.gente, self.alias = {}, {}, {}, {}
         self.bicho_em_cena = self.antes = self.sujeito = None
+        self.proprios = set()
         self.blocos = self.ler(texto)
         self.protagonista()
 
@@ -118,17 +121,17 @@ class Roteirista:
         if k in self.alias:
             return self.alias[k]
         id_ = re.sub(r"[^A-Z0-9]", "", limpa(nome).upper())[:14] or "ALGUEM"
-        if not desc and (id_ in diretor.BIB or id_ in diretor.FIXOS):
+        if not desc and (id_ in self.prontos or id_ in diretor.FIXOS):
             tipo = "garota" if FEMININO.search(k) or k[-1:] == "a" else "jovem"
-            r = diretor.BIB.get(id_, {})
+            r = self.prontos.get(id_, {})
             tipo = {"idoso": "idosa" if tipo == "garota" else "idoso", "adolescente": tipo}.get(r.get("idade"), "mulher" if tipo == "garota" else "homem")
         else:
-            papel = achar(PAPEL, desc) if desc and "," not in desc and len(desc.split()) < 3 else None
+            papel = achar(PAPEL, nome) if not desc and k not in self.proprios else achar(PAPEL, desc) if desc and "," not in desc and len(desc.split()) < 3 else None
             if papel:
                 self.alias[k] = papel
                 self.gente[papel] = "mulher" if FEMININO.search(limpa(desc)) else "homem"
                 return papel
-            id_ = id_ if id_ not in diretor.BIB and id_ not in BICHOS else id_ + "X"
+            id_ = id_ if id_ not in self.prontos and id_ not in BICHOS else id_ + "X"
             self.nova[id_], tipo = ficha(nome, desc)
         self.alias[k], self.gente[id_] = id_, tipo
         return id_
@@ -142,7 +145,8 @@ class Roteirista:
         return v
 
     def voce(self):
-        self.nova.setdefault("YOU", {"idade": "adolescente", "pele": "media", "cabelo": "curto", "cor_cabelo": "castanho", "roupa": "moletom", "cores": ["F2C22E", "2F3A4A"]})
+        if not self.rico:
+            self.nova.setdefault("YOU", {"idade": "adolescente", "pele": "media", "cabelo": "curto", "cor_cabelo": "castanho", "roupa": "moletom", "cores": ["F2C22E", "2F3A4A"]})
         self.gente.setdefault("YOU", "jovem")
         self.alias.update(you="YOU", voce="YOU", your="YOU", yourself="YOU")
 
@@ -155,8 +159,14 @@ class Roteirista:
                 r.append(self.alias[k])
             elif w[:1].isupper() and len(w) > 2 and k not in COMUM and (i and W[i - 1] not in ".!?:" or k in self.proprios) and w.isalpha() and k in self.proprios:
                 r.append(self.pessoa(w))
-        for p in achar(PAPEL, txt, True) if papeis else ():
-            self.gente.setdefault(p, "mulher" if diretor.BIB.get(p, {}).get("cabelo") in ("longo", "rabo", "coque") else "homem")
+        ps = achar(PAPEL, txt, True) if papeis else []
+        if self.rico:                                                    # "velho mestre" e uma pessoa so; papeis com versao no elenco aprovado
+            v = re.search(r"\bvelh[oa] ([a-z]+)", limpa(txt))
+            if v and (v.group(1) in self.alias or achar(PAPEL, v.group(1))):
+                ps = [p for p in ps if p not in ("VO", "VOVO")]
+            ps = list(dict.fromkeys({"VENDEDORA": "CONFEITEIRA", "SEGURANCA": "GUARDA"}.get(p, p) for p in ps))
+        for p in ps:
+            self.gente.setdefault(p, "mulher" if self.prontos.get(p, {}).get("cabelo") in ("longo", "rabo", "coque", "solto", "marias") and p != "MESTRE" else "homem")
             r.append(p)
         return list(dict.fromkeys(r))
 
@@ -186,11 +196,12 @@ class Roteirista:
             for q, t in fs:
                 for n in self.nomes(t, q == "narrador") + ([self.vozes[q]["ator"]] if q in self.vozes else []):
                     conta[n] = conta.get(n, 0) + 1
-        self.heroi = next(k for k, v in conta.items() if v * 2 >= max(conta.values())) if conta else self.pessoa("Caio")
+        self.heroi = next(k for k, v in conta.items() if v * 2 >= max(conta.values())) if conta else self.pessoa("Leo" if self.rico else "Caio")
 
     # ---- cenas ---------------------------------------------------------------------------------------
     def lugar(self, txt, antes):
         c = achar(LUGAR, txt)
+        c = c if self.rico else {"feira": "praca", "castelo": "magia"}.get(c, c)
         h = achar(HORA, txt)
         c0, h0 = antes.split("_") if antes else ("dormitorio" if self.cfg["formato"] == "horizontal" else "praca", "dia")
         if c is None and h is None:
@@ -240,13 +251,13 @@ class Roteirista:
         c = dict(lugar=lugar, musica=self.musica(emo, j, fs))
         r0 = EMOCOES[emocao(fs[0][1]) or "misterio"][0] if emocao(fs[0][1]) else "neutro"
         c["entra"] = "; ".join(f"{n}{' senta' if senta else ''} {r0 if n == self.heroi else ('neutro', 'sorriso', 'desconfiado')[semente(n, j) % 3]}" + (f" olha:{quem[1] if n == quem[0] else quem[0]}" if len(quem) > 1 else "") for n in quem)
-        if self.cfg["roteirista"].get("povo") and cen in ("escola", "praca", "loja", "restaurante", "quadra", "avenida", "hospital") and not (emo in ("medo", "misterio") or lugar.endswith("noite")):
+        if self.cfg["roteirista"].get("povo") and cen in ("escola", "praca", "feira", "castelo", "loja", "restaurante", "quadra", "avenida", "hospital") and not (emo in ("medo", "misterio") or lugar.endswith("noite")):
             c["povo"] = {"escola": 5, "restaurante": 3}.get(cen, 4)
         mesmo = self.antes == lugar
         fica = self.bicho_em_cena if j and mesmo else None
         if fica:
             c["entra"] += f"; {fica} encara"
-        self.bicho_em_cena, self.ultimo_rosto, self.gestos, self.antes, self.correndo, self.sujeito = fica, {}, [], lugar, set(), self.sujeito if fica else None
+        self.bicho_em_cena, self.ultimo_rosto, self.gestos, self.antes, self.correndo, self.feitos, self.sujeito = fica, {}, [], lugar, set(), [], self.sujeito if fica else None
         self.coisas = getattr(self, "coisas", set()) if j and mesmo else set()
         if self.coisas:
             c["entra"] += "".join(f"; {x} encara" for x in sorted(self.coisas))
@@ -281,6 +292,9 @@ class Roteirista:
         todos = len(quem) > 1 and re.search(r"\b(os dois|as duas|ambos|todos|todo mundo|juntos|eles|elas|they|both|everyone|we|nos)\b", L)
         # criatura
         b = [(i, x) for i, x in onde(BICHO, W) if not (x == "VULTO" and cen in ("escola", "loja") and emo in (None, "piada"))]
+        if self.rico:                                                    # "portal gigante", "a giant door": gigante e adjetivo, nao criatura
+            coisa = lambda i: 0 <= i < len(W) and (achar(COISA, W[i]) or achar(OBJETO, W[i]) or achar(LUGAR, W[i]))
+            b = [(i, x) for i, x in b if not (re.match(r"gigant|giant|vigia", limpa(W[i])) and (coisa(i + 1) or i and limpa(W[i - 1]) not in ("um", "o", "os", "the", "a", "uns", "this", "este", "esse")))]
         if b and voz == "narrador" and not re.search(r"\bnao (ha|tem|existe)|\bno (monster|one)|filme|brinquedo|movie|toy", L):
             i, x = b[0]
             self.sujeito = x if i < 4 or self.bicho_em_cena is None else None
@@ -302,8 +316,14 @@ class Roteirista:
             self.coisas.add(co[0][1])
         # rosto e gesto de quem vive a frase
         rosto = EMOCOES[emo][0] if emo else ("falando" if fala else None)
-        gs = [(i, g) for i, g in onde(GESTO, W) if g not in self.gestos[-2:]]
+        gs = [(i, g) for i, g in onde(GESTO, W) if (g if not self.rico else (ator, g)) not in self.gestos[-2:]]
+        if self.rico:
+            todos = todos or len(citados) > 1 and re.search(rf"\b{limpa(citados[0])[:4]}\w* (e|and) {limpa(citados[1])[:4]}", L)
+            rosto = "risada" if rosto == "sarcasmo" and re.search(r"\bri[ru]|\brindo|\blaugh|\bgargalh", L) else rosto
         g = gs[0] if gs else None
+        if fala and self.rico and rosto == "falando":                    # sem palavra de emocao, a pontuacao diz o tom
+            fim = t.rstrip("\"' ")
+            rosto = "surpreso" if fim.endswith(("?!", "!?")) else "indignado" if fim.endswith("!") else "desconfiado" if fim.endswith("?") else rosto
         if fala:
             rosto = {"surpreso": "surpreso", "chocado": "chocado"}.get(rosto, rosto)
             bota(0, f"{fala} {rosto}" + (f" {g[1]}" if g else "") + (f" olha:{next(x for x in quem if x != fala)}" if len(quem) > 1 else ""))
@@ -315,12 +335,18 @@ class Roteirista:
             de = self.ultimo_rosto.get(ator)
             ro = f"{de}>{rosto}" if rosto and de and de != rosto and emo in ("susto", "vitoria", "raiva") else rosto
             i = i if b == [] or i != b[0][0] else i + 3
+            if self.rico and not corre and ator in self.correndo:            # a corrida acaba para todos juntos
+                for q in sorted(self.correndo - {ator}):
+                    bota(i, f"{q} parado")
+                self.correndo &= {ator}
             for q in quem if todos else [ator]:
                 bota(i, " ".join(filter(None, (q, "correr" if corre else "parado" if q in self.correndo else None, ro if q == ator else rosto, None if corre else g and g[1]))))
                 (self.correndo.add if corre else self.correndo.discard)(q)
             if corre:
                 for q in range(i + 5, len(W) - 3, 5):
                     D.setdefault(q, [])
+        elif self.correndo and self.rico and re.search(r"\bsegu|\batras\b|\bpersegu|\bpasso|\bquase\b|\bperto\b|\bfollow|\bstep|\bbehind|\bclos", L):
+            bota(0, "; ".join(f"{q} correr" for q in sorted(self.correndo)))          # a perseguicao continua
         elif self.correndo:
             for q in sorted(self.correndo):
                 bota(0, f"{q} parado neutro")
@@ -328,7 +354,7 @@ class Roteirista:
         elif citados and citados[0] != self.heroi:
             bota(0, f"{citados[0]} neutro")
         if g:
-            self.gestos.append(g[1])
+            self.gestos.append((ator, g[1]) if self.rico else g[1])
         if rosto:
             self.ultimo_rosto[ator] = rosto
         # objeto na mao, do momento em que e citado
@@ -340,9 +366,14 @@ class Roteirista:
         if outro and len(W) > 9 and emo in ("piada", "vergonha", "raiva", "susto"):
             bota(len(W) * 2 // 3, f"{outro[0]} {'risada' if emo == 'piada' else 'chocado' if emo == 'susto' else 'sarcasmo'}")
         # efeito pedido pela emocao
-        if re.search(r"\bexplo|\bboom\b|\bterremot|\bearthquake|\btrem(e|eu)\b.*chao|ground shakes|\bdesab|\bcollaps", L):
+        mg = [(i, x) for i, x in onde(MAGICO, SN.split()) if x not in self.feitos] if self.rico and voz == "narrador" and len(SN.split()) == len(W) else []
+        if mg:                                                           # um acontecimento magico por frase, sem repetir o mesmo na cena
+            i, x = mg[0]
+            bota(i, f"magia {x}" + (f" {ator}" if x in ("aura", "espiral") else ""))
+            self.feitos.append(x)
+        elif re.search(r"\bexplo|\bboom\b|\bterremot|\bearthquake|\btrem(e|eu)\b.*chao|ground shakes|\bdesab|\bcollaps", L):
             bota(next((i for i, w in enumerate(W) if re.match(r"explo|boom|terremot|earthq|trem|shak|desab|collaps", limpa(w))), 0), "efeito impacto")
-        elif emo == "magia":
+        elif emo == "magia" and not (self.rico and (fala or any("PORTAL" in x for ds in D.values() for x in ds))):
             bota(next((i for i, w in enumerate(W) if emocao(w) == "magia"), 0), "efeito magia")
         # respiro antes da virada e depois da piada
         if k < n - 1 and (t.rstrip('"\'').endswith("...") or t.rstrip('"\'').endswith("…") or emo == "piada" and len(W) < 14):
@@ -357,22 +388,22 @@ class Roteirista:
     # ---- montagem e conferencia ------------------------------------------------------------------------
     def historia(self):
         c = self.cfg
-        h = dict(estilo="adulto", visual="blocos", formato=c["formato"], idioma=c["idioma"], perfil=self.perfil, titulo=self.titulo, palavras_por_plano=c["roteirista"]["palavras_por_plano"])
+        h = dict(estilo="adulto", visual=c["visual"], fps=c["fps"], formato=c["formato"], idioma=c["idioma"], perfil=self.perfil, titulo=self.titulo, palavras_por_plano=c["roteirista"]["palavras_por_plano"])
         cs = [self.cena(l, fs, j) for j, (l, fs) in enumerate(self.cenas())]
         usados = " ".join(x for q in cs for x in [q["entra"], *q["texto"]])
         h["personagens"] = {k: v for k, v in self.nova.items() if re.search(rf"\b{k}\b", usados)}
         h["vozes"] = self.vozes
         h["cenas"] = [self.conferir(h, q, j) for j, q in enumerate(cs)]
-        d = Diretor(h)
+        d = novo(h)
         d.rodar()
-        self.resumo = d.variedade()
+        self.resumo = d.variedade() + (f"\n{d.medidas()}" if self.rico else "")
         return h
 
     def conferir(self, h, c, j):
         """Compila a cena sozinha. Se o palco nao serve, simplifica o minimo ate servir e anota o que mudou."""
         def tenta(q):
             try:
-                Diretor(dict(h, cenas=[q])).rodar()
+                novo(dict(h, cenas=[q])).rodar()
                 return None
             except Erro as e:
                 return str(e)

@@ -258,7 +258,7 @@ class Bicho(Criatura):
         elif a == "danca":
             ry, z, br = 13 * sen(t * 6.3), abs(sen(t * 6.3)) * H * .06, 40 + 34 * sen(t * 6.3)
         elif a == "foge":
-            z, sz = -H * 1.05 * suave(t / .9), sz * (1 - .15 * suave(t / .5))
+            z, sz = -H * 1.05 * suave(t / e.get("some_em", .9)), sz * (1 - .15 * suave(t / .5))
         base = {"espinho": 0, "vulto": .04 * H * (1 + sen(t * 1.7)), "olhudo": H * .06 * sen(t * 2), "gosma": 0, "blocao": 0}[F]
         q = 1 / math.sqrt(max(.2, sz))
         if F == "gosma":

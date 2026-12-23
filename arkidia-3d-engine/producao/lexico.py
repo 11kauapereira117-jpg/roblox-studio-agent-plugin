@@ -72,7 +72,8 @@ OBJETO = _mapa({"CEL": "celular|phone", "LIVRO": "livro|diario|book|diary", "PRO
                 "CAIXA": "caixa|pacote|encomenda|box$|package", "PIZZA": "pizza", "VARINHA": "varinha|wand", "SACOLA": "sacola|mochila|bag$|backpack", "CONTROLE": "videogame|controle|controller|gamepad", "BOLA": "bola$|ball$"})
 LUGAR = _mapa({
     "escola": "escol|sala_de_aula|professor|prova_de|aula$|recreio|school|classroom|teacher|homework|class$", "hospital": "hospital|medic[oa]|enferm|doctor|nurse|clinic",
-    "magia": "magia|bruxo|bruxa|castelo|biblioteca|wizard|witch|castle|library|spell", "floresta": "florest|mata$|arvore|acampa|bosque|forest|woods|tree|camp",
+    "castelo": "castelo|palacio|reino|rei$|rainha|princes|castle|palace|kingdom|king$|queen$", "feira": "feira|barraca|festival|aldeia|vila$|vilarejo|festa_da|fair$|village|market_stall",
+    "magia": "magia|bruxo|bruxa|biblioteca|torre$|wizard|witch|library|spell", "floresta": "florest|mata$|arvore|acampa|bosque|forest|woods|tree|camp",
     "praca": "praca|parque|park$|playground|town_square", "loja": "loja|mercado|shopping|supermercado|store|shop$|mall|supermarket",
     "restaurante": "restaurante|lanchonete|jantar|garcom|restaurant|diner|cafe|waiter", "quadra": "quadra|futebol|jogo_de_bola|basquete|court$|soccer|basketball|stadium",
     "escritorio": "escritorio|empresa|chefe|reuniao|office|boss|meeting|work$", "concessionaria": "concessionaria|carro_novo|dealership|new_car",
@@ -85,6 +86,10 @@ LUGAR = _mapa({
 HORA = _mapa({"noite": "noite|escur|madrugada|meia-noite|lua$|night|dark|midnight|moon|a\\.?m\\.?$", "tarde": "tarde$|entardecer|por_do_sol|sunset|evening|dusk|afternoon", "dia": "manha|dia$|sol$|meio-dia|morning|noon|sunny|day$"})
 BICHO = _mapa({"ESPINHO": "monstr|gigante|fera|colosso|monster|giant|beast|titan", "VULTO": "sombra|vulto|fantasma|shadow|ghost|figure|stranger|silhouette|entity", "OLHUDO": "olho$|olhos_no|vigia|drone|eye$|watcher|observer",
                "GOSMA": "gosma|slime|geleia|meleca|blob|goo$", "GOLEM": "golem|estatua|rocha_viva|statue|stone_giant", "ROBOZAO": "robo$|robo_gigante|robot|android"})
+# acontecimento magico em 3D (visual aprovado); portal nasce de COISA
+MAGICO = _mapa({"explosao": "explo[ds]|estour|boom|blew_up|blast", "raio": "raio$|raios$|relampag|lightning", "vortice": "vortice|redemoinho|furac|vortex|whirlwind|o_ceu_(?:abriu|rasgou)",
+                "papeis": "paginas_vo|papeis_vo|livros_vo|pages_fl|papers_fl", "destrocos": "desab|desmoron|terremot|chao_trem|collaps|earthquake|ground_shakes|ceiling_fall",
+                "espiral": "transform|virou_um|levit|flutu|morph|float", "aura": "poder$|poderes|superpoder|aura$|energia|powers?$|energy", "faiscas": "faisc|vagalume|poeira_magica|spark|firefl|fairy_dust"})
 COISA = _mapa({"PORTAL": "portal", "PORTA": "porta$|portas$|door$|doors$|gate$", "BAU": "bau$|tesouro|cofre|chest$|treasure", "ORBE": "orbe|esfera|cristal|orb$|sphere|crystal"})
 PAPEL = _mapa({  # palavra comum -> pessoa pronta do elenco
     "PROFESSOR": "professor|teacher", "MEDICO": "medico|doctor$", "MEDICA": "medica|doutora", "ENFERMEIRO": "enfermeir|nurse", "CHEFE": "chefe|patrao|boss", "GARCOM": "garcom|waiter", "MESTRE": "mago|bruxo|wizard|master",
