@@ -140,12 +140,21 @@ def preparar(ep, tamanho):
         g.preparar()
     t1 = time.time()
     os.makedirs(a.pasta, exist_ok=True)
-    episodio.voz(a, ep)
-    shutil.copyfile(a.roteiro, a.pasta + "/roteiro.json")
-    tempo = json.load(open(a.pasta + "/tempo.json"))
     tag = cofre(ep, tamanho)
     if guardados(tag) is None:
         gh("release", "create", tag, "--draft", "--title", f"Quadros prontos: {ep}", "--notes", "Planos ja renderizados. Uso interno do ARKIDIA - Producao.")
+    f = a.pasta + "/falas"                                          # a mesma narracao sempre: medir de novo muda cortes em 1 quadro e refaz planos a toa
+    if "falas.tar" in guardados(tag):
+        gh("release", "download", tag, "--pattern", "falas.tar", "--dir", W, "--clobber")
+        os.makedirs(f, exist_ok=True)
+        subprocess.run(["tar", "-xf", W + "/falas.tar", "-C", f], check=True)
+    antes = set(os.listdir(f)) if os.path.isdir(f) else set()
+    episodio.voz(a, ep)
+    if set(os.listdir(f)) != antes:
+        subprocess.run(["tar", "-cf", W + "/falas.tar", "-C", f, "."], check=True)
+        gh("release", "upload", tag, W + "/falas.tar", "--clobber")
+    shutil.copyfile(a.roteiro, a.pasta + "/roteiro.json")
+    tempo = json.load(open(a.pasta + "/tempo.json"))
     planos, prontos, nomes = episodio.planejar(a, tempo, tamanho), [], guardados(tag) or {}
     for p in planos:                                                # ja renderizado com este mesmo roteiro e motor: nem chama maquina
         p["pedido"] = p.pop("chave")
