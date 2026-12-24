@@ -830,7 +830,7 @@ def main():
             open(f"{pasta}/parte{i}.txt", "w").write("".join(f"file '{os.path.abspath(v)}'\n" for v, _, _ in partes[i]))
             z = partes[i][0][1]
             return subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{pasta}/parte{i}.txt", "-an", "-vf",
-                                   f"setpts=(N+{z})/{fps}/TB,ass={pasta}/legendas.ass:fontsdir={FONTES},setpts=N/{fps}/TB,format=yuv420p", "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-crf", "20", "-r", str(fps), "-profile:v", "high",
+                                   f"setpts=(N+{z})/{fps}/TB,ass={pasta}/legendas.ass:fontsdir={FONTES},setpts=N/{fps}/TB,format=yuv420p", "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-crf", "22", "-r", str(fps), "-profile:v", "high",
                                    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-video_track_timescale", "12288", f"{pasta}/parte{i}.mp4"]).returncode
         with ThreadPoolExecutor(4) as ex:
             if any(ex.map(pedaco, range(4))):
