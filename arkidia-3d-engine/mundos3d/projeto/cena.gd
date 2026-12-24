@@ -76,7 +76,7 @@ func povo() -> void:
 		var z = (-22.0 + i * .98 if i < 66 else 1.0 + (i - 66) * .95) + rng.randf_range(-.6, .6)
 		var x = rng.randf_range(.9, 3.0) * lado if rua else rng.randf_range(4.4, 6.6) * lado
 		var ac: String = acoes[i % 7] if not rua else ["andar", "acenar", "bandeja"][i % 3]
-		var n = {"b": b, "x": x, "z": z, "rua": rua, "lado": lado, "ac": ac, "v": rng.randf_range(5.2, 7.6), "foge": rng.randf_range(4.9, 6.9) * lado, "giro": rng.randf_range(-1.2, 1.2) - lado * 1.0, "salta": rua and i % 4 == 0, "br": ["panico", "cabeca", "panico", "corre"][i % 4], "fim": ["apontar", "cabeca", "pular", "apontar"][i % 4], "e": rng.randf_range(.9, 1.06) * (.78 if nomes[i % 7] in ["MENINA", "CACHOS"] else 1.0)}
+		var n = {"b": b, "x": x, "z": z, "rua": rua, "lado": lado, "ac": ac, "v": rng.randf_range(5.2, 7.6), "foge": rng.randf_range(4.9, 6.9) * lado, "giro": rng.randf_range(-1.2, 1.2) - lado * 1.0, "salta": rua and i % 4 == 0, "br": ["corre", "cabeca", "corre", "panico"][i % 4], "fim": ["apontar", "cabeca", "pular", "apontar"][i % 4], "e": rng.randf_range(.9, 1.06) * (.78 if nomes[i % 7] in ["MENINA", "CACHOS"] else 1.0)}
 		n.ta = tempo_de(z - rng.randf_range(8, 13))
 		var it: String = {"varrer": "vassoura", "bandeja": "bandeja", "sombrinha": "sombrinha"}.get(ac, "")
 		if it != "":
@@ -92,10 +92,12 @@ func povo() -> void:
 		var tipo = "acucar" if i % 5 < 3 else "tomate"
 		var zz: float = [-9.0, 4.0, 12.5, 16.0, 24.0][i % 5]
 		soltos.append({"o": peca(tipo), "p": Vector3((1.0 if i % 5 % 2 else -1.0) * rng.randf_range(1.5, 3.2), .27 + .42 * (i % 3), zz + rng.randf_range(-.7, .7)), "v": Vector3(rng.randf_range(-6, 6), rng.randf_range(5, 12), rng.randf_range(4, 13)), "g": Vector3(rng.randf_range(-9, 9), rng.randf_range(-9, 9), rng.randf_range(-9, 9)), "t": tempo_de(zz - R)})
+	var po := StandardMaterial3D.new()                                      # poeira translucida, da cor da rua
+	po.albedo_color = Color(.66, .62, .56, .09); po.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; po.roughness = 1.0
 	for i in 60:
 		var o = peca("poeira")
 		o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		o.material_override = material("fosco")
+		o.material_override = po
 		pos.append({"o": o, "s": rng.randf(), "x": rng.randf_range(-1, 1), "h": rng.randf()})
 
 # ---------- tempo da acao
@@ -210,7 +212,7 @@ func fazer_tel(t: float, c: Vector3) -> void:
 	var g = smoothstep(5.05, 5.45, t)
 	if t < 5.05:
 		var f = z / .92
-		tel.correr(f, 1.12, "corre" if fmod(t, 2.2) < 1.2 else "panico")
+		tel.correr(f, 1.12, "corre")
 		tel.raiz.position = Vector3(.55 * sin(t * 2.1), .06, z)
 		tel.raiz.rotation = Vector3(0, .25 * cos(t * 2.1), 0)
 		if t > 1.25 and t < 1.95:                                          # olha para tras
@@ -221,7 +223,7 @@ func fazer_tel(t: float, c: Vector3) -> void:
 	else:                                                                  # salta, agarra o pao e fica pendurado
 		var b = Vector3(.55 * sin(5.05 * 2.1), .06, tel_z(5.05))
 		var baixo = 1 - smoothstep(3.3, 5.4, c.y)                          # com o pao no chao, Tel fica na frente dele, nunca embaixo
-		var hg = Vector3(c.x - 1.05, maxf(c.y - 3.45, .12), c.z + 1.35 + 1.35 * baixo)
+		var hg = Vector3(c.x - 1.05, maxf(c.y - 3.04, .12), c.z + 1.35 + 1.35 * baixo)
 		var bal = .30 * sin((t - 5.4) * 5.0) * exp(-maxf(0, t - 5.4) * .16)
 		tel.raiz.position = b.lerp(hg, g) + Vector3(0, sin(g * PI) * .9, 0)
 		tel.pendurado(t)
@@ -254,7 +256,7 @@ func fazer_gigante(t: float, c: Vector3) -> void:
 	gigante.raiz.visible = t > 3.4
 	gigante.p.torso.rotation = Vector3(.10, 0, 0)
 	gigante.p.cabeca.rotation = Vector3(.16 + .03 * sin(t * 2), .05 * sin(t * 1.4), .04 * sin(t * 1.7))
-	gigante.rosto("riso" if t > 8.3 else "feliz", t, Vector2(-.3, -.7))
+	gigante.rosto("riso" if t > 8.3 else "calmo", t, Vector2(-.3, -.7))
 	gigante.r("uarmE", -.55, 0, .30); gigante.r("farmE", -1.15, 0, -.25)
 	# braco direito: do ombro ate o cotovelo da mao de verdade
 	var o: Node3D = gigante.p.uarmD

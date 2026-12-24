@@ -1,5 +1,8 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 24/12/2026: WORLDS 3D, refinamento artistico (EXPERIMENTAL)
+- So `mundos3d/`: proporcao de avatar de jogo, rostos discretos, bairro de tijolo e pedra, luz e cor medidas contra a referencia. Animacao, planos e desenho em paralelo mantidos.
+
 ## 24/12/2026: WORLDS 3D (EXPERIMENTAL, ramo `claude/experimento-hibrido-25d`)
 - Pasta nova `mundos3d/`: personagens arredondados, cidade da padaria, moradores automaticos, desenho em paralelo. Nenhum motor anterior mudou.
 

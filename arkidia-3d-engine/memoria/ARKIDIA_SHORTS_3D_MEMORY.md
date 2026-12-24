@@ -58,3 +58,8 @@ Massinha, brinquedo, pastel, tudo arredondado; stickman; humano arredondado feit
 - 1080x1920: 0,245 seg/quadro em 1 processo; 300 quadros em 62 a 67 s com 4 processos (0,21 a 0,22 por quadro, abertura incluida).
 - Suavizacao de borda 2x triplica o custo (0,18 -> 0,59 em 720p): desligada; desenhar direto em 1080p sai mais barato e nitido.
 - Falta: mais tipos de reacao e troca de roupa automatica para moradores repetidos; medir um episodio inteiro.
+### Refinamento artistico (24/12/2026, aguarda aprovacao)
+- Publico adolescente e jovem adulto. REPROVADO: olho grande, sorriso aberto, bochecha rosa, bandeirinha, cereja, toldo listrado, cor viva, branco estourado. A versao antiga esta no commit `61c30ae`.
+- Alvo medido na referencia (quadros 54x96): saturacao media 0,29-0,35; luz p5 0,09-0,14, p50 0,44-0,56, p95 0,77. Nossa antes: 0,39 / 0,35 / 0,73 / 0,99. Depois: 0,28 / 0,17 / 0,45 / 0,75.
+- Aplicado: `gente.CAB` (cabeca 80%), ombro largo, olho pequeno com palpebra (`palp`), `barba`, `nariz`, `sobr`; `forma.TOM` regula saturacao e brilho de toda a paleta; `cidade.predio()` modular por semente; materiais `parede`, `pedra`, `piso`, `telha`, `pelao`; tom AgX, sol lateral quente e sombra fria.
+- Conferir cor de cada mundo novo contra o alvo acima antes do desenho final.

@@ -13,9 +13,13 @@ qs = lambda n, m=6: max(m, int(round(n * Q[0])))
 V = lambda *a: np.array(a, float)
 
 
+TOM = [.74, .88]                                                          # paleta do mundo: saturacao e brilho de TODA cor escrita em hexadecimal
+
+
 def cor(h):
     c = np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)])
-    return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
+    c = np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4); y = c @ (.21, .72, .07)
+    return (y + (c - y) * TOM[0]) * TOM[1]
 
 
 def girar(eixo, graus):
@@ -68,20 +72,16 @@ class Malha:
     def caixa(s, d, c, mat="fosco", b=.12, R=None, em=(0, 0, 0)):
         """Caixa de cantos bem arredondados; em = centro da base."""
         x, y, z = d; b = min(b, z / 2.05, x / 2.05, y / 2.05)
-        q = []
-        for i in range(5):
-            t = i / 4 * math.pi / 2; q.append((b - b * math.cos(t) if 0 else b * (1 - math.sin(t)), b * (1 - math.cos(t))))
-        lad = [(zb, rec) for zb, rec in q[::-1]]
+        fina = b <= .06; passos = (0, 90) if fina else (0, 30, 60, 90)      # quina pequena: chanfro simples, 5x menos faces
         def anel(z0, rec):
             r = max(b - rec, .001); pts = []
             for cx, cy, a0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)):
-                for i in range(4):
-                    t = math.radians(a0 + i * 30); pts.append((cx * (x / 2 - b) + r * math.cos(t), cy * (y / 2 - b) + r * math.sin(t), z0))
+                for i in passos:
+                    t = math.radians(a0 + i); pts.append((cx * (x / 2 - b) + r * math.cos(t), cy * (y / 2 - b) + r * math.sin(t), z0))
             return pts
-        zs = [(b * (1 - math.sin(t)), b * (1 - math.cos(t))) for t in np.radians([90, 60, 30, 0])]
-        zs = [(b - b * math.cos(t), b - b * math.sin(t)) for t in np.radians([0, 30, 60, 90])]
+        zs = [(b - b * math.cos(t), b - b * math.sin(t)) for t in np.radians([0, 90] if fina else [0, 30, 60, 90])]
         an = [anel(a, r) for a, r in zs] + [anel(z - a, r) for a, r in zs[::-1]]
-        n = 16; v = np.vstack(an)
+        n = 4 * len(passos); v = np.vstack(an)
         f = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(an) - 1) for j in range(n)]
         f += [tuple(range(n))[::-1], tuple((len(an) - 1) * n + j for j in range(n))]
         return s.por(v, f, c, mat, R, em)
@@ -149,6 +149,7 @@ def contato(objs, alcance=.5, raios=14, forca=.75, outros=(), chao=None):
         d = Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1))).normalized(); D.append(d)
     for o, x in zip(objs, vs):
         a = o.data.color_attributes["Color"]; c = np.empty(len(x) * 4); a.data.foreach_get("color", c); c = c.reshape(-1, 4)
+        grande = {k for p in o.data.polygons if o.data.materials[p.material_index].name in ("parede", "telha", "pedra") for k in p.vertices}   # faces enormes: canto escondido nao pode escurecer a parede toda
         for i, p in enumerate(o.data.vertices):
             nn = p.normal; b = 0.0; w = Vector(x[i]) + nn * alcance * .03
             for d in D:
@@ -156,7 +157,7 @@ def contato(objs, alcance=.5, raios=14, forca=.75, outros=(), chao=None):
                 k = t.ray_cast(w, (e + nn * .3).normalized(), alcance)[3]
                 if k is not None:
                     b += (1 - k / alcance)
-            q = 1 - forca * min(1, b / raios * 1.5); c[i, :3] *= (q ** .75, q, q ** 1.08) if q > 0 else 0
+            q = 1 - forca * min(1, b / raios * 1.5); q = max(q, .80) if i in grande else q; c[i, :3] *= (q ** .75, q, q ** 1.08) if q > 0 else 0
         a.data.foreach_set("color", c.ravel())
 
 

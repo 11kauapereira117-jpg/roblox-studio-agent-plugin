@@ -39,3 +39,4 @@
 | WORLDS 3D | Cores escuras e pele alaranjada | Compatibility trata a cor do vertice como sRGB -> `forma.salvar` ja converte |
 | WORLDS 3D | Morador sumia de repente perto da lente | escolha feita a cada quadro -> `ensaio()` decide uma vez por plano |
 | WORLDS 3D | Mancha escura ao piscar | sombra de contato incluia os olhos -> so as 14 pecas do corpo |
+| WORLDS 3D | Parede inteira preta | sombra de contato medida so nos cantos escondidos da caixa -> limite de 0,80 para parede, pedra e telha em `forma.contato` |

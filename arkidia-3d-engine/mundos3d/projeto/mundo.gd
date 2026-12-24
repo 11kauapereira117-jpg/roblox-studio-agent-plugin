@@ -41,8 +41,17 @@ func material(n: String) -> Material:
 	var m: Material
 	if n == "madeira":
 		m = shader("shader_type spatial; uniform sampler2D ruido: repeat_enable, filter_linear_mipmap; varying vec3 w; void vertex(){ w = (MODEL_MATRIX*vec4(VERTEX,1.)).xyz; } void fragment(){ vec2 q = vec2(w.x*.055, w.z*.0045+w.y*.01); float t = floor(w.x/9.7); float v = texture(ruido, q*vec2(1.,1.)+vec2(0.,t*.37)).r; float fi = texture(ruido, q*vec2(7.,2.)).r; float j = smoothstep(.0,.02,abs(fract(w.x/9.7)-.5)*-1.+.5); ALBEDO = COLOR.rgb*mix(vec3(.80,.72,.66),vec3(1.06,1.03,1.0),v)*(.88+.2*fi)*mix(.45,1.,j); ROUGHNESS=.42; SPECULAR=.4; }")
+	elif n in ["parede", "pedra", "piso", "telha"]:
+		# materiais gastos calculados na hora: tijolo, pedra, paralelepipedo e telha, uma leitura de ruido cada
+		var corpo: String = {"parede": "vec2 b = vec2(q.x/.62+.5*mod(floor(q.y/.24),2.), q.y/.24); vec2 f = abs(fract(b)-.5); float j = smoothstep(.5,.455,f.x)*smoothstep(.5,.40,f.y); float r = fract(sin(dot(floor(b),vec2(12.9,78.2)))*437.5); k = mix(.72,.90+.20*r,mix(1.,j,perto)); k *= mix(.72,1.,smoothstep(0.,2.6,w.y));",
+			"pedra": "k = 1.;",
+			"piso": "vec2 b = vec2(w.x/.46+.5*mod(floor(w.z/.62),2.), w.z/.62); vec2 f = abs(fract(b)-.5); float j = smoothstep(.5,.43,f.x)*smoothstep(.5,.44,f.y); float r = fract(sin(dot(floor(b),vec2(12.9,78.2)))*437.5); k = mix(.70,.86+.26*r,mix(1.,j,perto));",
+			"telha": "float a = fract(w.y/.30); float b = fract((abs(nn.x)>abs(nn.z)?w.z:w.x)/.42+.5*mod(floor(w.y/.30),2.)); k = mix(1.,(.70+.42*a)*(.82+.18*smoothstep(0.,.12,b)),perto);"}[n]
+		m = shader("shader_type spatial; uniform sampler2D ruido: repeat_enable, filter_linear_mipmap; varying vec3 w; varying vec3 nn; void vertex(){ w = (MODEL_MATRIX*vec4(VERTEX,1.)).xyz; nn = NORMAL; } void fragment(){ vec2 q = abs(nn.y)>.7 ? w.xz : (abs(nn.x)>abs(nn.z) ? w.zy : w.xy); float perto = smoothstep(75.,22.,-VERTEX.z); float k; " + corpo + " float v = texture(ruido, q*.11).r; ALBEDO = COLOR.rgb*k*(.74+.46*v); ROUGHNESS=.88; SPECULAR=.25; }")
+	elif n == "pelao":
+		m = shader("shader_type spatial; uniform sampler2D ruido: repeat_enable, filter_linear_mipmap; varying vec3 o; void vertex(){ o = VERTEX; } void fragment(){ float v = texture(ruido, o.xy*.07+o.z*.05).r; float p = texture(ruido, o.xz*.55+o.y*.31).r; ALBEDO = pow(COLOR.rgb,vec3(.72,.80,.80))*mix(vec3(.88,.83,.80),vec3(1.04,1.03,1.0),v)*(.88+.22*p); ROUGHNESS=.68; SPECULAR=.35; }")
 	elif n == "pao":
-		m = shader("shader_type spatial; uniform sampler2D ruido: repeat_enable, filter_linear_mipmap; varying vec3 o; void vertex(){ o = VERTEX; } void fragment(){ float v = texture(ruido, o.xy*.13+o.z*.05).r; float g = texture(ruido, o.zy*.55+o.x*.2).r; ALBEDO = COLOR.rgb*mix(vec3(.84,.74,.62),vec3(1.08,1.07,1.04),smoothstep(.2,.8,v))*(.86+.24*g); ROUGHNESS=.92; SPECULAR=.2; }")
+		m = shader("shader_type spatial; uniform sampler2D ruido: repeat_enable, filter_linear_mipmap; varying vec3 o; void vertex(){ o = VERTEX; } void fragment(){ float v = texture(ruido, o.xy*.13+o.z*.05).r; float g = texture(ruido, o.zy*.55+o.x*.2).r; ALBEDO = COLOR.rgb*mix(vec3(.66,.54,.42),vec3(1.06,1.04,1.0),smoothstep(.2,.8,v))*(.76+.36*g); ROUGHNESS=.92; SPECULAR=.2; }")
 	else:
 		var s := StandardMaterial3D.new()
 		s.vertex_color_use_as_albedo = true
@@ -52,7 +61,7 @@ func material(n: String) -> Material:
 		if n == "metal":
 			s.metallic = .45
 		if n in ["pele", "cabelo", "fosco"]:
-			s.rim_enabled = true; s.rim = {"pele": .35, "cabelo": .5}.get(n, .18); s.rim_tint = .6
+			s.rim_enabled = true; s.rim = {"pele": .22, "cabelo": .35}.get(n, .12); s.rim_tint = .6
 		if n == "pele":
 			s.diffuse_mode = BaseMaterial3D.DIFFUSE_LAMBERT_WRAP
 		if n == "luz":
@@ -81,19 +90,19 @@ func peca(n: String, pai: Node = self) -> MeshInstance3D:
 	pai.add_child(o)
 	return o
 
-func luz(cor_sol := Color(1, .965, .89), forca := .62, giro := Vector3(-48, -38, 0)) -> void:
+func luz(cor_sol := Color(1, .87, .68), forca := 1.45, giro := Vector3(-36, -48, 0)) -> void:
 	sol.light_color = cor_sol; sol.light_energy = forca; sol.rotation_degrees = giro
 	sol.shadow_enabled = a.sombra != "0"
 	sol.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	sol.shadow_blur = 1.4; sol.shadow_opacity = .80; sol.shadow_bias = .06; sol.shadow_normal_bias = 1.2
 	add_child(sol)
 	amb.background_mode = Environment.BG_COLOR
-	amb.background_color = Color("F3D9B0")
+	amb.background_color = Color("7A7A7C")
 	amb.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	amb.ambient_light_color = Color("EAEBFF"); amb.ambient_light_energy = .50
-	amb.tonemap_mode = Environment.TONE_MAPPER_LINEAR; amb.tonemap_exposure = .89
-	amb.adjustment_enabled = true; amb.adjustment_saturation = 1.10; amb.adjustment_contrast = 1.0
-	amb.fog_enabled = true; amb.fog_mode = Environment.FOG_MODE_DEPTH; amb.fog_light_color = Color("F6DDB4"); amb.fog_sky_affect = 0
+	amb.ambient_light_color = Color("9FB4D2"); amb.ambient_light_energy = .62
+	amb.tonemap_mode = Environment.TONE_MAPPER_AGX; amb.tonemap_exposure = 1.38
+	amb.adjustment_enabled = true; amb.adjustment_saturation = 1.30; amb.adjustment_contrast = 1.05
+	amb.fog_enabled = true; amb.fog_mode = Environment.FOG_MODE_DEPTH; amb.fog_light_color = Color("8E97A2"); amb.fog_sky_affect = 0
 	var w := WorldEnvironment.new()
 	w.environment = amb
 	add_child(w)

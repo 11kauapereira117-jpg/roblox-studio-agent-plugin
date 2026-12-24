@@ -38,17 +38,17 @@ func zerar() -> void:
 
 func rosto(e: String, t: float, olhar := Vector2.ZERO) -> void:
 	var pisca := fposmod(t + sem * 1.7, 2.9) < .10
-	var ab := {"feliz": 0.0, "susto": 1.15, "grito": 1.5, "forca": .55, "calmo": 0.0, "riso": .8}[e] as float
-	var ol := {"feliz": 1.0, "susto": 1.22, "grito": 1.15, "forca": .72, "calmo": .9, "riso": .8}[e] as float
-	var so := {"feliz": .012, "susto": .05, "grito": .035, "forca": -.022, "calmo": 0.0, "riso": .03}[e] as float
-	var inc := {"feliz": 0.0, "susto": .30, "grito": .38, "forca": -.42, "calmo": .05, "riso": .1}[e] as float
+	var ab := {"feliz": 0.0, "susto": .75, "grito": 1.05, "forca": .40, "calmo": 0.0, "riso": 0.0}[e] as float
+	var ol := {"feliz": 1.0, "susto": 1.12, "grito": 1.05, "forca": .80, "calmo": .86, "riso": .82}[e] as float
+	var so := {"feliz": .012, "susto": .022, "grito": .012, "forca": -.014, "calmo": 0.0, "riso": -.008}[e] as float
+	var inc := {"feliz": 0.0, "susto": .20, "grito": .16, "forca": -.30, "calmo": .02, "riso": -.14}[e] as float
 	p.bocaA.visible = ab > 0
 	p.bocaS.visible = ab == 0
 	p.bocaA.scale = Vector3(.85 if e == "susto" else 1.1, max(.2, ab * (.9 + .1 * sin(t * 23 + sem))), 1)
 	var y := .08 if pisca else ol
 	p.olhos.scale = Vector3(lerpf(1, ol, .5), y, 1)
 	p.iris.scale = Vector3(1, minf(y, 1.0), 1) * (.86 if ol > 1.1 else 1.0)
-	p.iris.position = base.iris + Vector3(olhar.x * .022, olhar.y * .024, 0)
+	p.iris.position = base.iris + Vector3(olhar.x * .011, olhar.y * .011, 0)
 	for s in ["E", "D"]:
 		p["sobr" + s].position = base["sobr" + s] + Vector3(0, so, 0)
 		p["sobr" + s].rotation.z = -inc if s == "E" else inc
