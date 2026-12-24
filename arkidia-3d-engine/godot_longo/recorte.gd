@@ -12,7 +12,7 @@ func _ready() -> void:
 			n.obj = r.o; var o: Dictionary = n.O0.duplicate(); o.merge(r.get("e", {}), true); n.o = o; n.par = r.get("par", {}); m.set_shader_parameter("c", n.position); m.set_shader_parameter("larg", 5000.0)
 		else:
 			var e: Dictionary = n.E0.duplicate(true); e.merge(r.get("e", {}), true); for z in ["alvo_e", "alvo_d"]: if e[z] is Array: e[z] = Vector2(e[z][0], e[z][1])
-			n.e = e; m.set_shader_parameter("c", n.position - Vector2(0, 129 * k))
+			n.e = e; n.so = int(r.get("so", 0)); m.set_shader_parameter("c", n.position - Vector2(0, 129 * k))
 		tela.add_child(n); n.queue_redraw()
 		for i in 3: await RenderingServer.frame_post_draw
 		var im := tela.get_texture().get_image(); im.convert(Image.FORMAT_RGBA8); im.save_png(A.saida + "/" + r.arq + ".png"); tela.queue_free()

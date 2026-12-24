@@ -14,6 +14,6 @@ for n in com sem; do
   docker run --rm --init --entrypoint "" -e HOME=/tmp -v "$T:$T" -v "$(dirname "$G"):$(dirname "$G"):ro" arkidia:godot xvfb-run -a -s "-screen 0 640x360x24" "$G" --path "$T/proj" res://recorte.tscn --rendering-driver opengl3 --display-driver x11 --audio-driver Dummy -- --lista "$T/$n.json" --saida "$T/r" > "$T/log_$n" 2>&1
   ! grep "SCRIPT ERROR" "$T/log_$n"
 done
-ffmpeg -loglevel error -y -i "$T/r/ab.png" -vf crop=1080:320:60:1070 "$T/r/ab2.png"; ffmpeg -loglevel error -y -i "$T/r/no.png" -vf crop=780:400:210:980 "$T/r/no2.png"
+ffmpeg -loglevel error -y -i "$T/r/no.png" -vf crop=780:400:210:980 "$T/r/no2.png"
 cd "$T"; node foto.js "$T/thumb.html" 1280 720 "$T/thumbnail.jpg"; node foto.js "$T/perfil.html" 1000 1000 "$T/p.png"; node foto.js "$T/banner.html" 2560 1440 "$T/banner_youtube.jpg"
 ffmpeg -loglevel error -y -i p.png -vf scale=800:800:flags=lanczos foto_perfil.png
