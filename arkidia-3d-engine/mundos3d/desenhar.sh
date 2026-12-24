@@ -1,5 +1,5 @@
 #!/bin/bash
-# desenhar.sh BIBLIOTECA SAIDA QUADROS [LARGURAxALTURA] [PROCESSOS] : dentro da caixa. Desenha em paralelo e deixa SAIDA/parte_N.avi (3 quadros de aquecimento no comeco de cada)
+# desenhar.sh BIBLIOTECA SAIDA QUADROS [LARGURAxALTURA] [PROCESSOS] : dentro da caixa. Desenha em paralelo e deixa SAIDA/parte_N.avi (2 quadros de aquecimento no comeco de cada)
 L=$1; O=$2; N=$3; T=${4:-1080x1920}; P=${5:-4}; A=$(cd "$(dirname "$0")"; pwd); G=${GODOT:-Godot}; mkdir -p $O; rm -f $O/parte_*; export LP_NUM_THREADS=$(( $(nproc) / P )); [ $LP_NUM_THREADS -lt 1 ] && export LP_NUM_THREADS=1
 for i in $(seq 0 $((P-1))); do
  W=$O/p$i; rm -rf $W; cp -r $A/projeto $W; sed -i "s/viewport_width=720/viewport_width=${T%x*}/; s/viewport_height=1280/viewport_height=${T#*x}/" $W/project.godot

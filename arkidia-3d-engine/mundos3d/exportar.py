@@ -52,6 +52,7 @@ if "pecas" in QUE:
     fim("pecas")
 
 if "padaria" in QUE:
+    K.r_.seed(7)      # mesma cidade gerando tudo junto ou so esta parte
     limpar(); r = random.Random(11); B = {}; Q[0] = 1.0
     def poe(m, x, y, giro=0, e=1.0, z=0): g = f"quadra{int(x > 0)}{int(abs(x) > 14)}_{int((y + 60) // 14)}"; B.setdefault(g, Malha()).junta(m, girar("Z", giro), (x, y, z), e)
     # rua no eixo Y; casas viradas para a rua
