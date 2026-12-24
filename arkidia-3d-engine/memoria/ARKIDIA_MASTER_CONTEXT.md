@@ -17,7 +17,7 @@ Dono do canal: fala portugues, trabalha so pelo celular, quer respostas curtas e
 1. Antes de editar: `python3 producao/motor.py quem ARQUIVO`. Se aparecer mais de um perfil, o arquivo e compartilhado.
 2. Arquivo compartilhado: testar em todos os perfis listados e so entao `motor.py aceitar PERFIL ARQUIVO "teste feito"`. Se der, criar arquivo novo do perfil em vez de mudar o comum.
 3. Antes de cada commit: `python3 producao/motor.py conferir` e `python3 -m unittest discover -s testes`.
-4. Experimento nunca substitui versao estavel. Versao nova = tag nova (V1.1...), so com aprovacao do usuario. Tag existente nunca e movida nem apagada.
+4. Experimento nunca substitui versao estavel. Versao nova (V1.1...) entra em `perfis/motores.json` so com aprovacao do usuario. Nunca apagar o ramo `claude/clever-curie-sh23fc` nem reescrever o historico: as versoes estaveis moram nele.
 5. Producao na versao aprovada: `motor.py abrir PERFIL PASTA` (ver ARKIDIA_RESTORE_GUIDE.md).
 
 ## 3. Regras permanentes do usuario

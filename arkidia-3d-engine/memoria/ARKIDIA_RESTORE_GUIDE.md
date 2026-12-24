@@ -3,12 +3,11 @@
 O usuario so precisa pedir: "restaure o motor PERFIL na versao estavel". O resto e para o Claude. Comandos a partir de `arkidia-3d-engine/`.
 
 ## 1. Abrir a versao estavel (nao mexe na atual)
-    git fetch origin --tags
     python3 producao/motor.py abrir ARKIDIA_YOUTUBE_LONG /abs/pasta_nova
-Sem o `motor.py`: `git worktree add /abs/pasta_nova ARKIDIA_YOUTUBE_LONG_V1.0_STABLE`. O commit de cada versao tambem esta em `perfis/motores.json`.
+Sem o `motor.py`: `git worktree add /abs/pasta_nova COMMIT`; o commit de cada versao esta em `perfis/motores.json`.
 
 ## 2. Desfazer uma mudanca ruim em um perfil
-`python3 producao/motor.py conferir PERFIL` lista os arquivos. Devolver so esses: `git checkout TAG -- ARQUIVO`. Se o arquivo for compartilhado, testar os outros perfis.
+`python3 producao/motor.py conferir PERFIL` lista os arquivos. Devolver so esses: `git checkout COMMIT -- ARQUIVO`. Se o arquivo for compartilhado, testar os outros perfis.
 
 ## 3. Ferramentas (cerca de 15 min, tudo gratuito)
     docker build -t arkidia:godot -f producao/Dockerfile producao

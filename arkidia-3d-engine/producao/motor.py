@@ -33,10 +33,10 @@ def caminho(p):
 
 
 def versao(m):
-    """Commit da versao estavel. A tag vale; sem ela, o commit anotado. Clone raso: busca so o que falta."""
+    """Commit da versao estavel. Vale o commit anotado (nao muda nunca); a tag e so um nome para ele. Clone raso: busca so o que falta."""
     e = m["estavel"]
     for busca in (False, True):
-        for r in (e["tag"], e["commit"]):
+        for r in (e["commit"], e["tag"]):
             if not r:
                 continue
             if busca:

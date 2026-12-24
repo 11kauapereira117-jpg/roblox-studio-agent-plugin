@@ -10,6 +10,12 @@ Fonte automatica: `perfis/motores.json` (lista de arquivos por perfil). Conferir
 
 Clones foi feito no commit `f702e81`, tambem guardado no historico.
 
+Referencia permanente (commit completo):
+- LONG `68134d22926effc04a435e58a281b5547636b492`
+- 3D e 2D `2878690fa93b520568aa562d46ae7411daa7f452`
+
+As tags com esses nomes ainda NAO estao no GitHub: a sessao de 24/12/2026 nao tinha permissao para enviar tags (erro 403). O commit completo cumpre o mesmo papel enquanto o ramo `claude/clever-curie-sh23fc` existir: nunca apagar esse ramo nem reescrever o historico dele. Pendente: criar as tags pelo site do GitHub.
+
 ## Compartilhado (mudar aqui afeta mais de um)
 - `producao/montar.py`, `pos.py`, `som_jovem.py`, `voz.py`, `alinhar.py`, `ritmo.py`, `lexico.py`, `Dockerfile`, `fontes/`: os tres.
 - `producao/dois_d.py` e `godot2d/traco.gd`: 2D e longo. `producao/acervo.py` e `biblioteca/som/`: 3D e longo. `perfis/narracao.json`: 2D e 3D.
@@ -17,7 +23,7 @@ Clones foi feito no commit `f702e81`, tambem guardado no historico.
 ## Backups
 | O que | Onde | Conferido em 24/12/2026 |
 |---|---|---|
-| Codigo, personagens, cenarios, movimentos, sons, fontes, narracao e direcao do ep. 1 | repositorio + tags | sim |
+| Codigo, personagens, cenarios, movimentos, sons, fontes, narracao e direcao do ep. 1 | repositorio, ramo `claude/clever-curie-sh23fc` | sim |
 | 193 cenas desenhadas do ep. 1 em 1080p (33 pacotes, 1,44 GB) | rascunho de release `longo-ep01_desenhos-v1` (id 495457622); somas em `ep01_pacotes.sha256` | 33 de 33 somas iguais; 193 de 193 planos; 14.556 de 14.556 quadros |
 | Quadros e videos dos curtos | rascunhos `video-clones`, `quadros-clones-1080`, `video-segunda_voz`, `quadros-segunda_voz-720`, `video-prova`, `quadros-prova-1080`, `video-abertura_*`, `video-quiet_town*` | existem; conteudo nao reconferido |
 
