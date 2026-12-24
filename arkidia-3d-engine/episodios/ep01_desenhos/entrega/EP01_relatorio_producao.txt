@@ -1,0 +1,24 @@
+RELATÓRIO DE PRODUÇÃO - EPISÓDIO 1 "E se tudo que você desenhasse virasse realidade?"
+Vídeo: 10 min 6 s, 1920x1080, 24 quadros por segundo, 14.556 quadros, 193 planos, 255 enquadramentos (25 por minuto).
+
+TEMPO MEDIDO (relógio)
+Análise da narração, elenco, cenários, direção e revisão das cenas ... 34 min
+Desenho completo em 1080p (20 máquinas gratuitas do GitHub) .......... 5 min
+Primeira montagem, som e conferência .................................. 9 min
+Correções dos defeitos encontrados (9 planos e o som) ................. 6 min
+Montagem definitiva e conferência ..................................... 8 min
+TOTAL até o MP4 conferido ............................................. cerca de 63 min
+Meta: 60 min. Limite: 90 min.
+
+GARGALOS
+1. Direção: elenco, objetos e cenários novos foram criados do zero. Agora estão na biblioteca.
+2. Gravação do MP4 final nesta máquina (sem placa de vídeo): cerca de 4 a 6 min cada vez, e foi feita duas vezes.
+
+CUSTO: zero. Nenhum serviço pago ou crédito usado.
+
+CONFERÊNCIA AUTOMÁTICA (aprovada)
+Fala começa antes de meio segundo; sem tela preta; sem imagem parada; volume -14,1 LUFS; pico -1,7 dB; nenhum enquadramento acima do limite de duração.
+
+LICENÇAS
+Músicas e efeitos gravados: CC0 (domínio público, OpenGameArt). Demais efeitos: criados pelo motor. Fontes: licença OFL.
+Narração: arquivo enviado por você, gerado na Lovable. Os termos de uso comercial dessa voz não foram verificados por mim.
