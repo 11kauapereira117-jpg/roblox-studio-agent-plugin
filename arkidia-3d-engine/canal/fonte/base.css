@@ -1,0 +1,4 @@
+@font-face{font-family:L;src:url(LilitaOne.ttf)}
+@font-face{font-family:P;src:url(Poppins-SemiBold.ttf)}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;position:relative}body>*{position:absolute}img{display:block}
+.t{font-family:L;paint-order:stroke fill;-webkit-text-stroke-linejoin:round;line-height:.9;white-space:nowrap}

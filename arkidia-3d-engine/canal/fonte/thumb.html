@@ -1,0 +1,15 @@
+<link rel=stylesheet href=base.css><style>
+body{width:1280px;height:720px;background:radial-gradient(circle at 66% 42%,#fff3a0 0,#ffc527 17%,#ff7a1a 38%,#b3207a 66%,#3a0f63 100%)}
+.r{inset:-400px;background:repeating-conic-gradient(from 4deg at 65.5% 47%,rgba(255,255,255,.17) 0 6deg,transparent 6deg 15deg)}
+.o{filter:url(#c) drop-shadow(0 12px 18px rgba(30,0,60,.55))}
+.n{width:190px;filter:drop-shadow(0 8px 8px rgba(40,0,60,.45))}
+</style><div class=r></div>
+<div style="left:560px;top:380px;width:900px;height:460px;background:radial-gradient(closest-side,#fffbe0,rgba(255,235,120,.75) 45%,transparent)"></div>
+<div class=nt style="left:0;top:0"></div>
+<img src=r/ab2.png style="left:602px;top:560px;width:720px;filter:drop-shadow(0 10px 14px rgba(40,0,60,.6))">
+<div class=o style="left:0;top:0;width:1280px;height:720px"><div style="position:absolute;left:628px;top:-62px;width:1130px;height:1009px;transform:scaleX(-1) rotate(4deg);transform-origin:50% 100%">
+<img src=r/e2.png style="position:absolute;width:1130px;"><img src=r/e1.png style="position:absolute;width:1130px;-webkit-mask:linear-gradient(#000 47%,#0000 50%)"></div></div>
+<div class=o style="left:-372px;top:-110px"><img src=r/t3.png style="width:1190px"></div>
+<div class=t style="left:22px;top:478px;font-size:122px;color:#fff;-webkit-text-stroke:26px #1b0838;transform:rotate(-3deg);filter:drop-shadow(0 8px 0 #1b0838)">NÃO DESENHE<br><span style="color:#ffe21f;font-size:138px">ISSO!</span></div>
+<script>[[560,40,-24,1],[1120,250,28,1.0],[1010,10,14,.8],[1150,470,-20,1.1],[640,520,18,.75],[-40,30,-30,1.0],[470,330,30,.6]].forEach(([x,y,r,s])=>{let i=new Image;i.src='r/no2.png';i.className='n';i.style.cssText=`position:absolute;left:${x}px;top:${y}px;transform:rotate(${r}deg) scale(${s})`;document.querySelector('.nt').append(i)})</script>
+<svg width=0 height=0 style="position:absolute"><filter id=c x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters=sRGB><feGaussianBlur in=SourceAlpha stdDeviation=5 /><feComponentTransfer result=g><feFuncA type=linear slope=14 intercept=-.7 /></feComponentTransfer><feFlood flood-color=#fff /><feComposite in2=g operator=in result=w /><feMerge><feMergeNode in=w /><feMergeNode in=SourceGraphic /></feMerge></filter></svg>
