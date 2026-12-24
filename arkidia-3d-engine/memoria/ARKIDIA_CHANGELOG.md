@@ -1,5 +1,8 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 24/12/2026: ARKIDIA_WORLDS_3D V1.0 aprovado
+- Visual aprovado para o primeiro teste comercial; perfil proprio em `perfis/motores.json`. `exportar.py` gera a mesma cidade em qualquer ordem. Regras de direcao em `ARKIDIA_WORLDS_3D_MEMORY.md`.
+
 ## 24/12/2026: WORLDS 3D, refinamento artistico (EXPERIMENTAL)
 - So `mundos3d/`: proporcao de avatar de jogo, rostos discretos, bairro de tijolo e pedra, luz e cor medidas contra a referencia. Animacao, planos e desenho em paralelo mantidos.
 

@@ -7,6 +7,7 @@ Dono do canal: fala portugues, trabalha so pelo celular, quer respostas curtas e
 | O pedido fala de | Perfil | Ler tambem |
 |---|---|---|
 | "E Se Fosse Voce?", episodio longo, YouTube horizontal, narracao de varios minutos, estilo hibrido inspirado no TOI | `ARKIDIA_YOUTUBE_LONG` | `ARKIDIA_YOUTUBE_LONG_MEMORY.md` |
+| WORLDS 3D, mundo absurdo, cidade em miniatura, gigantes, Tel, referencia Gelo Roblox | `ARKIDIA_WORLDS_3D` | `ARKIDIA_WORLDS_3D_MEMORY.md` |
 | TikTok, Facebook, YouTube Shorts, vertical, criatura, clones, personagens 3D | `ARKIDIA_SHORTS_3D` | `ARKIDIA_SHORTS_3D_MEMORY.md` |
 | Vertical em desenho 2D articulado | `ARKIDIA_SHORTS_2D` | `ARKIDIA_SHORTS_2D_MEMORY.md` |
 
