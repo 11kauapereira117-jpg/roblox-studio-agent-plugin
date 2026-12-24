@@ -12,6 +12,7 @@
 | Todos | Uso comercial diario do GitHub Actions e um risco | ver `../REGRAS.md` |
 | 2D | Pose nas emendas muda se `--partes` mudar | manter o mesmo numero num video |
 | 3D | `local.py --preparar` falha na versao estavel: dois arquivos `colab.py`, o de `godot/` e achado primeiro | carregar `import colab, local` nessa ordem; corrigir em `local.py` na proxima versao do 3D |
+| 3D | `opencv` fora de `PACOTES` (`producao/colab.py`), usado na maquina local e no GitHub: episodio com efeitos de `pos.py` falha na montagem | instalar `opencv-python-headless==5.1.0.95`; incluir na proxima versao do 3D e testar no GitHub |
 | 3D | Mais itens em aberto | `../ESTADO.md`, secao "Em aberto" |
 
 ## Resolvidos (causa -> solucao)
