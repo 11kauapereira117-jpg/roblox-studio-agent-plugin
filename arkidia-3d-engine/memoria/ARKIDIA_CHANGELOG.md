@@ -1,5 +1,8 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 24/12/2026: WORLDS 3D V1.4, personagens simples de brinquedo (EXPERIMENTAL)
+- Tudo em `mundos3d/v14/`, por cima da V1.3. Tres modelos parados para escolha. Nenhum outro motor mudou.
+
 ## 24/12/2026: WORLDS 3D V1.3, acabamento limpo e novo andar/correr (EXPERIMENTAL)
 - Tudo em `mundos3d/v13/`, por cima da V1.2. Nenhum arquivo da V1.1, da V1.2 ou de outro motor mudou.
 

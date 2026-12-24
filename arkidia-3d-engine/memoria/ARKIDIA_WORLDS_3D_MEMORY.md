@@ -113,6 +113,17 @@ ESTIMATIVA: episodio de 97 s passaria de 8,4 para uns 16 min de desenho, e o tot
 ### Pendente
 Converter o resto do elenco (so TEL, CHEF, MENINA e DONA foram conferidos); vitrines ainda lisas; velocidade; checar letreiro coberto; legenda na faixa .60 a .74 cobre o Tel em plano aberto (descer ou subir naquele plano).
 
+## DIRECAO ARTISTICA ATUAL (24/12/2026, substitui qualquer mencao a la, trico ou feltro). Comandos em `mundos3d/v14/LEIA.md`
+- Etapa: 3 modelos parados entregues; NENHUM video novo ate o usuario escolher. Depois da escolha: teste de no maximo 15 segundos ("15 segundos so esta bom"), e entao episodio com roteiro e narracao do usuario.
+- Personagem: simplicidade de minifigura e avatar de jogo, geometria limpa e arredondada, rosto minimo e expressivo, cabelo simples ou nenhum. O modelo antigo do Tel nao e mais obrigatorio. Identidade propria, nunca copia. Habitantes diferentes conforme o universo.
+- Material: contraste real (plastico acetinado, metal com reflexo, comida com micro-relevo). Nunca trama de trico em roupa ou pele.
+- Luz: direcional com contorno, canto e fresta escuros, sombra no chao de borda suave.
+- Cenario: um universo por historia, fundo desfocado, objetos secundarios, cor variada. Nunca rua lisa nem a mesma rua sempre.
+- Atuacao: tronco inclina, peso nas pernas e olhar preso no alvo ANTES do corte. Figurante sempre faz algo.
+- Camera so se move por motivo da acao. Gancho no primeiro quadro, regra absurda logo, pausa dramatica, nenhum trecho vazio.
+- Humor brasileiro, sarcasmo, dialogo curto; meme so quando couber; sem excesso de palavrao, sem infantilizar.
+- Meta de episodio: 20 minutos; limite 35.
+
 ## V1.3 (EXPERIMENTAL, 24/12/2026, aguarda aprovacao): acabamento limpo. Comandos em `mundos3d/v13/LEIA.md`
 - Pedido do usuario: nada de tecido, trico, jeans ou fio de cabelo; superficie lisa, cor uniforme, forma arredondada, cara de jogo 3D. Nem Minecraft, nem infantil, nem massinha. Tel: mecha azul, jaqueta azul, camisa vermelha. Tipos de personagem variam conforme o universo de cada historia (brinquedo, objeto, bicho, gente).
 - Principios vistos na referencia: material simples; a riqueza vem da luz quente lateral com sombra lilas, do cenario cheio e de um acento de cor. Quase nao ha ciclo longo de caminhada: planos curtos, corpo sempre em movimento.
