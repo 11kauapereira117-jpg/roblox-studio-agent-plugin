@@ -13,3 +13,5 @@ Mundos absurdos com diferenca de escala. Personagens proprios, arredondados. Nao
 
 Ordem: `blender -b -P exportar.py -- BIB` · na caixa: `GODOT=... desenhar.sh BIB SAIDA 300` · `python som.py padaria_pistas.json som.wav` · `montar.sh SAIDA 300 som.wav final.mp4`.
 Antes do desenho final: amostra com `--passo 24` (12 quadros, 5 s) mostra a cena inteira.
+
+Episodio (padrao): `blocos.sh` e `juntar.sh` desenham e unem; por ultimo `python trilha.py NARRACAO.wav PISTAS.json VIDEO.mp4 FINAL.mp4` escolhe uma musica por virada da historia e escreve `FINAL_creditos.txt`, que vai na legenda da postagem.

@@ -58,7 +58,7 @@ Medido: 2.676 quadros, voz com 3 ms de desvio em tres pontos, -14,1 LUFS, sem te
 Gargalo: escrever a direcao (6 min) e consertos descobertos depois de desenhar (cerca de 7 min somando a junta errada).
 Proposta: amostrar 3 quadros por plano (inicio, meio, fim) antes do desenho; o meio e o fim sozinhos nao mostraram a camera atravessando a caixa.
 
-### Trilha automatica (24/12/2026; EM TESTE, vira padrao so com a aprovacao do usuario)
+### Trilha automatica: PADRAO PERMANENTE (aprovada pelo usuario em 24/12/2026, motor V1.1)
 `mundos3d/trilha.py NARRACAO PISTAS VIDEO SAIDA` le o roteiro e poe uma musica por virada da historia, trocando so o som (imagem copiada). Biblioteca: `mundos3d/trilha/` (`catalogo.json`, `CREDITOS.md`); faixa nova: `trilha_guardar.py`.
 - REPROVADO: 3 musicas de joguinho (OpenGameArt) no episodio inteiro: "nao combina, tem que ser varias trilhas". As tres sairam da biblioteca; as outras de la ficaram como reserva.
 - Agora: trechos de 9 a 22 s, musica nao se repete, 8% a 12%, 14 a 19 dB abaixo da voz, passagem de 1 s. Acervo principal: Incompetech (Kevin MacLeod), comedia classica de internet; exige credito na descricao.

@@ -1,6 +1,6 @@
 # Mudancas dos motores (mais nova primeiro)
 
-## 24/12/2026: trilha automatica do WORLDS 3D (em teste)
+## 24/12/2026: ARKIDIA_WORLDS_3D V1.1, trilha automatica aprovada
 Arquivos novos em `mundos3d/`: `trilha.py`, `trilha_guardar.py`, `trilha/`. Nada existente mudou. Segunda rodada: uma musica por virada, acervo do Incompetech.
 
 ## 24/12/2026: WORLDS 3D, episodio 01 (arquivos novos; motor V1.0 intacto)
