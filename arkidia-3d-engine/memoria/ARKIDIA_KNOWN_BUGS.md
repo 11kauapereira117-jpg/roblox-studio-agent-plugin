@@ -48,3 +48,9 @@
 | WORLDS 3D | Cor de fundo do plano anterior no primeiro quadro do corte | o Godot atualiza o fundo um quadro depois -> `palco.gd` usa ceu proprio (`pintar_ceu`) |
 | WORLDS 3D | Cenario deslocado depois do onibus | o plano move a cidade e o seguinte herdava -> `limpar()` devolve todo cenario ao lugar |
 | WORLDS 3D | Plano vertical corta gente nas laterais | o angulo da lente e medido na altura; a largura e so 56% dela -> afastar a camera ou usar 54 a 62 |
+| WORLDS 3D V1.2 | Desfoque nao aparecia | copia da tela sem niveis de reducao no modo Compatibility -> media de 17 pontos em disco (`lente`) |
+| WORLDS 3D V1.2 | Poeira virava bola branca; mancha de sombra sumia | a lente so enxerga coisa solida -> transparente desenha DEPOIS da lente (prioridade 127) e a mancha e pintada pelo material do chao |
+| WORLDS 3D V1.2 | Video com 3 quadros a mais por bloco | aquecimento do Godot -> `junta12.sh` tira os 2 primeiros e fixa a quantidade |
+| WORLDS 3D V1.2 | Godot fecha sozinho ao gravar | caminho relativo em `--write-movie` -> usar sempre caminho absoluto |
+| WORLDS 3D V1.2 | Mao parava antes do alvo | braco tem 0,50 m; o alvo passava do alcance -> aproximar os pes; o vigia acusa "mao nao encostou" |
+| WORLDS 3D V1.2 | Braco erguido tapa o rosto de quem esta de lado | por a camera do lado para onde a pessoa olha (azimute perto do giro dela) |

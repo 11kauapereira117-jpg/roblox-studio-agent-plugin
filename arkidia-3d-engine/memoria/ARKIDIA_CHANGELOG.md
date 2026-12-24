@@ -1,5 +1,10 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 24/12/2026: ARKIDIA_WORLDS_3D V1.2 (EXPERIMENTAL, aguarda aprovacao; a estavel continua a V1.1)
+- Tudo novo e so em `mundos3d/v12/`. Nenhum arquivo da V1.1 nem dos episodios mudou. Cena antiga roda na V1.2 trocando so a primeira linha (`extends "res://palco12.gd"`).
+- Corpo em pele unica, rosto pintado com expressoes, movimento com peso e contato, luz clara, fundo desfocado, cameras prontas, vigia automatico, som que nasce do movimento.
+- Custo medido: 1,9 vez o tempo de desenho da V1.1.
+
 ## 24/12/2026: WORLDS 3D, episodio 02 (arquivos novos; motor V1.1 intacto)
 - Novos: `mundos3d/energia.py`, `episodios/baterias/` (`palco.gd` e `atos2.gd` servem a qualquer episodio). Nenhum arquivo aprovado mudou.
 

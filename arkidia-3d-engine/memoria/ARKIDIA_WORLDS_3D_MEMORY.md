@@ -93,3 +93,26 @@ Medido: 2.922 quadros, voz com 3 ms de desvio em cinco pontos, -14,4 LUFS, pico 
 Gargalo: desenho (8,4 min), depois refazer (3 min) e queimar a legenda no fim (~2 min).
 Proposta: queimar a legenda de cada trecho enquanto os outros desenham; so sobra unir no final.
 Trilha: usar so as faixas do Incompetech; as de reserva do OpenGameArt sao o estilo reprovado.
+
+## V1.2 (EXPERIMENTAL, 24/12/2026, aguarda aprovacao). Comandos em `mundos3d/v12/LEIA.md`
+UNICA referencia visual, por ordem do usuario: Gelo Roblox. So principios (luz clara e macia, fundo desfocado, personagem grande na tela, camera baixa, reacao exagerada). Nunca o personagem de gorro vermelho, roteiro ou identidade.
+Cabelo do Tel: o usuario deixou livre ("um que tu acha melhor pra fazer"). Escolhido topete esculpido com a mecha azul; jaqueta azul e camisa vermelha mantidas.
+
+### O que foi testado e funciona
+- Corpo em pele unica (sem ombro de bola), tecido, jeans, cabelo com fios; rosto pintado com 24 controles e expressoes de medo, susto, vergonha, indignacao, alegria, sorriso amarelo.
+- Passada com pe preso no chao, corrida, antecipacao, balanco no fim do gesto, mao que encosta no alvo.
+- Luz medida nas tres amostras: p5 .09, p50 .47 a .54, p95 .81 a .83 (referencia: .11 a .20, .45 a .57, .75 a .77).
+- Cameras: `olho`, `filma`, `junta_todos` (acha a distancia para caber todo mundo), `entre`, `zoom_comico`, `pancada`, `atras_de`.
+- Vigia (`--vigia`, `confere.py`): cabeca cortada, personagem pequeno, rosto tapado, pe no chao, congelado, mao que nao encostou, legenda sobre o rosto. Achou defeitos reais nas amostras antes do desenho final. NAO confere: placa ou letreiro coberto.
+- Som (`som12.py`): passos saem do movimento, impacto com peso, musica cala antes do acontecimento. Aceleracao da narracao (`ritmo`) escrita, ainda NAO testada com narracao real.
+
+### Desempenho medido (4 trechos iguais do ep. 02, 1080x1920, 4 processos): segundos por quadro em cada processo
+V1.1 0,61 · V1.2 1,17 (1,9 vez) · V1.2 sem sombra de contato 1,00 · V1.2 sem lente 0,97 · V1.2 em 900x1600 1,00. Amostras de 240 quadros: 74, 89 e 84 s.
+ESTIMATIVA: episodio de 97 s passaria de 8,4 para uns 16 min de desenho, e o total de 28 para uns 36 min. Estoura a meta de 20. Otimizar antes de prometer prazo.
+
+### Pendente
+Converter o resto do elenco (so TEL, CHEF, MENINA e DONA foram conferidos); vitrines ainda lisas; velocidade; checar letreiro coberto; legenda na faixa .60 a .74 cobre o Tel em plano aberto (descer ou subir naquele plano).
+
+## Filosofia narrativa (pedido do usuario; roteiro vem dele com o ChatGPT)
+Gancho absurdo; UM conflito principal; personagens com personalidade; dialogo natural; humor de situacao brasileiro; constrangimento e quebra de expectativa; meme pontual; escolhas que facam comentar; climax de verdade; desfecho inteligente ou engracado.
+Sem palavrao como formula de humor. Sao possibilidades, nunca lista obrigatoria nem repeticao de episodio em episodio.
