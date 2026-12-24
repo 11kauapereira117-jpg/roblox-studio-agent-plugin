@@ -113,9 +113,15 @@ ESTIMATIVA: episodio de 97 s passaria de 8,4 para uns 16 min de desenho, e o tot
 ### Pendente
 Converter o resto do elenco (so TEL, CHEF, MENINA e DONA foram conferidos); vitrines ainda lisas; velocidade; checar letreiro coberto; legenda na faixa .60 a .74 cobre o Tel em plano aberto (descer ou subir naquele plano).
 
-## DIRECAO ARTISTICA ATUAL (24/12/2026, substitui qualquer mencao a la, trico ou feltro). Comandos em `mundos3d/v14/LEIA.md`
-- Etapa: 3 modelos parados entregues; NENHUM video novo ate o usuario escolher. Depois da escolha: teste de no maximo 15 segundos ("15 segundos so esta bom"), e entao episodio com roteiro e narracao do usuario.
-- Personagem: simplicidade de minifigura e avatar de jogo, geometria limpa e arredondada, rosto minimo e expressivo, cabelo simples ou nenhum. O modelo antigo do Tel nao e mais obrigatorio. Identidade propria, nunca copia. Habitantes diferentes conforme o universo.
+## DIRECAO ARTISTICA ATUAL (24/12/2026, substitui qualquer mencao a la, trico ou feltro). Comandos em `mundos3d/v15/LEIA.md`
+- REPROVADOS pelo usuario: os 3 modelos da V1.4 (cabeca grande, cabelo artificial, mecha azul, olho exagerado, brilho de plastico, cara de boneco infantil). Tel antigo abandonado. Nunca voltar a eles.
+- Referencia unica: criador Gelo. Aprender a linguagem; nunca copiar o heroi dele (cabeca cinza, oculos amarelos, terno e chapeu vermelhos), roteiro ou cena.
+- Etapas: A auditoria, B um personagem parado (V1.5, aguarda aprovacao), C cena continua de no maximo 15 segundos, D integracao. Nenhum video antes da aprovacao do personagem.
+- MEDIDO na referencia (3 personagens, regua no quadro, erro de uns 5%): cabeca 0,61 da largura do tronco; braco 0,47 a 0,53; as duas pernas juntas 0,94; tronco da mesma altura das pernas; ombro ao chao 1,9 a 2,1 larguras de tronco. Sem pescoco. Mao = ponta do bloco, sem dedos. Olho oval preto pequeno (0,10 x 0,15 da largura da cabeca), sobrancelha fina, boca de traco. Roupa lisa pintada, quina mais escura. Olho grande so em gigante, crianca ou vilao.
+- MEDIDO no ritmo (4 videos de 124 a 130 s): 91 a 111 planos, media 1,14 a 1,36 s por plano, 0 a 2 cortes nos 3 primeiros segundos, 3 a 8 nos 10 primeiros. Referencia, nao obrigacao.
+- Comum aos 4: heroi com UMA cor forte sobre povo cinza ou pastel; primeiro plano, cidade e fundo sempre cheios; objeto gigante corta o topo do quadro e joga sombra nas pessoas; legenda de uma frase com uma palavra colorida. Muda por universo: material do corpo (figurinha, brinquedo articulado, roupa de inverno), hora do dia e paleta.
+- Movimento visto: braco e perna quase retos, pose larga e clara, troca de pose rapida; parado quase nao mexe, a emocao vem de olhar e postura.
+- Falta o video do banheiro: o usuario ainda nao enviou.
 - Material: contraste real (plastico acetinado, metal com reflexo, comida com micro-relevo). Nunca trama de trico em roupa ou pele.
 - Luz: direcional com contorno, canto e fresta escuros, sombra no chao de borda suave.
 - Cenario: um universo por historia, fundo desfocado, objetos secundarios, cor variada. Nunca rua lisa nem a mesma rua sempre.

@@ -54,3 +54,6 @@
 | WORLDS 3D V1.2 | Godot fecha sozinho ao gravar | caminho relativo em `--write-movie` -> usar sempre caminho absoluto |
 | WORLDS 3D V1.2 | Mao parava antes do alvo | braco tem 0,50 m; o alvo passava do alcance -> aproximar os pes; o vigia acusa "mao nao encostou" |
 | WORLDS 3D V1.2 | Braco erguido tapa o rosto de quem esta de lado | por a camera do lado para onde a pessoa olha (azimute perto do giro dela) |
+
+## Ombro solto e joelho dobrado em boneco com medidas novas (V1.5)
+- Causa: o exportador grava as juntas antes de criar o corpo. Solucao: `medidas()` antes de `exportar`.
