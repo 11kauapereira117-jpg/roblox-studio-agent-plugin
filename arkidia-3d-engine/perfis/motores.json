@@ -104,6 +104,22 @@
     "arkidia-3d-engine/producao/montar.py": {
      "hash": "80cabdc2b2e34d77e1d1bdc45fb37b80b6cab47a",
      "motivo": "24/12/2026: versao estavel contra a atual, mesmo som e legenda, quadros do 2D identicos; montagem do teste_10s e roteiros do diretor iguais"
+    },
+    "arkidia-3d-engine/arkidia/episodio.py": {
+     "hash": "c6ded106a3d234008d3e42703eb5eace59746916",
+     "motivo": "10 planos do Monstro Dancarino exportados com o motor antigo e o novo: impressao digital identica (24/12/2026)"
+    },
+    "arkidia-3d-engine/arkidia/movimento.py": {
+     "hash": "76d4f16e56f5a85c3200fa1a089f49c1130dc170",
+     "motivo": "10 planos do Monstro Dancarino exportados com o motor antigo e o novo: impressao digital identica (24/12/2026)"
+    },
+    "arkidia-3d-engine/godot/exportar.py": {
+     "hash": "a81be07639efc6e3043c41f0b532237e1d4e3ee3",
+     "motivo": "10 planos do Monstro Dancarino exportados com o motor antigo e o novo: impressao digital identica (24/12/2026)"
+    },
+    "arkidia-3d-engine/biblioteca/CREDITOS.md": {
+     "hash": "c8c24106386bfc780351e75c433f5c6a41db68c1",
+     "motivo": "so texto: creditos acrescentados, nenhum codigo le este arquivo"
     }
    }
   },

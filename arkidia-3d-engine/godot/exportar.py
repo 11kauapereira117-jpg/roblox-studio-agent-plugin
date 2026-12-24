@@ -50,6 +50,10 @@ class Rostos:
 
     @staticmethod
     def unir(objs, n):
+        if objs[0].get("pronto"):                                    # arkidia/gente.py: malha inteira, com as proprias normais
+            o = bpy.data.objects.new(f"rosto_{n:04d}", objs[0].data.copy())
+            o.data.name = o.name
+            return o
         bm, mats = bmesh.new(), []
         for o in objs:
             k = len(bm.faces)

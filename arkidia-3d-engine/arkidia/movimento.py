@@ -81,7 +81,8 @@ class Humanoide:
         self.residuo = 0.0
 
     def p(self, papel):
-        return self.W[self.o[papel]].translation
+        o = self.o[papel]
+        return self.W[o[0] if isinstance(o, list) else o].translation
 
     def _sola(self, malhas):
         self.sola, self.canela = {}, {}
@@ -129,9 +130,6 @@ class Humanoide:
         if "pescoco" in self.o:
             meio = Matrix.Identity(3).to_quaternion().slerp(cabeca.to_quaternion(), .5).to_matrix()
             M[self.o["cabeca"]] = M[self.o["pescoco"]] = meio
-        for l in "LR":
-            for papel, m in zip(("braco", "antebraco", "mao"), bracos[l]):
-                M[self.o[papel + l]] = m
         q0 = self.p("quadril")
         P = q0 + Vector(quadril)
         # O quadril baixa o necessario para a perna de apoio alcancar o chao.
@@ -143,6 +141,11 @@ class Humanoide:
                 horiz = (h.x - x) ** 2 + (h.y - y) ** 2
                 if horiz < L * L:
                     P.z = min(P.z, P.z - h.z + z + math.sqrt(L * L - horiz))
+        if callable(bracos):                             # maos levadas a um ponto: precisam do quadril ja no lugar
+            bracos = bracos(P, giro, tronco, cabeca)
+        for l in "LR":
+            for papel, m in zip(("braco", "antebraco", "mao"), bracos[l]):
+                M[self.o[papel + l]] = m
         for l in "LR":
             x, y, z, ang, apoio = pes[l]
             h = P + giro @ (self.p("coxa" + l) - q0)

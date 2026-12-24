@@ -11,7 +11,7 @@ import zlib
 import bpy
 from mathutils import Matrix, Vector
 
-from . import acoes, aderecos, adulto, bichos, blocos, casa, coreografia, malha, cidade, criaturas, figurino, gigante, lugares, magias, metropole, mundos, pecas, pessoas, quadros, reinos, vila
+from . import acoes, aderecos, adulto, bichos, blocos, casa, coreografia, malha, cidade, criaturas, encenar, figurino, gente, gigante, guardiao, lugares, magias, metropole, mundos, palco_horror, pecas, pessoas, quadros, reinos, vila
 from .acoes import FPS, chaves
 from .cena_aprovacao import Ator
 from .estudio import apontar, cor
@@ -138,6 +138,9 @@ CENARIOS.update(reinos.CENARIOS)
 ATOR.update(reinos.ATOR)
 CENARIOS.update(vila.CENARIOS)
 ATOR.update(vila.ATOR)
+CENARIOS.update(palco_horror.CENARIOS)
+ATOR.update(palco_horror.ATOR)
+aderecos.PECAS.update(palco_horror.PECAS)
 
 # ---- montagem -------------------------------------------------------------------------------------
 
@@ -180,10 +183,11 @@ class Grupo:
         self.cr = {n: (criaturas.ESPECIES.get(n) or bichos.Bicho)(n) for n in sorted(quem) if n in criaturas.ESPECIES or n.split("#")[0] in bichos.RECEITAS}
         self.obj = {n: gigante.bando(n) if n.startswith("BANDO") else aderecos.criar(n) for n in sorted({n for _, _, p in self.lista for n in p.get("objetos", {})})}
         self.gig = {n: gigante.Gigante(n) for n in sorted(quem) if n.split("#")[0] in gigante.NOMES}
+        self.gig.update({n: guardiao.Guardiao(n) for n in sorted(quem) if n.split("#")[0] in guardiao.RECEITAS})
         self.h.update({n: g.h for n, g in self.gig.items()})
         for n in sorted(quem - {"MONSTRO", *self.cr, *self.gig}):
             ficha = n.split("#")[0]                                      # "PIZZA#2": outra pessoa com a mesma roupa, dividindo malhas
-            a = self.atores[n] = adulto.AtorAdulto(ficha, n, familias) if figurino.FICHAS[ficha].get("adulto") else Ator(figurino.FICHAS[ficha])
+            a = self.atores[n] = gente.Pessoa(ficha, n, familias) if figurino.FICHAS[ficha].get("gente") else adulto.AtorAdulto(ficha, n, familias) if figurino.FICHAS[ficha].get("adulto") else Ator(figurino.FICHAS[ficha])
             self.h[n] = a.humanoide()
         if "MONSTRO" in quem:
             k = quadros.Kit("MONSTRO")
@@ -285,7 +289,7 @@ class Grupo:
                     self._raiz(nome, fs - 1, loc, giro, esc)
                 for f in range(fs, f1 + 1):
                     self._raiz(nome, f, LONGE, giro, esc)
-            est = dict(f0=f0, fase=sum(map(ord, nome)) % 7, k0=p.get("batida", 0))
+            est = dict(raiz=(loc, giro, esc), elenco=self.h, f0=f0, fase=sum(map(ord, nome)) % 7, k0=p.get("batida", 0))
             if e["acao"] in acoes.MOVER:
                 est["tj"] = acoes.MOVER[e["acao"]](n if acoes.K24 == 1 else round(n * acoes.K24) + 2, e)
             frente = Matrix.Rotation(math.radians(giro), 3, 'Z') @ Vector((0, -1, 0))
@@ -325,7 +329,8 @@ class Grupo:
                             self.passos[fa] = esc
                             x = h.p("pe" + l).x * esc
                             c = loc + frente * (s - zero) * esc + Matrix.Rotation(math.radians(giro), 3, 'Z') @ Vector((x, 0, 0))
-                            self._poeira(fa, f1, c, esc)
+                            if nome == "MONSTRO" or "gigante" in type(self.gig[nome]).__module__:      # so gigante levanta poeira
+                                self._poeira(fa, f1, c, esc)
         for nome, o in self.obj.items():
             self._objeto(nome, o, f0, f1, p.get("objetos", {}).get(nome), p.get("batida", 0))
         for t in p.get("poeira", []):
@@ -444,7 +449,7 @@ class Grupo:
             if e is None or e.get("longe"):
                 continue
             nome = chaves(e.get("rosto", "neutro" if isinstance(a, adulto.AtorAdulto) else "alegre"), u)
-            if nome in adulto.CARAS and isinstance(a, adulto.AtorAdulto):
+            if (nome in adulto.CARAS or nome in gente.CARAS) and isinstance(a, adulto.AtorAdulto):
                 a.rosto(nome, **self._cara(p, n, e, nome, u, t))
                 continue
             nome = INFANTIL.get(nome, nome)

@@ -18,6 +18,10 @@
 ## Resolvidos (causa -> solucao)
 | Perfil | Defeito | Causa -> solucao |
 |---|---|---|
+| 3D HORROR | Cabelo em laminas com manchas pretas ou claras | lamina virada para dentro -> `gente.Corpo` vira todas para fora e usa a normal da cabeca; pai sem laminas |
+| 3D HORROR | Olho do guardiao com recorte serrilhado | palpebra de baixo cruzava a de cima no humor feroz -> 0 |
+| 3D HORROR | Mao que nao chega em outro personagem | guardioes sao posados antes das pessoas: "NOME:Osso" so de pessoa para guardiao; no sentido contrario, ponto do mundo |
+| 3D HORROR | Ponta no cotovelo dobrado | saliencia extra na malha do antebraco -> removida |
 | 3D | Diretor automatico parou de abrir depois do ep. 1 | o longo gravou por cima de `producao/direcao.py` -> arquivo original devolvido, o do longo virou `direcao_longa.py`; `motor.py` e o teste agora acusam isso |
 | Longo | Boneco na frente ou atras do objeto errado | profundidade da foto perdia precisao na conversao de cor -> conversao inversa exata no shader de `mundo.gd` |
 | Longo | Imagem parada em 337 e 340 s | cena de apagar sem movimento -> mao e borracha em movimento |

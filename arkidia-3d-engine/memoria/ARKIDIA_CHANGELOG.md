@@ -1,5 +1,9 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 24/12/2026: SHORTS_3D, perfil HORROR (EXPERIMENTAL, aguarda aprovacao; a versao estavel nao mudou)
+- Novos, so do 3D: `arkidia/gente.py`, `guardiao.py`, `encenar.py` (contato de maos e pes), `palco_horror.py`; `producao/horror.py` (som e legenda), `desenhar.py`, `amostra.py`, `preparar_gente.py`.
+- `episodio.py`, `movimento.py`, `exportar.py`: ganchos. Prova: 10 planos do Monstro Dancarino com impressao digital identica antes e depois.
+
 ## 24/12/2026: ponto de restauracao do SHORTS_3D
 - Backups antigos conferidos e restauracao provada do zero. Nenhum codigo de motor mudou.
 

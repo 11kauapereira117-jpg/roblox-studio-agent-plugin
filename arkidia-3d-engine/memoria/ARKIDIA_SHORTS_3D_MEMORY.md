@@ -32,3 +32,10 @@ Aprovar em 540x960; 1080x1920 so depois de aprovado.
 
 ## Reprovado, nao voltar
 Massinha, brinquedo, pastel, tudo arredondado; stickman; humano arredondado feito do zero; cabeca gigante, sorriso permanente, gesto infantil.
+
+## Perfil HORROR (experimental, episodio "Todo mundo tem um monstro de estimacao")
+- Fluxo: `episodios/sombra_tres_batidas/direcao.py A|B PASTA` -> `producao/desenhar.py PASTA 720x1280` -> `producao/horror.py PASTA/quadros narracao.wav pistas.json saida.mp4`. Olhar antes: `producao/amostra.py` (cerca de 1 min por cena).
+- Poses por chaves em segundos: acao `cena` (`arkidia/encenar.py`), curva "seco" para golpe, maos em `"SOMBRA:RightLowerArm:.55"`.
+- Guardioes: SOMBRA, MUSGO, BRUMA, FERRUGEM. Expressao so com palpebras: feroz, atento, terno, triste, medo, sereno. Pessoas: LUCAS_R, PAI_R, MENINO_R, MENINA_R.
+- Cenario `quarto18` (manha, atual, noite); objeto BOLO. Som `tres_batidas` e fixo: nunca mudar dentro do episodio.
+- Legenda: Anton amarela com contorno preto, destaque branco, centro em 66% da altura.
