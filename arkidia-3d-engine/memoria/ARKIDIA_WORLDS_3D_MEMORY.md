@@ -59,7 +59,8 @@ Gargalo: escrever a direcao (6 min) e consertos descobertos depois de desenhar (
 Proposta: amostrar 3 quadros por plano (inicio, meio, fim) antes do desenho; o meio e o fim sozinhos nao mostraram a camera atravessando a caixa.
 
 ### Trilha automatica (24/12/2026; EM TESTE, vira padrao so com a aprovacao do usuario)
-`mundos3d/trilha.py NARRACAO PISTAS VIDEO SAIDA` escolhe 2 ou 3 musicas pelo roteiro e troca so o som (imagem copiada). Biblioteca: `mundos3d/trilha/` (15 faixas, `catalogo.json`, `CREDITOS.md`); faixa nova: `trilha_guardar.py`.
-- Musica do primeiro ao ultimo instante, 8% a 12%, uns 17 dB abaixo da voz, passagem de 1,6 s; faixa que volta continua de onde parou. `trilha_fixa` nas pistas manda na escolha.
-- Panetone: 4 trechos com 3 musicas; antes eram 8 trocas em 89 s. Tempo do comando: poucos segundos.
-- Pixabay, Mixkit e Incompetech bloqueados nesta rede; so OpenGameArt abriu. Fora: CC-BY-SA e GPL.
+`mundos3d/trilha.py NARRACAO PISTAS VIDEO SAIDA` le o roteiro e poe uma musica por virada da historia, trocando so o som (imagem copiada). Biblioteca: `mundos3d/trilha/` (`catalogo.json`, `CREDITOS.md`); faixa nova: `trilha_guardar.py`.
+- REPROVADO: 3 musicas de joguinho (OpenGameArt) no episodio inteiro: "nao combina, tem que ser varias trilhas". As tres sairam da biblioteca; as outras de la ficaram como reserva.
+- Agora: trechos de 9 a 22 s, musica nao se repete, 8% a 12%, 14 a 19 dB abaixo da voz, passagem de 1 s. Acervo principal: Incompetech (Kevin MacLeod), comedia classica de internet; exige credito na descricao.
+- Climas: natal, curiosidade, comedia, aventura, tensao_leve, plano, comemoracao, surpresa. `trilha_fixa` nas pistas manda na escolha.
+- Mixkit barra programa automatico; Pixabay bloqueado nesta rede. Os 3 videos do Gelo Roblox nao batem com nenhuma das 65 faixas comparadas.

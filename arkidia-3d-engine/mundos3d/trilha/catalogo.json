@@ -1,19 +1,385 @@
 {
- "natal_sinos": {
+ "jingle_bells_animado": {
+  "categorias": [
+   "natal"
+  ],
+  "titulo": "Jingle Bells",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 100.0,
+  "entrada": 2.51,
+  "no_celular": 0.7,
+  "oscila_db": 5.7
+ },
+ "natal_deck_the_halls": {
   "categorias": [
    "natal",
-   "aventura",
    "comemoracao"
   ],
-  "titulo": "Happy synths loop (with slight Christmas feeling)",
-  "autor": "3xBlast",
-  "licenca": "CC0",
-  "origem": "https://opengameart.org/content/happy-synths-loop-with-slight-christmas-feeling",
+  "titulo": "Deck the Halls B",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
   "conferido": "2026-12-24",
-  "segundos": 84.0,
-  "entrada": 0.37,
+  "segundos": 100.0,
+  "entrada": 0,
+  "no_celular": 0.72,
+  "oscila_db": 5.6
+ },
+ "natal_housetop": {
+  "categorias": [
+   "natal"
+  ],
+  "titulo": "Up on a Housetop",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 65.5,
+  "entrada": 0,
+  "no_celular": 0.68,
+  "oscila_db": 7.2
+ },
+ "natal_boas_festas": {
+  "categorias": [
+   "natal"
+  ],
+  "titulo": "We Wish you a Merry Christmas",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 100.0,
+  "entrada": 45.75,
+  "no_celular": 0.68,
+  "oscila_db": 16.0
+ },
+ "sneaky_snitch": {
+  "categorias": [
+   "curiosidade",
+   "tensao_leve"
+  ],
+  "titulo": "Sneaky Snitch",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 100.0,
+  "entrada": 0,
+  "no_celular": 0.06,
+  "oscila_db": 13.6
+ },
+ "investigacao": {
+  "categorias": [
+   "curiosidade"
+  ],
+  "titulo": "Investigations",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 92.2,
+  "entrada": 0,
+  "no_celular": 0.42,
+  "oscila_db": 24.2
+ },
+ "sneaky_adventure": {
+  "categorias": [
+   "curiosidade",
+   "plano"
+  ],
+  "titulo": "Sneaky Adventure",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 72.0,
+  "entrada": 0,
+  "no_celular": 0.16,
+  "oscila_db": 21.1
+ },
+ "scheming_weasel": {
+  "categorias": [
+   "tensao_leve",
+   "comedia"
+  ],
+  "titulo": "Scheming Weasel (faster version)",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 85.5,
+  "entrada": 0,
+  "no_celular": 0.38,
+  "oscila_db": 12.6
+ },
+ "rei_da_montanha": {
+  "categorias": [
+   "tensao_leve"
+  ],
+  "titulo": "Hall of the Mountain King",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 100.0,
+  "entrada": 0,
+  "no_celular": 0.49,
+  "oscila_db": 17.1
+ },
+ "run_amok": {
+  "categorias": [
+   "aventura",
+   "tensao_leve"
+  ],
+  "titulo": "Run Amok",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 99.2,
+  "entrada": 0,
+  "no_celular": 0.38,
+  "oscila_db": 6.4
+ },
+ "marty_tem_um_plano": {
+  "categorias": [
+   "plano",
+   "curiosidade"
+  ],
+  "titulo": "Marty Gots a Plan",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 100.0,
+  "entrada": 0,
+  "no_celular": 0.6,
+  "oscila_db": 26.9
+ },
+ "agenda_secreta": {
+  "categorias": [
+   "plano",
+   "curiosidade"
+  ],
+  "titulo": "Hidden Agenda",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 99.8,
+  "entrada": 0,
+  "no_celular": 0.28,
+  "oscila_db": 11.3
+ },
+ "monkeys_spinning": {
+  "categorias": [
+   "comemoracao",
+   "aventura",
+   "comedia"
+  ],
+  "titulo": "Monkeys Spinning Monkeys",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 100.0,
+  "entrada": 0,
+  "no_celular": 0.31,
+  "oscila_db": 8.4
+ },
+ "vencedor": {
+  "categorias": [
+   "comemoracao"
+  ],
+  "titulo": "Winner Winner!",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 100.0,
+  "entrada": 0,
+  "no_celular": 0.23,
+  "oscila_db": 6.8
+ },
+ "life_of_riley": {
+  "categorias": [
+   "comemoracao",
+   "aventura"
+  ],
+  "titulo": "Life of Riley",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 100.0,
+  "entrada": 0,
+  "no_celular": 0.2,
+  "oscila_db": 8.0
+ },
+ "carefree": {
+  "categorias": [
+   "comemoracao",
+   "aventura"
+  ],
+  "titulo": "Carefree",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 100.0,
+  "entrada": 0,
+  "no_celular": 0.4,
+  "oscila_db": 4.7
+ },
+ "chamado_aventura": {
+  "categorias": [
+   "aventura"
+  ],
+  "titulo": "Call to Adventure",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 100.0,
+  "entrada": 0,
+  "no_celular": 0.61,
+  "oscila_db": 10.6
+ },
+ "the_builder": {
+  "categorias": [
+   "aventura",
+   "comedia"
+  ],
+  "titulo": "The Builder",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 100.0,
+  "entrada": 7.58,
+  "no_celular": 0.24,
+  "oscila_db": 16.0
+ },
+ "quirky_dog": {
+  "categorias": [
+   "comedia"
+  ],
+  "titulo": "Quirky Dog",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 99.8,
+  "entrada": 0,
+  "no_celular": 0.56,
+  "oscila_db": 5.6
+ },
+ "pixel_polka": {
+  "categorias": [
+   "comedia",
+   "aventura"
+  ],
+  "titulo": "Pixel Peeker Polka - faster",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 100.0,
+  "entrada": 0,
   "no_celular": 0.13,
-  "oscila_db": 10.3
+  "oscila_db": 8.9
+ },
+ "hyperfun": {
+  "categorias": [
+   "comedia",
+   "comemoracao"
+  ],
+  "titulo": "Hyperfun",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 100.0,
+  "entrada": 0,
+  "no_celular": 0.78,
+  "oscila_db": 4.3
+ },
+ "spazzmatica": {
+  "categorias": [
+   "comedia"
+  ],
+  "titulo": "Spazzmatica Polka",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 96.0,
+  "entrada": 0,
+  "no_celular": 0.44,
+  "oscila_db": 2.4
+ },
+ "fluffing_a_duck": {
+  "categorias": [
+   "surpresa",
+   "comedia"
+  ],
+  "titulo": "Fluffing a Duck",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 63.0,
+  "entrada": 0,
+  "no_celular": 0.32,
+  "oscila_db": 8.4
+ },
+ "comic_plodding": {
+  "categorias": [
+   "surpresa",
+   "comedia"
+  ],
+  "titulo": "Comic Plodding",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 94.5,
+  "entrada": 0,
+  "no_celular": 0.51,
+  "oscila_db": 14.0
+ },
+ "merry_go": {
+  "categorias": [
+   "surpresa",
+   "comedia"
+  ],
+  "titulo": "Merry Go",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 100.0,
+  "entrada": 0,
+  "no_celular": 0.8,
+  "oscila_db": 10.2
+ },
+ "bumbly_march": {
+  "categorias": [
+   "surpresa",
+   "comedia"
+  ],
+  "titulo": "Bumbly March",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-24",
+  "segundos": 57.0,
+  "entrada": 0,
+  "no_celular": 0.33,
+  "oscila_db": 16.4
  },
  "natal_cidade": {
   "categorias": [
@@ -58,37 +424,6 @@
   "no_celular": 0.38,
   "oscila_db": 5.2
  },
- "comedia_jardim": {
-  "categorias": [
-   "comedia",
-   "tensao_leve",
-   "curiosidade"
-  ],
-  "titulo": "Trouble in the garden",
-  "autor": "Augmentality (Brandon Morris)",
-  "licenca": "CC0",
-  "origem": "https://opengameart.org/content/trouble-in-the-garden",
-  "conferido": "2026-12-24",
-  "segundos": 100.0,
-  "entrada": 18.51,
-  "no_celular": 0.61,
-  "oscila_db": 16.7
- },
- "comedia_acustica": {
-  "categorias": [
-   "surpresa",
-   "comedia"
-  ],
-  "titulo": "Comedy Funny Background Song",
-  "autor": "Almitory",
-  "licenca": "CC0",
-  "origem": "https://opengameart.org/content/comedy-funny-background-song",
-  "conferido": "2026-12-24",
-  "segundos": 88.2,
-  "entrada": 0.58,
-  "no_celular": 0.18,
-  "oscila_db": 12.0
- },
  "comedia_confusao": {
   "categorias": [
    "comedia",
@@ -100,7 +435,7 @@
   "origem": "https://opengameart.org/content/trouble-orchestra",
   "conferido": "2026-12-24",
   "segundos": 74.2,
-  "entrada": 1.38,
+  "entrada": 0,
   "no_celular": 0.61,
   "oscila_db": 7.5
  },
@@ -130,7 +465,7 @@
   "origem": "https://opengameart.org/content/catch-me-if-you-can",
   "conferido": "2026-12-24",
   "segundos": 100.0,
-  "entrada": 4.99,
+  "entrada": 0,
   "no_celular": 0.32,
   "oscila_db": 4.8
  },
@@ -205,7 +540,7 @@
   "origem": "https://opengameart.org/content/school-of-quirks",
   "conferido": "2026-12-24",
   "segundos": 99.8,
-  "entrada": 5.24,
+  "entrada": 0,
   "no_celular": 0.17,
   "oscila_db": 12.1
  },

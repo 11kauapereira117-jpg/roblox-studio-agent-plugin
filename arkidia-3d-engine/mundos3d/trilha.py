@@ -1,4 +1,4 @@
-"""Trilha automatica do WORLDS 3D: le o roteiro com os tempos, escolhe 2 ou 3 musicas da biblioteca local e troca so o som do video pronto.
+"""Trilha automatica do WORLDS 3D: le o roteiro com os tempos, escolhe varias musicas da biblioteca local, uma por virada da historia, e troca so o som do video pronto.
 Uso: python trilha.py NARRACAO.wav PISTAS.json VIDEO.mp4 SAIDA.mp4 [--so-escolher]
 PISTAS: legendas [[ini, fim, "TEXTO"]], sons [[t, nome, volume, lado]]. Opcional "trilha_fixa": [[ini, "nome da faixa"], ...] manda na escolha.
 Imagem copiada sem recomprimir. SAIDA_creditos.txt: o que colar na descricao, se alguma faixa pedir credito."""
@@ -8,17 +8,18 @@ from scipy.signal import butter, resample_poly, sosfilt
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI + "/../producao")
 import horror as H
 SR = H.SR
-CLIMAS = ["natal", "curiosidade", "comedia", "aventura", "tensao_leve", "comemoracao", "surpresa"]
+CLIMAS = ["natal", "curiosidade", "comedia", "aventura", "tensao_leve", "plano", "comemoracao", "surpresa"]
 PISTAS = {  # comeco de palavra -> clima (sem acento). Numero: forca
  "natal": "natal:3 panetone:2 noel:3 ceia:2 rena:2 chocotone:2 presente:1 neve:1",
- "curiosidade": "vivemos:1 moram:1 morar:1 cidade:1 existe:1 segredo:2 imagine:2 descobr:1 misteri:2 estranh:2 por_que:1",
+ "curiosidade": "vivemos:1 moram:1 morar:1 existe:1 unico_problema:4 todo_ano:2 sobreviv:2 gigante:1 segredo:2 imagine:2 descobr:1 misteri:2 estranh:2 por_que:1",
  "comedia": "fugi:2 bombo:2 insetos:3 prato:1 infelizmente:1 vizinho:2 garagem:1 prefeito:1 grit:1 ridicul:2 crianca:1 empurr:1",
- "aventura": "construi:2 viagem:2 viaj:2 explor:2 caminho:1 corre:1 plano:1 ideia:2 jornada:2",
- "tensao_leve": "repente:3 desaparec:3 balanc:2 faca:3 gigante:1 dividi:2 sobreviv:1 calmos:1 perd:1 problema:1 perig:2 meio:1 enorme:1",
+ "aventura": "construi:2 viagem:2 viaj:2 explor:2 caminho:1 corre:1 jornada:2",
+ "plano": "ideia:5 plano:3 reuni:3 empurr:2 truque:3 enganar:3 insetos:1",
+ "tensao_leve": "repente:3 desaparec:3 balanc:2 faca:3 gigante:1 dividi:2 calmos:1 perd:1 problema:1 perig:2 meio:1 enorme:1",
  "comemoracao": "funcionou:4 livres:4 finalmente:2 venc:3 festa:1 novas:1 abrimos:2 elegemos:2 consegui:3",
  "surpresa": "so_que:4 seguinte:2 descobrimos:3 caido:2 mudar:2 acho:1 doados:2 entao:1 dentro_de_uma_caixa:3"}
 LEX = {c: [(k.replace("_", " "), int(v)) for k, v in (p.split(":") for p in t.split())] for c, t in PISTAS.items()}
-VIZINHO = {("natal", "curiosidade"): .7, ("natal", "aventura"): .5, ("natal", "comemoracao"): .8, ("natal", "comedia"): .3, ("comedia", "tensao_leve"): .8, ("tensao_leve", "comedia"): .8,
+VIZINHO = {("natal", "curiosidade"): .7, ("natal", "aventura"): .5, ("natal", "comemoracao"): .8, ("natal", "comedia"): .3, ("comedia", "tensao_leve"): .4, ("tensao_leve", "comedia"): .8,
            ("comedia", "curiosidade"): .6, ("curiosidade", "comedia"): .5, ("comemoracao", "aventura"): .7, ("aventura", "comemoracao"): .7, ("surpresa", "comedia"): .6, ("comedia", "surpresa"): .4}
 limpo = lambda t: " " + re.sub(r"[^a-z0-9 ]+", " ", unicodedata.normalize("NFD", t.lower().replace("|", " ").replace("*", "")).encode("ascii", "ignore").decode()) + " "
 
@@ -34,8 +35,8 @@ def notas(L):
     return N
 
 
-def escolher(L, d, tema=None, trocas=3):
-    """Divide a historia em ate trocas+1 trechos. Trocar custa caro; cada trecho dura no minimo 11 s; abre com o tema; o fim puxa surpresa comica."""
+def escolher(L, d, tema=None, trocas=7):
+    """Uma musica por virada da historia: cada trecho dura de 9 a 22 s; musica nao se repete; abre com o tema; o fim puxa surpresa comica."""
     N = notas(L); tot = N.sum(0)
     tema = tema or ("natal" if tot[0] >= 3 else CLIMAS[1 + int(np.argmax(tot[1:3]))])
     N[:, CLIMAS.index(tema)] += .35                                          # o tema e o clima padrao da historia
@@ -45,25 +46,23 @@ def escolher(L, d, tema=None, trocas=3):
         M[:, CLIMAS.index(a)] += v * N[:, CLIMAS.index(b)]
     ini = [i for i, x in enumerate(L) if i == 0 or x[0] - L[i - 1][1] > -.001 and re.search(r"^( e | mas | so que | de repente | quando | finalmente | funcionou| meu | uma faca| construimos| ele )", limpo(x[2])) or i and x[0] - L[i - 1][1] > .12]
     ac = np.vstack([np.zeros(len(CLIMAS)), np.cumsum(M, 0)]); fim = len(L); t = lambda i: L[i][0] if i < fim else d
-    melhor = (-1e9, None)
-    def anda(i, partes, s):
-        nonlocal melhor
-        for j in [k for k in ini if k > i] + [fim]:
-            if t(j) - t(i) < 11 and not (i == 0 and j == fim): continue
-            for c, nome in enumerate(CLIMAS):
-                if (not partes and nome != tema) or (partes and nome == partes[-1][1]): continue
-                novo = partes + [(i, nome)]; v = s + ac[j, c] - ac[i, c] - (0 if not partes else 3 if nome in [p[1] for p in partes] else 5)
-                if len({p[1] for p in novo}) > 3: continue
-                if j == fim: melhor = max(melhor, (v, novo), key=lambda z: z[0])
-                elif len(novo) <= trocas: anda(j, novo, v)
-    anda(0, [], 0)
+    B = {(0, None): (0.0, [])}                                               # melhor caminho ate cada virada, por ultimo clima
+    for i in ini:
+        for (i_, ant), (s, partes) in [z for z in B.items() if z[0][0] == i]:
+            for j in [k for k in ini if k > i] + [fim]:
+                if t(j) - t(i) < 9 or t(j) - t(i) > 22 or len(partes) > trocas: continue
+                for c, nome in enumerate(CLIMAS):
+                    if nome == ant or (not partes and nome != tema): continue
+                    v = s + ac[j, c] - ac[i, c] - (0 if not partes else 1.5 + 1.5 * (nome in [q[1] for q in partes]))
+                    if v > B.get((j, nome), (-1e9,))[0]: B[(j, nome)] = (v, partes + [(i, nome)])
+    melhor = max((z for k, z in B.items() if k[0] == fim), key=lambda z: z[0])
     return [[round(t(i), 2) if i else 0.0, c] for i, c in melhor[1]]
 
 
 def faixa(cat, clima, usadas):
-    """Primeiro as que tem esse clima como principal; empate: sem exigencia de credito; depois a ordem do catalogo (as preferidas primeiro)."""
-    v = [(f["categorias"].index(clima), f["licenca"] != "CC0", k, n) for k, (n, f) in enumerate(cat.items()) if clima in f["categorias"] and n not in usadas]
-    return min(v)[3]
+    """Primeiro as que tem esse clima como principal; empate: a ordem do catalogo (as preferidas primeiro)."""
+    v = [(f["categorias"].index(clima), k, n) for k, (n, f) in enumerate(cat.items()) if clima in f["categorias"] and n not in usadas]
+    return min(v)[-1]
 
 
 def tocar(f, nome, d, ini=None):
@@ -83,8 +82,8 @@ def misturar(narr, P, d, cat):
         partes = [[a, None, nome] for a, nome in plano]
     else:
         for a, c in escolher(P["legendas"], d, P.get("tema")):
-            usadas.setdefault(c, faixa(cat, c, usadas.values())); partes.append([a, c, usadas[c]])
-    fala = np.abs(v) > .05; rv = np.sqrt((v[fala] ** 2).mean()); m = np.zeros((n, 2)); X = 1.6         # X: segundos de passagem entre musicas
+            n_ = faixa(cat, c, usadas); usadas[n_] = 1; partes.append([a, c, n_])
+    fala = np.abs(v) > .05; rv = np.sqrt((v[fala] ** 2).mean()); m = np.zeros((n, 2)); X = 1.0         # X: segundos de passagem entre musicas
     ja = {}
     for i, p in enumerate(partes):
         a = max(0, p[0] - X * .6) if i else 0; b = min(d, partes[i + 1][0] + X * .4) if i + 1 < len(partes) else d
@@ -92,7 +91,8 @@ def misturar(narr, P, d, cat):
         ja[p[2]] = ja[p[2]] if ja[p[2]] < cat[p[2]]["segundos"] - 15 else None
         y /= np.percentile(np.abs(y), 99.8)                                                            # 1,0 = amplitude cheia da gravacao
         q = int(.5 * SR); mv = np.sqrt(np.maximum(1e-9, np.convolve((y ** 2).mean(1)[::480], np.ones(200) / 200, "same"))); ref = np.sqrt((y ** 2).mean())
-        y *= np.interp(np.arange(len(y)) / 480, np.arange(len(mv)), np.clip((ref / mv) ** .5, .7, 1.5))[:, None]   # trechos baixos sobem, altos descem
+        y *= np.interp(np.arange(len(y)) / 480, np.arange(len(mv)), np.clip((ref / mv) ** .75, .5, 3))[:, None]   # trechos baixos sobem, altos descem
+        y /= np.percentile(np.abs(y), 99.8); r_ = np.sqrt((y ** 2).mean()); y = np.tanh(y * (q_ := float(np.clip(.26 / r_, 1, 3)))) / np.tanh(q_)   # gravacao cheia de picos (pizzicato) ganha corpo
         g = float(np.clip(rv * 10 ** (-14 / 20) / np.sqrt((y ** 2).mean()), .08, .12)); p.append(round(g, 3))    # uns 17 dB abaixo da voz durante a fala, sempre entre 8% e 12%
         k = int(X * SR); s = np.sin(np.linspace(0, np.pi / 2, k))[:, None]
         if i: y[:k] *= s
@@ -113,8 +113,8 @@ if __name__ == "__main__":
     if "--so-escolher" in sys.argv:
         print(escolher(P["legendas"], d, P.get("tema"))); sys.exit()
     t, partes, med = misturar(narr, P, d, cat); w = sai[:-4] + "_som.wav"; sf.write(w, t, SR)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", w, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", H.volume_final(w, {"limpo": True}), "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", w, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", H.volume_final(w, {"limpo": True}).replace("limit=0.80", "limit=0.68"), "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
                     "-metadata:s:a:0", "language=por", "-movflags", "+faststart", "-t", f"{d:.3f}", sai], check=True); os.remove(w)
     for a, c, nome, g in partes: print(f"{a:6.2f}s  {c or 'fixa':12s} {nome:20s} volume {g:.0%}  {cat[nome]['licenca']}")
     print(med); cr = sorted({f"\"{cat[p[2]]['titulo']}\" por {cat[p[2]]['autor']}, licenca {cat[p[2]]['licenca']}: {cat[p[2]]['origem']}" for p in partes if cat[p[2]]["licenca"] != "CC0"})
-    open(sai[:-4] + "_creditos.txt", "w").write("\n".join(["Musica (alterada: recorte e volume):"] + cr) + "\n" if cr else "Nenhuma faixa exige credito.\n")
+    open(sai[:-4] + "_creditos.txt", "w").write("\n".join(["Musicas (recortadas, volume ajustado):"] + cr) + "\n" + "Licenca: https://creativecommons.org/licenses/by/4.0/\n" * any("CC-BY 4.0" in q for q in cr) if cr else "Nenhuma faixa exige credito.\n")
