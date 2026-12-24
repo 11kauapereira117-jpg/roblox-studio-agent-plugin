@@ -1,0 +1,8 @@
+# inedito ate a publicacao: narracao, legendas, pistas e video ficam fora do repositorio publico
+*.mp3
+*.wav
+*.mp4
+pistas.json
+pistas.py
+leg.json
+palavras.json
