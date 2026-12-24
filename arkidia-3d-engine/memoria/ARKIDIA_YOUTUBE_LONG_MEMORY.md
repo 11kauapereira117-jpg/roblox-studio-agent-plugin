@@ -39,3 +39,11 @@ Otimizar no proximo: elenco ja pronto deve cortar a direcao; gravar o MP4 uma ve
 
 ## Reprovado, nao voltar
 Milo e cores da primeira previa; Teo/Caju/Duda; estilos A/B/C; voz Kokoro em portugues; degrade e cara de avatar.
+
+## Shorts tirados do episodio longo (24/12/2026)
+- `episodios/ep01_desenhos/shorts.py OBRA SAIDA 1|2|3 [--folha]`: recorta o episodio pronto para 1080x1920 a 30 quadros, sem redesenhar nem tocar no motor. Usa os planos SEM legenda (`fim/planos/*/plano.mkv`) e as faixas separadas de voz e efeitos: guardar essas pastas no fim de cada episodio longo, sem elas a legenda antiga vem queimada.
+- `--folha` mostra um quadro a cada meio segundo antes de gravar (~20 s). Camera por plano: enche a tela, quadro largo sobre fundo desfocado, ou tela dividida.
+- Legenda de 150 (104 ficou pequena no celular); em tela dividida, legenda na emenda para nao cobrir rosto.
+- Fim: capa oficial do episodio e chamada escrita. Chamada falada so com audio da mesma voz enviado pelo usuario.
+- Textos: `episodios/ep01_desenhos/entrega/SHORTS_titulos_descricoes.txt`.
+- Tempo medido: 13 min 17 s para os tres (primeira gravacao em 9 min; legenda pequena e um rosto coberto obrigaram a gravar de novo). Proximo: por a legenda ja na folha de amostra.
