@@ -5,7 +5,7 @@
    "situacao": "ESTAVEL",
    "estavel": {
     "tag": "ARKIDIA_YOUTUBE_LONG_V1.0_STABLE",
-    "commit": ""
+    "commit": "68134d22926effc04a435e58a281b5547636b492"
    },
    "arquivos": [
     "godot_longo/",
@@ -44,7 +44,7 @@
    "situacao": "ESTAVEL",
    "estavel": {
     "tag": "ARKIDIA_SHORTS_3D_V1.0_STABLE",
-    "commit": "2878690"
+    "commit": "2878690fa93b520568aa562d46ae7411daa7f452"
    },
    "arquivos": [
     "arkidia/",
@@ -111,7 +111,7 @@
    "situacao": "PRESERVADO",
    "estavel": {
     "tag": "ARKIDIA_SHORTS_2D_V1.0_STABLE",
-    "commit": "2878690"
+    "commit": "2878690fa93b520568aa562d46ae7411daa7f452"
    },
    "arquivos": [
     "godot2d/",

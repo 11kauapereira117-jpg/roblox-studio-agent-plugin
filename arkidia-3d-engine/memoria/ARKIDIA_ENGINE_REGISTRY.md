@@ -4,7 +4,7 @@ Fonte automatica: `perfis/motores.json` (lista de arquivos por perfil). Conferir
 
 | Perfil | Onde fica | Versao estavel | Commit | Prova |
 |---|---|---|---|---|
-| ARKIDIA_YOUTUBE_LONG | `godot_longo/`, `producao/longo*.py`, `producao/direcao_longa.py`, `perfis/ARKIDIA_YOUTUBE_LONG.json` | `ARKIDIA_YOUTUBE_LONG_V1.0_STABLE` | ver `perfis/motores.json` | episodio 1 (10 min 6 s), aprovado |
+| ARKIDIA_YOUTUBE_LONG | `godot_longo/`, `producao/longo*.py`, `producao/direcao_longa.py`, `perfis/ARKIDIA_YOUTUBE_LONG.json` | `ARKIDIA_YOUTUBE_LONG_V1.0_STABLE` | `68134d2` | episodio 1 (10 min 6 s), aprovado |
 | ARKIDIA_SHORTS_3D | `arkidia/`, `godot/`, `producao/diretor.py`, `producao/direcao.py`, `producao/episodio.py`, `perfis/tiktok_facebook.json` e `perfis/curto.json` | `ARKIDIA_SHORTS_3D_V1.0_STABLE` | `2878690` | "O monstro dancarino" e "O problema dos clones", publicados |
 | ARKIDIA_SHORTS_2D | `godot2d/`, `producao/dois_d.py`, `perfis/curto2d.json` | `ARKIDIA_SHORTS_2D_V1.0_STABLE` | `2878690` | previa de 10 s; nunca fez episodio completo |
 
