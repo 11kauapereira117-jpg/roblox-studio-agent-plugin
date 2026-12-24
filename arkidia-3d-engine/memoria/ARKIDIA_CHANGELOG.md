@@ -1,5 +1,8 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 24/12/2026: WORLDS 3D (EXPERIMENTAL, ramo `claude/experimento-hibrido-25d`)
+- Pasta nova `mundos3d/`: personagens arredondados, cidade da padaria, moradores automaticos, desenho em paralelo. Nenhum motor anterior mudou.
+
 ## 24/12/2026: SHORTS_3D hibrido (EXPERIMENTAL, ramo `claude/experimento-hibrido-25d`)
 - Novos: `hibrido/originais/episodio.py`, direcao e pistas do Sombra, coleira, armario e moldura, som `toc`. `horror.py`: modo `limpo`. Episodio completo entregue; versao estavel nao mudou.
 

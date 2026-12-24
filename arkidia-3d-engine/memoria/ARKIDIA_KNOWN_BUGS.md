@@ -35,3 +35,7 @@
 | Curtos 3D | Chiado no fundo | sopros `ar_*`, `amb_sombrio` e o volume automatico do loudnorm -> `limpo: true` (corte dos agudos e ganho fixo) |
 | Curtos 3D | Mao solta do braco no boneco de braco comprido | `reach` nao vale para os `pai_braco*` -> usar clipes prontos |
 | Curtos 3D | Pai piscava em "sem piscar" | `estatua: true` tira a piscada do boneco |
+| WORLDS 3D | Erro de codigo gravava ceu vazio sem parar | Godot segue gravando sem a cena -> `desenhar.sh` vigia SCRIPT ERROR e encerra |
+| WORLDS 3D | Cores escuras e pele alaranjada | Compatibility trata a cor do vertice como sRGB -> `forma.salvar` ja converte |
+| WORLDS 3D | Morador sumia de repente perto da lente | escolha feita a cada quadro -> `ensaio()` decide uma vez por plano |
+| WORLDS 3D | Mancha escura ao piscar | sombra de contato incluia os olhos -> so as 14 pecas do corpo |

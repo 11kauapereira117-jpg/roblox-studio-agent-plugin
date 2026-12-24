@@ -49,3 +49,12 @@ Massinha, brinquedo, pastel, tudo arredondado; stickman; humano arredondado feit
 - Close: legenda sobe (quarto item) para nao cobrir a boca. Sempre dois olhos inteiros.
 - Medido: 2.694 quadros 720x1280; desenho ~1,4 a 2 s por quadro sem placa de video (77 min a primeira passada, 25 min as cenas finais e refeitas); humanos do episodio em 78 s; montagem ~2 min; MP4 ~1 min.
 - Gargalo: desenho do Godot. Proposta: nao rodar amostras junto (dobrou o tempo do primeiro bloco) e desenhar as cenas calmas so depois da direcao fechada.
+
+## WORLDS 3D (experimental, previa entregue em 24/12/2026, aguarda aprovacao)
+- Tudo em `mundos3d/` (ver `LEIA.md`). Previa: "A cidade que mora no balcao da padaria", 10 s, 88 moradores.
+- Direcao do usuario: cabeca redonda, corpo equilibrado, cabelo com volume, objetos reconheciveis. NAO usar os bonecos blocados aqui.
+- Medido (4 processadores, sem placa de video, mesma cena de 90 quadros, 720x1280, seg/quadro; total com abertura): Compatibility 0,194 (20 s, 0,58 GB) · Mobile 0,234 (52 s, 1,0 GB) · Forward+ 0,246 (50 s, 1,2 GB). Visual equivalente. Na cena antiga `avenida_dia`: Forward+ 1,48 contra Compatibility 0,41.
+- Conclusao: o ganho vem da cena leve (materiais simples, sombra de contato ja pintada, malha menor longe da camera) e da abertura rapida do Compatibility.
+- 1080x1920: 0,245 seg/quadro em 1 processo; 300 quadros em 62 a 67 s com 4 processos (0,21 a 0,22 por quadro, abertura incluida).
+- Suavizacao de borda 2x triplica o custo (0,18 -> 0,59 em 720p): desligada; desenhar direto em 1080p sai mais barato e nitido.
+- Falta: mais tipos de reacao e troca de roupa automatica para moradores repetidos; medir um episodio inteiro.
