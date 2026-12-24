@@ -86,16 +86,12 @@ T = """0 0.74 NO DIA EM QUE
 81.82 82.78 AS BATIDAS
 82.78 83.42 VIERAM|DE DENTRO
 83.42 84.8 DO MEU|*ARMÁRIO*"""
-S = """0 impacto .46;0 rugido .34;.40 louca .25;.40 plop_grave .25;1.3 ar_rapido .28;1.62 rosnado .28;2.05 ar_rapido .2;2.90 impacto .36;2.92 madeira .3;3.84 rugido .18;4.55 ar_medio .25
-4.62 amb_estrada .06;6.34 ar_rapido .14;6.9 sininho .12;8.22 ar_rapido .2;8.58 impacto .34;8.6 rosnado .28;9.27 passo_chao .3;10.02 ar_rapido .16;11.18 ar_medio .16;11.7 impacto .3
-12.42 ar_rapido .14;15.38 tres_batidas .62;16.74 ar_rapido .12;18.26 ar_rapido .16;18.5 sininho .16;20 ar_medio .2;20.38 impacto .42;20.38 rosnado .32
-21.38 porta_abre .32;22.62 ar_rapido .3;22.62 rugido .36;23.02 impacto .46;23.47 passo_madeira .4;23.62 ar_rapido .2;23.97 rosnado .22;24.9 ar_rapido .12;26.7 ar_rapido .12;29.3 ar_rapido .14;30.9 ar_rapido .12
-32.18 ar_medio .2;32.53 passo_madeira .4;32.55 rosnado .2;33.8 amb_sombrio .10;34.3 passo_madeira .2;35.14 estranho_grave .24;37.7 ar_rapido .1;40.34 coracao .36;42.3 coracao .3;43.3 ar_rapido .1;45.2 estranho .2;47.94 ar_medio .14;50.9 impacto .28
-52.34 ar_rapido .16;52.84 mola_torta .24;53.34 mola_torta .28;53.84 mola_torta .32;53.84 impacto .36;54.7 ar_medio .16;55.75 impacto .44;55.75 estranho_grave .3
-56.74 ar_rapido .3;57.04 impacto .46;57.06 rugido .3;58.74 ar_rapido .12;59.19 impacto .2;60 estranho_grave .22;61 passo_madeira .26;62 passo_madeira .3;62.82 ar_medio .14;65.06 ar_rapido .16;65.51 rosnado .26
-66.9 ar_rapido .3;67.24 impacto .48;67.24 rugido .34;67.85 pancada .4;67.85 madeira .32;68.2 ar_rapido .3;68.48 soco .4;68.98 vidro_quebra .5;68.98 impacto .36;69.16 ar_longo .36
-70.26 ar_medio .12;70.7 passo_madeira .16;71.2 passo_madeira .16;72.2 sininho .16;73.78 amb_fundo .10;76.6 tres_batidas .5;78.18 ar_medio .1;80.1 ar_medio .14;80.72 impacto .3
-82.06 tres_batidas .66;83.8 ar_rapido .16;83.9 coracao .3;85.1 porta_abre .4;85.3 estranho_grave .28;86.35 impacto .5;86.35 rosnado .4"""
-M = [[0, 4.8, "tensao", .20], [4.5, 12.6, "misterio", .24], [12.2, 20.1, "misterio", .18], [20, 32.4, "tensao", .20], [32, 52.5, "misterio", .26], [52.2, 70.4, "tensao", .24], [70, 80.4, "misterio", .22], [80, 86.9, "tensao", .20]]
-json.dump(dict(altura=.745, legendas=[[float(a), float(b), t] for a, b, t in (l.split(" ", 2) for l in T.split("\n"))],
+# poucos sons, e so onde a historia pede; nenhum sopro nas trocas de cena (era o chiado)
+S = """.05 bicho .30;.34 impacto .50;8.62 impacto .30;15.40 toc .85;20.38 bicho_baixo .26;22.80 bicho .30;23.02 impacto .34
+35.14 grave .20;40.34 coracao .26;42.2 coracao .30;50.90 grave .22;53.84 bicho_baixo .16;55.75 impacto .34;57.04 bicho .28;60.0 grave .24
+67.24 impacto .42;67.26 bicho .28;68.98 vidro_quebra .34;76.60 toc .80;85.45 toc 1.0;87.35 range_porta .34;87.9 grave .40;89.15 bicho_baixo .22"""
+M = [[0, 15.3, "misterio", .20], [16.9, 32.3, "misterio", .18], [32.0, 52.6, "medo", .22], [52.3, 70.4, "tensao", .22], [70.0, 76.5, "triste", .20], [78.0, 84.6, "medo", .20]]
+N = [[0, 1.3], [1.6, 1.2], [4.6, .8], [14.6, .7], [15.2, 0], [17, .6], [20, .7], [20.4, 1.2], [24.8, 1.1], [26, .7], [32, .7], [35, .8], [43, 1.1], [47.9, .7], [52, 1.0], [55.7, 1.5], [58.7, 1.0], [62.5, 1.1], [63, .6], [66.8, .9], [67.2, 1.6], [70, 1.3], [70.5, .8], [76, .6], [78.2, .7], [81.8, .9], [83.4, .7], [84.6, 0], [90, 0]]
+TOC = [[b + .36 * i, b + .36 * i + (.34 if i < 2 else .5), "*TOC*", .24] for b in (15.40, 76.60, 85.45) for i in range(3)]
+json.dump(dict(altura=.745, limpo=True, nivel=N, legendas=[[float(a), float(b), t] for a, b, t in (l.split(" ", 2) for l in T.split("\n"))] + TOC,
                sons=[[float(t), n, float(v), .5] for t, n, v in (x.split() for l in S.split("\n") for x in l.split(";"))], musica=M), open(sys.argv[1], "w"), ensure_ascii=False)

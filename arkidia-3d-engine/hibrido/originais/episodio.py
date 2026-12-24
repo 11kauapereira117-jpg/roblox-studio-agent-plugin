@@ -110,7 +110,7 @@ def montar(D, o, cena):
         vira = math.atan2(zc[0], zc[2])                                    # o desenho fica de frente para a camera do plano
         for f in range(f0, f1 + 1):
             por[f].update(quads=[], objetos={}, tom=p.get("tom") or D.TOM.get(cena, [1, 1, 1]), luz2d=p.get("luz2d", D.LUZ2D.get(cena, .10)), rostos=[], pes=por[f].get("pes") or [])
-            if p["gente"]:
+            if p["gente"] and (not os.environ.get("SO") or p["id"] in os.environ["SO"].split()):                 # SO="a1 b2": monta so os planos refeitos
                 tarefas.append((p, f, f - f0 + 1, vira))
 
     def um(x):

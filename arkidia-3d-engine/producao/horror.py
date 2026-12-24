@@ -67,7 +67,39 @@ def coracao(d=2):
     return x
 
 
-PROPRIOS = {"tres_batidas": tres_batidas, "rugido": rugido, "rosnado": lambda: rugido(.9, 48), "impacto": impacto, "coracao": coracao}
+def toc():
+    """As tres batidas em destaque: madeira oca, corpo grave e estalo seco, com a sala respondendo."""
+    x = np.zeros(int(2.4 * SR))
+    for i in range(3):
+        t = T(.45)
+        g = np.sin(2 * np.pi * (88 + 70 * np.exp(-t * 60)) * t) * np.exp(-t * 15) + .55 * np.sin(2 * np.pi * 246 * t) * np.exp(-t * 30) + .30 * np.sin(2 * np.pi * 610 * t) * np.exp(-t * 60)
+        a = int(.36 * i * SR)
+        x[a:a + len(t)] += g * (1.15 if i == 2 else 1)
+    return montar.sala(x, .9, .22)
+
+
+def bicho(d=1.2, tom=58):
+    """Rugido so com garganta, sem o sopro que soava como chiado."""
+    t = T(d)
+    s = 2 * np.pi * np.cumsum(tom * (1 + .5 * np.exp(-t * 5)) * (1 + .05 * np.sin(2 * np.pi * 19 * t))) / SR
+    x = np.tanh(2.4 * (np.sin(s) + .6 * np.sin(2.02 * s) + .45 * np.sin(3.1 * s))) * (.72 + .28 * np.sin(2 * np.pi * 23 * t))
+    return fil(x, "bandpass", (60, 900)) * np.minimum(1, t / .05) * np.minimum(1, (d - t) / .5) ** 1.5
+
+
+def range_porta(d=2.0):
+    """Dobradica velha: trancos graves cada vez mais espacados."""
+    t = T(d)
+    f = 150 + 60 * np.sin(2 * np.pi * .4 * t)
+    x = np.tanh(3 * np.maximum(0, np.sin(2 * np.pi * np.cumsum(16 - 5 * t / d) / SR)) ** 9) * np.sin(2 * np.pi * np.cumsum(f * 2.6) / SR)
+    return fil(x, "bandpass", (180, 1800)) * np.minimum(1, t / .2) * np.minimum(1, (d - t) / .4)
+
+
+def grave(d=3.2):
+    t = T(d)
+    return (np.sin(2 * np.pi * 41 * t) + .6 * np.sin(2 * np.pi * 43.5 * t) + .3 * np.sin(2 * np.pi * 82 * t)) * np.sin(np.pi * t / d) ** 2
+
+
+PROPRIOS = {"toc": toc, "bicho": bicho, "bicho_baixo": lambda: bicho(1.0, 46), "range_porta": range_porta, "grave": grave, "tres_batidas": tres_batidas, "rugido": rugido, "rosnado": lambda: rugido(.9, 48), "impacto": impacto, "coracao": coracao}
 
 
 def est(x):
@@ -101,14 +133,26 @@ def mixar(narr, P, d):
         y = y / max(1e-6, np.abs(y).max())
         y[:k] *= np.linspace(0, 1, k)[:, None]
         y[-k:] *= np.linspace(1, 0, k)[:, None]
+        if "nivel" in P:                                                # curva de intensidade da trilha: [[segundo, multiplicador], ...]
+            y = y * np.interp(a + np.arange(len(y)) / SR, *zip(*P["nivel"]))[:, None]
         m[i:i + len(y)] += y * g
     for a, nome, g, pan in P.get("sons", []):
         i, y = int(a * SR), som(nome)
         y = (y / max(1e-6, np.abs(y).max()) * g * np.array([min(1, 2 - 2 * pan), min(1, 2 * pan)]))[:max(0, n - i)]
         e[i:i + len(y)] += y
+    if P.get("limpo"):                                                  # nada de sopro agudo atras da voz: trilha e efeitos sem o topo
+        m, e = (sosfilt(butter(4, q, "lowpass", fs=SR, output="sos"), x, axis=0) for x, q in ((m, 3500), (e, 5500)))
     t = est(v) + m * abaixa[:, None] + e * (1 - .4 * (1 - abaixa[:, None]) / .55)
     t = np.tanh(t * 1.05) / np.tanh(1.05)
     return t, v, m * abaixa[:, None] + e
+
+
+def volume_final(wav, P):
+    """limpo: ganho fixo no video inteiro (o volume automatico levantava o fundo nas pausas) e um teto para os picos."""
+    if not P.get("limpo"):
+        return "loudnorm=I=-14:TP=-1.2:LRA=9"
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return f"volume={-14.0 - float(json.loads(r[r.rindex('{'):])['input_i']):.2f}dB,alimiter=limit=0.87:attack=3:release=60:level=disabled"
 
 
 def ass(P, w, h, arq):
@@ -141,7 +185,7 @@ if __name__ == "__main__":
     w, h = map(int, a.tela.split("x"))
     ass(P, w, h, a.saida + ".ass")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(a.fps), "-i", a.quadros + "/%05d.jpg", "-i", a.saida + ".wav",
-                    "-vf", f"scale={w}:{h}:flags=lanczos,unsharp=5:5:0.45,ass={a.saida}.ass:fontsdir={FONTES},format=yuv420p", "-af", "loudnorm=I=-14:TP=-1.2:LRA=9", "-ar", "48000",
+                    "-vf", f"scale={w}:{h}:flags=lanczos,unsharp=5:5:0.45,ass={a.saida}.ass:fontsdir={FONTES},format=yuv420p", "-af", volume_final(a.saida + ".wav", P), "-ar", "48000",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-metadata:s:a:0", "language=por", "-movflags", "+faststart", "-t", f"{d:.3f}", a.saida], check=True)
     fala = np.abs(voz) > .05
     db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
