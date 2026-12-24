@@ -4,6 +4,7 @@ var planos: Array[MeshInstance3D] = []
 var vultos: Array[MeshInstance3D] = []
 var objetos := {}
 var por_f := {}
+var pronto := false
 var sh := Shader.new()
 var sv := Shader.new()
 
@@ -110,10 +111,12 @@ render_mode cull_disabled, unshaded;
 uniform sampler2D t : source_color, filter_linear, repeat_disable;
 void fragment() { ALBEDO = vec3(0.0); ALPHA = texture(t, UV).a; ALPHA_SCISSOR_THRESHOLD = .5; }"""
 	super()
-	anim.get_parent().visible = false                       # as pessoas da cena exportada nao aparecem
-	caixote(d.palco.caixote)
-	objetos["lanterna"] = lanterna()
-	add_child(objetos["lanterna"])
+	anim.get_parent().visible = d.palco.get("exportados", false)                       # as pessoas da cena exportada nao aparecem
+	if d.palco.has("caixote"):
+		caixote(d.palco.caixote)
+		objetos["lanterna"] = lanterna()
+		add_child(objetos["lanterna"])
+	pronto = true
 	mostrar(ordem[0])
 
 
@@ -134,12 +137,13 @@ func novo(lista: Array[MeshInstance3D], s: Shader, sombra: int) -> MeshInstance3
 
 func mostrar(f: int) -> void:
 	super(f)
-	if objetos.is_empty():
+	if not pronto:
 		return
 	var q := quadro(f)
 	while planos.size() < q.quads.size():
 		novo(planos, sh, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 		novo(vultos, sv, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+	var tons: Array = q.get("tom", d.palco.get("tom", [1, 1, 1]))
 	var giro := atan2(d.palco.sol[0], d.palco.sol[1])         # a silhueta que faz sombra fica de frente para o sol
 	for k in planos.size():
 		planos[k].visible = k < q.quads.size()
@@ -152,12 +156,15 @@ func mostrar(f: int) -> void:
 		var tx := ImageTexture.create_from_image(im)
 		var tam := Vector3(p.x1 - p.x0, p.y1 - p.y0, 1)
 		var meio := Vector3((p.x0 + p.x1) / 2, (p.y0 + p.y1) / 2, p.z)
-		planos[k].transform = Transform3D(Basis.from_scale(tam), meio)
-		planos[k].material_override.set_shader_parameter("t", tx)
-		planos[k].material_override.set_shader_parameter("tom", Vector3(d.palco.tom[0], d.palco.tom[1], d.palco.tom[2]))
 		var eixo := Vector3(p.eixo, 0, p.z)
+		var vira := Transform3D(Basis(Vector3.UP, float(p.get("vira", 0.0))), eixo)
+		planos[k].transform = vira * Transform3D(Basis.from_scale(tam), meio - eixo)
+		planos[k].material_override.set_shader_parameter("t", tx)
+		planos[k].material_override.set_shader_parameter("tom", Vector3(tons[0], tons[1], tons[2]))
 		vultos[k].transform = Transform3D(Basis(Vector3.UP, giro), eixo) * Transform3D(Basis.from_scale(tam), meio - eixo)
 		vultos[k].material_override.set_shader_parameter("t", tx)
+	for k in planos.size():
+		planos[k].material_override.set_shader_parameter("luz", float(q.get("luz2d", .10)))
 	for n in objetos:
 		var o: Dictionary = q.objetos[n]
 		objetos[n].position = Vector3(o.x, o.y, o.z)

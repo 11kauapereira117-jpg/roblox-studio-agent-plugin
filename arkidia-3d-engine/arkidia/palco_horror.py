@@ -136,7 +136,37 @@ def prato(k):
     k.cilindro((0, 0, .008), .175, .016, mat("liso", "D8DCE0", .25))
 
 
-PECAS = {"BOLO": bolo, "PRATO": prato}
+def coleira(k):
+    """A coleira da SOMBRA (mesma cor e guizo), aberta no chao."""
+    v = mat("tecido", "8E1F1B", .6)
+    k.anel((0, 0, .02), .115, .020, v)
+    k.bola((0, -.125, .024), .026, mat("metal", "E0B23C", .25))
+    k.caixa((.0, .118, .024), (.05, .02, .045), mat("metal", "B9B2A2", .3), .004)
+
+
+def armario(k):
+    m, e = mat("madeira", "6B4630", .5), mat("liso", "050507", .9)
+    k.caixa((0, .30, 1.06), (1.24, .04, 2.12), e, 0)
+    for x in (-.60, .60):
+        k.caixa((x, .02, 1.06), (.05, .60, 2.12), m, .008)
+    k.caixa((0, .02, 2.14), (1.32, .66, .07), m, .01)
+    k.caixa((0, .02, .05), (1.24, .60, .10), m, .01)
+
+
+def porta_arm(k, lado):
+    """Origem na dobradica; lado -1 (esquerda) ou 1 (direita)."""
+    s, m = -float(lado), mat("madeira", "7C5338", .5)
+    k.caixa((s * .287, 0, 1.08), (.572, .035, 1.98), m, .008)
+    for z, h in ((.62, .78), (1.56, .80)):
+        k.caixa((s * .287, -.02, z), (.42, .012, h), mat("madeira", "6B4630", .5), .01)
+    k.bola((s * .51, -.045, 1.06), .026, mat("metal", "D8B15A", .25))
+
+
+def moldura(k):
+    k.quadro((0, 0, .26), .36, .48, mat("madeira", "3A2A21", .45), mat("liso", "9FB7B0", .8))
+
+
+PECAS = {"BOLO": bolo, "PRATO": prato, "COLEIRA": coleira, "ARMARIO": armario, "PORTA_ARM_E": lambda k: porta_arm(k, -1), "PORTA_ARM_D": lambda k: porta_arm(k, 1), "MOLDURA": moldura}
 CENARIOS = {"quarto18": quarto18}
 ATOR = {"quarto18_manha": ((26, "FFE2C0", .9), (24, "BFD6FF", .7)), "quarto18_atual": ((16, "FFF0DC", 1), (30, "DCEBFF", .9)), "quarto18_noite": ((9, "FFCFA0", .6), (18, "7FA6E6", .5))}
 

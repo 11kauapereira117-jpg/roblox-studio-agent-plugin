@@ -18,7 +18,10 @@ saida = os.path.abspath(a.saida)
 shutil.rmtree(saida, ignore_errors=True)
 os.makedirs(saida)
 json.dump(d, open(saida + "/direcao.json", "w"))
-shutil.copy(AQUI + "/atores.ts", pasta + "/src/zz_atores.ts")          # precisa morar dentro do motor para achar as dependencias dele
+alvo = pasta + "/src/zz_atores.ts"
+if not os.path.exists(alvo) or open(alvo).read() != open(AQUI + "/atores.ts").read():       # varios planos em paralelo: troca de uma vez so
+    shutil.copy(AQUI + "/atores.ts", f"{alvo}.{os.getpid()}")
+    os.replace(f"{alvo}.{os.getpid()}", alvo)          # precisa morar dentro do motor para achar as dependencias dele
 fs = list(range(a.de, (a.ate or d["quadros"]) + 1, a.passo))
 t0, n = time.time(), min(a.partes, len(fs))
 ps = []

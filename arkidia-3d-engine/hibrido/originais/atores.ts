@@ -16,14 +16,23 @@ const { plantSteps } = await de("series/universo-tel/src/acting/walk.ts");
 const VERSOES: Record<string, (b: any, c: any) => any> = {
   // Lucas aos 18: o mesmo rosto, topete, mecha azul e roupa; corpo do kit adulto, magro.
   lucas18: ({ buildFromLook }, CAST) => buildFromLook({ ...CAST.lucas.look, name: "Lucas18", build: "man", tall: 0.95 }, "D", CAST.lucas.streak, "lucas18"),
+  lucasKid: ({ buildFromLook }, CAST) => buildFromLook({ ...CAST.lucas.look, name: "LucasKid", build: "kid" }, "D", CAST.lucas.streak, "lucasKid"),
+  // a coisa que imita o pai: o mesmo desenho, com o braco cada vez mais comprido
+  ...Object.fromEntries([1.25, 1.55, 1.85].map((k, i) => [`pai_braco${i + 1}`, (B: any, CAST: any) => {
+    const p = B.PROPOSALS_D, look = { ...CAST.pai.look, ...CAST.pai.detail, name: `PaiBraco${i + 1}` };
+    const an = structuredClone(B.K.styledAnatomy(B.K.cartoonAnatomy(look), p.style, look));
+    p.anatomy(an, look);
+    an.body.arm = (an.body.arm ?? an.body.torso * .9 + an.body.hip * .34) * k; an.limbs.hand *= 1 + .16 * i;
+    return { doc: B.K.cartoonCharacter(look, { style: p.style, anatomy: an }), height: 0 };
+  }])),
 };
 /** Personagem montado: da biblioteca (biblioteca/universo_tel/ID.json, desenho congelado) ou montado agora e guardado la. */
 async function montar(id: string) {
   const arq = `${process.env.ARKIDIA_ORIGINAIS}/${id}.json`;
   if (!existsSync(arq)) {
-    const B = await de("series/universo-tel/src/build.ts"), { CAST } = await de("series/universo-tel/src/looks.ts");
-    const { doc, height } = VERSOES[id] ? VERSOES[id](B, CAST) : B.buildCharacter(id, "D");
-    writeFileSync(`${arq}.${process.pid}`, JSON.stringify({ doc, height }));
+    const B = { ...await de("series/universo-tel/src/build.ts"), K: await de("packages/kit/src/index.ts"), PROPOSALS_D: (await de("series/universo-tel/src/proposals.ts")).PROPOSALS.D }, { CAST } = await de("series/universo-tel/src/looks.ts");
+    const { doc, height: h0 } = VERSOES[id] ? VERSOES[id](B, CAST) : B.buildCharacter(id, "D");
+    writeFileSync(`${arq}.${process.pid}`, JSON.stringify({ doc, height: h0 || (await montar("pai")).height }));
     renameSync(`${arq}.${process.pid}`, arq);
   }
   return JSON.parse(readFileSync(arq, "utf8"));
@@ -34,11 +43,11 @@ async function montar(id: string) {
 const VIRADO = new Set(["profile", "q50", "q64", "q77", "side", "q112", "away", "q158", "back"]);
 const CABECA = (v: string) => (VIRADO.has(v) ? "q24" : v);
 export function travas(ator: any, objetos: any[], alto: number, outros: { ator: any; alto: number }[] = []): any[] {
-  const r: any[] = [{ at: 0, action: "play", clip: "idle", loop: true, layer: -5, fadeIn: 0 }];                  // TRAVA 4 (congelado): sempre respira por baixo de tudo
+  const r: any[] = ator.estatua ? [] : [{ at: 0, action: "play", clip: "idle", loop: true, layer: -5, fadeIn: 0 }];                  // TRAVA 4 (congelado): sempre respira por baixo de tudo
   const vista = (t: number) => ator.acoes.filter((x: any) => x.action === "pose" && x.control === "view" && x.at <= t).at(-1)?.value ?? "q24";
   let x0 = ator.x;
   for (const y0 of [...ator.acoes].sort((a: any, b: any) => a.at - b.at)) {
-    const { costas, ...y } = y0;
+    const { costas, livre, ...y } = y0;
     if (y.action === "pose" && y.control === "view" && !costas) r.push({ ...y, control: "head", value: CABECA(y.value) });
     if (y.action === "walkTo") { if (!y.ease && y.plant === undefined) y.plant = true; x0 = y.x; r.push({ at: y.at, action: "play", clip: "arranque", layer: 6, blend: "additive" }); }      // TRAVA 2 (pe): o passo segue a distancia e o primeiro pe sai do chao em vez de arrastar
     // TRAVA 5 (salto da mao): mirar um objeto que a propria mao vai segurar vira circulo; mira o lugar onde ele esta pousado
@@ -67,13 +76,15 @@ if (arq) {
   const fps = d.fps, px = d.pixels ?? 2.2, S = (m: number) => m / d.escala;
   const docs: any = {}, info: any = {};
   for (const a of d.atores) if (!docs[a.ficha]) { const b = await montar(a.ficha); docs[a.ficha] = plantSteps(plantSteps(b.doc, "walk"), "run"); docs[a.ficha].clips.arranque = { duration: .24, tracks: { "ik.footF.y": [[0, 0], [.05, -9], [.13, -15], [.24, 0]] } }; info[a.ficha] = b.height; }
+  for (const a of d.atores) if (a.estatua) docs[a.ficha].behaviors = (docs[a.ficha].behaviors ?? []).filter((b: any) => b.type !== "blink");   // sem piscar
   const roteiro = d.atores.flatMap((a: any) => travas(a, d.objetos ?? [], info[a.ficha] * d.escala, d.atores.filter((o: any) => o !== a).map((o: any) => ({ ator: o, alto: info[o.ficha] * d.escala }))).map((x: any) => ({ actor: a.id, ...x, ...(x.action === "walkTo" ? { x: S(x.x), ...(x.speed ? { speed: S(x.speed) } : {}) } : {}), ...(x.metros ? { target: [S(x.metros[0]), -S(x.metros[1])], metros: undefined } : {}) }))).concat(d.acoes ?? []).sort((a: any, b: any) => a.at - b.at);
   const cena = N.compileScene({
     format: "toon-scene", version: 1, width: 1080, height: 1920, fps, duration: d.quadros / fps + .2, layers: [], characters: Object.fromEntries(Object.keys(docs).map((k) => [k, k])),
-    actors: d.atores.map((a: any) => ({ id: a.id, character: a.ficha, x: S(a.x), y: 0, flip: !!a.flip, holds: a.holds ?? .5 })),
+    actors: d.atores.map((a: any) => ({ id: a.id, character: a.ficha, x: S(a.x), y: 0, flip: !!a.flip, holds: a.estatua ? 0 : a.holds ?? .5 })),
     props: (d.objetos ?? []).map((o: any) => ({ id: o.id, art: "<rect width='1' height='1'/>", x: S(o.x), y: -S(o.y), rotation: o.giro ?? 0 })), script: roteiro,
   }, { characters: docs });
   mkdirSync(saida, { recursive: true });
+  const cfg = Object.fromEntries(d.atores.map((a: any) => [a.id, a])), ROSTO = /^(eye[sA-Z]|pupils|lids|brows|mouth|tongue|teeth|nose|over|jaw(?!Shade)|fx)/;
   const OLHO = /-(eye(s|[A-Z]_)|pupils)/;
   for (let f = +sDe; f <= +sAte; f += +(sPasso ?? 1)) {
     const t = (f - 1) / fps, linha: any = { f, atores: {}, objetos: {} }, poses = new Map();
@@ -83,7 +94,7 @@ if (arq) {
       const seg = (cena.props as any[]).filter((q) => q.grabs.some((g: any) => g.actor === a.id && t >= g.start && t < g.end));
       const maos = new Set(seg.flatMap((q) => q.grabs.filter((g: any) => g.actor === a.id && t >= g.start && t < g.end).map((g: any) => a.rig.anchors[g.anchor]?.bone)));
       const daMao = new Set(a.rig.parts.filter((q: any) => maos.has(q.bone)).map((q: any) => q.id));
-      const nos = (so: (id: string) => boolean) => N.renderCharacter(a.rig, pose, "r-", (id: string) => id !== "shadow" && so(id));
+      const nos = (so: (id: string) => boolean) => N.renderCharacter(a.rig, pose, "r-", (id: string) => id !== "shadow" && so(id) && !(t >= (cfg[a.id].semRosto ?? 1e9) && ROSTO.test(id)));
       const xs = pose.world.map((w: any) => m[0] * w[4] + m[2] * w[5]), ys = pose.world.map((w: any) => m[1] * w[4] + m[3] * w[5]);
       const x0 = Math.floor((Math.min(...xs) - 90) / 10) * 10, y0 = Math.floor((Math.min(...ys) - 130) / 10) * 10;
       const cx = [x0, y0, Math.ceil((Math.max(...xs) + 90 - x0) / 50) * 50, Math.ceil((Math.max(...ys) + 45 - y0) / 50) * 50];
