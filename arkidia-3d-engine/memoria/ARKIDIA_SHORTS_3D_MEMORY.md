@@ -39,3 +39,5 @@ Massinha, brinquedo, pastel, tudo arredondado; stickman; humano arredondado feit
 - Guardioes: SOMBRA, MUSGO, BRUMA, FERRUGEM. Expressao so com palpebras: feroz, atento, terno, triste, medo, sereno. Pessoas: LUCAS_R, PAI_R, MENINO_R, MENINA_R.
 - Cenario `quarto18` (manha, atual, noite); objeto BOLO. Som `tres_batidas` e fixo: nunca mudar dentro do episodio.
 - Legenda: Anton amarela com contorno preto, destaque branco, centro em 66% da altura.
+- Medido em 24/12/2026 (4 processadores, sem placa de video): 240 quadros 720x1280 em 10 min por versao; do pedido as duas aberturas, 64 min (inclui criar personagens, criaturas e quarto).
+- Em aberto: a rua (`avenida`) ainda tem cara de desenho perto do quarto; cena "ao nascer" merece um berco.
