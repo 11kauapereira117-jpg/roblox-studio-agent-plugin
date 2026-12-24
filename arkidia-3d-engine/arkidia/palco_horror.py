@@ -139,3 +139,5 @@ def prato(k):
 PECAS = {"BOLO": bolo, "PRATO": prato}
 CENARIOS = {"quarto18": quarto18}
 ATOR = {"quarto18_manha": ((26, "FFE2C0", .9), (24, "BFD6FF", .7)), "quarto18_atual": ((16, "FFF0DC", 1), (30, "DCEBFF", .9)), "quarto18_noite": ((9, "FFCFA0", .6), (18, "7FA6E6", .5))}
+
+from . import palco_sombra  # noqa: E402,F401  conceitos A, B e C

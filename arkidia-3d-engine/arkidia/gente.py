@@ -158,6 +158,12 @@ class Corpo:
 
 
 class Pessoa(AtorAdulto):
+    def __new__(cls, ficha, nome, familias):
+        if figurino.FICHAS[ficha]["gente"] == "estilo":                 # pessoas estilizadas (estilizado.py)
+            from .estilizado import PessoaE
+            return PessoaE(ficha, nome, familias)
+        return object.__new__(cls)
+
     def __init__(self, ficha, nome, familias):
         self.familia = nome
         self.p = Corpo(figurino.FICHAS[ficha], nome)

@@ -37,7 +37,14 @@ def _pai(o):
     return o.replace("LowerArm", "UpperArm").replace("Hand", "LowerArm").replace("LowerLeg", "UpperLeg").replace("Foot", "LowerLeg")
 
 
+CLASSES = {}                                                           # desenho proprio: receita com a chave da classe (fera.py)
+
+
 class Guardiao:
+    def __new__(cls, nome):
+        r = RECEITAS[nome.split("#")[0]]
+        return object.__new__(next((c for k, c in CLASSES.items() if k in r), cls))
+
     def __init__(self, nome):
         from .movimento import Humanoide
         self.nome, self.r = nome, RECEITAS[nome.split("#")[0]]
