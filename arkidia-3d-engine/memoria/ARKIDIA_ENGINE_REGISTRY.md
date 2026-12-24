@@ -9,6 +9,7 @@ Fonte automatica: `perfis/motores.json` (lista de arquivos por perfil). Conferir
 | ARKIDIA_SHORTS_2D | `godot2d/`, `producao/dois_d.py`, `perfis/curto2d.json` | `ARKIDIA_SHORTS_2D_V1.0_STABLE` | `2878690` | previa de 10 s; nunca fez episodio completo |
 | ARKIDIA_WORLDS_3D | `mundos3d/` (ramo `claude/experimento-hibrido-25d`, nunca apagar) | `ARKIDIA_WORLDS_3D_V1.1_STABLE` | `2cdd2fa4455066118eba16bf68a84a5f38dc778c` | trilha automatica aprovada; primeiro episodio completo (panetone) |
 | ARKIDIA_WORLDS_3D (experimental) | `mundos3d/v12/` (ramo `claude/experimento-hibrido-25d`, nunca apagar) | V1.2, AGUARDA APROVACAO | ultimo commit do ramo | nao usar em episodio antes do sim do usuario; restauracao da V1.1 conferida em 24/12/2026: arquivos identicos |
+| ARKIDIA_WORLDS_3D (experimental) | `mundos3d/v13/` (mesmo ramo; precisa de `mundos3d/v12/`) | V1.3, AGUARDA APROVACAO | ultimo commit do ramo | acabamento limpo; nao usar em episodio antes do sim do usuario |
 | ARKIDIA_WORLDS_3D (anterior) | `mundos3d/` (ramo `claude/experimento-hibrido-25d`, nunca apagar) | `ARKIDIA_WORLDS_3D_V1.0_STABLE` | `54ebea1eefc37a3359b4e306d566f45b8a77858e` | restaurado em pasta limpa, imagem igual a da previa aprovada; ainda sem episodio completo |
 
 Clones foi feito no commit `f702e81`, tambem guardado no historico.

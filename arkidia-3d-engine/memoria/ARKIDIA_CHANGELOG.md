@@ -1,5 +1,8 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 24/12/2026: WORLDS 3D V1.3, acabamento limpo e novo andar/correr (EXPERIMENTAL)
+- Tudo em `mundos3d/v13/`, por cima da V1.2. Nenhum arquivo da V1.1, da V1.2 ou de outro motor mudou.
+
 ## 24/12/2026: WORLDS 3D V1.2, diretor de roteiro (EXPERIMENTAL)
 - Novos: `mundos3d/v12/roteiro12.py` (confere, fichas, gera cena e som), `projeto/cena12.gd` (encena o plano), `ROTEIRO.md`, `exemplo/`, `testes/test_roteiro12.py`. Nenhum arquivo ja existente de motor mudou.
 

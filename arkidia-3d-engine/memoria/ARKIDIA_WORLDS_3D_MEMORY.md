@@ -113,6 +113,13 @@ ESTIMATIVA: episodio de 97 s passaria de 8,4 para uns 16 min de desenho, e o tot
 ### Pendente
 Converter o resto do elenco (so TEL, CHEF, MENINA e DONA foram conferidos); vitrines ainda lisas; velocidade; checar letreiro coberto; legenda na faixa .60 a .74 cobre o Tel em plano aberto (descer ou subir naquele plano).
 
+## V1.3 (EXPERIMENTAL, 24/12/2026, aguarda aprovacao): acabamento limpo. Comandos em `mundos3d/v13/LEIA.md`
+- Pedido do usuario: nada de tecido, trico, jeans ou fio de cabelo; superficie lisa, cor uniforme, forma arredondada, cara de jogo 3D. Nem Minecraft, nem infantil, nem massinha. Tel: mecha azul, jaqueta azul, camisa vermelha. Tipos de personagem variam conforme o universo de cada historia (brinquedo, objeto, bicho, gente).
+- Principios vistos na referencia: material simples; a riqueza vem da luz quente lateral com sombra lilas, do cenario cheio e de um acento de cor. Quase nao ha ciclo longo de caminhada: planos curtos, corpo sempre em movimento.
+- Movimento: pisa de calcanhar, rola e empurra com a ponta; quadril leva, tronco responde ao contrario, braco e antebraco atrasam; o corpo inclina ao acelerar, frear e virar; na corrida o corpo sai do chao.
+- Medido (mesma cena, teste 1 da V1.2, 1080x1920, 4 processos, 68 quadros): 0,99 -> 0,92 s por quadro em cada processo (7,5% menos). Tel: 54.965 -> 14.508 vertices. O custo que sobra esta na lente, no sombreado de canto e no cenario, nao nos bonecos.
+- Amostra de 6,9 s: 54 s de desenho; vigia sem defeito.
+
 ## Direcao de roteiro e cenas: PADRAO OBRIGATORIO (pedido do usuario, 24/12/2026)
 Todo roteiro passa por `mundos3d/v12/roteiro12.py` antes de qualquer desenho. Formato, passos e tabela de regras em `mundos3d/v12/ROTEIRO.md`; modelo em `mundos3d/v12/exemplo/coxinha.json`.
 1. Uma crise so, de 60 a 120 s (inicio, escalada, climax, virada). Nunca resumo de vida. Regra absurda no 1o ato, pista visual que so faz sentido no terco final, fecho em eco (responde ou inverte a promessa).
