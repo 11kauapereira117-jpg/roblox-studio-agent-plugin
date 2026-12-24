@@ -57,3 +57,9 @@ Fontes em `episodios/panetone/`: `mundo.py` (modelos), `projeto/cena.gd` (66 pla
 Medido: 2.676 quadros, voz com 3 ms de desvio em tres pontos, -14,1 LUFS, sem tela preta.
 Gargalo: escrever a direcao (6 min) e consertos descobertos depois de desenhar (cerca de 7 min somando a junta errada).
 Proposta: amostrar 3 quadros por plano (inicio, meio, fim) antes do desenho; o meio e o fim sozinhos nao mostraram a camera atravessando a caixa.
+
+### Trilha automatica (24/12/2026; EM TESTE, vira padrao so com a aprovacao do usuario)
+`mundos3d/trilha.py NARRACAO PISTAS VIDEO SAIDA` escolhe 2 ou 3 musicas pelo roteiro e troca so o som (imagem copiada). Biblioteca: `mundos3d/trilha/` (15 faixas, `catalogo.json`, `CREDITOS.md`); faixa nova: `trilha_guardar.py`.
+- Musica do primeiro ao ultimo instante, 8% a 12%, uns 17 dB abaixo da voz, passagem de 1,6 s; faixa que volta continua de onde parou. `trilha_fixa` nas pistas manda na escolha.
+- Panetone: 4 trechos com 3 musicas; antes eram 8 trocas em 89 s. Tempo do comando: poucos segundos.
+- Pixabay, Mixkit e Incompetech bloqueados nesta rede; so OpenGameArt abriu. Fora: CC-BY-SA e GPL.

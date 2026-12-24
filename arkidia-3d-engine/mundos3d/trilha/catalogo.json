@@ -1,0 +1,227 @@
+{
+ "natal_sinos": {
+  "categorias": [
+   "natal",
+   "aventura",
+   "comemoracao"
+  ],
+  "titulo": "Happy synths loop (with slight Christmas feeling)",
+  "autor": "3xBlast",
+  "licenca": "CC0",
+  "origem": "https://opengameart.org/content/happy-synths-loop-with-slight-christmas-feeling",
+  "conferido": "2026-12-24",
+  "segundos": 84.0,
+  "entrada": 0.37,
+  "no_celular": 0.13,
+  "oscila_db": 10.3
+ },
+ "natal_cidade": {
+  "categorias": [
+   "natal",
+   "comemoracao"
+  ],
+  "titulo": "Every Xmas, Merry Xmas",
+  "autor": "congusbongus",
+  "licenca": "CC0",
+  "origem": "https://opengameart.org/content/every-xmas-merry-xmas",
+  "conferido": "2026-12-24",
+  "segundos": 99.8,
+  "entrada": 0,
+  "no_celular": 0.32,
+  "oscila_db": 5.0
+ },
+ "natal_brinquedo": {
+  "categorias": [
+   "natal"
+  ],
+  "titulo": "Wintery loop",
+  "autor": "Emma_MA",
+  "licenca": "CC0",
+  "origem": "https://opengameart.org/content/wintery-loop",
+  "conferido": "2026-12-24",
+  "segundos": 33.0,
+  "entrada": 0,
+  "no_celular": 0.82,
+  "oscila_db": 4.7
+ },
+ "natal_jingle": {
+  "categorias": [
+   "natal"
+  ],
+  "titulo": "Jingle Bells",
+  "autor": "ChristmasSongs",
+  "licenca": "CC0",
+  "origem": "https://opengameart.org/content/jingle-bells",
+  "conferido": "2026-12-24",
+  "segundos": 38.8,
+  "entrada": 0,
+  "no_celular": 0.38,
+  "oscila_db": 5.2
+ },
+ "comedia_jardim": {
+  "categorias": [
+   "comedia",
+   "tensao_leve",
+   "curiosidade"
+  ],
+  "titulo": "Trouble in the garden",
+  "autor": "Augmentality (Brandon Morris)",
+  "licenca": "CC0",
+  "origem": "https://opengameart.org/content/trouble-in-the-garden",
+  "conferido": "2026-12-24",
+  "segundos": 100.0,
+  "entrada": 18.51,
+  "no_celular": 0.61,
+  "oscila_db": 16.7
+ },
+ "comedia_acustica": {
+  "categorias": [
+   "surpresa",
+   "comedia"
+  ],
+  "titulo": "Comedy Funny Background Song",
+  "autor": "Almitory",
+  "licenca": "CC0",
+  "origem": "https://opengameart.org/content/comedy-funny-background-song",
+  "conferido": "2026-12-24",
+  "segundos": 88.2,
+  "entrada": 0.58,
+  "no_celular": 0.18,
+  "oscila_db": 12.0
+ },
+ "comedia_confusao": {
+  "categorias": [
+   "comedia",
+   "surpresa"
+  ],
+  "titulo": "Trouble",
+  "autor": "migfus20",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://opengameart.org/content/trouble-orchestra",
+  "conferido": "2026-12-24",
+  "segundos": 74.2,
+  "entrada": 1.38,
+  "no_celular": 0.61,
+  "oscila_db": 7.5
+ },
+ "surpresa_gato": {
+  "categorias": [
+   "surpresa",
+   "comedia"
+  ],
+  "titulo": "My Cat",
+  "autor": "migfus20",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://opengameart.org/content/cat-orchestra",
+  "conferido": "2026-12-24",
+  "segundos": 54.8,
+  "entrada": 0,
+  "no_celular": 0.54,
+  "oscila_db": 11.0
+ },
+ "festa_pizza": {
+  "categorias": [
+   "comemoracao",
+   "aventura"
+  ],
+  "titulo": "Catch me if you can",
+  "autor": "poinl",
+  "licenca": "CC0",
+  "origem": "https://opengameart.org/content/catch-me-if-you-can",
+  "conferido": "2026-12-24",
+  "segundos": 100.0,
+  "entrada": 4.99,
+  "no_celular": 0.32,
+  "oscila_db": 4.8
+ },
+ "festa_fazenda": {
+  "categorias": [
+   "comemoracao",
+   "aventura"
+  ],
+  "titulo": "Casual game track",
+  "autor": "Alexandr Zhelanov",
+  "licenca": "CC-BY 3.0",
+  "origem": "https://opengameart.org/content/casual-game-track",
+  "conferido": "2026-12-24",
+  "segundos": 52.2,
+  "entrada": 0,
+  "no_celular": 0.45,
+  "oscila_db": 4.1
+ },
+ "aventura_alegre": {
+  "categorias": [
+   "aventura",
+   "comemoracao"
+  ],
+  "titulo": "Happy tune",
+  "autor": "syncopika",
+  "licenca": "CC-BY 3.0",
+  "origem": "https://opengameart.org/content/happy-tune",
+  "conferido": "2026-12-24",
+  "segundos": 61.5,
+  "entrada": 0,
+  "no_celular": 0.66,
+  "oscila_db": 6.8
+ },
+ "curioso_italiano": {
+  "categorias": [
+   "curiosidade",
+   "tensao_leve"
+  ],
+  "titulo": "The Italian Heist",
+  "autor": "Eric Matyas (soundimage.org)",
+  "licenca": "CC-BY 3.0",
+  "origem": "https://opengameart.org/content/the-italian-heist-looping",
+  "conferido": "2026-12-24",
+  "segundos": 82.2,
+  "entrada": 0,
+  "no_celular": 0.24,
+  "oscila_db": 6.0
+ },
+ "curioso_maroto": {
+  "categorias": [
+   "curiosidade",
+   "comedia"
+  ],
+  "titulo": "Deliciously Sour",
+  "autor": "Matthew Pablo",
+  "licenca": "CC-BY 3.0",
+  "origem": "https://opengameart.org/content/deliciously-sour",
+  "conferido": "2026-12-24",
+  "segundos": 88.0,
+  "entrada": 0,
+  "no_celular": 0.23,
+  "oscila_db": 19.4
+ },
+ "curioso_escola": {
+  "categorias": [
+   "curiosidade",
+   "comedia"
+  ],
+  "titulo": "School of Quirks",
+  "autor": "Zander Noriega",
+  "licenca": "CC-BY 3.0",
+  "origem": "https://opengameart.org/content/school-of-quirks",
+  "conferido": "2026-12-24",
+  "segundos": 99.8,
+  "entrada": 5.24,
+  "no_celular": 0.17,
+  "oscila_db": 12.1
+ },
+ "tensao_ponta_de_pe": {
+  "categorias": [
+   "tensao_leve",
+   "curiosidade"
+  ],
+  "titulo": "Sneaking around",
+  "autor": "Umplix",
+  "licenca": "CC0",
+  "origem": "https://opengameart.org/content/sneaking-around",
+  "conferido": "2026-12-24",
+  "segundos": 34.5,
+  "entrada": 13.72,
+  "no_celular": 0.14,
+  "oscila_db": 15.3
+ }
+}
