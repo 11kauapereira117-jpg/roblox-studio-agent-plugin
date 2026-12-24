@@ -3,22 +3,23 @@ extends "res://oficial.gd"
 # ang: 0 de frente, 90 de lado para a direita, -90 para a esquerda, 180 de costas. Os pes nao deslizam: o passo sai da distancia percorrida.
 const F0 := {"pele": "f6ead3", "camisa": "138a64", "calca": "4a4e5c", "cabelo": "tufo", "mecha": "202849", "larg": 1.0, "manga": "longa", "pes": ["tenis", "tenis"], "sola": "138a64"}
 const E0 := {"ang": 0.0, "hip": 129.0, "incl": 0.0, "gira": 0.0, "pe_e": [0, 0, 21, 0], "pe_d": [0, 0, 21, 0], "mao_e": [8, -32, 45], "mao_d": [8, -32, 45], "am": 1.0, "te": "solta", "td": "solta", "passo": "anda", "cab": [0, 0, 0], "rosto": [0, 3],
-	"palp": .8, "sob": [-22, .05, -22, .05], "boca": "reta", "abre": 0.0, "olhos": "normal", "ombro": 0.0, "suor": 0.0, "treme": 0.0, "poeira": 0.0, "por_cima": 0, "segura": "", "alvo_e": null, "alvo_d": null, "pega": 1.0, "senta": 0.0, "atras": 0.0}
+	"palp": .8, "sob": [-22, .05, -22, .05], "boca": "reta", "abre": 0.0, "olhos": "normal", "ombro": 0.0, "suor": 0.0, "treme": 0.0, "poeira": 0.0, "por_cima": 0, "segura": "", "alvo_e": null, "alvo_d": null, "pega": 1.0, "senta": 0.0, "atras": 0.0, "vida": 1.0}
 const D0 := {"modo": "senta", "esp": 1, "alto": 0.0, "pos": [0, -9], "rot": 0.0, "alt": 1.0, "cab": [0, 0, .06], "olhar": [0, 0], "vira": 0.0, "palp": 1.0, "sob": 1.0, "rabo": 0.0, "abana": 0.0, "orelha": 0.0, "patas": [0, 0], "lingua": 0.0, "chinelo": "nao"}
-var fig := F0; var bicho := false; var fase := 0.0; var vel := 0.0; var so := 0; var B := Transform2D.IDENTITY; var sn := 0.0; var cs := 1.0
+var semente := 0.0; var fig := F0; var bicho := false; var fase := 0.0; var vel := 0.0; var so := 0; var B := Transform2D.IDENTITY; var sn := 0.0; var cs := 1.0
 func T(m: Transform2D) -> void: draw_set_transform_matrix(B * m)
 func pj(v: Vector3) -> Vector2: return Vector2(v.z * cs + v.x * sn, -v.y + (v.x * cs - v.z * sn) * .15)
 func meio(a: Vector3, b: Vector3, l: float, dir: Vector3) -> Vector3:
 	var u := b - a; var h := u.length(); var n := (dir - u * dir.dot(u) / maxf(h * h, 1.0)).normalized(); return (a + b) / 2 + n * sqrt(maxf(l * l - h * h / 4, 0))
-func U() -> Transform2D: var r := 1 + .006 * sin(t * 2.4); return Transform2D(e.incl * sn, Vector2(2 - r, r * (1 - .20 * absf(e.incl) * absf(cs))), 0, Vector2.ZERO)
-func H() -> Transform2D: var k := 1.0 if sn >= 0 else -1.0; return U() * Transform2D(e.cab[2] * (k if absf(sn) > .3 else 1.0) + .01 * sin(t * 1.7), Vector2(e.cab[0] + 7 * sn, -112 + e.cab[1]))
+func vv() -> float: return float(e.get("vida", 1.0)) * (1 - W) * (1 - smoothstep(0, .3, absf(e.gira)))   # vida em repouso: respiracao, peso e olhar
+func U() -> Transform2D: var r: float = 1 + .013 * sin((t + semente) * 2.6) * (1 + 1.4 * e.suor); return Transform2D(e.incl * sn, Vector2(2 - r, r * (1 - .20 * absf(e.incl) * absf(cs))), 0, Vector2.ZERO)
+func H() -> Transform2D: var k := 1.0 if sn >= 0 else -1.0; return U() * Transform2D(e.cab[2] * (k if absf(sn) > .3 else 1.0) + .022 * sin((t + semente) * 1.3) * vv() + .045 * W * sin(TAU * fase), Vector2(e.cab[0] + 7 * sn + 1.6 * sin((t + semente) * .9) * vv(), -112 + e.cab[1] - 1.3 * sin((t + semente) * 2.6 - .7) * vv() + 2.2 * W * sin(TAU * 2 * fase - .9)))
 
 func passo(i: int) -> Dictionary:                                  # pe, mao e quadril do ciclo de andar ou correr
-	var co: bool = e.passo == "corre"; var st := .34 if co else .6; var A := 50.0 if co else 45.0; var ph := fposmod(fase + (.5 if i > 0 else 0.0), 1.0); var r := {}
+	var co: bool = e.passo == "corre"; var st := .34 if co else .6; var A := 56.0 if co else 46.0; var ph := fposmod(fase + (.5 if i > 0 else 0.0), 1.0); var r := {}
 	if ph < st: var u := ph / st; r.pe = [lerpf(A, -A, u), 0.0, 9.0 if co else 13.0, (-.30 * (1 - smoothstep(0, .2, u))) + (.55 * smoothstep(.7, 1, u))]
-	else: var u := (ph - st) / (1 - st); r.pe = [lerpf(-A, A, u * u * (3 - 2 * u)), (58.0 * sin(PI * pow(u, .72)) if co else 20.0 * sin(PI * u)), 9.0 if co else 13.0, lerpf(1.05 if co else .55, -.30, smoothstep(.1, .9, u))]
-	var a := sin(TAU * fase + (0.0 if i > 0 else PI)) * (.95 if co else .50) - (.2 if co else 0.0); var b := 1.55 if co else .32; r.mao = [66 * sin(a) + 66 * sin(a + b), 97 - 66 * cos(a) - 66 * cos(a + b), 38.0 if co else 43.0]
-	r.hip = (121.0 + 9 * sin(TAU * 2 * fase - 1.1)) if co else (124.0 + 3.5 * cos(TAU * 2 * fase + .6)); return r
+	else: var u := (ph - st) / (1 - st); r.pe = [lerpf(-A, A, u * u * (3 - 2 * u)), (66.0 * sin(PI * pow(u, .66)) if co else 25.0 * sin(PI * pow(u, .80))), 9.0 if co else 13.0, lerpf(1.15 if co else .62, -.30, smoothstep(.1, .9, u))]
+	var a := sin(TAU * fase + (0.0 if i > 0 else PI)) * (1.02 if co else .52) - (.16 if co else -.04); var b: float = (1.62 + .22 * sin(TAU * fase + (0.0 if i > 0 else PI))) if co else .30 + .22 * maxf(0, sin(TAU * fase + (0.0 if i > 0 else PI))); r.mao = [66 * sin(a) + 66 * sin(a + b), 97 - 66 * cos(a) - 66 * cos(a + b), 38.0 if co else 43.0]
+	r.hip = (121.0 + 11 * sin(TAU * 2 * fase - 1.1)) if co else (125.5 + 3.8 * sin(TAU * 2 * fase - .35)); return r
 var W := 0.0; var pes := {}; var maos := {}; var hip := 129.0
 func mede() -> void:
 	sn = sin(deg_to_rad(e.ang)); cs = cos(deg_to_rad(e.ang)); W = clampf(vel / 60.0, 0, 1) if e.passo != "nao" else 0.0; W = W * W * (3 - 2 * W); hip = e.hip
@@ -27,8 +28,8 @@ func mede() -> void:
 		var w: float = W * e.am; var h := []; for k in 3: h.append(lerpf(m[k], q.mao[k], w))
 		pes[i] = r; maos[i] = h; hip = lerpf(hip, q.hip, W * .5) if i < 0 else lerpf(e.hip, q.hip, W)
 	var tr: float = e.treme * 1.8; B = Transform2D(e.gira * (1.0 if sn >= 0 else -1.0), Vector2(sin(t * 47) * tr, -hip))
-func omb(i: int) -> Vector3: return Vector3(0, 97 + e.ombro, i * 33 * fig.larg)
-func mao3(i: int) -> Vector3: var m: Array = maos[i]; return Vector3(m[0], m[1], i * m[2] * (fig.larg if absf(m[2]) > 25 else 1.0))
+func omb(i: int) -> Vector3: return Vector3(W * (10.0 if e.passo == "corre" else 6.0) * sin(TAU * fase + (0.0 if i > 0 else PI)), 97 + e.ombro + 1.4 * sin((t + semente) * 2.6) * vv(), i * 33 * fig.larg)
+func mao3(i: int) -> Vector3: var m: Array = maos[i]; return Vector3(m[0] + 1.8 * sin((t + semente) * 1.1 + i) * vv(), m[1] + 2.0 * sin((t + semente) * 2.6 - .5 + i * .3) * vv(), i * m[2] * (fig.larg if absf(m[2]) > 25 else 1.0))
 func pul(i: int) -> Vector2:                                       # mao na tela (ja no espaco do quadril), com alvo do mundo quando existe
 	var w := U() * pj(mao3(i)); var al = e.alvo_e if i < 0 else e.alvo_d
 	if al != null: w = w.lerp(B.affine_inverse() * (al as Vector2), e.pega)
@@ -45,13 +46,13 @@ func _draw() -> void:
 	if e.poeira > .02:
 		draw_set_transform_matrix(Transform2D.IDENTITY)
 		for i in 7: var a: float = e.poeira; var u := 1 - a; draw_circle(Vector2((i - 3) * (18 + 34 * u) - sn * 40 * u, -8 - (i % 3) * 12 * u - 8), (6 + (i * 5) % 9) * (.5 + u), Color(.93, .87, .76, .55 * a))
-	if lado:
+	if lado and e.atras < .5:
 		if e.por_cima != -perto: _membro(-perto)
 	elif tras or e.atras > .5: _membro(-1); _membro(1)
 	for i in ([-perto, perto] if lado else [1, -1]): _perna3(i)
 	_tronco(tras)
 	_cabeca3(tras)
-	if lado:
+	if lado and e.atras < .5:
 		if e.por_cima != perto: _membro(perto)
 	elif not tras and e.atras < .5:
 		for i in [1, -1]: if e.por_cima != i: _membro(i)
@@ -93,7 +94,10 @@ func _membro(i: int) -> void:
 	T(Transform2D.IDENTITY); var o := U() * pj(omb(i)); var w := pul(i); var j := cotv(i); var v := (w - j).normalized(); var MC := Color(fig.camisa); var x: String = e.te if i < 0 else e.td
 	if fig.manga == "curta": vulto(fita(o, j, w, 17.5, 16.0, 12.5), Color(fig.pele), 8); vulto(fita(o + Vector2(0, -1), o.lerp(j, .3), o.lerp(j, .55), 21, 20.5, 20), MC, 7)
 	else:
-		vulto(fita(o, j, w, 18.5, 17.2, 14.6), MC, 9); vulto(fita(w - v * 7, w - v * 2, w + v * 3, 15.4, 15.4, 15.2), MC.darkened(.07), 5); var n := Vector2(-v.y, v.x); var c := j + (w - j) * .12; fio([c.x - n.x * 8, c.y - n.y * 8, c.x + v.x * 4, c.y + v.y * 4, c.x + n.x * 5, c.y + n.y * 5], Color(M, .45), 1.4)
+		if (j - o).normalized().dot((w - j).normalized()) < -.35:       # braco muito dobrado: antebraco por cima do braco, cotovelo redondo
+			vulto(fita(o, o.lerp(j, .5), j, 18.5, 18.0, 17.0), MC, 9); vulto(bola(j, Vector2(16.5, 16.5), 28), MC, 5); vulto(fita(j, j.lerp(w, .5), w, 16.5, 15.8, 14.6), MC, 7); draw_circle(j, 13.0, MC)
+		else: vulto(fita(o, j, w, 18.5, 17.2, 14.6), MC, 9)
+		vulto(fita(w - v * 7, w - v * 2, w + v * 3, 15.4, 15.4, 15.2), MC.darkened(.07), 5); var n := Vector2(-v.y, v.x); var c := j + (w - j) * .12; fio([c.x - n.x * 8, c.y - n.y * 8, c.x + v.x * 4, c.y + v.y * 4, c.x + n.x * 5, c.y + n.y * 5], Color(M, .45), 1.4)
 	if e.segura == "chinelo" and i > 0: draw_set_transform_matrix(Transform2D.IDENTITY); _chinelo(B * (w + v * 20), (B.basis_xform(v)).rotated(-1.2), .9, 0)
 	var g := 1.0 if v.x >= 0 else -1.0; var P := Color(fig.pele); if absf(v.x) < .5: g = float(-i) if absf(sn) < .35 else signf(sn)
 	T(Transform2D(v.angle(), w) * Transform2D(0, Vector2(1, g), 0, Vector2.ZERO) * Transform2D(0, Vector2.ONE * (1.12 if fig.larg > 1.1 else 1.0), 0, Vector2.ZERO))
@@ -107,7 +111,7 @@ func _membro(i: int) -> void:
 	T(Transform2D.IDENTITY)
 
 func _cabeca3(tras: bool) -> void:
-	T(H()); var o := Vector2(0, -52); var MX := Color(fig.mecha); var s := absf(sn); var ld := 1.0 if sn >= 0 else -1.0; var f := o + V(e.rosto) + Vector2(33 * sn, 0); var P := Color(fig.pele)
+	T(H()); var o := Vector2(0, -52); var MX := Color(fig.mecha); var s := absf(sn); var ld := 1.0 if sn >= 0 else -1.0; var gz := Vector2.ZERO if vv() < .5 else Vector2([0, 0, 3.0, 0, -2.6, 0, 1.6][int(floorf((t + semente) / .85)) % 7], [0, .8, 0, 0, -.8, 0, 0][int(floorf((t + semente) / .85)) % 7]); var f := o + V(e.rosto) + gz + Vector2(33 * sn, 0); var P := Color(fig.pele)
 	if fig.cabelo == "viz" and not tras: vulto(bola(o + Vector2(-ld * 56 * s, 6) if s > .35 else o + Vector2(0, 6), Vector2(11 if s > .35 else 66, 13), 30), P, 4)
 	vulto(bola(o, Vector2(60, 59), 72), P, 15); var g: float = sin(t * 3.3) * .8 - e.incl * 10 * ld - W * 6 * ld
 	if fig.cabelo == "tufo": vulto(cp([20, -107, 2, -103, -16, -106, -30, -113, -36 + g, -124, -27, -120, -18, -120, -25 + g, -129, -22 + g * 2, -138, -13, -129, 2, -127, 16, -121], 8), MX, 4); fio([-20, -115, -6, -117, 8, -114], Color("5563a0"), 2)
@@ -117,7 +121,7 @@ func _cabeca3(tras: bool) -> void:
 			var x: float = i * 52.0; vulto(cp([x + i * 3, -92, x + i * 13, -74, x + i * 11, -50, x + i * 1, -40, x - i * 5, -54, x - i * 4, -78]), MX, 4)
 		fio([-14 - 8 * ld, -99, -2 - 8 * ld, -103, 12 - 8 * ld, -101], Color(1, 1, 1, .5), 3)
 	if tras: return
-	var ab: float = e.abre; var pis: float = 0.0 if fmod(t + .55, 2.7) < .10 and e.palp > .3 else e.palp; var perto := 1 if f.x <= 0 else -1; var es := 19.0 * (1 - .30 * s)
+	var ab: float = e.abre; var pis: float = 0.0 if (fmod(t + .55 + semente, 2.7) < .10 or fmod(t + .30 + semente, 8.1) < .09) and e.palp > .3 else e.palp; var perto := 1 if f.x <= 0 else -1; var es := 19.0 * (1 - .30 * s)
 	for i in [-1, 1]:
 		var c := f + Vector2(es * i, 0); var w := 9.2 if i == perto else 7.6; var h := 14.5
 		if e.olhos == "feliz": fio([c.x - w - 2, c.y + 5, c.x - w * .5, c.y - 3, c.x, c.y - 6, c.x + w * .5, c.y - 3, c.x + w + 2, c.y + 5], M, 4.2); continue

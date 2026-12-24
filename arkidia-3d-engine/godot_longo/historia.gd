@@ -10,7 +10,7 @@ void fragment(){vec2 u=vec2(.5+(UV.x-.5)/L+of,UV.y);vec4 h=texture(z,u);float d=
 for(int i=0;i<na;i++){vec3 c=at[i].xyz;float k=dot(c-p,n)/dot(l,n);if(k>.02&&d<39.){vec3 q=p+l*k;vec3 e=q-c;if(length(e.xz)<1.25*at[i].w&&e.y>-.06&&e.y<2.1*at[i].w){vec2 v=tl(q);if(v.x>0.&&v.x<1.&&v.y>0.&&v.y<1.){float m=0.;for(int j=0;j<6;j++){float g=float(j)*2.4;m+=texture(t,v+vec2(cos(g),sin(g)*1.77)*.0016*sqrt(float(j)+.5)).a;}s=max(s,m/6.);}}}
 vec3 f=p-vec3(c.x,atz[i].x,c.z);if(f.y<.07&&f.y>-.08){vec2 w=vec2(dot(f.xz,vec2(n.z,-n.x)),dot(f.xz,n.xz))/vec2(atz[i].y,atz[i].z);o*=1.-.46*exp(-dot(w,w)*1.6);}}
 vec3 c=mix(texture(a,u).rgb,texture(b,u).rgb,s)*o;if(dt>0.){vec4 g=texture(r,UV);if(d>dt)c=mix(c,g.rgb,g.a);}COLOR=vec4(c,1.);}"
-const POS := "shader_type canvas_item; uniform sampler2D t: hint_screen_texture, filter_linear; uniform vec3 z=vec3(1.,.5,.5); uniform vec2 tr=vec2(0.); void fragment(){ vec2 u=(SCREEN_UV-z.yz)/z.x+z.yz+tr; vec3 c=texture(t,u).rgb; vec3 g=vec3(0.); for(int i=0;i<8;i++){ float a=float(i)*2.4; float r=.0104*sqrt(float(i)+1.); g+=max(texture(t,u+vec2(cos(a),sin(a)*1.77)*r).rgb-.80,0.); } c+=g*vec3(1.,.85,.6)*.08; vec2 d=(UV-vec2(.48,.48)); c*=1.-dot(d,d)*.72; c=mix(c,c*c*(3.-2.*c),.25); c*=vec3(1.02,.995,.97); COLOR=vec4(c,1.);}"
+const POS := "shader_type canvas_item; uniform sampler2D t: hint_screen_texture, filter_linear; uniform vec3 z=vec3(1.,.5,.5); uniform vec2 tr=vec2(0.); uniform vec3 hr=vec3(1.); void fragment(){ vec2 u=(SCREEN_UV-z.yz)/z.x+z.yz+tr; vec3 c=texture(t,u).rgb; vec3 g=vec3(0.); for(int i=0;i<8;i++){ float a=float(i)*2.4; float r=.0104*sqrt(float(i)+1.); g+=max(texture(t,u+vec2(cos(a),sin(a)*1.77)*r).rgb-.80,0.); } c+=g*vec3(1.,.85,.6)*.08; vec2 d=(UV-vec2(.48,.48)); c*=1.-dot(d,d)*.72; c=mix(c,c*c*(3.-2.*c),.25); c*=vec3(1.02,.995,.97)*hr; COLOR=vec4(c,1.);}"
 func J(n): return JSON.parse_string(FileAccess.get_file_as_string(n))
 func _mat(c: String) -> ShaderMaterial: var m := ShaderMaterial.new(); var s := Shader.new(); s.code = c; m.shader = s; return m
 func _ready() -> void:
@@ -52,20 +52,24 @@ func _plano(x: int) -> Array:
 	else: i += int(p.quadros)
 	return [P[-1], int(P[-1].quadros) - 1]
 func _porta(id: String, s: float) -> float: return snappedf(_val(D[id].porta, s), .22) if D[id].has("porta") else 0.0
-func _chave(id: String, p: float) -> String: return (str(D[id].cena) + str(D[id].camera) + str(p) + hs).md5_text()
+func _cam(id: String, s: float) -> Dictionary:                      # varias cameras no mesmo plano (cams: [{t, camera, pan, zoom, giro}]); sem lista, vale a camera do plano
+	var r: Dictionary = D[id]; for c in D[id].get("cams", []): if s >= c.t - .001: r = c
+	return r
+func _chave(id: String, p: float, c: Dictionary) -> String: return (str(D[id].cena) + D[id].get("hora", "") + str(c.camera) + str(p) + hs).md5_text()
+func _macaneta(p: float) -> Vector3: return Vector3(-3.24 + .81 * cos(p) + .07 * sin(p), 1.0, -1.44 + .81 * sin(p) + .07 * cos(p))
 func _rodar() -> void:
 	var dir: String = A.saida.get_base_dir().get_base_dir() + "/fotos_cache"; DirAccess.make_dir_recursive_absolute(dir); var fila := {}
-	for x in lista: var q := _plano(x); var p := _porta(q[0].id, q[1] / 24.0); fila[_chave(q[0].id, p)] = [q[0].id, p]
+	for x in lista: var q := _plano(x); var p := _porta(q[0].id, q[1] / 24.0); var cq := _cam(q[0].id, q[1] / 24.0); fila[_chave(q[0].id, p, cq)] = [q[0].id, p, cq]
 	for ch in fila:
-		var id: String = fila[ch][0]; var c = D[id].camera; var L: float = c[3] if c.size() > 3 else 1.0; var r := []
+		var id: String = fila[ch][0]; var c = fila[ch][2].camera; var L: float = c[3] if c.size() > 3 else 1.0; var r := []
 		if FileAccess.file_exists("%s/%s.ok" % [dir, ch]):
 			for m in 3: r.append(ImageTexture.create_from_image(Image.load_from_file("%s/%s_%d.png" % [dir, ch, m])))
 			FT[ch] = r; continue
-		if cena != D[id].cena:
+		if cena != D[id].cena + D[id].get("hora", ""):
 			if alvo: alvo.queue_free()
-			cena = D[id].cena; alvo = SubViewport.new(); alvo.own_world_3d = true; alvo.size = Vector2i(64, 36); alvo.render_target_update_mode = SubViewport.UPDATE_ALWAYS; add_child(alvo); estudio = load("res://mundo.gd").new(); alvo.add_child(estudio); estudio.montar(cena); for i in 3: await get_tree().process_frame
+			cena = D[id].cena + D[id].get("hora", ""); alvo = SubViewport.new(); alvo.own_world_3d = true; alvo.size = Vector2i(64, 36); alvo.render_target_update_mode = SubViewport.UPDATE_ALWAYS; add_child(alvo); estudio = load("res://mundo.gd").new(); alvo.add_child(estudio); estudio.montar(D[id].cena, D[id].get("hora", "dia")); for i in 3: await get_tree().process_frame
 		alvo.size = Vector2i(int(1920 * L), 1080); estudio.mirar(Vector3(c[0][0], c[0][1], c[0][2]), Vector3(c[1][0], c[1][1], c[1][2]), c[2])
-		if cena == "sala": estudio.porta_.rotation.y = -fila[ch][1]
+		if D[id].cena == "sala": estudio.porta_.rotation.y = -fila[ch][1]
 		for m in 3:
 			estudio.modo(m); await get_tree().process_frame; await RenderingServer.frame_post_draw; var im: Image = alvo.get_texture().get_image(); im.convert(Image.FORMAT_RGB8); im.save_png("%s/%s_%d.png" % [dir, ch, m]); r.append(ImageTexture.create_from_image(im))
 		FT[ch] = r; FileAccess.open("%s/%s.ok" % [dir, ch], FileAccess.WRITE).store_string("1")
@@ -80,16 +84,21 @@ func _no(ch: String, q: String, v) -> Node2D:
 	if o.get_parent() != v: o.reparent(v, false)
 	return o
 func _quadro(x: int, passos: Dictionary) -> void:
-	var q := _plano(x); var id: String = q[0].id; var s: float = q[1] / 24.0; var d = D[id]; var c = d.camera; var L: float = c[3] if c.size() > 3 else 1.0; var F = FT[_chave(id, _porta(id, s))]; var po := Vector3(c[0][0], c[0][1], c[0][2]); var al := Vector3(c[1][0], c[1][1], c[1][2])
-	var X := Transform3D(Basis.IDENTITY, po).looking_at(al); var Y := X.affine_inverse(); var tg := tan(deg_to_rad(c[2]) / 2); var of: float = _val(d.pan, s) / (2 * po.distance_to(al) * tg * 1.77778 * L) if d.has("pan") else 0.0
+	var q := _plano(x); var id: String = q[0].id; var s: float = q[1] / 24.0; var d = D[id]; var cq := _cam(id, s); var c = cq.camera; var hr = load("res://mundo.gd").HORAS[d.get("hora", "dia")]; var L: float = c[3] if c.size() > 3 else 1.0; var F = FT[_chave(id, _porta(id, s), cq)]; var po := Vector3(c[0][0], c[0][1], c[0][2]); var al := Vector3(c[1][0], c[1][1], c[1][2])
+	var X := Transform3D(Basis.IDENTITY, po).looking_at(al); var Y := X.affine_inverse(); var tg := tan(deg_to_rad(c[2]) / 2); var of: float = _val(cq.pan, s) / (2 * po.distance_to(al) * tg * 1.77778 * L) if cq.has("pan") else 0.0
 	var pr := func(w: Vector3) -> Vector3: var e := Y * w; var z := maxf(-e.z, .05); return Vector3(960 + (e.x / z / (tg * 1.77778) * .5 - of * L) * 1920, 540 - e.y / z / tg * 540, 540 / (tg * z))
 	var n := X.basis.z; n.y = 0; n = n.normalized(); for u in 3: mf.set_shader_parameter(["a", "b", "z"][u], F[u])
-	mf.set_shader_parameter("L", L); mf.set_shader_parameter("of", of); mf.set_shader_parameter("tg", tg); mf.set_shader_parameter("cm", Projection(X)); mf.set_shader_parameter("vm", Projection(Y)); mf.set_shader_parameter("l", Basis.from_euler(Vector3(-.46, .62, 0)).z); mf.set_shader_parameter("n", n)
+	mf.set_shader_parameter("L", L); mf.set_shader_parameter("of", of); mf.set_shader_parameter("tg", tg); mf.set_shader_parameter("cm", Projection(X)); mf.set_shader_parameter("vm", Projection(Y)); mf.set_shader_parameter("l", Basis.from_euler(hr[0]).z); mf.set_shader_parameter("n", n)
 	for k in nos: nos[k].visible = false
 	var at := []; var az := []; var dt := 0.0; var od := 0
-	for a in d.atores:
+	var giro := 0.0; var lst: Array = d.atores
+	if cq.get("giro", false):                                       # camera automatica: o corpo gira junto e quem esta mais longe e desenhado antes
+		var m0 := Transform3D(Basis.IDENTITY, Vector3(d.camera[0][0], d.camera[0][1], d.camera[0][2])).looking_at(Vector3(d.camera[1][0], d.camera[1][1], d.camera[1][2])).basis.z; giro = rad_to_deg(wrapf(atan2(X.basis.z.x, X.basis.z.z) - atan2(m0.x, m0.z), -PI, PI)); lst = lst.duplicate(); lst.sort_custom(func(a, b): return (Y * _pos(a, s)).z < (Y * _pos(b, s)).z)
+	for a in lst:
 		var ps := _pos(a, s); var ante := _pos(a, s - 1 / 24.0); var ch: String = a.q + str(a.get("n", "")); var o = _no(ch, a.q, tras if a.has("atras") and _val(a.atras, s) > .5 else tela); var e: Dictionary = (o.D0 if o.bicho else o.E0).duplicate(true); var es: float = ESC[a.q]
 		for k in a.k: if not k.begins_with("alvo"): e[k] = _val(a.k[k], s)
+		if not o.bicho: e.ang -= giro; e.vida = 1.0 if a.get("vida", true) else 0.0
+		o.semente = float(hash(ch) % 97) * .13; o.modulate = hr[3]
 		var w := pr.call(ps) as Vector3; var k := w.z * UN * es; o.visible = true; o.move_to_front(); o.t = x / 24.0; var y0: float = e.alto if o.bicho else 0.0
 		o.position = Vector2(w.x, w.y - y0 * k); o.scale = Vector2(k * (e.esp if o.bicho else 1), k); o.vel = ps.distance_to(ante) * 24 / UN / es
 		if a.get("sem_passo", false): o.vel = 0.0
@@ -104,15 +113,17 @@ func _quadro(x: int, passos: Dictionary) -> void:
 		o.fase = f1
 		if o.bicho: o.d = e
 		else:
+			if a.has("porta_mao"):                                        # a mao acompanha a macaneta de verdade e solta quando a porta sai do alcance
+				var g3 := _macaneta(_porta(id, s)); var dd := (ps + Vector3(0, 1.07 * es, 0)).distance_to(g3); e[a.porta_mao] = null; var hp := pr.call(g3) as Vector3; e[a.porta_mao] = (Vector2(hp.x, hp.y) - o.position) / k; e.pega = float(e.pega) * (1 - smoothstep(.72, .92, dd))
 			for m in ["alvo_e", "alvo_d"]: if a.k.has(m): var g = _val(a.k[m], s); if g != null: var h := pr.call(Vector3(g[0], g[1], g[2])) as Vector3; e[m] = (Vector2(h.x, h.y) - o.position) / k
 			o.e = e; o.so = 0
-			if e.por_cima != 0: var b = _no(ch + "_braco", a.q, tela); b.visible = true; b.e = e; b.so = int(e.por_cima); b.position = o.position; b.scale = o.scale; b.t = o.t; b.vel = o.vel; b.fase = o.fase; b.z_index = 5; b.material.set_shader_parameter("c", o.position - Vector2(0, 129 * k)); b.material.set_shader_parameter("k", k); b.queue_redraw()
+			if e.por_cima != 0: var b = _no(ch + "_braco", a.q, tela); b.semente = o.semente; b.modulate = o.modulate; b.visible = true; b.e = e; b.so = int(e.por_cima); b.position = o.position; b.scale = o.scale; b.t = o.t; b.vel = o.vel; b.fase = o.fase; b.z_index = 5; b.material.set_shader_parameter("c", o.position - Vector2(0, 129 * k)); b.material.set_shader_parameter("k", k); b.queue_redraw()
 		o.material.set_shader_parameter("c", o.position - Vector2(0, (60 if o.bicho else 129) * k)); o.material.set_shader_parameter("k", k); o.queue_redraw()
 		if o.get_parent() == tras: dt = maxf(-(Y * ps).z, .1)
 		elif at.size() < 4: at.append(Vector4(ps.x, ps.y, ps.z, es)); az.append(Vector3(a.get("chao", ps.y), (.34 if not o.bicho else .30) * es * (1.0 + .5 * absf(sin(e.get("gira", 0.0)))), .15 * es))
 	while at.size() < 4: at.append(Vector4.ZERO); az.append(Vector3.ONE)
 	mf.set_shader_parameter("na", d.atores.size() - (1 if dt > 0 else 0)); mf.set_shader_parameter("at", at); mf.set_shader_parameter("atz", az); mf.set_shader_parameter("dt", dt)
-	var z = _val(d.get("zoom", [[0, [1, .5, .5]]]), s); mp.set_shader_parameter("z", Vector3(z[0], z[1], z[2])); var tr := Vector2.ZERO
+	var z = _val(cq.get("zoom", [[0, [1, .5, .5]]]), s); mp.set_shader_parameter("z", Vector3(z[0], z[1], z[2])); var tr := Vector2.ZERO
 	for k in d.get("treme", []): if s >= k[0] and s < k[0] + k[1]: var u: float = 1 - (s - k[0]) / k[1]; tr = Vector2(sin(s * 71), cos(s * 57)) * .010 * u * k[2]
-	mp.set_shader_parameter("tr", tr)
+	mp.set_shader_parameter("tr", tr); mp.set_shader_parameter("hr", hr[4])
 func _pos(a: Dictionary, s: float) -> Vector3: var p = _val(a.pos, maxf(s, 0)); return Vector3(p[0], p[1], p[2])

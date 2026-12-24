@@ -69,3 +69,11 @@ Meta de 20 a 35 min: NAO atingida no teste. Causas: maquinas paradas na instalac
 - Exemplo: `episodios/teste_60s` (`encenacao.py` gera o `roteiro.json`). 59,5 s em cerca de 197 s de render, 4 CPUs.
 - Voz Supertonic 3: codigo MIT; PESOS OpenRAIL-M (README oficial). Texto integral da licenca dos pesos ainda NAO lido (huggingface.co bloqueado na rede): ler antes de publicar com ela.
 - Falta: aprovacao do teste de 60 s e da voz; trilhas separadas para dublagem; mais cenarios e figurantes; episodio longo nunca foi testado.
+
+## DIRECAO AUTOMATICA 3.0 (YouTube Long)
+- `producao/encenador.py EP`: roteiro.txt -> roteiro.json (menos de 1 s). Usa `biblioteca/cenas_prontas.json` (19 encenacoes aprovadas, com gatilho e marcas) e, sem modelo, combina gestos pelo sentido (GESTOS). Linhas `# lugar:` e `# hora: dia|tarde|noite`.
+- `producao/cinegrafista.py` (chamado por longo.py): divide cada plano em enquadramentos (RITMO 36 por minuto). `"cobertura": false` no plano desliga; `"camera_automatica": false` no roteiro desliga tudo.
+- `movimentos.json`: 35 movimentos. Respiracao, olhar, peso e piscadas sao automaticos em gente.gd (`vida`). `porta_mao` prende a mao na macaneta.
+- Faixas separadas: OBRA/EP_faixa_{narracao,musica,efeitos,dialogos}.flac.
+- Sequencia: roteiro.txt -> encenador.py -> voz_pt.py -> longo.py. Exemplo: `episodios/direcao_30`.
+- Limite conhecido: cena montada sem modelo e mais simples (parados, gesticulando); acao nova precisa virar cena pronta uma vez.

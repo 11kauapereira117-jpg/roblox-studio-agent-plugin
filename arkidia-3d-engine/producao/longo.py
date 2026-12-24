@@ -10,6 +10,7 @@ import subprocess
 import sys
 import time
 
+import cinegrafista
 import regras_crescimento
 from alinhar import limpa
 
@@ -26,6 +27,10 @@ def resolver(rot, tempo):
 
         def r(x):
             if isinstance(x, str) and x.startswith("@"):
+                if x[1].isdigit():                                              # "@50%+0.2": fracao da fala, para quando a palavra pode nao existir
+                    pc, soma = re.match(r"(\d+)%([+-].*)?$", x[1:]).groups()
+                    d = [w for q in tempo["planos"] if q["id"] == p["id"] for f in q["falas"] for w in [(f["t"], f["t"] + f["palavras"][-1][1])]]
+                    return round(d[0][0] + (d[-1][1] - d[0][0]) * int(pc) / 100 + float(soma or 0), 3)
                 w, soma = re.match(r"([^+-]+)([+-].*)?$", x[1:]).groups()
                 t = next((t for d, t in ditas if d == limpa(w) and t >= t0 - .05), None)
                 if t is None:
@@ -57,7 +62,11 @@ def main():
         os.symlink(os.path.abspath(a.ep) + "/narracao", ep + "/narracao")
     json.dump(rot, open(ep + "/roteiro.json", "w"), ensure_ascii=False)
     subprocess.run([a.python, M + "/producao/voz.py", ep + "/roteiro.json", o, a.voz + "/kokoro-v1.0.onnx", a.voz + "/voices-v1.0.bin"], check=True, capture_output=not a.so)
-    json.dump(resolver(rot, json.load(open(o + "/tempo.json"))), open(ep + "/roteiro.json", "w"), ensure_ascii=False, indent=1)
+    tempo = json.load(open(o + "/tempo.json"))
+    resolver(rot, tempo)
+    if rot.get("palco") == "historia" and rot.get("camera_automatica", True):
+        cinegrafista.cobrir(rot, tempo)
+    json.dump(rot, open(ep + "/roteiro.json", "w"), ensure_ascii=False, indent=1)
     cmd = [sys.executable, M + "/producao/dois_d.py", ep, "--obra", o, "--python", a.python, "--voz", a.voz, "--godot", a.godot, "--motor", "godot_longo", "--tela", "1920x1080", "--tamanho", a.tamanho, "--partes", a.partes]
     if rot.get("palco"):
         cmd += ["--palco", rot["palco"]]

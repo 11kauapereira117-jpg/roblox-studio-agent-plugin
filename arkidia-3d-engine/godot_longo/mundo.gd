@@ -3,9 +3,12 @@ extends "res://estudos/sofa.gd"
 var astro: DirectionalLight3D; var qf: MeshInstance3D; var qp: MeshInstance3D; var forte := .92; var nome := ""
 const GIRO_SOL := Vector3(-.46, .62, 0)
 func _ready() -> void: pass
-func montar(q: String) -> void:
+# horario: angulo do sol, cor, forca, cor nos atores, cor final da imagem
+const HORAS := {"dia": [Vector3(-.46, .62, 0), Color("ffdcaa"), 1.0, Color.WHITE, Vector3.ONE], "tarde": [Vector3(-.30, .95, 0), Color("ff9d58"), 1.05, Color(1.0, .90, .80), Vector3(1.06, .95, .86)], "noite": [Vector3(-.80, .35, 0), Color("c3cdf5"), .50, Color(.86, .90, 1.0), Vector3(.56, .64, .88)]}
+func montar(q: String, hora := "dia") -> void:
 	nome = q; g.seed = 12; ver(Vector3(.1, 1, 3), Vector3.ZERO, 38); call("_" + q)
 	for n in get_children(): if n is DirectionalLight3D: astro = n
+	if hora != "dia": astro.rotation = HORAS[hora][0]; astro.light_color = HORAS[hora][1]; astro.light_energy *= HORAS[hora][2]
 	forte = astro.light_energy; _foco()
 	for n in get_children(): if n is MeshInstance3D and n.extra_cull_margin == 100: qf = n
 	if q != "sala": qf.material_override.set_shader_parameter("fundo", .10)
