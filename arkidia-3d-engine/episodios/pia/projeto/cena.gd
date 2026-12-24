@@ -362,12 +362,12 @@ func loja(t: float) -> void:
 	ob("moeda", c + v(.45, 1.16, .35), Vector3(PI / 2, 0, 0), .16) if moldes.has("moeda") else null
 func q_loja(t: float) -> void:
 	loja(t); at("P", "PREFEITO", v(6.6, .062, 11.95), .05, [[0.0, "acenar"], [1.0, "mostrar", .2]], [[0.0, "fala_feliz"], [1.4, "feliz"]], {"foco": true})
-	for q in [["a", "RICO", v(5.7, .062, 13.7), PI - .3], ["b", "MOR1", v(6.9, .062, 14.0), PI + .1], ["c", "MOR5", v(8.2, .062, 13.9), PI + .5], ["d", "MOR2", v(4.6, .062, 14.7), 2.6], ["e", "MOR3", v(7.6, .062, 15.2), PI + .2]]: at(q[0], q[1], q[2], q[3], ["acenar", "comemorar_leve", "apontar", "conversar", "pular"][int(q[2].x) % 5], "feliz", {"olha": [[0.0, v(6.6, 1.5, 12)]]})
+	for q in [["a", "RICO", v(5.3, .062, 13.7), PI - .3], ["b", "MOR1", v(7.45, .062, 14.0), PI + .1], ["c", "MOR5", v(8.65, .062, 13.6), PI + .5], ["d", "MOR2", v(4.6, .062, 14.7), 2.6], ["e", "MOR3", v(8.1, .062, 15.2), PI + .2]]: at(q[0], q[1], q[2], q[3], ["acenar", "comemorar_leve", "apontar", "conversar", "pular"][int(q[2].x) % 5], "feliz", {"olha": [[0.0, v(6.6, 1.5, 12)]]})
 	filma(entre(olho(v(6.6, 1.95, 12.6), 8.2, 16, 9, 46), olho(v(6.6, 1.9, 12.4), 6.6, 4, 7, 46), u01(0, 2.3)), t, .010, .6, 3)
 func q_rico(t: float) -> void:
-	loja(t); var P := at("P", "PREFEITO", v(6.6, .062, 11.95), .05, "solto", [[0.0, "feliz"], [.75, "gargalhada", .1]], {"olha": [[0.0, v(6.6, 1.1, 12.6)], [.7, v(6.0, 1.4, 15), .15]], "foco": true}); var k := fposmod(s * 3.4, 1.0); var m := v(6.42, 1.22, 12.36); var m2 := v(6.80, 1.24, 12.36).lerp(v(6.55, 1.30, 12.40), sin(k * PI)); P.braco("D", m, 1); P.braco("E", m2, 1); P.vestir()
-	for i in 6: ob("nota", m + v(.03, .03 + .012 * i, .05), Vector3(.35, .06 * i, 0))
-	ob("nota", m2 + v(-.02, .05, .04), Vector3(.3 + k, .2, .5 * k)); for i in 14: var u := fposmod(s * .55 + h(i, 1), 1.0); ob("nota", v(5.0 + 3.2 * h(i, 2), 3.2 * (1 - u) + .3, 12.0 + 1.3 * h(i, 3)), Vector3(t * 3 + i, i, t * 2.2))
-	at("H", "BASE", v(7.55, .062, 11.85), -.25, "cruzar", "desconfia", {"olha": [[0.0, v(6.6, 1.4, 12)], [.8, v(6.9, 1.5, 16), .12]]})
-	filma(entre(olho(v(6.9, 1.36, 12.2), 2.8, 5, 6, 38), olho(v(6.9, 1.38, 12.2), 2.35, 3, 5, 38), u01(0, 1.1)), t, .008, .9, 1.4)
+	loja(t); var P := at("P", "PREFEITO", v(6.6, .062, 11.95), .05, "solto", [[0.0, "feliz"], [.75, "gargalhada", .1]], {"olha": [[0.0, v(6.6, 1.1, 12.6)], [.7, v(6.0, 1.4, 15), .15]], "foco": true}); var k := fposmod(s * 3.4, 1.0); var m := v(6.40, 1.17, 12.34); var m2 := v(6.84, 1.18, 12.34).lerp(v(6.56, 1.22, 12.38), sin(k * PI)); P.braco("D", m, 1); P.braco("E", m2, 1); P.vestir()
+	for i in 6: ob("nota", m + v(.03, .03 + .006 * i, .05), Vector3(.35, .06 * i, 0))
+	ob("nota", m2 + v(-.02, .03, .05), Vector3(.12 + .3 * k, .2, .3 * k)); for i in 14: var u := fposmod(s * .55 + h(i, 1), 1.0); ob("nota", v((5.2 + .85 * h(i, 2)) if i % 2 == 0 else (7.75 + .7 * h(i, 2)), 3.0 * (1 - u) + .3, 12.3 + .7 * h(i, 3)), Vector3(t * 3 + i, i, t * 2.2))
+	at("H", "BASE", v(7.50, .062, 11.80), -.25, "cruzar", "desconfia", {"olha": [[0.0, v(6.6, 1.4, 12)], [.8, v(6.9, 1.5, 16), .12]]})
+	filma(entre(olho(v(7.0, 1.42, 12.1), 3.35, 6, 15, 38), olho(v(6.98, 1.46, 12.1), 2.75, 3, 14, 38), u01(0, 1.1)), t, .008, .9, 1.4)
 func q_fim(t: float) -> void: q_rico(t)
