@@ -26,3 +26,34 @@ Meta 20 min; limite 35 min. Relatorio ao usuario aos 10, 20 e 30 min. Aos 35, pa
 ## Prova da versao salva (24/12/2026)
 Aberta com `motor.py abrir ARKIDIA_WORLDS_3D PASTA` em pasta limpa: os tres modelos saem identicos byte a byte aos da previa aprovada; os 144 quadros da previa coincidem (PSNR medio 45,9 a 47,9 dB, so compressao); 300 quadros 1080x1920 em 76 s (4 processos), som -14,2 LUFS. Mesma maquina e ferramentas ja instaladas (Blender 5.0.1, Godot 4.8, caixa `arkidia:restauro`); nao foi provado em maquina nova.
 Ainda NAO medido: episodio inteiro com narracao e legenda neste motor.
+
+## Episodio 01: Vivemos dentro de um panetone (24/12/2026, aguarda aprovacao do usuario)
+Fontes em `episodios/panetone/`: `mundo.py` (modelos), `projeto/cena.gd` (66 planos, `CORTES` = inicio de cada um), `projeto/atos.gd` (acoes), legenda e som em `pistas.json` (contem o roteiro inteiro: so entra no repositorio publico depois de publicado). Narracao e video nao ficam no repositorio.
+
+### Biblioteca nova (reutilizavel)
+- `mundos3d/doces.py`: casa de massa, mansao gota de chocolate, barraco de fruta cristalizada, casa de uva-passa, escola, hospital, garagem que parte ao meio, cidade em duas metades, casca de panetone, laco, mercado, carrinho, cozinha de Natal, quintal, caixa de papelao, salao de festa.
+- Personagens: PAI (gigante de bigode e blusa listrada), PREFEITO (careca, paleto, faixa).
+- Objetos: caixa de bombons vestivel, faca, garfo, prato, maca, martelo, microfone, caixote, placa, espreguicadeira, uva-passa solta, fatia.
+- `atos.gd`: empurrar, martelar, cruzar, cintura, segurar, levar, carro, equilibrio, discurso, deitado, nadar, cair, esticar, ideia, testa, comemorar, segurateto, susto, garfo; caras bravo, triste e fala.
+- `cena.gd`: palco imediato (cada quadro pede quem precisa e o resto some), dois tamanhos no mesmo mundo (`K` = 320), `mao_faca`, `passinhas` (uvas-passas com pernas), materiais miolo, casca, gelatina, passa, chocolate liquido.
+- `mundos3d/blocos.sh` e `juntar.sh`: episodio em blocos de 96 quadros; um conserto refaz so o bloco dele.
+
+### Aprendizados
+- Amostra de 2 quadros por plano (66 planos em 9 s) acha quase todo defeito antes do desenho final.
+- Conferir cada leva de blocos pronta enquanto a proxima desenha: consertos nao somam tempo parado.
+- Mao com objeto: usar a mao grande separada e esconder o braco do boneco; `segurar` e `levar` ja encostam em caixas de ~0,33 m.
+- Texto em objeto que balanca precisa seguir a transformacao do objeto.
+- Quem perde cabeca ou bracos num plano (uva-passa com pernas) volta pelo `npc()`, que religa as pecas.
+
+### Tempo medido do episodio 01 (da narracao a entrega: ~31 min; custo zero; 1 maquina de 4 nucleos, sem placa de video)
+| Etapa | Minuto do relogio |
+|---|---|
+| Narracao transcrita, 66 planos no papel, modelos novos | 0 a 6 |
+| Direcao dos 66 planos | 6 a 12 |
+| Amostras e consertos | 12 a 15,5 |
+| Desenho de 2.676 quadros em 1080x1920 (legenda e som em paralelo) | 15,5 a 24 |
+| Planos refeitos por defeito | 24 a 26,5 |
+| Junta, conferencia e segunda junta | 26,5 a 31 |
+Medido: 2.676 quadros, voz com 3 ms de desvio em tres pontos, -14,1 LUFS, sem tela preta.
+Gargalo: escrever a direcao (6 min) e consertos descobertos depois de desenhar (cerca de 7 min somando a junta errada).
+Proposta: amostrar 3 quadros por plano (inicio, meio, fim) antes do desenho; o meio e o fim sozinhos nao mostraram a camera atravessando a caixa.

@@ -40,3 +40,8 @@
 | WORLDS 3D | Morador sumia de repente perto da lente | escolha feita a cada quadro -> `ensaio()` decide uma vez por plano |
 | WORLDS 3D | Mancha escura ao piscar | sombra de contato incluia os olhos -> so as 14 pecas do corpo |
 | WORLDS 3D | Parede inteira preta | sombra de contato medida so nos cantos escondidos da caixa -> limite de 0,80 para parede, pedra e telha em `forma.contato` |
+| WORLDS 3D | Morador sem cabeca | pecas escondidas em um plano ficavam assim no seguinte -> `npc()` religa cabeca e bracos |
+| WORLDS 3D | Nome da caixa sumia ao balancar | letra parada e caixa girando -> letra usa a transformacao da caixa |
+| WORLDS 3D | Faixa do prefeito enterrada no paleto | feita para tronco mais fino -> escala propria em `faixa()` |
+| WORLDS 3D | Final cortado e fala desalinhada na junta | bloco com trilha muda e um quadro a mais -> `juntar.sh` tira a trilha e fixa o numero de quadros |
+| WORLDS 3D | Camera atravessava a parede da caixa | subida em linha reta -> caminho com pontos por cima da borda |
