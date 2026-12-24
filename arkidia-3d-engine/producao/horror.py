@@ -117,10 +117,10 @@ def ass(P, w, h, arq):
     s = lambda t: f"0:{int(t // 60):02d}:{t % 60:05.2f}"
     o = [f"[Script Info]\nPlayResX: {w}\nPlayResY: {h}\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment\n"
          f"Style: L,{P.get('fonte', 'Anton')},{150 * k:.0f},&H0000E1FF,&H00000000,&H90000000,0,1,{11 * k:.1f},{4 * k:.1f},5\n\n[Events]\nFormat: Layer, Start, End, Style, Text"]
-    for a, b, t in P["legendas"]:
+    for a, b, t, *y in P["legendas"]:                                 # 4o item: altura propria, para nao cobrir um rosto
         p = t.split("*")
         t = "".join(q if i % 2 == 0 else "{\\c&HFFFFFF&\\fscx118\\fscy118}" + q + "{\\c&H00E1FF&\\fscx100\\fscy100}" for i, q in enumerate(p))
-        o.append(f"Dialogue: 0,{s(a)},{s(b)},L,{{\\pos({w / 2:.0f},{P.get('altura', .66) * h:.0f})\\fscx82\\fscy82\\t(0,90,\\fscx100\\fscy100)}}" + t.replace("|", "\\N"))
+        o.append(f"Dialogue: 0,{s(a)},{s(b)},L,{{\\pos({w / 2:.0f},{(y[0] if y else P.get('altura', .66)) * h:.0f})\\fscx82\\fscy82\\t(0,90,\\fscx100\\fscy100)}}" + t.replace("|", "\\N"))
     open(arq, "w").write("\n".join(o) + "\n")
 
 

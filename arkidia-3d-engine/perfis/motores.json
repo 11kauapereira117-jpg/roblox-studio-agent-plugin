@@ -119,7 +119,7 @@
     },
     "arkidia-3d-engine/biblioteca/CREDITOS.md": {
      "hash": "c8c24106386bfc780351e75c433f5c6a41db68c1",
-     "motivo": "so texto: creditos acrescentados, nenhum codigo le este arquivo"
+     "motivo": "so texto: creditos acrescentados; nao entra em imagem nem som (asset_finder/biblioteca.py grava um arquivo de mesmo nome)"
     }
    }
   },
