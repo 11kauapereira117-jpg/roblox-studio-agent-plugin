@@ -67,7 +67,7 @@ Meta de 20 a 35 min: NAO atingida no teste. Causas: maquinas paradas na instalac
 - HISTORIAS COMPLETAS (roteiro com `"palco": "historia"`): `godot_longo/historia.gd` (diretor), `gente.gd` (elenco de corpo inteiro: protagonista, vizinho, caramelo de quatro patas; `ang` 0 frente, 90 lado, 180 costas), `mundo.gd` (sala com porta que abre, rua, praca), `movimentos.json` (biblioteca permanente; em `acoes`: `[nome, segundo ou "@palavra", velocidade]`).
 - Fotos dos cenarios ficam em cache (`obra/fotos_cache`); so refaz a camera que mudou. `pan` nunca pode passar da borda: largura da foto = ultimo numero da `camera`.
 - Exemplo: `episodios/teste_60s` (`encenacao.py` gera o `roteiro.json`). 59,5 s em cerca de 197 s de render, 4 CPUs.
-- Voz Supertonic 3: codigo MIT; PESOS OpenRAIL-M (README oficial). Texto integral da licenca dos pesos ainda NAO lido (huggingface.co bloqueado na rede): ler antes de publicar com ela.
+- Voz Supertonic 3: codigo MIT; pesos BigScience Open RAIL-M (18/08/2022), texto oficial LIDO. Sem proibicao de uso comercial; o licenciante nao reivindica o audio gerado (cl. 6). OBRIGATORIO: avisar de forma clara que a voz e gerada por maquina (Anexo A, item e); proibido imitar pessoas reais, difamar, conselho medico. Adocao depende da escolha do usuario.
 - Falta: aprovacao do teste de 60 s e da voz; trilhas separadas para dublagem; mais cenarios e figurantes; episodio longo nunca foi testado.
 
 ## DIRECAO AUTOMATICA 3.0 (YouTube Long)
