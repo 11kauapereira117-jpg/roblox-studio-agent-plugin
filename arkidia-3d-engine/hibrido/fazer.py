@@ -29,15 +29,18 @@ def desenhar(o, cena, tam, quais, saida):
     w = f"{saida}_t"
     shutil.rmtree(w, ignore_errors=True)
     shutil.copytree(M + "/godot/projeto", w + "/base/projeto")
-    shutil.copy(A_ + "/hibrido.gd", w + "/base/projeto/hibrido.gd")
+    roteiro = "originais/palco.gd"
+    shutil.copy(f"{A_}/{roteiro}", w + "/base/projeto/hibrido.gd")
     t = w + "/base/projeto/principal.tscn"
     txt = open(t).read().replace("principal.gd", "hibrido.gd")
     open(t, "w").write(txt)
     rodar.AQUI = w + "/base"
     a = argparse.Namespace(pasta=w, godot=FER + "/godot/Godot", limite=3000, tela="xvfb")
     lista = [int(x) for x in quais.split(",")] if "-" not in quais else list(range(int(quais.split("-")[0]), int(quais.split("-")[1]) + 1))
-    r = rodar.godot(a, c, "xvfb", w + "/v.avi", w + "/m.json", tam, "--lista", ",".join(map(str, lista)), "--perfil", os.environ.get("PERFIL", "alto"), "--aquecer", os.environ.get("AQUECER", "12"))
+    r = rodar.godot(a, c, "xvfb", w + "/v.avi", w + "/m.json", tam, "--lista", ",".join(map(str, lista)), "--perfil", os.environ.get("PERFIL", "alto"), "--aquecer", os.environ.get("AQUECER", "12"), *os.environ.get("MAIS", "").split())
     print(r["erros"], round(r["mediana"], 2), "s por quadro")
+    if r["erros"]:                                                       # nunca seguir em silencio com quadro errado
+        raise SystemExit("O Godot acusou erro: " + str(r["erros"]))
     os.makedirs(saida, exist_ok=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", w + "/v.avi", "-q:v", "2", w + "/%05d.jpg"], check=True)
     for q, i in zip(lista, [i for i, x in enumerate(r["valido"]) if x]):
