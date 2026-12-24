@@ -1,0 +1,28 @@
+# Defeitos conhecidos e solucoes
+
+## Abertos
+| Perfil | Defeito ou oportunidade | O que fazer |
+|---|---|---|
+| Longo | Legenda gravada na imagem | gerar tambem versao sem legenda para dublagens |
+| Longo | Boca `feliz` com olho meio fechado mostra dentes fora do rosto em tamanho grande | usar abertura 1.0 ou `sorriso` |
+| Longo | Cotovelo troca de lado conforme `ang` (acima de 17,5 graus) | conferir no quadro solto; espelhar com `vira: -1` |
+| Longo | Dez planos do ep. 1 passam de 5 s (um chega a 8,4 s) | dividir ou por mais acao no proximo |
+| Longo | Gravacao do MP4 na CPU: 4 a 6 min por vez | gravar uma vez so, depois de tudo conferido |
+| Longo | Termos comerciais da voz do Lovable nao verificados | usuario confirmar na pagina de termos |
+| Todos | Uso comercial diario do GitHub Actions e um risco | ver `../REGRAS.md` |
+| 2D | Pose nas emendas muda se `--partes` mudar | manter o mesmo numero num video |
+| 3D | Mais itens em aberto | `../ESTADO.md`, secao "Em aberto" |
+
+## Resolvidos (causa -> solucao)
+| Perfil | Defeito | Causa -> solucao |
+|---|---|---|
+| 3D | Diretor automatico parou de abrir depois do ep. 1 | o longo gravou por cima de `producao/direcao.py` -> arquivo original devolvido, o do longo virou `direcao_longa.py`; `motor.py` e o teste agora acusam isso |
+| Longo | Boneco na frente ou atras do objeto errado | profundidade da foto perdia precisao na conversao de cor -> conversao inversa exata no shader de `mundo.gd` |
+| Longo | Imagem parada em 337 e 340 s | cena de apagar sem movimento -> mao e borracha em movimento |
+| Longo | Canto preto no teto da mansao (166 s) | camera `baixo` ve acima da parede -> tirar `baixo` da mansao |
+| Longo | Cabeca cortada | enquadramento fixo -> `_cabecas()` sobe a camera |
+| Longo | Ponta no cotovelo dobrado | linha unica -> um trecho por vez, com circulo na junta |
+| Longo | Pico de som em +0,3 dB | loudnorm nao segura pico -> limitador em 0,7 |
+| Longo | MP4 de 449 MB passou do limite de envio | CRF baixo -> CRF 22, 332 MB |
+| Longo | `montar` falha sem `falas/` | a obra precisa do passo `--so_tempo` antes |
+| Longo | Erro no codigo do palco deixava o Godot aberto | `dois_d.py` encerra ao ver SCRIPT ERROR |

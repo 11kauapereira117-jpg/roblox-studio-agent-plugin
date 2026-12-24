@@ -1,3 +1,5 @@
+> Historico detalhado. O contexto que vale hoje esta em `memoria/ARKIDIA_MASTER_CONTEXT.md`; em caso de diferenca, vale a pasta `memoria/`.
+
 # Teste de 10 s (23/12/2026)
 
 > **Perfil 3D pausado e preservado** a pedido do canal. Teste em andamento: perfil 2D articulado em `godot2d/` (ver README de lá).
@@ -80,9 +82,9 @@ Meta de 20 a 35 min: NAO atingida no teste. Causas: maquinas paradas na instalac
 
 ## PRIMEIRO EPISODIO OFICIAL: `episodios/ep01_desenhos` (canal "E Se Fosse Voce?")
 - Narracao pronta de fora (um unico arquivo): `narracao.flac` + `palavras.json` (tempo de cada palavra). `direcao.py` e a direcao inteira em tempo absoluto da narracao (P = plano, A = ator, O = objeto, K = curva no tempo) e gera `roteiro.json`.
-- `producao/direcao.py`: comandos de direcao (nasce, some, desenhando, foto...). `_cabecas()` sobe a camera sozinha para nao cortar cabecas. `producao/narracao_inteira.py`: corta a narracao nos planos.
+- `producao/direcao_longa.py`: comandos de direcao (nasce, some, desenhando, foto...). `_cabecas()` sobe a camera sozinha para nao cortar cabecas. `producao/narracao_inteira.py`: corta a narracao nos planos.
 - Elenco e objetos novos, permanentes: `godot_longo/elenco.gd` (Rabisco, tres ajudantes, mae, professora, colegas, animais, dinossauro, geladeira voadora, carros, dinheiro, cadernos, lapis, folha de papel com desenho sendo riscado) e cenarios em `mundo.gd` (escola, quarto, mansao, terreno, parque, cidade flutuante, folha do caderno).
 - DESENHO EM PARALELO, gratuito e comprovado: `producao/longo_nuvem.py` + `.github/workflows/arkidia-longo.yml`. Mudar `pedidos/longo.json` e enviar: 20 maquinas do GitHub desenham o episodio de 10 min em 1080p em cerca de 5 min; `"so": ["abl"]` refaz so planos avulsos. Pedacos ficam no rascunho de release `longo-<episodio>-<versao>`. Montagem: `longo_nuvem.py montar`.
 - Video longo e gravado em 4 pedacos ao mesmo tempo (montar.py) e a conferencia tambem roda em pedacos.
 - Com narracao inteira, os efeitos ficam 9 dB abaixo da voz enquanto ha fala.
-- NAO PUBLICADO. Aguarda aprovacao.
+- APROVADO para publicacao em 24/12/2026; o proprio usuario publica.

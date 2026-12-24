@@ -5,7 +5,7 @@ import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI + "/../../producao")
-from direcao import *  # noqa
+from direcao_longa import *  # noqa
 D = sys.argv[1]
 os.makedirs(D, exist_ok=True)
 for f in ("narracao.flac", "palavras.json"):

@@ -4,7 +4,7 @@ import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI + "/../../producao")
-from direcao import *  # noqa
+from direcao_longa import *  # noqa
 
 # cameras base
 AU = [[.75, 1.35, 3.9], [.15, 1.12, 0], 38]

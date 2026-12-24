@@ -1,0 +1,16 @@
+# Mudancas dos motores (mais nova primeiro)
+
+## 24/12/2026: consolidacao
+- Tags estaveis dos tres perfis. `producao/motor.py`, `perfis/motores.json` e `testes/test_motores.py` guardam a separacao.
+- `producao/direcao.py` devolvido ao 3D; o do longo agora e `producao/direcao_longa.py`. Roteiro do ep. 1 saiu identico.
+- `producao/requisitos.txt`; pasta `memoria/`; `CLAUDE.md` carrega o contexto em toda sessao.
+
+## Antes
+| Data | Perfil | Mudanca | Commit |
+|---|---|---|---|
+| 24/12 | Longo | Ep. 1 oficial, desenho em 20 maquinas, elenco e cenarios novos | `38a6e39` a `caa5346` |
+| 24/12 | Longo | Direcao automatica 3.0 | `59d5654` |
+| 23/12 | Longo | Identidade oficial | `8396ab4` |
+| 23/12 | 3D | Monstro dancarino, criatura gigante, dancas | `9ec545b`, `2878690` |
+| 23/12 | 2D | Motor 2D articulado | `613956b`, `b3ff69e` |
+| 23/12 | 3D | Clones aprovado | `f702e81` |

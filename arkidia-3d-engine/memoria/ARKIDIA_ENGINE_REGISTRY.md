@@ -1,0 +1,36 @@
+# Registro dos motores
+
+Fonte automatica: `perfis/motores.json` (lista de arquivos por perfil). Conferir: `python3 producao/motor.py conferir`.
+
+| Perfil | Onde fica | Versao estavel | Commit | Prova |
+|---|---|---|---|---|
+| ARKIDIA_YOUTUBE_LONG | `godot_longo/`, `producao/longo*.py`, `producao/direcao_longa.py`, `perfis/ARKIDIA_YOUTUBE_LONG.json` | `ARKIDIA_YOUTUBE_LONG_V1.0_STABLE` | ver `perfis/motores.json` | episodio 1 (10 min 6 s), aprovado |
+| ARKIDIA_SHORTS_3D | `arkidia/`, `godot/`, `producao/diretor.py`, `producao/direcao.py`, `producao/episodio.py`, `perfis/tiktok_facebook.json` e `perfis/curto.json` | `ARKIDIA_SHORTS_3D_V1.0_STABLE` | `2878690` | "O monstro dancarino" e "O problema dos clones", publicados |
+| ARKIDIA_SHORTS_2D | `godot2d/`, `producao/dois_d.py`, `perfis/curto2d.json` | `ARKIDIA_SHORTS_2D_V1.0_STABLE` | `2878690` | previa de 10 s; nunca fez episodio completo |
+
+Clones foi feito no commit `f702e81`, tambem guardado no historico.
+
+## Compartilhado (mudar aqui afeta mais de um)
+- `producao/montar.py`, `pos.py`, `som_jovem.py`, `voz.py`, `alinhar.py`, `ritmo.py`, `lexico.py`, `Dockerfile`, `fontes/`: os tres.
+- `producao/dois_d.py` e `godot2d/traco.gd`: 2D e longo. `producao/acervo.py` e `biblioteca/som/`: 3D e longo. `perfis/narracao.json`: 2D e 3D.
+
+## Backups
+| O que | Onde | Conferido em 24/12/2026 |
+|---|---|---|
+| Codigo, personagens, cenarios, movimentos, sons, fontes, narracao e direcao do ep. 1 | repositorio + tags | sim |
+| 193 cenas desenhadas do ep. 1 em 1080p (33 pacotes, 1,44 GB) | rascunho de release `longo-ep01_desenhos-v1` (id 495457622); somas em `ep01_pacotes.sha256` | 33 de 33 somas iguais; 193 de 193 planos; 14.556 de 14.556 quadros |
+| Quadros e videos dos curtos | rascunhos `video-clones`, `quadros-clones-1080`, `video-segunda_voz`, `quadros-segunda_voz-720`, `video-prova`, `quadros-prova-1080`, `video-abertura_*`, `video-quiet_town*` | existem; conteudo nao reconferido |
+
+Rascunho de release so aparece para quem administra o repositorio. NAO apagar nem publicar.
+O MP4 final do ep. 1 (332 MB, SHA-256 em `ep01_pacotes.sha256`) NAO esta no GitHub: a sessao nao pode criar releases e o video e inedito num repositorio publico. O usuario deve guardar o arquivo entregue; sem ele, o guia remonta o video a partir dos pacotes.
+
+## Dependencias (enderecos testados em 24/12/2026)
+| Peca | Versao | Origem | SHA-256 |
+|---|---|---|---|
+| Godot | 4.8-stable, Linux x86_64 | github.com/godotengine/godot, versao 4.8-stable | `282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a` (programa) |
+| Blender (3D) | 5.0.1 | download.blender.org | ver `scripts/colab.py` |
+| Kokoro voz e vozes | model-files-v1.0 | github.com/thewh1teagle/kokoro-onnx | em `producao/colab.py` |
+| Parakeet TDT 0.6B v3 (marca palavras, CC BY 4.0) | int8 | github.com/k2-fsa/sherpa-onnx, `asr-models` | em `producao/colab.py` |
+| Supertonic 3 (voz reserva) | int8 2026-05-11 | github.com/k2-fsa/sherpa-onnx, `tts-models` | `82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427` |
+| Bibliotecas Python | `producao/requisitos.txt` | pypi.org | - |
+| Sistema (FFmpeg 8.0.1, Mesa 26.2.4, xvfb) | Ubuntu 26.04 | `producao/Dockerfile` | - |

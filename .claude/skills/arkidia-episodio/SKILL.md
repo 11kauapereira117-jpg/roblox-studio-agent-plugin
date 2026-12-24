@@ -3,6 +3,8 @@ name: arkidia-episodio
 description: Produz um episodio da ARKIDIA do roteiro ao MP4 (historia, narracao, previa, render no GitHub, conferencia). Usar quando o usuario mandar um roteiro ou pedir um episodio, correcao de plano ou nova voz.
 ---
 
+Primeiro: `arkidia-3d-engine/memoria/ARKIDIA_MASTER_CONTEXT.md` e identificar o perfil. Os passos abaixo sao SO do ARKIDIA_SHORTS_3D (estilo adulto). Episodio longo: seguir `memoria/ARKIDIA_YOUTUBE_LONG_MEMORY.md`. 2D: `memoria/ARKIDIA_SHORTS_2D_MEMORY.md`. No fim, cumprir a secao 4 do contexto.
+
 Ler `arkidia-3d-engine/REGRAS.md` e `arkidia-3d-engine/producao/HISTORIA.md` (secao "Estilo adulto"). Nao ler o codigo do motor nem pesquisar referencias de novo.
 Anotar a hora em que o roteiro chegou: o tempo informado e o total ate a entrega.
 

@@ -1,0 +1,144 @@
+{
+ "leia": "Registro dos motores. Quem usa: producao/motor.py. Explicacao: memoria/ARKIDIA_ENGINE_REGISTRY.md",
+ "motores": {
+  "ARKIDIA_YOUTUBE_LONG": {
+   "situacao": "ESTAVEL",
+   "estavel": {
+    "tag": "ARKIDIA_YOUTUBE_LONG_V1.0_STABLE",
+    "commit": ""
+   },
+   "arquivos": [
+    "godot_longo/",
+    "godot2d/traco.gd",
+    "perfis/ARKIDIA_YOUTUBE_LONG.json",
+    "ARKIDIA_GROWTH_RULES.md",
+    "biblioteca/som/",
+    "biblioteca/cenas_prontas.json",
+    "fontes/",
+    "canal/",
+    "episodios/ep01_desenhos/",
+    "producao/longo.py",
+    "producao/longo_nuvem.py",
+    "producao/dois_d.py",
+    "producao/direcao_longa.py",
+    "producao/encenador.py",
+    "producao/cinegrafista.py",
+    "producao/narracao_inteira.py",
+    "producao/regras_crescimento.py",
+    "producao/voz_pt.py",
+    "producao/voz.py",
+    "producao/lexico.py",
+    "producao/alinhar.py",
+    "producao/ritmo.py",
+    "producao/montar.py",
+    "producao/pos.py",
+    "producao/som_jovem.py",
+    "producao/acervo.py",
+    "producao/Dockerfile",
+    "producao/requisitos.txt",
+    "../.github/workflows/arkidia-longo.yml"
+   ],
+   "aceitos": {}
+  },
+  "ARKIDIA_SHORTS_3D": {
+   "situacao": "ESTAVEL",
+   "estavel": {
+    "tag": "ARKIDIA_SHORTS_3D_V1.0_STABLE",
+    "commit": "2878690"
+   },
+   "arquivos": [
+    "arkidia/",
+    "godot/",
+    "scripts/",
+    "shorts/",
+    "lightning/",
+    "colab/",
+    "assets/",
+    "perfis/tiktok_facebook.json",
+    "perfis/curto.json",
+    "perfis/narracao.json",
+    "fontes/",
+    "episodios/monstro_dancarino/",
+    "episodios/clones/",
+    "../.github/workflows/arkidia-producao.yml",
+    "producao/Dockerfile",
+    "producao/HISTORIA.md",
+    "producao/acervo.py",
+    "producao/alinhar.py",
+    "producao/audio.py",
+    "producao/cinema.py",
+    "producao/colab.py",
+    "producao/direcao.py",
+    "producao/diretor.py",
+    "producao/encaixar.py",
+    "producao/episodio.py",
+    "producao/github.py",
+    "producao/lexico.py",
+    "producao/local.py",
+    "producao/montar.py",
+    "producao/narracao.py",
+    "producao/pos.py",
+    "producao/preparar_gigante.py",
+    "producao/ritmo.py",
+    "producao/roteirista.py",
+    "producao/som_jovem.py",
+    "producao/voz.py",
+    "biblioteca/avatares.json",
+    "biblioteca/criaturas.json",
+    "biblioteca/dancas.npz",
+    "biblioteca/gigantes/",
+    "biblioteca/kits/",
+    "biblioteca/mapas/",
+    "biblioteca/monstro/",
+    "biblioteca/originais/",
+    "biblioteca/personagens.json",
+    "biblioteca/indice.json",
+    "biblioteca/CREDITOS.md",
+    "biblioteca/som/"
+   ],
+   "aceitos": {
+    "arkidia-3d-engine/producao/acervo.py": {
+     "hash": "7bd7ca63c15f6ee7d22e5ff41f9cf2d3692c1934",
+     "motivo": "24/12/2026: versao estavel contra a atual, mesmo som e legenda, quadros do 2D identicos; montagem do teste_10s e roteiros do diretor iguais"
+    },
+    "arkidia-3d-engine/producao/montar.py": {
+     "hash": "80cabdc2b2e34d77e1d1bdc45fb37b80b6cab47a",
+     "motivo": "24/12/2026: versao estavel contra a atual, mesmo som e legenda, quadros do 2D identicos; montagem do teste_10s e roteiros do diretor iguais"
+    }
+   }
+  },
+  "ARKIDIA_SHORTS_2D": {
+   "situacao": "PRESERVADO",
+   "estavel": {
+    "tag": "ARKIDIA_SHORTS_2D_V1.0_STABLE",
+    "commit": "2878690"
+   },
+   "arquivos": [
+    "godot2d/",
+    "perfis/curto2d.json",
+    "perfis/narracao.json",
+    "fontes/",
+    "episodios/previa2d/",
+    "producao/dois_d.py",
+    "producao/montar.py",
+    "producao/pos.py",
+    "producao/som_jovem.py",
+    "producao/voz.py",
+    "producao/lexico.py",
+    "producao/alinhar.py",
+    "producao/ritmo.py",
+    "producao/Dockerfile"
+   ],
+   "aceitos": {
+    "arkidia-3d-engine/producao/dois_d.py": {
+     "hash": "6570afbf8bd59679e8ab0396643449c5081dd85a",
+     "motivo": "24/12/2026: versao estavel contra a atual, mesmo som e legenda, quadros do 2D identicos"
+    },
+    "arkidia-3d-engine/producao/montar.py": {
+     "hash": "80cabdc2b2e34d77e1d1bdc45fb37b80b6cab47a",
+     "motivo": "24/12/2026: versao estavel contra a atual, mesmo som e legenda, quadros do 2D identicos"
+    }
+   }
+  }
+ }
+}
