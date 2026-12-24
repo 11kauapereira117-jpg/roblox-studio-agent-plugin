@@ -2,7 +2,7 @@
 
 1. local:  python3 producao/longo.py EP ... --so_tempo  ;  python3 producao/longo_nuvem.py pronto EP OBRA   (guarda tempo e roteiro resolvidos em EP/pronto)
 2. nuvem (para refazer so alguns planos: "so": ["abl", "aby"]):  mudar pedidos/longo.json e enviar -> .github/workflows/arkidia-longo.yml chama: longo_nuvem.py desenhar EP PARTE PARTES GODOT SAIDA
-3. local:  python3 producao/longo_nuvem.py montar EP OBRA PASTA_DOS_TAR PYTHON   (confere quadros, som, legenda e MP4)"""
+3. local (OBRA precisa ter a pasta falas/ criada no passo 1):  python3 producao/longo_nuvem.py montar EP OBRA PASTA_DOS_TAR PYTHON   (confere quadros, som, legenda e MP4)"""
 import json
 import os
 import re

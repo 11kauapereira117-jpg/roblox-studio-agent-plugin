@@ -523,6 +523,11 @@ def trilha_auto(rot, tempo, eventos, perfil, saida, pos):
     e = np.minimum(1, e / .07)
     F["musica"] *= (porta * (1 - (1 - m["musica_sob_a_voz"]) * e))[:, None]
     F["efeitos"] *= (1 - (1 - m["efeitos_sob_a_voz"]) * e)[:, None]
+    if rot.get("narracao_inteira"):                                      # narracao continua: durante a fala o efeito fica 9 dB abaixo da voz
+        env = lambda y: np.sqrt(filtro((y ** 2).mean(1), "lowpass", 5, 1).clip(1e-10))
+        v, x = env(F["narracao"] + F["dialogos"]), env(F["efeitos"])
+        teto = np.where(v > .02, np.minimum(1, v * .35 / x), 1.0)
+        F["efeitos"] *= filtro(teto, "lowpass", 8, 1).clip(0, 1)[:, None]
     n = int(dur * SR)
     os.makedirs(os.path.dirname(os.path.abspath(saida)), exist_ok=True)
     for k in F:

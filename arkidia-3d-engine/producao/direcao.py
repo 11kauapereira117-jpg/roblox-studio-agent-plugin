@@ -84,7 +84,7 @@ def P(em, cena, cam, *atores, sons=(), hora=None, cams=None, ritmo=None, cob=Tru
         cam = _cabecas(cam, lista, zz)
         cams = cams and [(c[0], _cabecas(c[1], lista, max([v[1][0] for v in c[2]]) if len(c) > 2 else 1.0), *c[2:]) for c in cams]
     if tipos is None and cob and cena in ("mansao", "quarto", "sala", "aula"):
-        tipos = ["medio", "close", "plano"] if cena == "quarto" else ["medio", "close", "baixo"]
+        tipos = ["medio", "close", "plano"] if cena in ("quarto", "mansao") else ["medio", "close", "baixo"]
     d = dict(cena=cena, camera=cam, atores=lista)
     if hora:
         d["hora"] = hora
