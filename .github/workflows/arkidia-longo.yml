@@ -36,7 +36,8 @@ jobs:
           import json, os, re
           p = json.load(open(os.environ["MOTOR"] + "/pedidos/longo.json"))
           assert re.fullmatch(r"[a-z0-9_]{1,40}", p["episodio"]) and re.fullmatch(r"[a-z0-9]{1,10}", p["versao"]) and 1 <= int(p["partes"]) <= 40
-          so = [int(x) for x in p.get("so", range(int(p["partes"])))]
+          so = [str(x) for x in p.get("so", range(int(p["partes"])))]
+          assert len(so) <= 40 and all(re.fullmatch(r"[0-9]{1,2}|[a-z]{3}", x) for x in so)
           print(f"partes={json.dumps(so)}\nn={int(p['partes'])}\nepisodio={p['episodio']}\nversao={p['versao']}")
           P
       - env:

@@ -1,7 +1,7 @@
 """Desenho do episodio longo em varias maquinas gratuitas do GitHub.
 
 1. local:  python3 producao/longo.py EP ... --so_tempo  ;  python3 producao/longo_nuvem.py pronto EP OBRA   (guarda tempo e roteiro resolvidos em EP/pronto)
-2. nuvem:  mudar pedidos/longo.json e enviar -> .github/workflows/arkidia-longo.yml chama: longo_nuvem.py desenhar EP PARTE PARTES GODOT SAIDA
+2. nuvem (para refazer so alguns planos: "so": ["abl", "aby"]):  mudar pedidos/longo.json e enviar -> .github/workflows/arkidia-longo.yml chama: longo_nuvem.py desenhar EP PARTE PARTES GODOT SAIDA
 3. local:  python3 producao/longo_nuvem.py montar EP OBRA PASTA_DOS_TAR PYTHON   (confere quadros, som, legenda e MP4)"""
 import json
 import os
@@ -25,7 +25,7 @@ def dividir(tempo, n):
 
 def desenhar(ep, k, n, godot, saida):
     tempo = json.load(open(ep + "/pronto/tempo.json"))
-    G = dividir(tempo, int(n))[int(k)]
+    G = dividir(tempo, int(n))[int(k)] if k.isdigit() else [x for g in dividir(tempo, 1) for x in g if x[0] == k]      # letras = refazer so esse plano
     d = saida + "/obra/parte"
     os.makedirs(d, exist_ok=True)
     shutil.copytree(M + "/godot_longo", d + "/proj")
@@ -47,7 +47,7 @@ def desenhar(ep, k, n, godot, saida):
     for i, (id_, _, _) in enumerate(G):
         os.rename(f"{saida}/planos/{i:03d}.mkv", f"{saida}/planos/{id_}.mkv")
     json.dump(passos, open(saida + "/planos/passos.json", "w"))
-    with tarfile.open(f"{saida}/longo_{int(k):02d}.tar", "w") as t:
+    with tarfile.open(f"{saida}/longo_{k.zfill(2)}.tar", "w") as t:
         t.add(saida + "/planos", ".")
 
 
