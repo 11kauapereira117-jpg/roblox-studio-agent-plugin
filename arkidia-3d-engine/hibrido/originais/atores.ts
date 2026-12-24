@@ -18,7 +18,7 @@ const VERSOES: Record<string, (b: any, c: any) => any> = {
   lucas18: ({ buildFromLook }, CAST) => buildFromLook({ ...CAST.lucas.look, name: "Lucas18", build: "man", tall: 0.95 }, "D", CAST.lucas.streak, "lucas18"),
   lucasKid: ({ buildFromLook }, CAST) => buildFromLook({ ...CAST.lucas.look, name: "LucasKid", build: "kid" }, "D", CAST.lucas.streak, "lucasKid"),
   // a coisa que imita o pai: o mesmo desenho, com o braco cada vez mais comprido
-  ...Object.fromEntries([1.25, 1.55, 1.85].map((k, i) => [`pai_braco${i + 1}`, (B: any, CAST: any) => {
+  ...Object.fromEntries([1.18, 1.36, 1.52].map((k, i) => [`pai_braco${i + 1}`, (B: any, CAST: any) => {
     const p = B.PROPOSALS_D, look = { ...CAST.pai.look, ...CAST.pai.detail, name: `PaiBraco${i + 1}` };
     const an = structuredClone(B.K.styledAnatomy(B.K.cartoonAnatomy(look), p.style, look));
     p.anatomy(an, look);
