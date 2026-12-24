@@ -1,5 +1,8 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 24/12/2026: WORLDS 3D, episodio 02 (arquivos novos; motor V1.1 intacto)
+- Novos: `mundos3d/energia.py`, `episodios/baterias/` (`palco.gd` e `atos2.gd` servem a qualquer episodio). Nenhum arquivo aprovado mudou.
+
 ## 24/12/2026: ARKIDIA_WORLDS_3D V1.1, trilha automatica aprovada
 Arquivos novos em `mundos3d/`: `trilha.py`, `trilha_guardar.py`, `trilha/`. Nada existente mudou. Segunda rodada: uma musica por virada, acervo do Incompetech.
 

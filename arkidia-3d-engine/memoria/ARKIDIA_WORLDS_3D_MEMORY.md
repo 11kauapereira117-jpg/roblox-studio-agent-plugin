@@ -64,3 +64,32 @@ Proposta: amostrar 3 quadros por plano (inicio, meio, fim) antes do desenho; o m
 - Agora: trechos de 9 a 22 s, musica nao se repete, 8% a 12%, 14 a 19 dB abaixo da voz, passagem de 1 s. Acervo principal: Incompetech (Kevin MacLeod), comedia classica de internet; exige credito na descricao.
 - Climas: natal, curiosidade, comedia, aventura, tensao_leve, plano, comemoracao, surpresa. `trilha_fixa` nas pistas manda na escolha.
 - Mixkit barra programa automatico; Pixabay bloqueado nesta rede. Os 3 videos do Gelo Roblox nao batem com nenhuma das 65 faixas comparadas.
+
+## Episodio 02: O mundo das baterias (24/12/2026, aguarda aprovacao do usuario)
+Fontes em `episodios/baterias/`: `mundo.py` (modelos), `projeto/cena.gd` (67 planos, `CORTES`), `projeto/palco.gd` e `atos2.gd`, `pistas_som.json` (efeitos e musicas, sem roteiro). `pistas.json` completo fica fora do repositorio ate publicar.
+
+### Biblioteca nova (reutilizavel)
+- `mundos3d/energia.py`: medidor de bateria, tomada de rua, plugue, fio, poltrona ultrarrapida, moeda, monte e saco de dinheiro, placa, mesa, onibus, caminhao, estacao de recarga, mansao, sala de aula, quarto, beco, usina, cozinha, avenida; `acender` separa janelas para apagar e acender a cidade.
+- Personagens: MAE, GUARDA, VENDEDOR, MOTORISTA, PROF, RICO, PREFEITO.
+- `palco.gd`: palco pronto para QUALQUER episodio (morador, objeto, texto 3D, medidor, multidao, faiscas, camera, noite, interior, ceu). Episodio novo so escreve os planos.
+- `atos2.gd`: desligar e cair sentado, sentado, ao volante, prova, puxar corda, aperto de mao, abrir casaco, rendido, tremer, esconder e mostrar, marchar, segurar cartaz.
+
+### Aprendizados
+- Quadro vertical: a largura vista e perto de um terco da distancia da camera (lente 58). Conferir placa e letreiro com esse calculo antes da amostra.
+- Numero sobre a cabeca do Tel tampa placa atras dele: esconder o medidor no plano da placa.
+- Legenda sobre a piada final: descer so aquela legenda.
+- Conferir a folha de cada leva enquanto a proxima desenha achou 6 planos fracos sem parar o relogio.
+
+### Tempo medido do episodio 02 (narracao a entrega: 28 min 18 s; custo externo zero; 1 maquina de 4 nucleos, sem placa de video)
+| Etapa | Minuto do relogio |
+|---|---|
+| Narracao transcrita, planos no papel, modelos novos | 0 a 5,5 |
+| Direcao dos 67 planos | 5,5 a 10 |
+| Amostras e consertos (3 rodadas) | 10 a 13 |
+| Desenho de 2.922 quadros em 1080x1920: 503 s (legenda, som e conferencia em paralelo) | 13 a 21,5 |
+| 9 trechos refeitos (170 s) por 6 planos fracos | 21,5 a 24,5 |
+| Junta, 2 legendas descidas, trilha (feita 2 vezes), conferencia | 24,5 a 28 |
+Medido: 2.922 quadros, voz com 3 ms de desvio em cinco pontos, -14,4 LUFS, pico -2,0 dB, sem tela preta nem travada.
+Gargalo: desenho (8,4 min), depois refazer (3 min) e queimar a legenda no fim (~2 min).
+Proposta: queimar a legenda de cada trecho enquanto os outros desenham; so sobra unir no final.
+Trilha: usar so as faixas do Incompetech; as de reserva do OpenGameArt sao o estilo reprovado.

@@ -45,3 +45,6 @@
 | WORLDS 3D | Faixa do prefeito enterrada no paleto | feita para tronco mais fino -> escala propria em `faixa()` |
 | WORLDS 3D | Final cortado e fala desalinhada na junta | bloco com trilha muda e um quadro a mais -> `juntar.sh` tira a trilha e fixa o numero de quadros |
 | WORLDS 3D | Camera atravessava a parede da caixa | subida em linha reta -> caminho com pontos por cima da borda |
+| WORLDS 3D | Cor de fundo do plano anterior no primeiro quadro do corte | o Godot atualiza o fundo um quadro depois -> `palco.gd` usa ceu proprio (`pintar_ceu`) |
+| WORLDS 3D | Cenario deslocado depois do onibus | o plano move a cidade e o seguinte herdava -> `limpar()` devolve todo cenario ao lugar |
+| WORLDS 3D | Plano vertical corta gente nas laterais | o angulo da lente e medido na altura; a largura e so 56% dela -> afastar a camera ou usar 54 a 62 |
