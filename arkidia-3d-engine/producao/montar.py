@@ -820,10 +820,29 @@ def main():
     else:
         ass(tempo, pasta + "/legendas.ass", (W, H))
     fps, preto = tempo["fps"], rot.get("fim_preto", 0)
-    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", pasta + "/planos.txt", "-i", pasta + "/trilha.wav", "-vf",
-                          f"setpts=N/{fps}/TB,ass={pasta}/legendas.ass:fontsdir={FONTES},tpad=stop_duration={preto}:color=black,format=yuv420p", "-af", "loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000",
-                          "-c:v", "libx264", "-preset", "veryfast" if W > H else "faster", "-crf", "18" if W > H else "16", "-r", str(fps), "-profile:v", "high", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
-                          "-t", str(tempo["total"] / fps + preto), saida])
+    if n > 4000 and not preto:                                           # video longo: quatro pedacos gravados ao mesmo tempo e colados sem perda
+        partes, ac, x = [[] for _ in range(4)], 0, 0
+        for v, k in lista:
+            partes[min(3, (ac + k // 2) * 4 // n)].append((v, ac, k))
+            ac += k
+
+        def pedaco(i):
+            open(f"{pasta}/parte{i}.txt", "w").write("".join(f"file '{os.path.abspath(v)}'\n" for v, _, _ in partes[i]))
+            z = partes[i][0][1]
+            return subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{pasta}/parte{i}.txt", "-an", "-vf",
+                                   f"setpts=(N+{z})/{fps}/TB,ass={pasta}/legendas.ass:fontsdir={FONTES},setpts=N/{fps}/TB,format=yuv420p", "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-crf", "20", "-r", str(fps), "-profile:v", "high",
+                                   "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-video_track_timescale", "12288", f"{pasta}/parte{i}.mp4"]).returncode
+        with ThreadPoolExecutor(4) as ex:
+            if any(ex.map(pedaco, range(4))):
+                raise SystemExit("falha ao gravar um pedaco")
+        open(pasta + "/partes.txt", "w").write("".join(f"file '{os.path.abspath(pasta)}/parte{i}.mp4'\n" for i in range(4)))
+        r = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", pasta + "/partes.txt", "-i", pasta + "/trilha.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-2:LRA=9,aresample=48000,alimiter=limit=0.7:level=false",
+                            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", str(tempo["total"] / fps), saida])
+    else:
+        r = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", pasta + "/planos.txt", "-i", pasta + "/trilha.wav", "-vf",
+                              f"setpts=N/{fps}/TB,ass={pasta}/legendas.ass:fontsdir={FONTES},tpad=stop_duration={preto}:color=black,format=yuv420p", "-af", "loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000",
+                              "-c:v", "libx264", "-preset", "veryfast" if W > H else "faster", "-crf", "18" if W > H else "16", "-r", str(fps), "-profile:v", "high", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+                              "-t", str(tempo["total"] / fps + preto), saida])
     if r.returncode:
         raise SystemExit("falha no FFmpeg")
     r = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-show_entries", "stream=codec_name,width,height,nb_read_frames", "-of", "json", saida], capture_output=True, text=True, check=True)

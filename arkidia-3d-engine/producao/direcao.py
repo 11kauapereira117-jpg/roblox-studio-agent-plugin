@@ -125,7 +125,7 @@ def nasce(o, t, pos, esc=1.0, larg=200, fumo=1.0, **c):
 
 
 def some(o, t, pos, esc=1.0, n="", **c):
-    x, y, z = pos
+    x, y, z = pos if len(pos) == 3 and not isinstance(pos[0], (tuple, list)) else pos[-1][1]      # quem some andando some onde parou
     return [O(o, pos, n=n, esc=K((t, esc), (t + .10, esc * 1.12), (t + .30, .001)), **c), O("fumaca", (x, y, z + .05), n=f"s{t}{n}", esc=esc, v=K((t + .05, 0), (t + .8, 1, "reto"))), O("farelo", (x, y, z + .06), n=f"r{t}{n}", esc=esc, v=K((t + .05, 0), (t + .9, 1)), alfa=K((t, 0), (t + .1, 1), (t + .9, 0)))]
 
 

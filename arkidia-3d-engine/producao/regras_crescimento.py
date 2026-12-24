@@ -41,7 +41,17 @@ def depois(rot, tempo, video, segundos):
     perfil = json.load(open(f"{M}/perfis/{rot['perfil']}.json"))
     d = tempo["total"] / tempo["fps"]
     q = [x["quadros"] / tempo["fps"] for x in tempo["planos"]]
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", video, "-vf", "blackdetect=d=0.2,freezedetect=n=-60dB:d=0.8", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    from concurrent.futures import ThreadPoolExecutor
+    partes = 3 if d > 200 else 1
+
+    def olhar(k):                                                        # som inteiro de uma vez; imagem em pedacos ao mesmo tempo (1 s de sobra em cada emenda)
+        cmd = ["-i", video, "-vn", "-af", "ebur128=peak=true"] if k < 0 else ["-ss", str(max(0, k * d / partes - 1)), "-t", str(d / partes + 2), "-i", video, "-an", "-vf", "blackdetect=d=0.2,freezedetect=n=-60dB:d=0.8"]
+        s = subprocess.run(["ffmpeg", "-hide_banner", *cmd, "-f", "null", "-"], capture_output=True, text=True)
+        if s.returncode:
+            raise SystemExit("conferencia interrompida: " + s.stderr[-300:])
+        return s.stderr
+    with ThreadPoolExecutor(4) as ex:
+        r = "".join(ex.map(olhar, range(-1, partes)))
     lufs, pico = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+)", r)[-1])
     c = {"narrativa": {"fala comeca antes de 0,5 s": next(f["t"] + f["palavras"][0][1] for x in tempo["planos"] for f in x["falas"]) < .5, "nenhum plano passa do maximo": max(_quadros(rot, tempo)) <= perfil["ritmo"]["plano_maximo_s"] + .5},
          "visual": {"sem quadro preto": "black_start" not in r, "sem imagem parada": "freeze_start" not in r, "cortes por minuto": round((len(_quadros(rot, tempo)) - 1) / d * 60)},
