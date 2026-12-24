@@ -3,7 +3,7 @@ extends "res://oficial.gd"
 # ang: 0 de frente, 90 de lado para a direita, -90 para a esquerda, 180 de costas. Os pes nao deslizam: o passo sai da distancia percorrida.
 const F0 := {"pele": "f6ead3", "camisa": "138a64", "calca": "4a4e5c", "cabelo": "tufo", "mecha": "202849", "larg": 1.0, "manga": "longa", "pes": ["tenis", "tenis"], "sola": "138a64"}
 const E0 := {"ang": 0.0, "hip": 129.0, "incl": 0.0, "gira": 0.0, "pe_e": [0, 0, 21, 0], "pe_d": [0, 0, 21, 0], "mao_e": [8, -32, 45], "mao_d": [8, -32, 45], "am": 1.0, "te": "solta", "td": "solta", "passo": "anda", "cab": [0, 0, 0], "rosto": [0, 3],
-	"palp": .8, "sob": [-22, .05, -22, .05], "boca": "reta", "abre": 0.0, "olhos": "normal", "ombro": 0.0, "suor": 0.0, "treme": 0.0, "poeira": 0.0, "por_cima": 0, "segura": "", "alvo_e": null, "alvo_d": null, "pega": 1.0, "senta": 0.0, "atras": 0.0, "vida": 1.0}
+	"palp": .8, "sob": [-22, .05, -22, .05], "boca": "reta", "abre": 0.0, "olhos": "normal", "ombro": 0.0, "suor": 0.0, "treme": 0.0, "poeira": 0.0, "por_cima": 0, "segura": "", "segura_e": "", "alvo_e": null, "alvo_d": null, "pega": 1.0, "senta": 0.0, "atras": 0.0, "vida": 1.0}
 const D0 := {"modo": "senta", "esp": 1, "alto": 0.0, "pos": [0, -9], "rot": 0.0, "alt": 1.0, "cab": [0, 0, .06], "olhar": [0, 0], "vira": 0.0, "palp": 1.0, "sob": 1.0, "rabo": 0.0, "abana": 0.0, "orelha": 0.0, "patas": [0, 0], "lingua": 0.0, "chinelo": "nao"}
 var semente := 0.0; var fig := F0; var bicho := false; var fase := 0.0; var vel := 0.0; var so := 0; var B := Transform2D.IDENTITY; var sn := 0.0; var cs := 1.0
 func T(m: Transform2D) -> void: draw_set_transform_matrix(B * m)
@@ -115,7 +115,7 @@ func _cabeca3(tras: bool) -> void:
 	if fig.cabelo == "viz" and not tras: vulto(bola(o + Vector2(-ld * 56 * s, 6) if s > .35 else o + Vector2(0, 6), Vector2(11 if s > .35 else 66, 13), 30), P, 4)
 	vulto(bola(o, Vector2(60, 59), 72), P, 15); var g: float = sin(t * 3.3) * .8 - e.incl * 10 * ld - W * 6 * ld
 	if fig.cabelo == "tufo": vulto(cp([20, -107, 2, -103, -16, -106, -30, -113, -36 + g, -124, -27, -120, -18, -120, -25 + g, -129, -22 + g * 2, -138, -13, -129, 2, -127, 16, -121], 8), MX, 4); fio([-20, -115, -6, -117, 8, -114], Color("5563a0"), 2)
-	else:                                                          # vizinho: careca com cabelo so nos lados
+	elif fig.cabelo == "viz":                                      # vizinho: careca com cabelo so nos lados
 		for i in [-1, 1]:
 			if s > .35 and i == int(ld): continue
 			var x: float = i * 52.0; vulto(cp([x + i * 3, -92, x + i * 13, -74, x + i * 11, -50, x + i * 1, -40, x - i * 5, -54, x - i * 4, -78]), MX, 4)

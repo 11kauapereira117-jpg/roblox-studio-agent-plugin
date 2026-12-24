@@ -4,8 +4,8 @@ O corte cai em inicio de frase ou de acao; nunca durante a porta se movendo. Rit
 import math
 
 RITMO = 36
-ALT = {"ele": 1.44, "viz": 1.82, "cao": .62}
-ESC = {"ele": 1.0, "viz": 1.27, "cao": .62}
+ALT = {"ele": 1.44, "viz": 1.82, "cao": .62, "prof": 1.62, "mae": 1.60, "colega": 1.42, "colega2": 1.44, "rab": 1.12, "aj1": 1.0, "aj2": 1.02, "aj3": 1.0, "cr1": 1.2}
+ESC = {"ele": 1.0, "viz": 1.27, "cao": .62, "prof": 1.13, "mae": 1.12, "colega": 1.0, "colega2": 1.0, "rab": .82, "aj1": .74, "aj2": .74, "aj3": .74, "cr1": .85}
 
 
 def val(k, s):
@@ -36,7 +36,8 @@ def cortes(p, dur, frases):
 
 def foco(p, a0, a1, usado):
     """Quem a camera olha: quem comeca uma acao nesse trecho; depois quem ainda nao apareceu de perto."""
-    A = [a for a in p["dir"]["atores"] if not val(a.get("atras", [[0, 0]]), a1)]
+    A = [a for a in p["dir"]["atores"] if a["q"] != "obj" and not a.get("fundo")]
+    A = [a for a in A if p.get("foca_atras") or not val(a.get("atras", [[0, 0]]), a1)]
     ag = [(x[1], -i, a) for i, a in enumerate(A) for x in a.get("acoes", []) if a0 - .15 <= x[1] < a1 - .1]
     if ag:
         return max(ag, key=lambda x: (x[0], x[1]))[2]
@@ -99,7 +100,9 @@ def cobrir(rot, tempo):
         c0 = d["camera"]
         base = math.atan2(c0[0][0] - c0[1][0], c0[0][2] - c0[1][2])
         cams, usado, ultimo = [dict(t=0, **{k: d[k] for k in ("camera", "pan", "zoom") if k in d})], set(), "plano"
-        gente = [a for a in d["atores"] if a["q"] != "cao"]
+        gente = [a for a in d["atores"] if a["q"] not in ("cao", "obj") and not a.get("fundo")]
+        if not gente and not any(a["q"] == "cao" for a in d["atores"]):
+            continue
         for a0, a1 in zip(T[1:], T[2:]):
             if "porta" in d and val(d["porta"], a0) != val(d["porta"], a1):
                 continue
@@ -107,7 +110,9 @@ def cobrir(rot, tempo):
             anda = math.dist(val(a["pos"], a0), val(a["pos"], a1))
             caiu = any(x[0] == "tropecar" and x[1] <= a1 for x in a.get("acoes", [])) and not any(x[0] == "levantar_do_chao" and x[1] + .9 < a0 for x in a.get("acoes", []))
             outro = next((b for b in gente if b is not a), None)
-            if caiu:
+            if p.get("tipos"):
+                op = p["tipos"]
+            elif caiu:
                 op = ["plano"]
             elif abs(base) > .7:
                 op = ["plano"]

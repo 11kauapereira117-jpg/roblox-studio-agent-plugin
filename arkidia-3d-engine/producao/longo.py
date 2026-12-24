@@ -39,7 +39,7 @@ def resolver(rot, tempo):
             return [r(y) for y in x] if isinstance(x, list) else {k: r(v) for k, v in x.items()} if isinstance(x, dict) else x
         p["dir"] = r(p["dir"])
         sons += [[round(t0 + s[1], 3), s[0], s[2], s[3]] for s in r(p.get("sons", []))]
-    rot["pos"] = dict(sons=sorted(sons, key=lambda s: s[0]), silencios=rot.get("silencios", []), crescendos=[], cortes=[], efeitos=[])
+    rot["pos"] = dict(sons=sorted(sons, key=lambda s: s[0]), silencios=rot.get("silencios", []), crescendos=rot.get("crescendos", []), cortes=rot.get("cortes_musica", []), efeitos=[])
     return rot
 
 
@@ -52,6 +52,7 @@ def main():
     ap.add_argument("--tamanho", default="960x540")
     ap.add_argument("--partes", default="4")
     ap.add_argument("--so")
+    ap.add_argument("--so_tempo", action="store_true", help="para depois de resolver tempos e cameras (o desenho roda em outras maquinas)")
     a = ap.parse_args()
     o, t = os.path.abspath(a.obra), time.time()
     ep = f"{o}/{os.path.basename(os.path.abspath(a.ep))}"
@@ -61,12 +62,17 @@ def main():
     if os.path.isdir(a.ep + "/narracao") and not os.path.exists(ep + "/narracao"):
         os.symlink(os.path.abspath(a.ep) + "/narracao", ep + "/narracao")
     json.dump(rot, open(ep + "/roteiro.json", "w"), ensure_ascii=False)
-    subprocess.run([a.python, M + "/producao/voz.py", ep + "/roteiro.json", o, a.voz + "/kokoro-v1.0.onnx", a.voz + "/voices-v1.0.bin"], check=True, capture_output=not a.so)
+    if rot.get("narracao_inteira"):
+        subprocess.run([a.python, "-c", "import sys,json;sys.path.insert(0,sys.argv[1]);import narracao_inteira as n;n.preparar(json.load(open(sys.argv[2])),sys.argv[3],sys.argv[4])", M + "/producao", ep + "/roteiro.json", os.path.abspath(a.ep), o], check=True)
+    else:
+        subprocess.run([a.python, M + "/producao/voz.py", ep + "/roteiro.json", o, a.voz + "/kokoro-v1.0.onnx", a.voz + "/voices-v1.0.bin"], check=True, capture_output=not a.so)
     tempo = json.load(open(o + "/tempo.json"))
     resolver(rot, tempo)
     if rot.get("palco") == "historia" and rot.get("camera_automatica", True):
         cinegrafista.cobrir(rot, tempo)
     json.dump(rot, open(ep + "/roteiro.json", "w"), ensure_ascii=False, indent=1)
+    if a.so_tempo:
+        return
     cmd = [sys.executable, M + "/producao/dois_d.py", ep, "--obra", o, "--python", a.python, "--voz", a.voz, "--godot", a.godot, "--motor", "godot_longo", "--tela", "1920x1080", "--tamanho", a.tamanho, "--partes", a.partes]
     if rot.get("palco"):
         cmd += ["--palco", rot["palco"]]

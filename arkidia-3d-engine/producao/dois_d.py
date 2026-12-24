@@ -28,7 +28,8 @@ def main():
     a.ep, o, T = os.path.abspath(a.ep), os.path.abspath(a.obra), {}
     os.makedirs(o, exist_ok=True)
     t = time.time()
-    subprocess.run([a.python, M + "/producao/voz.py", a.ep + "/roteiro.json", o, a.voz + "/kokoro-v1.0.onnx", a.voz + "/voices-v1.0.bin"], check=True, capture_output=True)
+    if not json.load(open(a.ep + "/roteiro.json")).get("narracao_inteira"):
+        subprocess.run([a.python, M + "/producao/voz.py", a.ep + "/roteiro.json", o, a.voz + "/kokoro-v1.0.onnx", a.voz + "/voices-v1.0.bin"], check=True, capture_output=True)
     T["voz"], t = round(time.time() - t, 1), time.time()
     tempo = json.load(open(o + "/tempo.json"))
     fonte = M + "/fontes/" + next(f for f in sorted(os.listdir(M + "/fontes")) if f.lower().endswith(".ttf"))

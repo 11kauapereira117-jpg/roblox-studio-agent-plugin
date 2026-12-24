@@ -477,7 +477,8 @@ def trilha_auto(rot, tempo, eventos, perfil, saida, pos):
     for q in tempo["planos"]:
         for f in q["falas"]:
             x = sf.read(f"{sys.argv[2]}/falas/{f['arquivo']}")[0]
-            x = np.tanh(x * (.17 / np.sqrt((x[np.abs(x) > .02] ** 2).mean())))
+            if not f.get("pronta"):
+                x = np.tanh(x * (.17 / np.sqrt((x[np.abs(x) > .02] ** 2).mean())))
             if rot["vozes"][f["quem"]].get("efeito") == "ligacao":
                 x = som_jovem.ligacao(x)
             por("narracao" if f["quem"] == "narrador" else "dialogos", x, q["inicio"] + f["t"])

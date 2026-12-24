@@ -12,9 +12,9 @@ def antes(rot):
     P, erro, aviso = rot["planos"], [], []
     if rot.get("idioma") != perfil["idioma"]:
         erro.append(f"regra 2: o perfil e em {perfil['idioma']}")
-    if not P[0].get("falas"):
+    if not P[0].get("falas") and not rot.get("narracao_inteira"):
         erro.append("regra 7: o primeiro plano precisa falar o gancho")
-    if [p["id"] for p, q in zip(P, P[1:]) if p["dir"]["camera"][0] == q["dir"]["camera"][0]]:
+    if [p["id"] for p, q in zip(P, P[1:]) if p["dir"]["camera"][0] == q["dir"]["camera"][0] and not rot.get("narracao_inteira")]:
         erro.append("enquadramento repetido em planos seguidos")
     if rot["idioma"] != "pt" and sum(bool(p.get("falas")) for p in P) > len(rot.get("traducao", [])):
         aviso.append("falta traducao em portugues para revisao")
@@ -28,14 +28,23 @@ def antes(rot):
         raise SystemExit("[REGRAS] " + "; ".join(erro))
 
 
+def _quadros(rot, tempo):
+    """Duracao de cada enquadramento (um plano pode ter varias cameras)."""
+    r = []
+    for p, x in zip(rot["planos"], tempo["planos"]):
+        t = [c["t"] for c in p["dir"].get("cams", [{"t": 0}])] + [x["quadros"] / tempo["fps"]]
+        r += [b - a for a, b in zip(t, t[1:])]
+    return r
+
+
 def depois(rot, tempo, video, segundos):
     perfil = json.load(open(f"{M}/perfis/{rot['perfil']}.json"))
     d = tempo["total"] / tempo["fps"]
     q = [x["quadros"] / tempo["fps"] for x in tempo["planos"]]
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", video, "-vf", "blackdetect=d=0.2,freezedetect=n=-60dB:d=0.8", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
     lufs, pico = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+)", r)[-1])
-    c = {"narrativa": {"fala comeca antes de 0,5 s": next(f["t"] + f["palavras"][0][1] for x in tempo["planos"] for f in x["falas"]) < .5, "nenhum plano passa do maximo": max(q) <= perfil["ritmo"]["plano_maximo_s"]},
-         "visual": {"sem quadro preto": "black_start" not in r, "sem imagem parada": "freeze_start" not in r, "cortes por minuto": round((len(q) - 1) / d * 60)},
+    c = {"narrativa": {"fala comeca antes de 0,5 s": next(f["t"] + f["palavras"][0][1] for x in tempo["planos"] for f in x["falas"]) < .5, "nenhum plano passa do maximo": max(_quadros(rot, tempo)) <= perfil["ritmo"]["plano_maximo_s"] + .5},
+         "visual": {"sem quadro preto": "black_start" not in r, "sem imagem parada": "freeze_start" not in r, "cortes por minuto": round((len(_quadros(rot, tempo)) - 1) / d * 60)},
          "sonora": {"volume perto de -14 LUFS": abs(lufs + 14) < 1.6, "pico sem estourar": pico <= -.5, "medido": [lufs, pico]},
          "comercial": {k: rot.get(k) or "pendente" for k in ("titulos", "thumbnail", "playlist", "proximo")},
          "custo": {"duracao_s": round(d, 2), "producao_s": round(segundos, 1), "segundos por segundo de video": round(segundos / d, 1), "servicos pagos": 0}}

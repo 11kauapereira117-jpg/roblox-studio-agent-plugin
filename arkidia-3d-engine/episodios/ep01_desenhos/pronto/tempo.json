@@ -1,0 +1,10772 @@
+{
+ "fps": 24,
+ "total": 14556,
+ "planos": [
+  {
+   "id": "aaa",
+   "cena": "papel",
+   "quadros": 70,
+   "inicio": 0.0,
+   "falas": [
+    {
+     "arquivo": "aaa_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "E",
+       0.02,
+       0.26
+      ],
+      [
+       "se",
+       0.26,
+       0.5
+      ],
+      [
+       "tudo",
+       0.5,
+       0.74
+      ],
+      [
+       "que",
+       0.74,
+       0.9
+      ],
+      [
+       "você",
+       0.9,
+       1.06
+      ],
+      [
+       "desenhasse",
+       1.06,
+       1.7
+      ],
+      [
+       "virasse",
+       1.7,
+       2.26
+      ],
+      [
+       "realidade?",
+       2.26,
+       2.747
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aab",
+   "cena": "quarto",
+   "quadros": 51,
+   "inicio": 2.9166666666666665,
+   "falas": [
+    {
+     "arquivo": "aab_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.143,
+       0.383
+      ],
+      [
+       "poderia",
+       0.383,
+       0.783
+      ],
+      [
+       "desenhar",
+       0.783,
+       1.263
+      ],
+      [
+       "um",
+       1.263,
+       1.423
+      ],
+      [
+       "milhão",
+       1.423,
+       1.823
+      ],
+      [
+       "de",
+       1.823,
+       1.983
+      ],
+      [
+       "reais",
+       1.983,
+       2.125
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aac",
+   "cena": "mansao_fora",
+   "quadros": 26,
+   "inicio": 5.041666666666667,
+   "falas": [
+    {
+     "arquivo": "aac_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "uma",
+       0.498,
+       0.738
+      ],
+      [
+       "mansão,",
+       0.738,
+       1.083
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aad",
+   "cena": "rua",
+   "quadros": 29,
+   "inicio": 6.125,
+   "falas": [
+    {
+     "arquivo": "aad_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "uma",
+       0.215,
+       0.455
+      ],
+      [
+       "Ferrari",
+       0.455,
+       1.208
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aae",
+   "cena": "mansao",
+   "quadros": 55,
+   "inicio": 7.333333333333333,
+   "falas": [
+    {
+     "arquivo": "aae_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "ou",
+       0.127,
+       0.287
+      ],
+      [
+       "até",
+       0.287,
+       0.527
+      ],
+      [
+       "um",
+       0.527,
+       0.607
+      ],
+      [
+       "dragão",
+       0.607,
+       1.087
+      ],
+      [
+       "de",
+       1.087,
+       1.247
+      ],
+      [
+       "estimação.",
+       1.247,
+       1.666
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aaf",
+   "cena": "quarto",
+   "quadros": 44,
+   "inicio": 9.625,
+   "falas": [
+    {
+     "arquivo": "aaf_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Mas",
+       0.075,
+       0.315
+      ],
+      [
+       "ninguém",
+       0.315,
+       0.715
+      ],
+      [
+       "te",
+       0.715,
+       0.875
+      ],
+      [
+       "avisou",
+       0.875,
+       1.355
+      ],
+      [
+       "que",
+       1.355,
+       1.515
+      ],
+      [
+       "seus",
+       1.515,
+       1.755
+      ],
+      [
+       "desenhos",
+       1.755,
+       1.833
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aag",
+   "cena": "papel",
+   "quadros": 50,
+   "inicio": 11.458333333333334,
+   "falas": [
+    {
+     "arquivo": "aag_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "também",
+       0.402,
+       0.882
+      ],
+      [
+       "poderiam",
+       0.882,
+       1.362
+      ],
+      [
+       "desenhar.",
+       1.362,
+       1.705
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aah",
+   "cena": "aula",
+   "quadros": 47,
+   "inicio": 13.541666666666666,
+   "falas": [
+    {
+     "arquivo": "aah_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Tudo",
+       0.078,
+       0.398
+      ],
+      [
+       "começou",
+       0.398,
+       0.878
+      ],
+      [
+       "numa",
+       0.878,
+       1.118
+      ],
+      [
+       "segunda-feira.",
+       1.118,
+       1.609
+      ],
+      [
+       "Você",
+       1.918,
+       1.958
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aai",
+   "cena": "aula",
+   "quadros": 68,
+   "inicio": 15.5,
+   "falas": [
+    {
+     "arquivo": "aai_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "estava",
+       0.2,
+       0.44
+      ],
+      [
+       "na",
+       0.44,
+       0.6
+      ],
+      [
+       "escola,",
+       0.6,
+       1.16
+      ],
+      [
+       "completamente",
+       1.16,
+       1.8
+      ],
+      [
+       "entediado,",
+       1.8,
+       2.833
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aaj",
+   "cena": "aula",
+   "quadros": 53,
+   "inicio": 18.333333333333332,
+   "falas": [
+    {
+     "arquivo": "aaj_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "enquanto",
+       0.007,
+       0.327
+      ],
+      [
+       "a",
+       0.327,
+       0.407
+      ],
+      [
+       "professora",
+       0.407,
+       0.807
+      ],
+      [
+       "explicava",
+       0.807,
+       1.287
+      ],
+      [
+       "uma",
+       1.287,
+       1.447
+      ],
+      [
+       "matéria",
+       1.447,
+       1.767
+      ],
+      [
+       "que",
+       1.767,
+       1.847
+      ],
+      [
+       "você",
+       1.847,
+       2.007
+      ],
+      [
+       "tinha",
+       2.007,
+       2.208
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aak",
+   "cena": "aula",
+   "quadros": 53,
+   "inicio": 20.541666666666668,
+   "falas": [
+    {
+     "arquivo": "aak_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "certeza",
+       0.038,
+       0.438
+      ],
+      [
+       "de",
+       0.438,
+       0.598
+      ],
+      [
+       "que",
+       0.598,
+       0.838
+      ],
+      [
+       "nunca",
+       0.838,
+       1.078
+      ],
+      [
+       "usaria",
+       1.078,
+       1.558
+      ],
+      [
+       "na",
+       1.558,
+       1.718
+      ],
+      [
+       "vida.",
+       1.718,
+       2.208
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aal",
+   "cena": "papel",
+   "quadros": 83,
+   "inicio": 22.75,
+   "falas": [
+    {
+     "arquivo": "aal_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Então,",
+       0.07,
+       0.55
+      ],
+      [
+       "no",
+       0.55,
+       0.71
+      ],
+      [
+       "canto",
+       0.71,
+       0.95
+      ],
+      [
+       "do",
+       0.95,
+       1.11
+      ],
+      [
+       "caderno,",
+       1.11,
+       1.67
+      ],
+      [
+       "você",
+       1.67,
+       1.91
+      ],
+      [
+       "desenhou",
+       1.91,
+       2.39
+      ],
+      [
+       "uma",
+       2.39,
+       2.71
+      ],
+      [
+       "coxinha.",
+       2.71,
+       3.216
+      ],
+      [
+       "Não",
+       3.434,
+       3.458
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aam",
+   "cena": "aula",
+   "quadros": 67,
+   "inicio": 26.208333333333332,
+   "falas": [
+    {
+     "arquivo": "aam_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "era",
+       0.296,
+       0.536
+      ],
+      [
+       "uma",
+       0.536,
+       0.696
+      ],
+      [
+       "coxinha",
+       0.696,
+       1.336
+      ],
+      [
+       "particularmente",
+       1.336,
+       2.136
+      ],
+      [
+       "bonita.",
+       2.136,
+       2.792
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aan",
+   "cena": "papel",
+   "quadros": 86,
+   "inicio": 29.0,
+   "falas": [
+    {
+     "arquivo": "aan_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Na",
+       0.064,
+       0.304
+      ],
+      [
+       "verdade,",
+       0.304,
+       0.784
+      ],
+      [
+       "parecia",
+       0.784,
+       1.344
+      ],
+      [
+       "mais",
+       1.344,
+       1.504
+      ],
+      [
+       "uma",
+       1.504,
+       1.744
+      ],
+      [
+       "batata",
+       1.744,
+       2.304
+      ],
+      [
+       "com",
+       2.304,
+       2.464
+      ],
+      [
+       "problemas",
+       2.464,
+       2.784
+      ],
+      [
+       "de",
+       2.784,
+       2.864
+      ],
+      [
+       "autoestima.",
+       2.864,
+       3.373
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aao",
+   "cena": "aula",
+   "quadros": 107,
+   "inicio": 32.583333333333336,
+   "falas": [
+    {
+     "arquivo": "aao_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Mas",
+       0.161,
+       0.481
+      ],
+      [
+       "quando",
+       0.481,
+       0.721
+      ],
+      [
+       "terminou",
+       0.721,
+       1.201
+      ],
+      [
+       "o",
+       1.201,
+       1.281
+      ],
+      [
+       "último",
+       1.281,
+       1.761
+      ],
+      [
+       "traço,",
+       1.761,
+       2.016
+      ],
+      [
+       "alguma",
+       2.401,
+       2.801
+      ],
+      [
+       "coisa",
+       2.801,
+       3.041
+      ],
+      [
+       "caiu",
+       3.041,
+       3.521
+      ],
+      [
+       "sobre",
+       3.521,
+       3.841
+      ],
+      [
+       "sua",
+       3.841,
+       4.001
+      ],
+      [
+       "mesa.",
+       4.001,
+       4.215
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aap",
+   "cena": "aula",
+   "quadros": 75,
+   "inicio": 37.041666666666664,
+   "falas": [
+    {
+     "arquivo": "aap_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Uma",
+       0.022,
+       0.342
+      ],
+      [
+       "coxinha,",
+       0.342,
+       0.665
+      ],
+      [
+       "quente.",
+       0.982,
+       1.377
+      ],
+      [
+       "De",
+       1.862,
+       2.182
+      ],
+      [
+       "verdade.",
+       2.182,
+       2.657
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aaq",
+   "cena": "aula",
+   "quadros": 84,
+   "inicio": 40.166666666666664,
+   "falas": [
+    {
+     "arquivo": "aaq_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.017,
+       0.257
+      ],
+      [
+       "olhou",
+       0.257,
+       0.577
+      ],
+      [
+       "para",
+       0.577,
+       0.657
+      ],
+      [
+       "o",
+       0.657,
+       0.737
+      ],
+      [
+       "caderno,",
+       0.737,
+       1.067
+      ],
+      [
+       "olhou",
+       1.377,
+       1.697
+      ],
+      [
+       "para",
+       1.697,
+       1.777
+      ],
+      [
+       "a",
+       1.777,
+       1.937
+      ],
+      [
+       "coxinha,",
+       1.937,
+       2.318
+      ],
+      [
+       "olhou",
+       2.897,
+       3.377
+      ],
+      [
+       "para",
+       3.377,
+       3.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aar",
+   "cena": "aula",
+   "quadros": 70,
+   "inicio": 43.666666666666664,
+   "falas": [
+    {
+     "arquivo": "aar_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "a",
+       0.037,
+       0.277
+      ],
+      [
+       "professora",
+       0.277,
+       0.881
+      ],
+      [
+       "e",
+       1.317,
+       1.557
+      ],
+      [
+       "comeu",
+       1.557,
+       2.037
+      ],
+      [
+       "a",
+       2.037,
+       2.117
+      ],
+      [
+       "prova",
+       2.117,
+       2.357
+      ],
+      [
+       "do",
+       2.357,
+       2.517
+      ],
+      [
+       "crime.",
+       2.517,
+       2.648
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aas",
+   "cena": "aula",
+   "quadros": 83,
+   "inicio": 46.583333333333336,
+   "falas": [
+    {
+     "arquivo": "aas_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Naquele",
+       0.081,
+       0.561
+      ],
+      [
+       "momento",
+       0.561,
+       0.801
+      ],
+      [
+       "você",
+       0.801,
+       1.041
+      ],
+      [
+       "percebeu",
+       1.041,
+       1.521
+      ],
+      [
+       "que",
+       1.521,
+       1.761
+      ],
+      [
+       "precisava",
+       1.761,
+       2.241
+      ],
+      [
+       "testar",
+       2.241,
+       2.641
+      ],
+      [
+       "uma",
+       2.641,
+       2.801
+      ],
+      [
+       "teoria.",
+       2.801,
+       3.255
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aat",
+   "cena": "papel",
+   "quadros": 67,
+   "inicio": 50.041666666666664,
+   "falas": [
+    {
+     "arquivo": "aat_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Desenhou",
+       0.062,
+       0.622
+      ],
+      [
+       "uma",
+       0.622,
+       0.782
+      ],
+      [
+       "nota",
+       0.782,
+       0.942
+      ],
+      [
+       "de",
+       0.942,
+       1.102
+      ],
+      [
+       "100",
+       1.102,
+       1.422
+      ],
+      [
+       "reais.",
+       1.422,
+       1.597
+      ],
+      [
+       "Funcionou.",
+       1.982,
+       2.506
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aau",
+   "cena": "papel",
+   "quadros": 69,
+   "inicio": 52.833333333333336,
+   "falas": [
+    {
+     "arquivo": "aau_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Desenhou",
+       0.091,
+       0.811
+      ],
+      [
+       "outra.",
+       0.811,
+       0.985
+      ],
+      [
+       "Funcionou",
+       1.451,
+       2.171
+      ],
+      [
+       "novamente.",
+       2.171,
+       2.703
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aav",
+   "cena": "aula",
+   "quadros": 117,
+   "inicio": 55.708333333333336,
+   "falas": [
+    {
+     "arquivo": "aav_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.096,
+       0.336
+      ],
+      [
+       "acabava",
+       0.336,
+       0.896
+      ],
+      [
+       "de",
+       0.896,
+       0.976
+      ],
+      [
+       "descobrir",
+       0.976,
+       1.456
+      ],
+      [
+       "o",
+       1.456,
+       1.616
+      ],
+      [
+       "maior",
+       1.616,
+       1.936
+      ],
+      [
+       "segredo",
+       1.936,
+       2.336
+      ],
+      [
+       "da",
+       2.336,
+       2.576
+      ],
+      [
+       "economia",
+       2.576,
+       3.056
+      ],
+      [
+       "mundial",
+       3.056,
+       3.536
+      ],
+      [
+       "durante",
+       3.536,
+       3.856
+      ],
+      [
+       "uma",
+       3.856,
+       4.016
+      ],
+      [
+       "aula",
+       4.016,
+       4.336
+      ],
+      [
+       "de",
+       4.336,
+       4.416
+      ],
+      [
+       "matemática",
+       4.416,
+       4.875
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aaw",
+   "cena": "aula",
+   "quadros": 44,
+   "inicio": 60.583333333333336,
+   "falas": [
+    {
+     "arquivo": "aaw_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "ironia",
+       0.581,
+       1.141
+      ],
+      [
+       "do",
+       1.141,
+       1.301
+      ],
+      [
+       "destino.",
+       1.301,
+       1.675
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aax",
+   "cena": "quarto",
+   "quadros": 80,
+   "inicio": 62.416666666666664,
+   "falas": [
+    {
+     "arquivo": "aax_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Quando",
+       0.107,
+       0.347
+      ],
+      [
+       "chegou",
+       0.347,
+       0.667
+      ],
+      [
+       "em",
+       0.667,
+       0.827
+      ],
+      [
+       "casa,",
+       0.827,
+       1.067
+      ],
+      [
+       "trancou",
+       1.067,
+       1.627
+      ],
+      [
+       "a",
+       1.627,
+       1.707
+      ],
+      [
+       "porta",
+       1.707,
+       1.867
+      ],
+      [
+       "do",
+       1.867,
+       1.947
+      ],
+      [
+       "quarto",
+       1.947,
+       2.267
+      ],
+      [
+       "e",
+       2.267,
+       2.347
+      ],
+      [
+       "começou",
+       2.347,
+       2.747
+      ],
+      [
+       "a",
+       2.747,
+       2.827
+      ],
+      [
+       "trabalhar.",
+       2.827,
+       3.058
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aay",
+   "cena": "papel",
+   "quadros": 78,
+   "inicio": 65.75,
+   "falas": [
+    {
+     "arquivo": "aay_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Primeiro,",
+       0.054,
+       0.454
+      ],
+      [
+       "desenhou",
+       0.454,
+       1.014
+      ],
+      [
+       "um",
+       1.014,
+       1.094
+      ],
+      [
+       "videogame,",
+       1.094,
+       1.405
+      ],
+      [
+       "depois",
+       1.814,
+       2.294
+      ],
+      [
+       "uma",
+       2.294,
+       2.534
+      ],
+      [
+       "televisão",
+       2.534,
+       3.094
+      ],
+      [
+       "gigantesca.",
+       3.094,
+       3.25
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aaz",
+   "cena": "quarto",
+   "quadros": 23,
+   "inicio": 69.0,
+   "falas": []
+  },
+  {
+   "id": "aba",
+   "cena": "papel",
+   "quadros": 80,
+   "inicio": 69.95833333333333,
+   "falas": [
+    {
+     "arquivo": "aba_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Depois,",
+       0.086,
+       0.726
+      ],
+      [
+       "um",
+       0.726,
+       0.886
+      ],
+      [
+       "computador",
+       0.886,
+       1.446
+      ],
+      [
+       "tão",
+       1.446,
+       1.766
+      ],
+      [
+       "potente",
+       1.766,
+       2.166
+      ],
+      [
+       "que",
+       2.166,
+       2.406
+      ],
+      [
+       "provavelmente",
+       2.406,
+       2.806
+      ],
+      [
+       "conseguiria",
+       2.806,
+       3.333
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abb",
+   "cena": "quarto",
+   "quadros": 118,
+   "inicio": 73.29166666666667,
+   "falas": [
+    {
+     "arquivo": "abb_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "controlar",
+       0.112,
+       0.512
+      ],
+      [
+       "um",
+       0.512,
+       0.672
+      ],
+      [
+       "satélite.",
+       0.672,
+       1.266
+      ],
+      [
+       "O",
+       1.792,
+       2.112
+      ],
+      [
+       "problema",
+       2.112,
+       2.352
+      ],
+      [
+       "é",
+       2.352,
+       2.512
+      ],
+      [
+       "que",
+       2.512,
+       2.672
+      ],
+      [
+       "você",
+       2.672,
+       2.832
+      ],
+      [
+       "não",
+       2.832,
+       2.992
+      ],
+      [
+       "sabia",
+       2.992,
+       3.392
+      ],
+      [
+       "desenhar",
+       3.392,
+       3.872
+      ],
+      [
+       "computadores.",
+       3.872,
+       4.451
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abc",
+   "cena": "quarto",
+   "quadros": 129,
+   "inicio": 78.20833333333333,
+   "falas": [
+    {
+     "arquivo": "abc_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Então,",
+       0.091,
+       0.651
+      ],
+      [
+       "recebeu",
+       0.651,
+       1.211
+      ],
+      [
+       "uma",
+       1.211,
+       1.371
+      ],
+      [
+       "caixa",
+       1.371,
+       1.771
+      ],
+      [
+       "preta",
+       1.771,
+       2.251
+      ],
+      [
+       "com",
+       2.251,
+       2.491
+      ],
+      [
+       "17",
+       2.491,
+       3.131
+      ],
+      [
+       "entradas",
+       3.131,
+       3.611
+      ],
+      [
+       "USB",
+       3.611,
+       4.251
+      ],
+      [
+       "e",
+       4.251,
+       4.411
+      ],
+      [
+       "nenhuma",
+       4.411,
+       4.891
+      ],
+      [
+       "tomada.",
+       4.891,
+       5.203
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abd",
+   "cena": "quarto",
+   "quadros": 65,
+   "inicio": 83.58333333333333,
+   "falas": [
+    {
+     "arquivo": "abd_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Foi",
+       0.076,
+       0.316
+      ],
+      [
+       "aí",
+       0.316,
+       0.476
+      ],
+      [
+       "que",
+       0.476,
+       0.636
+      ],
+      [
+       "descobriu",
+       0.636,
+       1.196
+      ],
+      [
+       "a",
+       1.196,
+       1.276
+      ],
+      [
+       "primeira",
+       1.276,
+       1.596
+      ],
+      [
+       "regra",
+       1.596,
+       1.916
+      ],
+      [
+       "do",
+       1.916,
+       2.156
+      ],
+      [
+       "seu",
+       2.156,
+       2.396
+      ],
+      [
+       "poder.",
+       2.396,
+       2.708
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abe",
+   "cena": "papel",
+   "quadros": 100,
+   "inicio": 86.29166666666667,
+   "falas": [
+    {
+     "arquivo": "abe_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Os",
+       0.087,
+       0.247
+      ],
+      [
+       "desenhos",
+       0.247,
+       0.727
+      ],
+      [
+       "se",
+       0.727,
+       0.887
+      ],
+      [
+       "tornavam",
+       0.887,
+       1.447
+      ],
+      [
+       "realidade",
+       1.447,
+       2.087
+      ],
+      [
+       "exatamente",
+       2.087,
+       2.807
+      ],
+      [
+       "como",
+       2.807,
+       2.967
+      ],
+      [
+       "você",
+       2.967,
+       3.207
+      ],
+      [
+       "os",
+       3.207,
+       3.367
+      ],
+      [
+       "desenhava.",
+       3.367,
+       4.061
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abf",
+   "cena": "rua",
+   "quadros": 85,
+   "inicio": 90.45833333333333,
+   "falas": [
+    {
+     "arquivo": "abf_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Se",
+       0.081,
+       0.321
+      ],
+      [
+       "desenhasse",
+       0.321,
+       0.961
+      ],
+      [
+       "um",
+       0.961,
+       1.041
+      ],
+      [
+       "carro",
+       1.041,
+       1.281
+      ],
+      [
+       "sem",
+       1.281,
+       1.521
+      ],
+      [
+       "portas,",
+       1.521,
+       1.864
+      ],
+      [
+       "teria",
+       2.081,
+       2.481
+      ],
+      [
+       "um",
+       2.481,
+       2.561
+      ],
+      [
+       "carro",
+       2.561,
+       2.801
+      ],
+      [
+       "sem",
+       2.801,
+       3.041
+      ],
+      [
+       "portas.",
+       3.041,
+       3.313
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abg",
+   "cena": "quarto",
+   "quadros": 86,
+   "inicio": 94.0,
+   "falas": [
+    {
+     "arquivo": "abg_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Se",
+       0.059,
+       0.219
+      ],
+      [
+       "desenhasse",
+       0.219,
+       0.779
+      ],
+      [
+       "uma",
+       0.779,
+       0.939
+      ],
+      [
+       "pizza",
+       0.939,
+       1.259
+      ],
+      [
+       "quadrada,",
+       1.259,
+       1.607
+      ],
+      [
+       "receberia",
+       1.899,
+       2.539
+      ],
+      [
+       "uma",
+       2.539,
+       2.699
+      ],
+      [
+       "pizza",
+       2.699,
+       3.019
+      ],
+      [
+       "quadrada.",
+       3.019,
+       3.376
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abh",
+   "cena": "quarto",
+   "quadros": 81,
+   "inicio": 97.58333333333333,
+   "falas": [
+    {
+     "arquivo": "abh_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "E",
+       0.076,
+       0.316
+      ],
+      [
+       "se",
+       0.316,
+       0.556
+      ],
+      [
+       "desenhasse",
+       0.556,
+       1.196
+      ],
+      [
+       "uma",
+       1.196,
+       1.356
+      ],
+      [
+       "cadeira",
+       1.356,
+       1.756
+      ],
+      [
+       "com",
+       1.756,
+       1.996
+      ],
+      [
+       "três",
+       1.996,
+       2.316
+      ],
+      [
+       "pernas,",
+       2.316,
+       2.777
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abi",
+   "cena": "quarto",
+   "quadros": 78,
+   "inicio": 100.95833333333333,
+   "falas": [
+    {
+     "arquivo": "abi_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "bom,",
+       0.061,
+       0.439
+      ],
+      [
+       "suas",
+       0.701,
+       1.101
+      ],
+      [
+       "costas",
+       1.101,
+       1.501
+      ],
+      [
+       "aprenderam",
+       1.501,
+       2.061
+      ],
+      [
+       "essa",
+       2.061,
+       2.221
+      ],
+      [
+       "lição",
+       2.221,
+       2.621
+      ],
+      [
+       "antes",
+       2.621,
+       2.861
+      ],
+      [
+       "de",
+       2.861,
+       3.152
+      ],
+      [
+       "você.",
+       3.181,
+       3.25
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abj",
+   "cena": "papel",
+   "quadros": 98,
+   "inicio": 104.20833333333333,
+   "falas": [
+    {
+     "arquivo": "abj_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "No",
+       0.101,
+       0.361
+      ],
+      [
+       "dia",
+       0.361,
+       0.601
+      ],
+      [
+       "seguinte,",
+       0.601,
+       1.07
+      ],
+      [
+       "decidiu",
+       1.241,
+       1.801
+      ],
+      [
+       "ficar",
+       1.801,
+       2.041
+      ],
+      [
+       "rico.",
+       2.041,
+       2.353
+      ],
+      [
+       "Desenhou",
+       2.601,
+       3.081
+      ],
+      [
+       "uma",
+       3.081,
+       3.241
+      ],
+      [
+       "pilha",
+       3.241,
+       3.561
+      ],
+      [
+       "de",
+       3.561,
+       3.721
+      ],
+      [
+       "dinheiro.",
+       3.721,
+       3.898
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abk",
+   "cena": "quarto",
+   "quadros": 45,
+   "inicio": 108.29166666666667,
+   "falas": [
+    {
+     "arquivo": "abk_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Depois",
+       0.117,
+       0.597
+      ],
+      [
+       "outra",
+       0.597,
+       0.846
+      ],
+      [
+       "e",
+       1.077,
+       1.317
+      ],
+      [
+       "outra.",
+       1.317,
+       1.677
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abl",
+   "cena": "quarto",
+   "quadros": 109,
+   "inicio": 110.16666666666667,
+   "falas": [
+    {
+     "arquivo": "abl_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Em",
+       0.082,
+       0.402
+      ],
+      [
+       "menos",
+       0.402,
+       0.562
+      ],
+      [
+       "de",
+       0.562,
+       0.722
+      ],
+      [
+       "uma",
+       0.722,
+       0.882
+      ],
+      [
+       "hora,",
+       0.882,
+       1.122
+      ],
+      [
+       "seu",
+       1.122,
+       1.282
+      ],
+      [
+       "quarto",
+       1.282,
+       1.602
+      ],
+      [
+       "pareceu",
+       1.602,
+       1.922
+      ],
+      [
+       "o",
+       1.922,
+       2.002
+      ],
+      [
+       "esconderijo",
+       2.002,
+       2.722
+      ],
+      [
+       "de",
+       2.722,
+       2.802
+      ],
+      [
+       "um",
+       2.802,
+       2.882
+      ],
+      [
+       "criminoso",
+       2.882,
+       3.602
+      ],
+      [
+       "internacional.",
+       3.602,
+       4.393
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abm",
+   "cena": "quarto",
+   "quadros": 33,
+   "inicio": 114.70833333333333,
+   "falas": [
+    {
+     "arquivo": "abm_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Sua",
+       0.021,
+       0.341
+      ],
+      [
+       "mãe",
+       0.341,
+       0.581
+      ],
+      [
+       "abriu",
+       0.581,
+       0.981
+      ],
+      [
+       "a",
+       0.981,
+       1.061
+      ],
+      [
+       "porta.",
+       1.061,
+       1.247
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abn",
+   "cena": "quarto",
+   "quadros": 106,
+   "inicio": 116.08333333333333,
+   "falas": [
+    {
+     "arquivo": "abn_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.166,
+       0.486
+      ],
+      [
+       "nunca",
+       0.486,
+       0.726
+      ],
+      [
+       "tinha",
+       0.726,
+       0.966
+      ],
+      [
+       "visto",
+       0.966,
+       1.286
+      ],
+      [
+       "alguém",
+       1.286,
+       1.526
+      ],
+      [
+       "ficar",
+       1.526,
+       1.846
+      ],
+      [
+       "tão",
+       1.846,
+       2.006
+      ],
+      [
+       "feliz",
+       2.006,
+       2.406
+      ],
+      [
+       "e",
+       2.406,
+       2.566
+      ],
+      [
+       "tão",
+       2.566,
+       2.886
+      ],
+      [
+       "preocupada",
+       2.886,
+       3.606
+      ],
+      [
+       "ao",
+       3.606,
+       3.766
+      ],
+      [
+       "mesmo",
+       3.766,
+       4.086
+      ],
+      [
+       "tempo.",
+       4.086,
+       4.231
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abo",
+   "cena": "quarto",
+   "quadros": 59,
+   "inicio": 120.5,
+   "falas": [
+    {
+     "arquivo": "abo_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Ela",
+       0.149,
+       0.389
+      ],
+      [
+       "perguntou",
+       0.389,
+       1.029
+      ],
+      [
+       "de",
+       1.029,
+       1.189
+      ],
+      [
+       "onde",
+       1.189,
+       1.429
+      ],
+      [
+       "vinha",
+       1.429,
+       1.749
+      ],
+      [
+       "aquele",
+       1.749,
+       1.989
+      ],
+      [
+       "dinheiro.",
+       1.989,
+       2.406
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abp",
+   "cena": "quarto",
+   "quadros": 77,
+   "inicio": 122.95833333333333,
+   "falas": [
+    {
+     "arquivo": "abp_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.091,
+       0.331
+      ],
+      [
+       "respondeu",
+       0.331,
+       0.811
+      ],
+      [
+       "que",
+       0.811,
+       0.971
+      ],
+      [
+       "estava",
+       0.971,
+       1.211
+      ],
+      [
+       "vendendo",
+       1.211,
+       1.691
+      ],
+      [
+       "desenhos",
+       1.691,
+       2.171
+      ],
+      [
+       "pela",
+       2.171,
+       2.491
+      ],
+      [
+       "internet.",
+       2.491,
+       2.787
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abq",
+   "cena": "quarto",
+   "quadros": 75,
+   "inicio": 126.16666666666667,
+   "falas": [
+    {
+     "arquivo": "abq_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Tecnicamente,",
+       0.082,
+       1.282
+      ],
+      [
+       "não",
+       1.282,
+       1.522
+      ],
+      [
+       "era",
+       1.522,
+       1.842
+      ],
+      [
+       "exatamente",
+       1.842,
+       2.482
+      ],
+      [
+       "uma",
+       2.482,
+       2.722
+      ],
+      [
+       "mentira.",
+       2.722,
+       2.98
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abr",
+   "cena": "rua",
+   "quadros": 124,
+   "inicio": 129.29166666666666,
+   "falas": [
+    {
+     "arquivo": "abr_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Com",
+       0.076,
+       0.396
+      ],
+      [
+       "todo",
+       0.396,
+       0.716
+      ],
+      [
+       "aquele",
+       0.716,
+       1.117
+      ],
+      [
+       "dinheiro,",
+       1.117,
+       1.596
+      ],
+      [
+       "você",
+       1.596,
+       1.836
+      ],
+      [
+       "resolveu",
+       1.836,
+       2.316
+      ],
+      [
+       "comprar",
+       2.316,
+       2.717
+      ],
+      [
+       "uma",
+       2.717,
+       2.876
+      ],
+      [
+       "mansão,",
+       2.876,
+       3.429
+      ],
+      [
+       "mas",
+       3.516,
+       3.756
+      ],
+      [
+       "no",
+       3.756,
+       3.916
+      ],
+      [
+       "caminho",
+       3.916,
+       4.316
+      ],
+      [
+       "percebeu",
+       4.316,
+       4.796
+      ],
+      [
+       "que",
+       4.796,
+       4.956
+      ],
+      [
+       "poderia",
+       4.956,
+       5.167
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abs",
+   "cena": "papel",
+   "quadros": 59,
+   "inicio": 134.45833333333334,
+   "falas": [
+    {
+     "arquivo": "abs_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "simplesmente",
+       0.27,
+       0.829
+      ],
+      [
+       "desenhar",
+       1.31,
+       2.11
+      ],
+      [
+       "uma.",
+       2.11,
+       2.28
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abt",
+   "cena": "terreno",
+   "quadros": 122,
+   "inicio": 136.91666666666666,
+   "falas": [
+    {
+     "arquivo": "abt_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Então",
+       0.131,
+       0.451
+      ],
+      [
+       "foi",
+       0.451,
+       0.691
+      ],
+      [
+       "até",
+       0.691,
+       0.932
+      ],
+      [
+       "um",
+       0.932,
+       1.012
+      ],
+      [
+       "terreno",
+       1.012,
+       1.411
+      ],
+      [
+       "vazio,",
+       1.411,
+       1.972
+      ],
+      [
+       "abriu",
+       1.972,
+       2.371
+      ],
+      [
+       "o",
+       2.371,
+       2.451
+      ],
+      [
+       "caderno",
+       2.451,
+       2.932
+      ],
+      [
+       "e",
+       2.932,
+       3.092
+      ],
+      [
+       "desenhou",
+       3.092,
+       3.571
+      ],
+      [
+       "a",
+       3.571,
+       3.731
+      ],
+      [
+       "casa",
+       3.731,
+       3.972
+      ],
+      [
+       "dos",
+       3.972,
+       4.131
+      ],
+      [
+       "seus",
+       4.131,
+       4.451
+      ],
+      [
+       "sonhos.",
+       4.451,
+       4.889
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abu",
+   "cena": "papel",
+   "quadros": 138,
+   "inicio": 142.0,
+   "falas": [
+    {
+     "arquivo": "abu_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Três",
+       0.088,
+       0.568
+      ],
+      [
+       "andares,",
+       0.568,
+       1.368
+      ],
+      [
+       "piscina,",
+       1.368,
+       2.168
+      ],
+      [
+       "cinema",
+       2.168,
+       2.728
+      ],
+      [
+       "particular",
+       2.728,
+       3.288
+      ],
+      [
+       "e",
+       3.288,
+       3.448
+      ],
+      [
+       "uma",
+       3.448,
+       3.608
+      ],
+      [
+       "garagem",
+       3.608,
+       4.088
+      ],
+      [
+       "com",
+       4.088,
+       4.248
+      ],
+      [
+       "espaço",
+       4.248,
+       4.649
+      ],
+      [
+       "para",
+       4.649,
+       4.809
+      ],
+      [
+       "20",
+       4.809,
+       5.208
+      ],
+      [
+       "carros.",
+       5.208,
+       5.554
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abv",
+   "cena": "terreno",
+   "quadros": 59,
+   "inicio": 147.75,
+   "falas": [
+    {
+     "arquivo": "abv_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Quando",
+       0.098,
+       0.418
+      ],
+      [
+       "terminou,",
+       0.418,
+       0.979
+      ],
+      [
+       "o",
+       0.979,
+       1.139
+      ],
+      [
+       "chão",
+       1.139,
+       1.458
+      ],
+      [
+       "começou",
+       1.458,
+       1.778
+      ],
+      [
+       "a",
+       1.778,
+       1.858
+      ],
+      [
+       "tremer.",
+       1.858,
+       2.155
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abw",
+   "cena": "mansao_fora",
+   "quadros": 74,
+   "inicio": 150.20833333333334,
+   "falas": [
+    {
+     "arquivo": "abw_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Uma",
+       0.04,
+       0.441
+      ],
+      [
+       "mansão",
+       0.441,
+       0.92
+      ],
+      [
+       "gigantesca",
+       0.92,
+       1.88
+      ],
+      [
+       "surgiu",
+       1.88,
+       2.36
+      ],
+      [
+       "na",
+       2.36,
+       2.521
+      ],
+      [
+       "sua",
+       2.521,
+       2.681
+      ],
+      [
+       "frente.",
+       2.681,
+       3.083
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abx",
+   "cena": "mansao_fora",
+   "quadros": 29,
+   "inicio": 153.29166666666666,
+   "falas": [
+    {
+     "arquivo": "abx_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.076,
+       0.316
+      ],
+      [
+       "entrou",
+       0.316,
+       0.636
+      ],
+      [
+       "correndo.",
+       0.636,
+       0.97
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aby",
+   "cena": "mansao",
+   "quadros": 84,
+   "inicio": 154.5,
+   "falas": [
+    {
+     "arquivo": "aby_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "E",
+       0.007,
+       0.327
+      ],
+      [
+       "descobriu",
+       0.327,
+       1.048
+      ],
+      [
+       "que",
+       1.048,
+       1.287
+      ],
+      [
+       "tinha",
+       1.287,
+       1.688
+      ],
+      [
+       "esquecido",
+       1.688,
+       2.247
+      ],
+      [
+       "de",
+       2.247,
+       2.408
+      ],
+      [
+       "desenhar",
+       2.408,
+       2.807
+      ],
+      [
+       "os",
+       2.807,
+       2.967
+      ],
+      [
+       "móveis.",
+       2.967,
+       3.344
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abz",
+   "cena": "mansao",
+   "quadros": 83,
+   "inicio": 158.0,
+   "falas": [
+    {
+     "arquivo": "abz_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Passou",
+       0.107,
+       0.507
+      ],
+      [
+       "a",
+       0.507,
+       0.588
+      ],
+      [
+       "primeira",
+       0.588,
+       0.907
+      ],
+      [
+       "noite",
+       0.907,
+       1.227
+      ],
+      [
+       "da",
+       1.227,
+       1.387
+      ],
+      [
+       "sua",
+       1.387,
+       1.547
+      ],
+      [
+       "vida",
+       1.547,
+       1.787
+      ],
+      [
+       "milionária",
+       1.787,
+       2.427
+      ],
+      [
+       "dormindo",
+       2.427,
+       2.907
+      ],
+      [
+       "no",
+       2.907,
+       3.067
+      ],
+      [
+       "chão.",
+       3.067,
+       3.185
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aca",
+   "cena": "mansao",
+   "quadros": 65,
+   "inicio": 161.45833333333334,
+   "falas": [
+    {
+     "arquivo": "aca_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Mas",
+       0.089,
+       0.409
+      ],
+      [
+       "isso",
+       0.409,
+       0.649
+      ],
+      [
+       "era",
+       0.649,
+       0.889
+      ],
+      [
+       "apenas",
+       0.889,
+       1.209
+      ],
+      [
+       "um",
+       1.209,
+       1.369
+      ],
+      [
+       "pequeno",
+       1.369,
+       1.769
+      ],
+      [
+       "inconveniente.",
+       1.769,
+       2.708
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acb",
+   "cena": "mansao",
+   "quadros": 64,
+   "inicio": 164.16666666666666,
+   "falas": [
+    {
+     "arquivo": "acb_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Na",
+       0.021,
+       0.26
+      ],
+      [
+       "semana",
+       0.26,
+       0.66
+      ],
+      [
+       "seguinte,",
+       0.66,
+       1.14
+      ],
+      [
+       "você",
+       1.14,
+       1.3
+      ],
+      [
+       "melhorou",
+       1.3,
+       1.78
+      ],
+      [
+       "suas",
+       1.78,
+       2.021
+      ],
+      [
+       "habilidades.",
+       2.021,
+       2.473
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acc",
+   "cena": "mansao",
+   "quadros": 131,
+   "inicio": 166.83333333333334,
+   "falas": [
+    {
+     "arquivo": "acc_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Aprendeu",
+       0.074,
+       0.554
+      ],
+      [
+       "a",
+       0.554,
+       0.634
+      ],
+      [
+       "desenhar",
+       0.634,
+       1.114
+      ],
+      [
+       "carros,",
+       1.114,
+       1.594
+      ],
+      [
+       "roupas,",
+       1.594,
+       2.235
+      ],
+      [
+       "comidas",
+       2.235,
+       2.794
+      ],
+      [
+       "e",
+       2.794,
+       3.034
+      ],
+      [
+       "praticamente",
+       3.034,
+       3.514
+      ],
+      [
+       "qualquer",
+       3.514,
+       3.994
+      ],
+      [
+       "objeto",
+       3.994,
+       4.314
+      ],
+      [
+       "que",
+       4.314,
+       4.474
+      ],
+      [
+       "pudesse",
+       4.474,
+       4.955
+      ],
+      [
+       "imaginar.",
+       4.955,
+       5.199
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acd",
+   "cena": "mansao",
+   "quadros": 40,
+   "inicio": 172.29166666666666,
+   "falas": [
+    {
+     "arquivo": "acd_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Até",
+       0.135,
+       0.375
+      ],
+      [
+       "que",
+       0.375,
+       0.535
+      ],
+      [
+       "teve",
+       0.535,
+       0.855
+      ],
+      [
+       "uma",
+       0.855,
+       1.095
+      ],
+      [
+       "ideia.",
+       1.095,
+       1.351
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ace",
+   "cena": "mansao",
+   "quadros": 139,
+   "inicio": 173.95833333333334,
+   "falas": [
+    {
+     "arquivo": "ace_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Por",
+       0.07,
+       0.23
+      ],
+      [
+       "que",
+       0.23,
+       0.469
+      ],
+      [
+       "gastar",
+       0.469,
+       1.109
+      ],
+      [
+       "tempo",
+       1.109,
+       1.349
+      ],
+      [
+       "desenhando",
+       1.349,
+       2.15
+      ],
+      [
+       "coisas",
+       2.15,
+       2.629
+      ],
+      [
+       "se",
+       2.629,
+       2.789
+      ],
+      [
+       "você",
+       2.789,
+       3.029
+      ],
+      [
+       "poderia",
+       3.029,
+       3.429
+      ],
+      [
+       "desenhar",
+       3.429,
+       3.91
+      ],
+      [
+       "alguém",
+       3.91,
+       4.469
+      ],
+      [
+       "para",
+       4.469,
+       4.709
+      ],
+      [
+       "fazer",
+       4.709,
+       5.029
+      ],
+      [
+       "isso",
+       5.029,
+       5.269
+      ],
+      [
+       "por",
+       5.269,
+       5.589
+      ],
+      [
+       "você?",
+       5.589,
+       5.792
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acf",
+   "cena": "papel",
+   "quadros": 53,
+   "inicio": 179.75,
+   "falas": [
+    {
+     "arquivo": "acf_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Então",
+       0.108,
+       0.588
+      ],
+      [
+       "criou",
+       0.588,
+       1.068
+      ],
+      [
+       "um",
+       1.068,
+       1.149
+      ],
+      [
+       "pequeno",
+       1.149,
+       1.548
+      ],
+      [
+       "ajudante.",
+       1.548,
+       1.972
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acg",
+   "cena": "mansao",
+   "quadros": 102,
+   "inicio": 181.95833333333334,
+   "falas": [
+    {
+     "arquivo": "acg_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Ele",
+       0.061,
+       0.301
+      ],
+      [
+       "tinha",
+       0.301,
+       0.62
+      ],
+      [
+       "braços,",
+       0.62,
+       1.18
+      ],
+      [
+       "pernas,",
+       1.18,
+       1.74
+      ],
+      [
+       "dois",
+       1.74,
+       1.981
+      ],
+      [
+       "olhos",
+       1.981,
+       2.38
+      ],
+      [
+       "enormes",
+       2.38,
+       2.86
+      ],
+      [
+       "e",
+       2.86,
+       3.021
+      ],
+      [
+       "um",
+       3.021,
+       3.18
+      ],
+      [
+       "sorriso",
+       3.18,
+       3.66
+      ],
+      [
+       "amigável.",
+       3.66,
+       4.018
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ach",
+   "cena": "mansao",
+   "quadros": 44,
+   "inicio": 186.20833333333334,
+   "falas": [
+    {
+     "arquivo": "ach_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.13,
+       0.37
+      ],
+      [
+       "o",
+       0.37,
+       0.53
+      ],
+      [
+       "chamou",
+       0.53,
+       0.85
+      ],
+      [
+       "de",
+       0.85,
+       1.01
+      ],
+      [
+       "Rabisco.",
+       1.01,
+       1.539
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aci",
+   "cena": "mansao",
+   "quadros": 71,
+   "inicio": 188.04166666666666,
+   "falas": [
+    {
+     "arquivo": "aci_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Rabisco",
+       0.056,
+       0.776
+      ],
+      [
+       "abriu",
+       0.776,
+       1.176
+      ],
+      [
+       "os",
+       1.176,
+       1.257
+      ],
+      [
+       "olhos,",
+       1.257,
+       1.736
+      ],
+      [
+       "olhou",
+       1.736,
+       2.136
+      ],
+      [
+       "para",
+       2.136,
+       2.377
+      ],
+      [
+       "você",
+       2.377,
+       2.471
+      ],
+      [
+       "e",
+       2.776,
+       2.958
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acj",
+   "cena": "mansao",
+   "quadros": 64,
+   "inicio": 191.0,
+   "falas": [
+    {
+     "arquivo": "acj_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "imediatamente",
+       0.058,
+       0.778
+      ],
+      [
+       "tropeçou",
+       0.778,
+       1.419
+      ],
+      [
+       "nos",
+       1.419,
+       1.658
+      ],
+      [
+       "próprios",
+       1.658,
+       1.978
+      ],
+      [
+       "pés.",
+       1.978,
+       2.465
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ack",
+   "cena": "mansao",
+   "quadros": 44,
+   "inicio": 193.66666666666666,
+   "falas": [
+    {
+     "arquivo": "ack_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.031,
+       0.351
+      ],
+      [
+       "adorou",
+       0.351,
+       0.832
+      ],
+      [
+       "aquele",
+       0.832,
+       1.071
+      ],
+      [
+       "idiota.",
+       1.071,
+       1.488
+      ],
+      [
+       "Ele",
+       1.792,
+       1.833
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acl",
+   "cena": "mansao",
+   "quadros": 48,
+   "inicio": 195.5,
+   "falas": [
+    {
+     "arquivo": "acl_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "era",
+       0.198,
+       0.438
+      ],
+      [
+       "praticamente",
+       0.438,
+       0.918
+      ],
+      [
+       "um",
+       0.918,
+       1.078
+      ],
+      [
+       "irmão",
+       1.078,
+       1.398
+      ],
+      [
+       "mais",
+       1.398,
+       1.639
+      ],
+      [
+       "novo.",
+       1.639,
+       2.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acm",
+   "cena": "mansao",
+   "quadros": 95,
+   "inicio": 197.5,
+   "falas": [
+    {
+     "arquivo": "acm_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "A",
+       0.038,
+       0.198
+      ],
+      [
+       "diferença",
+       0.198,
+       0.518
+      ],
+      [
+       "é",
+       0.518,
+       0.678
+      ],
+      [
+       "que",
+       0.678,
+       0.918
+      ],
+      [
+       "você",
+       0.918,
+       1.078
+      ],
+      [
+       "podia",
+       1.078,
+       1.398
+      ],
+      [
+       "desenhar",
+       1.398,
+       1.799
+      ],
+      [
+       "um",
+       1.799,
+       1.879
+      ],
+      [
+       "controle",
+       1.879,
+       2.278
+      ],
+      [
+       "remoto",
+       2.278,
+       2.678
+      ],
+      [
+       "para",
+       2.678,
+       2.838
+      ],
+      [
+       "diminuir",
+       2.838,
+       3.238
+      ],
+      [
+       "o",
+       3.238,
+       3.318
+      ],
+      [
+       "volume",
+       3.318,
+       3.639
+      ],
+      [
+       "dele.",
+       3.639,
+       3.796
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acn",
+   "cena": "mansao",
+   "quadros": 33,
+   "inicio": 201.45833333333334,
+   "falas": [
+    {
+     "arquivo": "acn_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Rabisco",
+       0.001,
+       0.64
+      ],
+      [
+       "ajudava",
+       0.64,
+       1.12
+      ],
+      [
+       "a",
+       1.12,
+       1.2
+      ],
+      [
+       "limpar",
+       1.2,
+       1.375
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aco",
+   "cena": "mansao",
+   "quadros": 34,
+   "inicio": 202.83333333333334,
+   "falas": [
+    {
+     "arquivo": "aco_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "a",
+       0.225,
+       0.306
+      ],
+      [
+       "casa,",
+       0.306,
+       0.705
+      ],
+      [
+       "organizar",
+       0.705,
+       1.185
+      ],
+      [
+       "o",
+       1.185,
+       1.265
+      ],
+      [
+       "dinheiro",
+       1.265,
+       1.417
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acp",
+   "cena": "rua",
+   "quadros": 41,
+   "inicio": 204.25,
+   "falas": [
+    {
+     "arquivo": "acp_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "e",
+       0.168,
+       0.408
+      ],
+      [
+       "carregar",
+       0.408,
+       0.888
+      ],
+      [
+       "suas",
+       0.888,
+       1.129
+      ],
+      [
+       "compras.",
+       1.129,
+       1.518
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acq",
+   "cena": "mansao",
+   "quadros": 97,
+   "inicio": 205.95833333333334,
+   "falas": [
+    {
+     "arquivo": "acq_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Mas",
+       0.05,
+       0.31
+      ],
+      [
+       "havia",
+       0.31,
+       0.87
+      ],
+      [
+       "algo",
+       0.87,
+       1.03
+      ],
+      [
+       "estranho.",
+       1.03,
+       1.55
+      ],
+      [
+       "Ele",
+       1.83,
+       2.07
+      ],
+      [
+       "parecia",
+       2.07,
+       2.51
+      ],
+      [
+       "aprender",
+       2.63,
+       3.35
+      ],
+      [
+       "sozinho.",
+       3.35,
+       3.817
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acr",
+   "cena": "mansao",
+   "quadros": 54,
+   "inicio": 210.0,
+   "falas": [
+    {
+     "arquivo": "acr_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "No",
+       0.108,
+       0.268
+      ],
+      [
+       "primeiro",
+       0.268,
+       0.588
+      ],
+      [
+       "dia,",
+       0.588,
+       0.988
+      ],
+      [
+       "mal",
+       0.988,
+       1.308
+      ],
+      [
+       "conseguia",
+       1.308,
+       1.788
+      ],
+      [
+       "andar.",
+       1.788,
+       1.941
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acs",
+   "cena": "mansao",
+   "quadros": 62,
+   "inicio": 212.25,
+   "falas": [
+    {
+     "arquivo": "acs_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "No",
+       0.098,
+       0.258
+      ],
+      [
+       "terceiro,",
+       0.258,
+       0.688
+      ],
+      [
+       "já",
+       0.818,
+       1.058
+      ],
+      [
+       "sabia",
+       1.058,
+       1.458
+      ],
+      [
+       "abrir",
+       1.458,
+       1.778
+      ],
+      [
+       "a",
+       1.778,
+       1.858
+      ],
+      [
+       "geladeira.",
+       1.858,
+       2.309
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act",
+   "cena": "mansao",
+   "quadros": 82,
+   "inicio": 214.83333333333334,
+   "falas": [
+    {
+     "arquivo": "act_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "No",
+       0.075,
+       0.315
+      ],
+      [
+       "quinto,",
+       0.315,
+       0.875
+      ],
+      [
+       "estava",
+       0.875,
+       1.115
+      ],
+      [
+       "assistindo",
+       1.115,
+       1.595
+      ],
+      [
+       "a",
+       1.595,
+       1.755
+      ],
+      [
+       "vídeos",
+       1.755,
+       2.075
+      ],
+      [
+       "de",
+       2.075,
+       2.155
+      ],
+      [
+       "desenho",
+       2.155,
+       2.635
+      ],
+      [
+       "na",
+       2.635,
+       2.875
+      ],
+      [
+       "internet.",
+       2.875,
+       3.104
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acu",
+   "cena": "mansao",
+   "quadros": 62,
+   "inicio": 218.25,
+   "falas": [
+    {
+     "arquivo": "acu_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "E",
+       0.018,
+       0.258
+      ],
+      [
+       "no",
+       0.258,
+       0.418
+      ],
+      [
+       "sétimo",
+       0.418,
+       0.898
+      ],
+      [
+       "dia,",
+       0.898,
+       1.099
+      ],
+      [
+       "pediu",
+       1.378,
+       1.778
+      ],
+      [
+       "um",
+       1.778,
+       1.938
+      ],
+      [
+       "lápis.",
+       1.938,
+       2.322
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acv",
+   "cena": "mansao",
+   "quadros": 88,
+   "inicio": 220.83333333333334,
+   "falas": [
+    {
+     "arquivo": "acv_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.075,
+       0.235
+      ],
+      [
+       "não",
+       0.235,
+       0.315
+      ],
+      [
+       "viu",
+       0.315,
+       0.635
+      ],
+      [
+       "nenhum",
+       0.635,
+       0.955
+      ],
+      [
+       "problema",
+       0.955,
+       1.195
+      ],
+      [
+       "nisso.",
+       1.195,
+       1.392
+      ],
+      [
+       "Entregou",
+       1.675,
+       2.235
+      ],
+      [
+       "um",
+       2.235,
+       2.315
+      ],
+      [
+       "lápis",
+       2.315,
+       2.635
+      ],
+      [
+       "e",
+       2.635,
+       2.795
+      ],
+      [
+       "um",
+       2.795,
+       2.875
+      ],
+      [
+       "caderno",
+       2.875,
+       3.275
+      ],
+      [
+       "para",
+       3.275,
+       3.435
+      ],
+      [
+       "ele.",
+       3.435,
+       3.667
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acw",
+   "cena": "papel",
+   "quadros": 47,
+   "inicio": 224.5,
+   "falas": [
+    {
+     "arquivo": "acw_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Rabisco",
+       0.088,
+       0.808
+      ],
+      [
+       "desenhou",
+       0.808,
+       1.288
+      ],
+      [
+       "um",
+       1.288,
+       1.368
+      ],
+      [
+       "cachorro",
+       1.368,
+       1.61
+      ],
+      [
+       "e",
+       1.928,
+       1.958
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acx",
+   "cena": "mansao",
+   "quadros": 38,
+   "inicio": 226.45833333333334,
+   "falas": [
+    {
+     "arquivo": "acx_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "o",
+       0.21,
+       0.29
+      ],
+      [
+       "cachorro",
+       0.29,
+       0.77
+      ],
+      [
+       "ganhou",
+       0.77,
+       1.17
+      ],
+      [
+       "a",
+       1.17,
+       1.33
+      ],
+      [
+       "vida.",
+       1.33,
+       1.583
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acy",
+   "cena": "mansao",
+   "quadros": 41,
+   "inicio": 228.04166666666666,
+   "falas": [
+    {
+     "arquivo": "acy_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.066,
+       0.306
+      ],
+      [
+       "ficou",
+       0.306,
+       0.706
+      ],
+      [
+       "completamente",
+       0.706,
+       1.106
+      ],
+      [
+       "imóvel.",
+       1.106,
+       1.544
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acz",
+   "cena": "mansao",
+   "quadros": 116,
+   "inicio": 229.75,
+   "falas": [
+    {
+     "arquivo": "acz_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Rabisco",
+       0.038,
+       0.598
+      ],
+      [
+       "olhou",
+       0.598,
+       0.918
+      ],
+      [
+       "para",
+       0.918,
+       0.998
+      ],
+      [
+       "o",
+       0.998,
+       1.078
+      ],
+      [
+       "cachorro.",
+       1.078,
+       1.309
+      ],
+      [
+       "Depois",
+       1.545,
+       2.425
+      ],
+      [
+       "olhou",
+       2.425,
+       2.905
+      ],
+      [
+       "pra",
+       2.905,
+       3.225
+      ],
+      [
+       "você",
+       3.225,
+       3.315
+      ],
+      [
+       "e",
+       3.545,
+       3.865
+      ],
+      [
+       "sorriu.",
+       3.865,
+       4.282
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ada",
+   "cena": "mansao",
+   "quadros": 102,
+   "inicio": 234.58333333333334,
+   "falas": [
+    {
+     "arquivo": "ada_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Foi",
+       0.072,
+       0.392
+      ],
+      [
+       "nesse",
+       0.392,
+       0.792
+      ],
+      [
+       "momento",
+       0.792,
+       1.032
+      ],
+      [
+       "que",
+       1.032,
+       1.192
+      ],
+      [
+       "você",
+       1.192,
+       1.352
+      ],
+      [
+       "percebeu",
+       1.352,
+       1.912
+      ],
+      [
+       "a",
+       1.912,
+       2.152
+      ],
+      [
+       "segunda",
+       2.152,
+       2.792
+      ],
+      [
+       "regra",
+       2.792,
+       3.192
+      ],
+      [
+       "do",
+       3.192,
+       3.352
+      ],
+      [
+       "seu",
+       3.352,
+       3.672
+      ],
+      [
+       "poder.",
+       3.672,
+       3.925
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adb",
+   "cena": "papel",
+   "quadros": 95,
+   "inicio": 238.83333333333334,
+   "falas": [
+    {
+     "arquivo": "adb_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "As",
+       0.062,
+       0.222
+      ],
+      [
+       "criaturas",
+       0.222,
+       0.862
+      ],
+      [
+       "que",
+       0.862,
+       1.102
+      ],
+      [
+       "você",
+       1.102,
+       1.342
+      ],
+      [
+       "desenhava",
+       1.342,
+       1.972
+      ],
+      [
+       "também",
+       2.222,
+       2.542
+      ],
+      [
+       "podiam",
+       2.542,
+       3.102
+      ],
+      [
+       "criar",
+       3.102,
+       3.502
+      ],
+      [
+       "coisas.",
+       3.502,
+       3.711
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adc",
+   "cena": "mansao",
+   "quadros": 90,
+   "inicio": 242.79166666666666,
+   "falas": [
+    {
+     "arquivo": "adc_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "No",
+       0.103,
+       0.263
+      ],
+      [
+       "começo",
+       0.263,
+       0.743
+      ],
+      [
+       "isso",
+       0.743,
+       0.903
+      ],
+      [
+       "parecia",
+       0.903,
+       1.463
+      ],
+      [
+       "maravilhoso.",
+       1.463,
+       2.343
+      ],
+      [
+       "Agora",
+       2.343,
+       2.663
+      ],
+      [
+       "vocês",
+       2.663,
+       2.983
+      ],
+      [
+       "eram",
+       2.983,
+       3.223
+      ],
+      [
+       "dois.",
+       3.223,
+       3.443
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "add",
+   "cena": "mansao",
+   "quadros": 82,
+   "inicio": 246.54166666666666,
+   "falas": [
+    {
+     "arquivo": "add_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Enquanto",
+       0.033,
+       0.513
+      ],
+      [
+       "você",
+       0.513,
+       0.673
+      ],
+      [
+       "desenhava",
+       0.673,
+       1.153
+      ],
+      [
+       "carros,",
+       1.153,
+       1.633
+      ],
+      [
+       "Rabisco",
+       1.633,
+       2.273
+      ],
+      [
+       "desenhava",
+       2.273,
+       2.833
+      ],
+      [
+       "móveis.",
+       2.833,
+       3.227
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ade",
+   "cena": "mansao",
+   "quadros": 77,
+   "inicio": 249.95833333333334,
+   "falas": [
+    {
+     "arquivo": "ade_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Enquanto",
+       0.057,
+       0.457
+      ],
+      [
+       "você",
+       0.457,
+       0.617
+      ],
+      [
+       "desenhava",
+       0.617,
+       1.177
+      ],
+      [
+       "comida,",
+       1.177,
+       1.455
+      ],
+      [
+       "ele",
+       1.737,
+       1.897
+      ],
+      [
+       "desenhava",
+       1.897,
+       2.457
+      ],
+      [
+       "animais.",
+       2.457,
+       3.208
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adf",
+   "cena": "mansao_fora",
+   "quadros": 74,
+   "inicio": 253.16666666666666,
+   "falas": [
+    {
+     "arquivo": "adf_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Vocês",
+       0.048,
+       0.448
+      ],
+      [
+       "poderiam",
+       0.448,
+       0.928
+      ],
+      [
+       "construir",
+       0.928,
+       1.408
+      ],
+      [
+       "praticamente",
+       1.408,
+       2.128
+      ],
+      [
+       "qualquer",
+       2.128,
+       2.688
+      ],
+      [
+       "coisa.",
+       2.688,
+       2.856
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adg",
+   "cena": "mansao",
+   "quadros": 70,
+   "inicio": 256.25,
+   "falas": [
+    {
+     "arquivo": "adg_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Até",
+       0.007,
+       0.407
+      ],
+      [
+       "que",
+       0.407,
+       0.567
+      ],
+      [
+       "Rabisco",
+       0.567,
+       1.287
+      ],
+      [
+       "começou",
+       1.287,
+       1.688
+      ],
+      [
+       "a",
+       1.688,
+       1.847
+      ],
+      [
+       "fazer",
+       1.847,
+       2.087
+      ],
+      [
+       "pedidos.",
+       2.087,
+       2.653
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adh",
+   "cena": "terreno",
+   "quadros": 72,
+   "inicio": 259.1666666666667,
+   "falas": [
+    {
+     "arquivo": "adh_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Ele",
+       0.05,
+       0.29
+      ],
+      [
+       "queria",
+       0.29,
+       0.69
+      ],
+      [
+       "uma",
+       0.69,
+       0.85
+      ],
+      [
+       "casa",
+       0.85,
+       1.09
+      ],
+      [
+       "própria.",
+       1.09,
+       1.367
+      ],
+      [
+       "Você",
+       1.731,
+       1.97
+      ],
+      [
+       "desenhou",
+       1.97,
+       2.53
+      ],
+      [
+       "uma.",
+       2.53,
+       3.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adi",
+   "cena": "terreno",
+   "quadros": 81,
+   "inicio": 262.1666666666667,
+   "falas": [
+    {
+     "arquivo": "adi_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Ele",
+       0.01,
+       0.251
+      ],
+      [
+       "queria",
+       0.251,
+       0.65
+      ],
+      [
+       "amigos.",
+       0.65,
+       1.096
+      ],
+      [
+       "Você",
+       1.45,
+       1.69
+      ],
+      [
+       "desenhou",
+       1.69,
+       2.17
+      ],
+      [
+       "mais",
+       2.17,
+       2.41
+      ],
+      [
+       "três",
+       2.41,
+       2.651
+      ],
+      [
+       "ajudantes.",
+       2.651,
+       3.184
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adj",
+   "cena": "terreno",
+   "quadros": 48,
+   "inicio": 265.5416666666667,
+   "falas": [
+    {
+     "arquivo": "adj_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Ele",
+       0.075,
+       0.316
+      ],
+      [
+       "queria",
+       0.316,
+       0.715
+      ],
+      [
+       "um",
+       0.715,
+       0.875
+      ],
+      [
+       "parque",
+       0.875,
+       1.115
+      ],
+      [
+       "de",
+       1.115,
+       1.276
+      ],
+      [
+       "diversões.",
+       1.276,
+       1.829
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adk",
+   "cena": "parque",
+   "quadros": 36,
+   "inicio": 267.5416666666667,
+   "falas": [
+    {
+     "arquivo": "adk_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.075,
+       0.396
+      ],
+      [
+       "desenhou",
+       0.396,
+       0.923
+      ],
+      [
+       "um.",
+       0.955,
+       1.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adl",
+   "cena": "quarto",
+   "quadros": 60,
+   "inicio": 269.0416666666667,
+   "falas": [
+    {
+     "arquivo": "adl_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Mas",
+       0.015,
+       0.495
+      ],
+      [
+       "na",
+       0.495,
+       0.655
+      ],
+      [
+       "manhã",
+       0.655,
+       1.055
+      ],
+      [
+       "seguinte",
+       1.055,
+       1.695
+      ],
+      [
+       "acordou",
+       1.695,
+       2.255
+      ],
+      [
+       "com",
+       2.255,
+       2.415
+      ],
+      [
+       "uma",
+       2.415,
+       2.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adm",
+   "cena": "quarto",
+   "quadros": 63,
+   "inicio": 271.5416666666667,
+   "falas": [
+    {
+     "arquivo": "adm_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "montanha",
+       0.075,
+       0.475
+      ],
+      [
+       "russa",
+       0.475,
+       0.875
+      ],
+      [
+       "passando",
+       0.875,
+       1.275
+      ],
+      [
+       "pela",
+       1.275,
+       1.515
+      ],
+      [
+       "janela",
+       1.515,
+       1.916
+      ],
+      [
+       "do",
+       1.916,
+       2.076
+      ],
+      [
+       "seu",
+       2.076,
+       2.236
+      ],
+      [
+       "quarto.",
+       2.236,
+       2.424
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adn",
+   "cena": "parque",
+   "quadros": 64,
+   "inicio": 274.1666666666667,
+   "falas": [
+    {
+     "arquivo": "adn_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Rabisco",
+       0.01,
+       0.73
+      ],
+      [
+       "tinha",
+       0.73,
+       0.89
+      ],
+      [
+       "decidido",
+       0.89,
+       1.451
+      ],
+      [
+       "melhorar",
+       1.451,
+       1.93
+      ],
+      [
+       "o",
+       1.93,
+       2.01
+      ],
+      [
+       "projeto",
+       2.01,
+       2.667
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ado",
+   "cena": "parque",
+   "quadros": 86,
+   "inicio": 276.8333333333333,
+   "falas": [
+    {
+     "arquivo": "ado_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "e,",
+       0.064,
+       0.384
+      ],
+      [
+       "aparentemente,",
+       0.384,
+       1.184
+      ],
+      [
+       "não",
+       1.184,
+       1.344
+      ],
+      [
+       "conhecia",
+       1.344,
+       1.984
+      ],
+      [
+       "nenhuma",
+       1.984,
+       2.384
+      ],
+      [
+       "regra",
+       2.384,
+       2.705
+      ],
+      [
+       "de",
+       2.705,
+       2.785
+      ],
+      [
+       "segurança.",
+       2.785,
+       3.156
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adp",
+   "cena": "mansao",
+   "quadros": 56,
+   "inicio": 280.4166666666667,
+   "falas": [
+    {
+     "arquivo": "adp_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "A",
+       0.08,
+       0.32
+      ],
+      [
+       "situação",
+       0.32,
+       0.72
+      ],
+      [
+       "começou",
+       0.72,
+       1.201
+      ],
+      [
+       "a",
+       1.201,
+       1.361
+      ],
+      [
+       "sair",
+       1.361,
+       1.68
+      ],
+      [
+       "do",
+       1.68,
+       1.92
+      ],
+      [
+       "controle.",
+       1.92,
+       2.224
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adq",
+   "cena": "mansao",
+   "quadros": 84,
+   "inicio": 282.75,
+   "falas": [
+    {
+     "arquivo": "adq_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Os",
+       0.089,
+       0.268
+      ],
+      [
+       "três",
+       0.268,
+       0.588
+      ],
+      [
+       "novos",
+       0.588,
+       0.909
+      ],
+      [
+       "ajudantes",
+       0.909,
+       1.388
+      ],
+      [
+       "também",
+       1.388,
+       1.628
+      ],
+      [
+       "descobriram",
+       1.628,
+       2.188
+      ],
+      [
+       "que",
+       2.188,
+       2.348
+      ],
+      [
+       "podiam",
+       2.348,
+       2.828
+      ],
+      [
+       "desenhar.",
+       2.828,
+       3.082
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adr",
+   "cena": "mansao",
+   "quadros": 55,
+   "inicio": 286.25,
+   "falas": [
+    {
+     "arquivo": "adr_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Um",
+       0.048,
+       0.208
+      ],
+      [
+       "deles",
+       0.208,
+       0.608
+      ],
+      [
+       "criou",
+       0.608,
+       1.088
+      ],
+      [
+       "50",
+       1.088,
+       1.648
+      ],
+      [
+       "gatos.",
+       1.648,
+       2.026
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ads",
+   "cena": "terreno",
+   "quadros": 65,
+   "inicio": 288.5416666666667,
+   "falas": [
+    {
+     "arquivo": "ads_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Outro",
+       0.076,
+       0.396
+      ],
+      [
+       "desenhou",
+       0.396,
+       0.876
+      ],
+      [
+       "uma",
+       0.876,
+       1.036
+      ],
+      [
+       "piscina",
+       1.036,
+       1.437
+      ],
+      [
+       "cheia",
+       1.437,
+       1.756
+      ],
+      [
+       "de",
+       1.756,
+       1.836
+      ],
+      [
+       "refrigerante.",
+       1.836,
+       2.426
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adt",
+   "cena": "papel",
+   "quadros": 60,
+   "inicio": 291.25,
+   "falas": [
+    {
+     "arquivo": "adt_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "O",
+       0.089,
+       0.249
+      ],
+      [
+       "terceiro",
+       0.249,
+       0.728
+      ],
+      [
+       "tentou",
+       0.728,
+       1.129
+      ],
+      [
+       "desenhar",
+       1.129,
+       1.448
+      ],
+      [
+       "um",
+       1.448,
+       1.608
+      ],
+      [
+       "helicóptero.",
+       1.608,
+       2.138
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adu",
+   "cena": "rua",
+   "quadros": 94,
+   "inicio": 293.75,
+   "falas": [
+    {
+     "arquivo": "adu_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "O",
+       0.068,
+       0.228
+      ],
+      [
+       "resultado",
+       0.228,
+       0.629
+      ],
+      [
+       "foi",
+       0.629,
+       0.788
+      ],
+      [
+       "uma",
+       0.788,
+       1.108
+      ],
+      [
+       "geladeira",
+       1.108,
+       1.588
+      ],
+      [
+       "voadora",
+       1.588,
+       2.148
+      ],
+      [
+       "que",
+       2.148,
+       2.308
+      ],
+      [
+       "perseguia",
+       2.308,
+       2.868
+      ],
+      [
+       "pessoas",
+       2.868,
+       3.108
+      ],
+      [
+       "na",
+       3.108,
+       3.268
+      ],
+      [
+       "rua.",
+       3.268,
+       3.608
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adv",
+   "cena": "mansao",
+   "quadros": 108,
+   "inicio": 297.6666666666667,
+   "falas": [
+    {
+     "arquivo": "adv_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       -0.009,
+       0.311
+      ],
+      [
+       "decidiu",
+       0.311,
+       0.711
+      ],
+      [
+       "recolher",
+       0.711,
+       1.271
+      ],
+      [
+       "todos",
+       1.271,
+       1.431
+      ],
+      [
+       "os",
+       1.431,
+       1.591
+      ],
+      [
+       "lápis,",
+       1.591,
+       1.862
+      ],
+      [
+       "mas",
+       2.151,
+       2.472
+      ],
+      [
+       "eles",
+       2.472,
+       2.712
+      ],
+      [
+       "simplesmente",
+       2.712,
+       3.111
+      ],
+      [
+       "desenharam",
+       3.111,
+       3.751
+      ],
+      [
+       "novos",
+       3.751,
+       3.991
+      ],
+      [
+       "lápis.",
+       3.991,
+       4.202
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adw",
+   "cena": "mansao",
+   "quadros": 73,
+   "inicio": 302.1666666666667,
+   "falas": [
+    {
+     "arquivo": "adw_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Recolheu",
+       0.052,
+       0.611
+      ],
+      [
+       "os",
+       0.611,
+       0.691
+      ],
+      [
+       "cadernos.",
+       0.691,
+       1.331
+      ],
+      [
+       "Eles",
+       1.331,
+       1.571
+      ],
+      [
+       "desenharam",
+       1.571,
+       2.132
+      ],
+      [
+       "novos",
+       2.132,
+       2.371
+      ],
+      [
+       "cadernos.",
+       2.371,
+       2.839
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adx",
+   "cena": "mansao",
+   "quadros": 30,
+   "inicio": 305.2083333333333,
+   "falas": [
+    {
+     "arquivo": "adx_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Tentou",
+       0.13,
+       0.53
+      ],
+      [
+       "conversar.",
+       0.53,
+       0.909
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ady",
+   "cena": "mansao",
+   "quadros": 65,
+   "inicio": 306.4583333333333,
+   "falas": [
+    {
+     "arquivo": "ady_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Eles",
+       0.001,
+       0.24
+      ],
+      [
+       "desenharam",
+       0.24,
+       0.8
+      ],
+      [
+       "uma",
+       0.8,
+       0.88
+      ],
+      [
+       "televisão",
+       0.88,
+       1.28
+      ],
+      [
+       "para",
+       1.28,
+       1.52
+      ],
+      [
+       "não",
+       1.52,
+       1.68
+      ],
+      [
+       "precisar",
+       1.68,
+       2.001
+      ],
+      [
+       "ouvir",
+       2.001,
+       2.451
+      ],
+      [
+       "você.",
+       2.48,
+       2.708
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adz",
+   "cena": "mansao",
+   "quadros": 76,
+   "inicio": 309.1666666666667,
+   "falas": [
+    {
+     "arquivo": "adz_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Então",
+       0.057,
+       0.457
+      ],
+      [
+       "percebeu",
+       0.457,
+       1.017
+      ],
+      [
+       "que",
+       1.017,
+       1.257
+      ],
+      [
+       "tinha",
+       1.257,
+       1.497
+      ],
+      [
+       "criado",
+       1.497,
+       2.057
+      ],
+      [
+       "adolescentes,",
+       2.057,
+       2.939
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aea",
+   "cena": "mansao",
+   "quadros": 86,
+   "inicio": 312.3333333333333,
+   "falas": [
+    {
+     "arquivo": "aea_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "só",
+       0.091,
+       0.331
+      ],
+      [
+       "que",
+       0.331,
+       0.571
+      ],
+      [
+       "adolescentes",
+       0.571,
+       1.291
+      ],
+      [
+       "com",
+       1.291,
+       1.451
+      ],
+      [
+       "poderes",
+       1.451,
+       1.851
+      ],
+      [
+       "praticamente",
+       1.851,
+       2.571
+      ],
+      [
+       "ilimitados.",
+       2.571,
+       3.335
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aeb",
+   "cena": "mansao",
+   "quadros": 98,
+   "inicio": 315.9166666666667,
+   "falas": [
+    {
+     "arquivo": "aeb_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Naquela",
+       0.107,
+       0.587
+      ],
+      [
+       "noite,",
+       0.587,
+       1.067
+      ],
+      [
+       "enquanto",
+       1.067,
+       1.627
+      ],
+      [
+       "todos",
+       1.627,
+       1.787
+      ],
+      [
+       "dormiam,",
+       1.787,
+       2.244
+      ],
+      [
+       "você",
+       2.587,
+       2.827
+      ],
+      [
+       "teve",
+       2.827,
+       3.147
+      ],
+      [
+       "uma",
+       3.147,
+       3.467
+      ],
+      [
+       "ideia.",
+       3.467,
+       4.083
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aec",
+   "cena": "papel",
+   "quadros": 90,
+   "inicio": 320.0,
+   "falas": [
+    {
+     "arquivo": "aec_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Pegou",
+       0.104,
+       0.584
+      ],
+      [
+       "uma",
+       0.584,
+       0.744
+      ],
+      [
+       "borracha",
+       0.744,
+       1.232
+      ],
+      [
+       "e",
+       1.384,
+       1.544
+      ],
+      [
+       "apagou",
+       1.544,
+       2.024
+      ],
+      [
+       "o",
+       2.024,
+       2.104
+      ],
+      [
+       "desenho",
+       2.104,
+       2.504
+      ],
+      [
+       "original",
+       2.504,
+       2.904
+      ],
+      [
+       "de",
+       2.904,
+       3.064
+      ],
+      [
+       "uma",
+       3.064,
+       3.224
+      ],
+      [
+       "cadeira.",
+       3.224,
+       3.514
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aed",
+   "cena": "mansao",
+   "quadros": 77,
+   "inicio": 323.75,
+   "falas": [
+    {
+     "arquivo": "aed_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "A",
+       0.034,
+       0.194
+      ],
+      [
+       "cadeira",
+       0.194,
+       0.834
+      ],
+      [
+       "desapareceu.",
+       0.834,
+       1.398
+      ],
+      [
+       "Finalmente!",
+       2.034,
+       3.18
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aee",
+   "cena": "mansao",
+   "quadros": 83,
+   "inicio": 326.9583333333333,
+   "falas": [
+    {
+     "arquivo": "aee_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.026,
+       0.346
+      ],
+      [
+       "tinha",
+       0.346,
+       0.666
+      ],
+      [
+       "encontrado",
+       0.666,
+       1.146
+      ],
+      [
+       "uma",
+       1.146,
+       1.306
+      ],
+      [
+       "maneira",
+       1.306,
+       1.546
+      ],
+      [
+       "de",
+       1.546,
+       1.786
+      ],
+      [
+       "desfazer",
+       1.786,
+       2.426
+      ],
+      [
+       "suas",
+       2.426,
+       2.666
+      ],
+      [
+       "criações.",
+       2.666,
+       3.103
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aef",
+   "cena": "mansao",
+   "quadros": 75,
+   "inicio": 330.4166666666667,
+   "falas": [
+    {
+     "arquivo": "aef_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Correu",
+       0.087,
+       0.567
+      ],
+      [
+       "pela",
+       0.567,
+       0.807
+      ],
+      [
+       "mansão",
+       0.807,
+       1.127
+      ],
+      [
+       "apagando",
+       1.127,
+       1.527
+      ],
+      [
+       "tudo",
+       1.527,
+       1.607
+      ],
+      [
+       "o",
+       1.607,
+       1.687
+      ],
+      [
+       "que",
+       1.687,
+       1.847
+      ],
+      [
+       "havia",
+       1.847,
+       2.087
+      ],
+      [
+       "saído",
+       2.087,
+       2.407
+      ],
+      [
+       "do",
+       2.407,
+       2.567
+      ],
+      [
+       "controle.",
+       2.567,
+       2.987
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aeg",
+   "cena": "mansao",
+   "quadros": 34,
+   "inicio": 333.5416666666667,
+   "falas": [
+    {
+     "arquivo": "aeg_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Os",
+       0.082,
+       0.242
+      ],
+      [
+       "gatos",
+       0.242,
+       0.722
+      ],
+      [
+       "desapareceram.",
+       0.722,
+       1.319
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aeh",
+   "cena": "rua",
+   "quadros": 53,
+   "inicio": 334.9583333333333,
+   "falas": [
+    {
+     "arquivo": "aeh_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "A",
+       0.088,
+       0.188
+      ],
+      [
+       "geladeira",
+       0.188,
+       0.748
+      ],
+      [
+       "voadora",
+       0.748,
+       1.388
+      ],
+      [
+       "desapareceu.",
+       1.388,
+       1.941
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aei",
+   "cena": "terreno",
+   "quadros": 52,
+   "inicio": 337.1666666666667,
+   "falas": [
+    {
+     "arquivo": "aei_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "A",
+       0.059,
+       0.219
+      ],
+      [
+       "montanha",
+       0.219,
+       0.699
+      ],
+      [
+       "russa",
+       0.699,
+       1.179
+      ],
+      [
+       "desapareceu.",
+       1.179,
+       1.903
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aej",
+   "cena": "mansao",
+   "quadros": 84,
+   "inicio": 339.3333333333333,
+   "falas": [
+    {
+     "arquivo": "aej_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Infelizmente,",
+       0.053,
+       0.773
+      ],
+      [
+       "você",
+       0.773,
+       1.013
+      ],
+      [
+       "também",
+       1.013,
+       1.253
+      ],
+      [
+       "apagou",
+       1.253,
+       1.653
+      ],
+      [
+       "uma",
+       1.653,
+       1.813
+      ],
+      [
+       "escada",
+       1.813,
+       2.213
+      ],
+      [
+       "enquanto",
+       2.213,
+       2.533
+      ],
+      [
+       "estava",
+       2.533,
+       2.773
+      ],
+      [
+       "em",
+       2.773,
+       2.853
+      ],
+      [
+       "cima",
+       2.853,
+       3.093
+      ],
+      [
+       "dela.",
+       3.093,
+       3.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aek",
+   "cena": "mansao",
+   "quadros": 107,
+   "inicio": 342.8333333333333,
+   "falas": [
+    {
+     "arquivo": "aek_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Mas,",
+       0.073,
+       0.393
+      ],
+      [
+       "depois",
+       0.393,
+       0.793
+      ],
+      [
+       "de",
+       0.793,
+       0.873
+      ],
+      [
+       "algumas",
+       0.873,
+       1.193
+      ],
+      [
+       "horas",
+       1.193,
+       1.353
+      ],
+      [
+       "e",
+       1.353,
+       1.513
+      ],
+      [
+       "vários",
+       1.513,
+       1.913
+      ],
+      [
+       "hematomas,",
+       1.913,
+       2.713
+      ],
+      [
+       "conseguiu",
+       2.713,
+       3.193
+      ],
+      [
+       "colocar",
+       3.193,
+       3.513
+      ],
+      [
+       "a",
+       3.513,
+       3.673
+      ],
+      [
+       "casa",
+       3.673,
+       3.913
+      ],
+      [
+       "em",
+       3.913,
+       3.993
+      ],
+      [
+       "ordem.",
+       3.993,
+       4.163
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ael",
+   "cena": "quarto",
+   "quadros": 69,
+   "inicio": 347.2916666666667,
+   "falas": [
+    {
+     "arquivo": "ael_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Só",
+       0.094,
+       0.334
+      ],
+      [
+       "faltava",
+       0.334,
+       0.974
+      ],
+      [
+       "uma",
+       0.974,
+       1.214
+      ],
+      [
+       "coisa",
+       1.214,
+       1.498
+      ],
+      [
+       "Rabisco.",
+       1.854,
+       2.489
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aem",
+   "cena": "papel",
+   "quadros": 88,
+   "inicio": 350.1666666666667,
+   "falas": [
+    {
+     "arquivo": "aem_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.019,
+       0.259
+      ],
+      [
+       "encontrou",
+       0.259,
+       0.819
+      ],
+      [
+       "o",
+       0.819,
+       0.899
+      ],
+      [
+       "desenho",
+       0.899,
+       1.459
+      ],
+      [
+       "original",
+       1.459,
+       1.939
+      ],
+      [
+       "dele",
+       1.939,
+       2.339
+      ],
+      [
+       "no",
+       2.339,
+       2.499
+      ],
+      [
+       "primeiro",
+       2.499,
+       2.819
+      ],
+      [
+       "caderno.",
+       2.819,
+       3.322
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aen",
+   "cena": "quarto",
+   "quadros": 57,
+   "inicio": 353.8333333333333,
+   "falas": [
+    {
+     "arquivo": "aen_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Pegou",
+       0.033,
+       0.433
+      ],
+      [
+       "a",
+       0.433,
+       0.513
+      ],
+      [
+       "borracha",
+       0.513,
+       1.251
+      ],
+      [
+       "e",
+       1.393,
+       1.633
+      ],
+      [
+       "ficou",
+       1.633,
+       2.033
+      ],
+      [
+       "olhando.",
+       2.033,
+       2.302
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aeo",
+   "cena": "quarto",
+   "quadros": 44,
+   "inicio": 356.2083333333333,
+   "falas": [
+    {
+     "arquivo": "aeo_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Rabisco",
+       0.138,
+       0.858
+      ],
+      [
+       "apareceu",
+       0.858,
+       1.258
+      ],
+      [
+       "na",
+       1.258,
+       1.418
+      ],
+      [
+       "porta.",
+       1.418,
+       1.628
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aep",
+   "cena": "quarto",
+   "quadros": 91,
+   "inicio": 358.0416666666667,
+   "falas": [
+    {
+     "arquivo": "aep_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Ele",
+       0.064,
+       0.304
+      ],
+      [
+       "viu",
+       0.304,
+       0.544
+      ],
+      [
+       "o",
+       0.544,
+       0.624
+      ],
+      [
+       "caderno",
+       0.624,
+       1.104
+      ],
+      [
+       "na",
+       1.104,
+       1.264
+      ],
+      [
+       "sua",
+       1.264,
+       1.424
+      ],
+      [
+       "mão",
+       1.424,
+       1.533
+      ],
+      [
+       "e",
+       1.744,
+       1.904
+      ],
+      [
+       "perguntou",
+       1.904,
+       2.304
+      ],
+      [
+       "se",
+       2.304,
+       2.464
+      ],
+      [
+       "tinha",
+       2.464,
+       2.784
+      ],
+      [
+       "feito",
+       2.784,
+       3.024
+      ],
+      [
+       "alguma",
+       3.024,
+       3.264
+      ],
+      [
+       "coisa",
+       3.264,
+       3.504
+      ],
+      [
+       "errada.",
+       3.504,
+       3.702
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aeq",
+   "cena": "quarto",
+   "quadros": 108,
+   "inicio": 361.8333333333333,
+   "falas": [
+    {
+     "arquivo": "aeq_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Pela",
+       0.109,
+       0.528
+      ],
+      [
+       "primeira",
+       0.528,
+       0.848
+      ],
+      [
+       "vez",
+       0.848,
+       1.088
+      ],
+      [
+       "desde",
+       1.088,
+       1.328
+      ],
+      [
+       "que",
+       1.328,
+       1.488
+      ],
+      [
+       "você",
+       1.488,
+       1.728
+      ],
+      [
+       "o",
+       1.728,
+       1.809
+      ],
+      [
+       "criou,",
+       1.809,
+       2.368
+      ],
+      [
+       "ele",
+       2.368,
+       2.529
+      ],
+      [
+       "parecia",
+       2.529,
+       3.088
+      ],
+      [
+       "realmente",
+       3.088,
+       3.568
+      ],
+      [
+       "assustado.",
+       3.568,
+       4.096
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aer",
+   "cena": "quarto",
+   "quadros": 46,
+   "inicio": 366.3333333333333,
+   "falas": [
+    {
+     "arquivo": "aer_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.108,
+       0.588
+      ],
+      [
+       "não",
+       0.588,
+       0.828
+      ],
+      [
+       "conseguiu",
+       0.828,
+       1.388
+      ],
+      [
+       "apagar.",
+       1.388,
+       1.723
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aes",
+   "cena": "quarto",
+   "quadros": 142,
+   "inicio": 368.25,
+   "falas": [
+    {
+     "arquivo": "aes_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Afinal,",
+       0.031,
+       0.511
+      ],
+      [
+       "Rabisco",
+       0.511,
+       1.071
+      ],
+      [
+       "não",
+       1.071,
+       1.231
+      ],
+      [
+       "era",
+       1.231,
+       1.392
+      ],
+      [
+       "mais",
+       1.392,
+       1.551
+      ],
+      [
+       "apenas",
+       1.551,
+       1.871
+      ],
+      [
+       "um",
+       1.871,
+       2.031
+      ],
+      [
+       "desenho.",
+       2.031,
+       2.309
+      ],
+      [
+       "Ele",
+       2.671,
+       2.911
+      ],
+      [
+       "tinha",
+       2.911,
+       3.232
+      ],
+      [
+       "sentimentos,",
+       3.232,
+       3.951
+      ],
+      [
+       "lembranças",
+       3.951,
+       4.591
+      ],
+      [
+       "e",
+       4.591,
+       4.831
+      ],
+      [
+       "personalidade.",
+       4.831,
+       5.476
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aet",
+   "cena": "quarto",
+   "quadros": 110,
+   "inicio": 374.1666666666667,
+   "falas": [
+    {
+     "arquivo": "aet_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Era",
+       0.034,
+       0.355
+      ],
+      [
+       "seu",
+       0.355,
+       0.594
+      ],
+      [
+       "amigo.",
+       0.594,
+       0.855
+      ],
+      [
+       "Você",
+       1.074,
+       1.315
+      ],
+      [
+       "fechou",
+       1.315,
+       1.714
+      ],
+      [
+       "o",
+       1.714,
+       1.794
+      ],
+      [
+       "caderno",
+       1.794,
+       2.262
+      ],
+      [
+       "e",
+       2.435,
+       2.594
+      ],
+      [
+       "prometeu",
+       2.594,
+       3.074
+      ],
+      [
+       "que",
+       3.074,
+       3.234
+      ],
+      [
+       "encontraria",
+       3.234,
+       3.874
+      ],
+      [
+       "outra",
+       3.874,
+       4.114
+      ],
+      [
+       "solução.",
+       4.114,
+       4.443
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aeu",
+   "cena": "rua",
+   "quadros": 77,
+   "inicio": 378.75,
+   "falas": [
+    {
+     "arquivo": "aeu_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Mas",
+       0.091,
+       0.332
+      ],
+      [
+       "naquela",
+       0.332,
+       0.812
+      ],
+      [
+       "madrugada,",
+       0.812,
+       1.404
+      ],
+      [
+       "Rabisco",
+       1.611,
+       2.331
+      ],
+      [
+       "desapareceu.",
+       2.331,
+       2.947
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aev",
+   "cena": "quarto",
+   "quadros": 65,
+   "inicio": 381.9583333333333,
+   "falas": [
+    {
+     "arquivo": "aev_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Na",
+       0.003,
+       0.163
+      ],
+      [
+       "manhã",
+       0.163,
+       0.483
+      ],
+      [
+       "seguinte,",
+       0.483,
+       0.883
+      ],
+      [
+       "havia",
+       0.883,
+       1.284
+      ],
+      [
+       "um",
+       1.284,
+       1.364
+      ],
+      [
+       "bilhete",
+       1.364,
+       1.843
+      ],
+      [
+       "sobre",
+       1.843,
+       2.003
+      ],
+      [
+       "a",
+       2.003,
+       2.163
+      ],
+      [
+       "mesa.",
+       2.163,
+       2.708
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aew",
+   "cena": "papel",
+   "quadros": 74,
+   "inicio": 384.6666666666667,
+   "falas": [
+    {
+     "arquivo": "aew_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Obrigado",
+       0.014,
+       0.575
+      ],
+      [
+       "por",
+       0.575,
+       0.735
+      ],
+      [
+       "me",
+       0.735,
+       0.895
+      ],
+      [
+       "criar.",
+       0.895,
+       1.131
+      ],
+      [
+       "Agora",
+       1.454,
+       1.854
+      ],
+      [
+       "quero",
+       1.854,
+       2.094
+      ],
+      [
+       "descobrir",
+       2.094,
+       2.494
+      ],
+      [
+       "quem",
+       2.494,
+       2.735
+      ],
+      [
+       "eu",
+       2.735,
+       2.902
+      ],
+      [
+       "sou.",
+       2.975,
+       3.083
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aex",
+   "cena": "quarto",
+   "quadros": 41,
+   "inicio": 387.75,
+   "falas": [
+    {
+     "arquivo": "aex_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.035,
+       0.355
+      ],
+      [
+       "saiu",
+       0.355,
+       0.755
+      ],
+      [
+       "procurando",
+       0.755,
+       1.235
+      ],
+      [
+       "por",
+       1.235,
+       1.395
+      ],
+      [
+       "ele.",
+       1.395,
+       1.708
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aey",
+   "cena": "praca",
+   "quadros": 36,
+   "inicio": 389.4583333333333,
+   "falas": [
+    {
+     "arquivo": "aey_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Passou",
+       0.007,
+       0.407
+      ],
+      [
+       "pela",
+       0.407,
+       0.728
+      ],
+      [
+       "praça,",
+       0.728,
+       1.287
+      ],
+      [
+       "pela",
+       1.287,
+       1.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aez",
+   "cena": "aula",
+   "quadros": 24,
+   "inicio": 390.9583333333333,
+   "falas": [
+    {
+     "arquivo": "aez_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "escola",
+       0.027,
+       0.51
+      ],
+      [
+       "e",
+       0.587,
+       0.747
+      ],
+      [
+       "pelas",
+       0.747,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afa",
+   "cena": "rua",
+   "quadros": 55,
+   "inicio": 391.9583333333333,
+   "falas": [
+    {
+     "arquivo": "afa_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "ruas",
+       0.067,
+       0.307
+      ],
+      [
+       "do",
+       0.307,
+       0.388
+      ],
+      [
+       "bairro,",
+       0.388,
+       0.672
+      ],
+      [
+       "até",
+       0.948,
+       1.187
+      ],
+      [
+       "que",
+       1.187,
+       1.428
+      ],
+      [
+       "viu",
+       1.428,
+       1.747
+      ],
+      [
+       "algo",
+       1.747,
+       1.988
+      ],
+      [
+       "gigantesco",
+       1.988,
+       2.292
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afb",
+   "cena": "voando",
+   "quadros": 76,
+   "inicio": 394.25,
+   "falas": [
+    {
+     "arquivo": "afb_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "no",
+       0.495,
+       0.656
+      ],
+      [
+       "horizonte",
+       0.656,
+       1.119
+      ],
+      [
+       "um",
+       1.455,
+       1.695
+      ],
+      [
+       "castelo",
+       1.695,
+       2.255
+      ],
+      [
+       "flutuante.",
+       2.255,
+       2.98
+      ],
+      [
+       "Rabisco",
+       3.136,
+       3.167
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afc",
+   "cena": "cidade",
+   "quadros": 97,
+   "inicio": 397.4166666666667,
+   "falas": [
+    {
+     "arquivo": "afc_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "estava",
+       0.688,
+       0.849
+      ],
+      [
+       "construindo",
+       0.849,
+       1.328
+      ],
+      [
+       "sua",
+       1.328,
+       1.568
+      ],
+      [
+       "própria",
+       1.568,
+       1.969
+      ],
+      [
+       "cidade",
+       1.969,
+       2.203
+      ],
+      [
+       "e",
+       2.528,
+       2.768
+      ],
+      [
+       "não",
+       2.768,
+       3.009
+      ],
+      [
+       "estava",
+       3.009,
+       3.248
+      ],
+      [
+       "sozinho.",
+       3.248,
+       3.636
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afd",
+   "cena": "cidade",
+   "quadros": 84,
+   "inicio": 401.4583333333333,
+   "falas": [
+    {
+     "arquivo": "afd_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Centenas",
+       0.087,
+       0.727
+      ],
+      [
+       "de",
+       0.727,
+       0.888
+      ],
+      [
+       "criaturas",
+       0.888,
+       1.447
+      ],
+      [
+       "trabalhavam",
+       1.447,
+       2.087
+      ],
+      [
+       "juntas,",
+       2.087,
+       2.389
+      ],
+      [
+       "desenhando",
+       2.647,
+       3.367
+      ],
+      [
+       "casas,",
+       3.367,
+       3.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afe",
+   "cena": "cidade",
+   "quadros": 73,
+   "inicio": 404.9583333333333,
+   "falas": [
+    {
+     "arquivo": "afe_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "árvores,",
+       0.428,
+       1.067
+      ],
+      [
+       "veículos",
+       1.067,
+       1.707
+      ],
+      [
+       "e",
+       1.707,
+       1.867
+      ],
+      [
+       "novos",
+       1.867,
+       2.188
+      ],
+      [
+       "habitantes.",
+       2.188,
+       2.655
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aff",
+   "cena": "cidade",
+   "quadros": 72,
+   "inicio": 408.0,
+   "falas": [
+    {
+     "arquivo": "aff_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Era",
+       0.025,
+       0.345
+      ],
+      [
+       "um",
+       0.345,
+       0.585
+      ],
+      [
+       "mundo",
+       0.585,
+       0.745
+      ],
+      [
+       "inteiro",
+       0.745,
+       1.226
+      ],
+      [
+       "criado",
+       1.226,
+       1.625
+      ],
+      [
+       "a",
+       1.625,
+       1.705
+      ],
+      [
+       "partir",
+       1.705,
+       2.025
+      ],
+      [
+       "da",
+       2.025,
+       2.185
+      ],
+      [
+       "imaginação.",
+       2.185,
+       2.814
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afg",
+   "cena": "cidade",
+   "quadros": 72,
+   "inicio": 411.0,
+   "falas": [
+    {
+     "arquivo": "afg_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.146,
+       0.386
+      ],
+      [
+       "finalmente",
+       0.386,
+       0.865
+      ],
+      [
+       "encontrou",
+       0.865,
+       1.345
+      ],
+      [
+       "Rabisco",
+       1.345,
+       1.985
+      ],
+      [
+       "no",
+       1.985,
+       2.146
+      ],
+      [
+       "centro",
+       2.146,
+       2.386
+      ],
+      [
+       "da",
+       2.386,
+       2.625
+      ],
+      [
+       "cidade.",
+       2.625,
+       2.821
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afh",
+   "cena": "papel",
+   "quadros": 86,
+   "inicio": 414.0,
+   "falas": [
+    {
+     "arquivo": "afh_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Ele",
+       0.018,
+       0.278
+      ],
+      [
+       "estava",
+       0.278,
+       0.517
+      ],
+      [
+       "desenhando",
+       0.517,
+       1.078
+      ],
+      [
+       "um",
+       1.078,
+       1.157
+      ],
+      [
+       "retrato.",
+       1.157,
+       1.531
+      ],
+      [
+       "Quando",
+       1.797,
+       2.037
+      ],
+      [
+       "se",
+       2.037,
+       2.198
+      ],
+      [
+       "aproximou,",
+       2.198,
+       2.733
+      ],
+      [
+       "percebeu",
+       3.077,
+       3.557
+      ],
+      [
+       "que",
+       3.557,
+       3.583
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afi",
+   "cena": "cidade",
+   "quadros": 47,
+   "inicio": 417.5833333333333,
+   "falas": [
+    {
+     "arquivo": "afi_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "o",
+       0.135,
+       0.214
+      ],
+      [
+       "desenho",
+       0.214,
+       0.692
+      ],
+      [
+       "era",
+       0.694,
+       1.174
+      ],
+      [
+       "de",
+       1.174,
+       1.494
+      ],
+      [
+       "você.",
+       1.494,
+       1.796
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afj",
+   "cena": "cidade",
+   "quadros": 107,
+   "inicio": 419.5416666666667,
+   "falas": [
+    {
+     "arquivo": "afj_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Rabisco",
+       0.015,
+       0.656
+      ],
+      [
+       "explicou",
+       0.656,
+       1.055
+      ],
+      [
+       "que",
+       1.055,
+       1.215
+      ],
+      [
+       "queria",
+       1.215,
+       1.535
+      ],
+      [
+       "criar",
+       1.535,
+       1.775
+      ],
+      [
+       "alguém",
+       1.775,
+       2.176
+      ],
+      [
+       "tão",
+       2.176,
+       2.495
+      ],
+      [
+       "importante",
+       2.495,
+       2.815
+      ],
+      [
+       "para",
+       2.815,
+       2.976
+      ],
+      [
+       "ele",
+       2.976,
+       3.295
+      ],
+      [
+       "quanto",
+       3.295,
+       3.615
+      ],
+      [
+       "você",
+       3.615,
+       3.855
+      ],
+      [
+       "havia",
+       3.855,
+       4.255
+      ],
+      [
+       "sido.",
+       4.255,
+       4.35
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afk",
+   "cena": "papel",
+   "quadros": 95,
+   "inicio": 424.0,
+   "falas": [
+    {
+     "arquivo": "afk_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Mas",
+       0.117,
+       0.357
+      ],
+      [
+       "havia",
+       0.357,
+       0.678
+      ],
+      [
+       "um",
+       0.678,
+       0.917
+      ],
+      [
+       "problema:",
+       0.917,
+       1.109
+      ],
+      [
+       "o",
+       1.397,
+       1.558
+      ],
+      [
+       "retrato",
+       1.558,
+       2.037
+      ],
+      [
+       "estava",
+       2.037,
+       2.277
+      ],
+      [
+       "ficando",
+       2.277,
+       2.598
+      ],
+      [
+       "assustadoramente",
+       2.598,
+       3.558
+      ],
+      [
+       "parecido.",
+       3.558,
+       3.873
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afl",
+   "cena": "cidade",
+   "quadros": 93,
+   "inicio": 427.9583333333333,
+   "falas": [
+    {
+     "arquivo": "afl_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Quando",
+       0.079,
+       0.319
+      ],
+      [
+       "Rabisco",
+       0.319,
+       0.959
+      ],
+      [
+       "terminou",
+       0.959,
+       1.279
+      ],
+      [
+       "o",
+       1.279,
+       1.439
+      ],
+      [
+       "último",
+       1.439,
+       1.839
+      ],
+      [
+       "traço,",
+       1.839,
+       2.027
+      ],
+      [
+       "uma",
+       2.559,
+       2.799
+      ],
+      [
+       "pessoa",
+       2.799,
+       3.119
+      ],
+      [
+       "apareceu.",
+       3.119,
+       3.595
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afm",
+   "cena": "cidade",
+   "quadros": 96,
+   "inicio": 431.8333333333333,
+   "falas": [
+    {
+     "arquivo": "afm_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Era",
+       0.044,
+       0.444
+      ],
+      [
+       "você.",
+       0.444,
+       0.58
+      ],
+      [
+       "Mesmo",
+       0.924,
+       1.324
+      ],
+      [
+       "cabelo,",
+       1.324,
+       1.68
+      ],
+      [
+       "mesma",
+       2.044,
+       2.364
+      ],
+      [
+       "roupa,",
+       2.364,
+       2.699
+      ],
+      [
+       "mesma",
+       3.084,
+       3.485
+      ],
+      [
+       "voz.",
+       3.485,
+       3.738
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afn",
+   "cena": "cidade",
+   "quadros": 87,
+   "inicio": 435.8333333333333,
+   "falas": [
+    {
+     "arquivo": "afn_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Até",
+       0.044,
+       0.444
+      ],
+      [
+       "a",
+       0.444,
+       0.524
+      ],
+      [
+       "mesma",
+       0.524,
+       0.844
+      ],
+      [
+       "expressão",
+       0.844,
+       1.244
+      ],
+      [
+       "de",
+       1.244,
+       1.404
+      ],
+      [
+       "quem",
+       1.404,
+       1.645
+      ],
+      [
+       "não",
+       1.645,
+       1.725
+      ],
+      [
+       "fazia",
+       1.725,
+       2.044
+      ],
+      [
+       "ideia",
+       2.044,
+       2.364
+      ],
+      [
+       "do",
+       2.364,
+       2.444
+      ],
+      [
+       "que",
+       2.444,
+       2.604
+      ],
+      [
+       "estava",
+       2.604,
+       2.844
+      ],
+      [
+       "acontecendo.",
+       2.844,
+       3.207
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afo",
+   "cena": "cidade",
+   "quadros": 81,
+   "inicio": 439.4583333333333,
+   "falas": [
+    {
+     "arquivo": "afo_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Seu",
+       0.031,
+       0.431
+      ],
+      [
+       "primeiro",
+       0.431,
+       0.751
+      ],
+      [
+       "instinto",
+       0.751,
+       1.151
+      ],
+      [
+       "foi",
+       1.151,
+       1.391
+      ],
+      [
+       "perguntar",
+       1.391,
+       1.871
+      ],
+      [
+       "se",
+       1.871,
+       2.111
+      ],
+      [
+       "ele",
+       2.111,
+       2.271
+      ],
+      [
+       "também",
+       2.271,
+       2.511
+      ],
+      [
+       "tinha",
+       2.511,
+       2.831
+      ],
+      [
+       "poderes.",
+       2.831,
+       3.174
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afp",
+   "cena": "cidade",
+   "quadros": 111,
+   "inicio": 442.8333333333333,
+   "falas": [
+    {
+     "arquivo": "afp_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "O",
+       0.096,
+       0.256
+      ],
+      [
+       "outro",
+       0.256,
+       0.576
+      ],
+      [
+       "você",
+       0.576,
+       0.816
+      ],
+      [
+       "pegou",
+       0.816,
+       1.136
+      ],
+      [
+       "um",
+       1.136,
+       1.216
+      ],
+      [
+       "lápis,",
+       1.216,
+       1.546
+      ],
+      [
+       "desenhou",
+       1.856,
+       2.336
+      ],
+      [
+       "uma",
+       2.336,
+       2.576
+      ],
+      [
+       "maçã,",
+       2.576,
+       2.836
+      ],
+      [
+       "e",
+       3.056,
+       3.136
+      ],
+      [
+       "a",
+       3.136,
+       3.296
+      ],
+      [
+       "maçã",
+       3.296,
+       3.696
+      ],
+      [
+       "ganhou",
+       3.696,
+       4.176
+      ],
+      [
+       "vida.",
+       4.176,
+       4.625
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afq",
+   "cena": "cidade",
+   "quadros": 24,
+   "inicio": 447.4583333333333,
+   "falas": [
+    {
+     "arquivo": "afq_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Excelente.",
+       0.031,
+       0.789
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afr",
+   "cena": "cidade",
+   "quadros": 111,
+   "inicio": 448.4583333333333,
+   "falas": [
+    {
+     "arquivo": "afr_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Agora",
+       0.071,
+       0.471
+      ],
+      [
+       "existiam",
+       0.471,
+       1.031
+      ],
+      [
+       "dois",
+       1.031,
+       1.271
+      ],
+      [
+       "de",
+       1.271,
+       1.511
+      ],
+      [
+       "você,",
+       1.511,
+       1.661
+      ],
+      [
+       "como",
+       1.991,
+       2.311
+      ],
+      [
+       "se",
+       2.311,
+       2.471
+      ],
+      [
+       "um",
+       2.471,
+       2.711
+      ],
+      [
+       "já",
+       2.711,
+       2.871
+      ],
+      [
+       "não",
+       2.871,
+       3.031
+      ],
+      [
+       "fosse",
+       3.031,
+       3.431
+      ],
+      [
+       "problema",
+       3.431,
+       3.751
+      ],
+      [
+       "suficiente.",
+       3.751,
+       4.29
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afs",
+   "cena": "cidade",
+   "quadros": 90,
+   "inicio": 453.0833333333333,
+   "falas": [
+    {
+     "arquivo": "afs_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Vocês",
+       0.006,
+       0.246
+      ],
+      [
+       "começaram",
+       0.246,
+       0.726
+      ],
+      [
+       "a",
+       0.726,
+       0.806
+      ],
+      [
+       "discutir",
+       0.806,
+       1.286
+      ],
+      [
+       "sobre",
+       1.286,
+       1.526
+      ],
+      [
+       "quem",
+       1.526,
+       1.766
+      ],
+      [
+       "era",
+       1.766,
+       1.926
+      ],
+      [
+       "o",
+       1.926,
+       2.006
+      ],
+      [
+       "verdadeiro,",
+       2.006,
+       2.423
+      ],
+      [
+       "até",
+       2.726,
+       2.966
+      ],
+      [
+       "que",
+       2.966,
+       3.126
+      ],
+      [
+       "o",
+       3.126,
+       3.206
+      ],
+      [
+       "outro",
+       3.206,
+       3.446
+      ],
+      [
+       "você",
+       3.446,
+       3.75
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aft",
+   "cena": "cidade",
+   "quadros": 89,
+   "inicio": 456.8333333333333,
+   "falas": [
+    {
+     "arquivo": "aft_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "fez",
+       0.016,
+       0.256
+      ],
+      [
+       "uma",
+       0.256,
+       0.496
+      ],
+      [
+       "pergunta:",
+       0.496,
+       0.834
+      ],
+      [
+       "Se",
+       1.136,
+       1.456
+      ],
+      [
+       "você",
+       1.456,
+       1.696
+      ],
+      [
+       "consegue",
+       1.696,
+       2.176
+      ],
+      [
+       "criar",
+       2.176,
+       2.656
+      ],
+      [
+       "pessoas",
+       2.656,
+       2.976
+      ],
+      [
+       "desenhando,",
+       2.976,
+       3.513
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afu",
+   "cena": "cidade",
+   "quadros": 82,
+   "inicio": 460.5416666666667,
+   "falas": [
+    {
+     "arquivo": "afu_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "como",
+       0.147,
+       0.387
+      ],
+      [
+       "sabe",
+       0.387,
+       0.707
+      ],
+      [
+       "que",
+       0.707,
+       0.867
+      ],
+      [
+       "ninguém",
+       0.867,
+       1.187
+      ],
+      [
+       "desenhou",
+       1.187,
+       1.747
+      ],
+      [
+       "você?",
+       1.747,
+       1.951
+      ],
+      [
+       "Você",
+       2.227,
+       2.467
+      ],
+      [
+       "ficou",
+       2.467,
+       2.787
+      ],
+      [
+       "em",
+       2.787,
+       2.867
+      ],
+      [
+       "silêncio.",
+       2.867,
+       3.174
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afv",
+   "cena": "praca",
+   "quadros": 45,
+   "inicio": 463.9583333333333,
+   "falas": [
+    {
+     "arquivo": "afv_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Tentou",
+       0.011,
+       0.411
+      ],
+      [
+       "lembrar",
+       0.411,
+       0.811
+      ],
+      [
+       "de",
+       0.811,
+       0.971
+      ],
+      [
+       "quando",
+       0.971,
+       1.131
+      ],
+      [
+       "era",
+       1.131,
+       1.371
+      ],
+      [
+       "pequeno.",
+       1.371,
+       1.688
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afw",
+   "cena": "papel",
+   "quadros": 84,
+   "inicio": 465.8333333333333,
+   "falas": [
+    {
+     "arquivo": "afw_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Lembrou",
+       0.018,
+       0.597
+      ],
+      [
+       "da",
+       0.597,
+       0.838
+      ],
+      [
+       "escola,",
+       0.838,
+       1.557
+      ],
+      [
+       "da",
+       1.557,
+       1.797
+      ],
+      [
+       "sua",
+       1.797,
+       1.958
+      ],
+      [
+       "mãe,",
+       1.958,
+       2.517
+      ],
+      [
+       "dos",
+       2.517,
+       2.757
+      ],
+      [
+       "seus",
+       2.757,
+       2.997
+      ],
+      [
+       "amigos,",
+       2.997,
+       3.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afx",
+   "cena": "cidade",
+   "quadros": 72,
+   "inicio": 469.3333333333333,
+   "falas": [
+    {
+     "arquivo": "afx_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "mas",
+       0.377,
+       0.698
+      ],
+      [
+       "Rabisco",
+       0.698,
+       1.577
+      ],
+      [
+       "também",
+       1.577,
+       1.897
+      ],
+      [
+       "tinha",
+       1.897,
+       2.297
+      ],
+      [
+       "lembranças.",
+       2.297,
+       2.863
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afy",
+   "cena": "cidade",
+   "quadros": 51,
+   "inicio": 472.3333333333333,
+   "falas": [
+    {
+     "arquivo": "afy_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "E",
+       0.097,
+       0.337
+      ],
+      [
+       "o",
+       0.337,
+       0.577
+      ],
+      [
+       "outro,",
+       0.577,
+       0.977
+      ],
+      [
+       "você,",
+       0.977,
+       1.537
+      ],
+      [
+       "também.",
+       1.537,
+       1.927
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afz",
+   "cena": "cidade",
+   "quadros": 84,
+   "inicio": 474.4583333333333,
+   "falas": [
+    {
+     "arquivo": "afz_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Talvez",
+       0.053,
+       0.532
+      ],
+      [
+       "suas",
+       0.532,
+       0.772
+      ],
+      [
+       "memórias",
+       0.772,
+       1.172
+      ],
+      [
+       "não",
+       1.172,
+       1.332
+      ],
+      [
+       "provassem",
+       1.332,
+       2.132
+      ],
+      [
+       "absolutamente",
+       2.132,
+       3.013
+      ],
+      [
+       "nada.",
+       3.013,
+       3.228
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aga",
+   "cena": "rua",
+   "quadros": 45,
+   "inicio": 477.9583333333333,
+   "falas": [
+    {
+     "arquivo": "aga_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.072,
+       0.392
+      ],
+      [
+       "voltou",
+       0.392,
+       0.952
+      ],
+      [
+       "correndo",
+       0.952,
+       1.513
+      ],
+      [
+       "para",
+       1.513,
+       1.752
+      ],
+      [
+       "casa,",
+       1.752,
+       1.875
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agb",
+   "cena": "sala",
+   "quadros": 96,
+   "inicio": 479.8333333333333,
+   "falas": [
+    {
+     "arquivo": "agb_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "procurou",
+       0.277,
+       0.837
+      ],
+      [
+       "álbuns",
+       0.837,
+       1.237
+      ],
+      [
+       "de",
+       1.237,
+       1.317
+      ],
+      [
+       "fotografias,",
+       1.317,
+       2.357
+      ],
+      [
+       "documentos",
+       2.357,
+       2.917
+      ],
+      [
+       "antigos",
+       2.917,
+       3.638
+      ],
+      [
+       "e",
+       3.638,
+       3.877
+      ],
+      [
+       "qualquer",
+       3.877,
+       4.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agc",
+   "cena": "quarto",
+   "quadros": 84,
+   "inicio": 483.8333333333333,
+   "falas": [
+    {
+     "arquivo": "agc_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "coisa",
+       0.277,
+       0.597
+      ],
+      [
+       "que",
+       0.597,
+       0.757
+      ],
+      [
+       "pudesse",
+       0.757,
+       1.238
+      ],
+      [
+       "explicar",
+       1.238,
+       1.717
+      ],
+      [
+       "sua",
+       1.717,
+       1.957
+      ],
+      [
+       "existência,",
+       1.957,
+       2.36
+      ],
+      [
+       "até",
+       2.757,
+       3.077
+      ],
+      [
+       "que",
+       3.077,
+       3.318
+      ],
+      [
+       "encontrou",
+       3.318,
+       3.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agd",
+   "cena": "quarto",
+   "quadros": 70,
+   "inicio": 487.3333333333333,
+   "falas": [
+    {
+     "arquivo": "agd_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "uma",
+       0.297,
+       0.457
+      ],
+      [
+       "caixa",
+       0.457,
+       0.857
+      ],
+      [
+       "escondida",
+       0.857,
+       1.337
+      ],
+      [
+       "no",
+       1.337,
+       1.497
+      ],
+      [
+       "armário",
+       1.497,
+       1.898
+      ],
+      [
+       "da",
+       1.898,
+       2.058
+      ],
+      [
+       "sua",
+       2.058,
+       2.217
+      ],
+      [
+       "mãe.",
+       2.217,
+       2.332
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "age",
+   "cena": "quarto",
+   "quadros": 65,
+   "inicio": 490.25,
+   "falas": [
+    {
+     "arquivo": "age_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Dentro",
+       0.02,
+       0.5
+      ],
+      [
+       "dela",
+       0.5,
+       0.981
+      ],
+      [
+       "havia",
+       0.981,
+       1.3
+      ],
+      [
+       "um",
+       1.3,
+       1.46
+      ],
+      [
+       "caderno",
+       1.46,
+       2.02
+      ],
+      [
+       "velho.",
+       2.02,
+       2.208
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agf",
+   "cena": "papel",
+   "quadros": 74,
+   "inicio": 492.9583333333333,
+   "falas": [
+    {
+     "arquivo": "agf_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Na",
+       0.033,
+       0.353
+      ],
+      [
+       "primeira",
+       0.353,
+       0.753
+      ],
+      [
+       "página",
+       0.753,
+       1.179
+      ],
+      [
+       "estava",
+       1.393,
+       1.713
+      ],
+      [
+       "o",
+       1.713,
+       1.873
+      ],
+      [
+       "desenho",
+       1.873,
+       2.273
+      ],
+      [
+       "de",
+       2.273,
+       2.433
+      ],
+      [
+       "uma",
+       2.433,
+       2.673
+      ],
+      [
+       "casa.",
+       2.673,
+       2.795
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agg",
+   "cena": "papel",
+   "quadros": 48,
+   "inicio": 496.0416666666667,
+   "falas": [
+    {
+     "arquivo": "agg_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Na",
+       0.069,
+       0.309
+      ],
+      [
+       "segunda,",
+       0.309,
+       0.746
+      ],
+      [
+       "um",
+       1.029,
+       1.269
+      ],
+      [
+       "cachorro.",
+       1.269,
+       1.731
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agh",
+   "cena": "papel",
+   "quadros": 51,
+   "inicio": 498.0416666666667,
+   "falas": [
+    {
+     "arquivo": "agh_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Na",
+       0.069,
+       0.309
+      ],
+      [
+       "terceira,",
+       0.309,
+       0.907
+      ],
+      [
+       "um",
+       1.269,
+       1.509
+      ],
+      [
+       "carro.",
+       1.509,
+       1.762
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agi",
+   "cena": "quarto",
+   "quadros": 32,
+   "inicio": 500.1666666666667,
+   "falas": [
+    {
+     "arquivo": "agi_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "E",
+       0.024,
+       0.264
+      ],
+      [
+       "na",
+       0.264,
+       0.504
+      ],
+      [
+       "última",
+       0.504,
+       0.984
+      ],
+      [
+       "página,",
+       0.984,
+       1.333
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agj",
+   "cena": "papel",
+   "quadros": 37,
+   "inicio": 501.5,
+   "falas": [
+    {
+     "arquivo": "agj_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "estava",
+       0.451,
+       0.771
+      ],
+      [
+       "você.",
+       0.771,
+       1.069
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agk",
+   "cena": "quarto",
+   "quadros": 120,
+   "inicio": 503.0416666666667,
+   "falas": [
+    {
+     "arquivo": "agk_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Sua",
+       0.029,
+       0.349
+      ],
+      [
+       "mãe",
+       0.349,
+       0.669
+      ],
+      [
+       "apareceu",
+       0.669,
+       1.309
+      ],
+      [
+       "atrás",
+       1.309,
+       1.629
+      ],
+      [
+       "de",
+       1.629,
+       1.789
+      ],
+      [
+       "você,",
+       1.789,
+       1.959
+      ],
+      [
+       "olhou",
+       2.189,
+       2.669
+      ],
+      [
+       "para",
+       2.669,
+       2.749
+      ],
+      [
+       "o",
+       2.749,
+       2.829
+      ],
+      [
+       "caderno,",
+       2.829,
+       3.262
+      ],
+      [
+       "suspirou",
+       3.629,
+       4.232
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agl",
+   "cena": "quarto",
+   "quadros": 94,
+   "inicio": 508.0416666666667,
+   "falas": [
+    {
+     "arquivo": "agl_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "e",
+       0.149,
+       0.469
+      ],
+      [
+       "disse",
+       0.469,
+       0.789
+      ],
+      [
+       "que",
+       0.789,
+       1.029
+      ],
+      [
+       "estava",
+       1.029,
+       1.349
+      ],
+      [
+       "esperando",
+       1.349,
+       1.749
+      ],
+      [
+       "o",
+       1.749,
+       1.829
+      ],
+      [
+       "dia",
+       1.829,
+       2.069
+      ],
+      [
+       "em",
+       2.069,
+       2.229
+      ],
+      [
+       "que",
+       2.229,
+       2.389
+      ],
+      [
+       "você",
+       2.389,
+       2.629
+      ],
+      [
+       "descobriria.",
+       2.629,
+       3.213
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agm",
+   "cena": "sala",
+   "quadros": 83,
+   "inicio": 511.9583333333333,
+   "falas": [
+    {
+     "arquivo": "agm_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Anos",
+       -0.007,
+       0.473
+      ],
+      [
+       "atrás,",
+       0.473,
+       0.998
+      ],
+      [
+       "ela",
+       1.353,
+       1.673
+      ],
+      [
+       "também",
+       1.673,
+       1.993
+      ],
+      [
+       "tinha",
+       1.993,
+       2.393
+      ],
+      [
+       "encontrado",
+       2.393,
+       2.873
+      ],
+      [
+       "um",
+       2.873,
+       2.953
+      ],
+      [
+       "lápis",
+       2.953,
+       3.458
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agn",
+   "cena": "papel",
+   "quadros": 82,
+   "inicio": 515.4166666666666,
+   "falas": [
+    {
+     "arquivo": "agn_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "especial",
+       0.054,
+       0.342
+      ],
+      [
+       "e",
+       0.694,
+       1.014
+      ],
+      [
+       "tudo",
+       1.014,
+       1.174
+      ],
+      [
+       "o",
+       1.174,
+       1.254
+      ],
+      [
+       "que",
+       1.254,
+       1.414
+      ],
+      [
+       "desenhava",
+       1.414,
+       2.054
+      ],
+      [
+       "se",
+       2.054,
+       2.214
+      ],
+      [
+       "tornava",
+       2.214,
+       2.854
+      ],
+      [
+       "realidade.",
+       2.854,
+       3.287
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ago",
+   "cena": "praca",
+   "quadros": 56,
+   "inicio": 518.8333333333334,
+   "falas": [
+    {
+     "arquivo": "ago_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Ela",
+       0.076,
+       0.416
+      ],
+      [
+       "tinha",
+       0.416,
+       0.736
+      ],
+      [
+       "criado",
+       0.736,
+       1.216
+      ],
+      [
+       "muitas",
+       1.216,
+       1.696
+      ],
+      [
+       "coisas,",
+       1.696,
+       1.858
+      ],
+      [
+       "mas",
+       2.257,
+       2.333
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agp",
+   "cena": "papel",
+   "quadros": 74,
+   "inicio": 521.1666666666666,
+   "falas": [
+    {
+     "arquivo": "agp_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "seu",
+       0.163,
+       0.403
+      ],
+      [
+       "desenho",
+       0.403,
+       0.882
+      ],
+      [
+       "favorito",
+       0.882,
+       1.329
+      ],
+      [
+       "sempre",
+       1.843,
+       2.162
+      ],
+      [
+       "foi",
+       2.162,
+       2.642
+      ],
+      [
+       "você.",
+       2.642,
+       2.819
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agq",
+   "cena": "quarto",
+   "quadros": 94,
+   "inicio": 524.25,
+   "falas": [
+    {
+     "arquivo": "agq_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.039,
+       0.36
+      ],
+      [
+       "perguntou",
+       0.36,
+       0.919
+      ],
+      [
+       "se",
+       0.919,
+       1.079
+      ],
+      [
+       "isso",
+       1.079,
+       1.399
+      ],
+      [
+       "significava",
+       1.399,
+       1.879
+      ],
+      [
+       "que",
+       1.879,
+       2.199
+      ],
+      [
+       "sua",
+       2.199,
+       2.439
+      ],
+      [
+       "vida",
+       2.439,
+       2.599
+      ],
+      [
+       "inteira",
+       2.599,
+       2.999
+      ],
+      [
+       "era",
+       2.999,
+       3.24
+      ],
+      [
+       "uma",
+       3.24,
+       3.399
+      ],
+      [
+       "mentira.",
+       3.399,
+       3.69
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agr",
+   "cena": "quarto",
+   "quadros": 148,
+   "inicio": 528.1666666666666,
+   "falas": [
+    {
+     "arquivo": "agr_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Ela",
+       0.042,
+       0.363
+      ],
+      [
+       "respondeu",
+       0.363,
+       0.922
+      ],
+      [
+       "que",
+       0.922,
+       1.158
+      ],
+      [
+       "não,",
+       1.162,
+       1.562
+      ],
+      [
+       "porque",
+       1.562,
+       1.962
+      ],
+      [
+       "criar",
+       1.962,
+       2.363
+      ],
+      [
+       "alguém",
+       2.363,
+       2.663
+      ],
+      [
+       "não",
+       3.002,
+       3.242
+      ],
+      [
+       "significa",
+       3.242,
+       3.882
+      ],
+      [
+       "controlar",
+       3.882,
+       4.363
+      ],
+      [
+       "quem",
+       4.363,
+       4.682
+      ],
+      [
+       "essa",
+       4.682,
+       4.922
+      ],
+      [
+       "pessoa",
+       4.922,
+       5.162
+      ],
+      [
+       "vai",
+       5.162,
+       5.403
+      ],
+      [
+       "se",
+       5.403,
+       5.562
+      ],
+      [
+       "tornar.",
+       5.562,
+       5.768
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ags",
+   "cena": "papel",
+   "quadros": 108,
+   "inicio": 534.3333333333334,
+   "falas": [
+    {
+     "arquivo": "ags_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.036,
+       0.277
+      ],
+      [
+       "tinha",
+       0.277,
+       0.596
+      ],
+      [
+       "feito",
+       0.596,
+       0.916
+      ],
+      [
+       "suas",
+       0.916,
+       1.156
+      ],
+      [
+       "próprias",
+       1.156,
+       1.636
+      ],
+      [
+       "escolhas,",
+       1.636,
+       2.064
+      ],
+      [
+       "criado",
+       2.356,
+       2.836
+      ],
+      [
+       "suas",
+       2.836,
+       3.076
+      ],
+      [
+       "próprias",
+       3.076,
+       3.396
+      ],
+      [
+       "lembranças",
+       3.396,
+       3.955
+      ],
+      [
+       "e",
+       4.277,
+       4.436
+      ],
+      [
+       "vivido",
+       4.436,
+       4.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agt",
+   "cena": "quarto",
+   "quadros": 40,
+   "inicio": 538.8333333333334,
+   "falas": [
+    {
+     "arquivo": "agt_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "sua",
+       0.496,
+       0.736
+      ],
+      [
+       "própria",
+       0.736,
+       1.056
+      ],
+      [
+       "história.",
+       1.056,
+       1.41
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agu",
+   "cena": "quarto",
+   "quadros": 76,
+   "inicio": 540.5,
+   "falas": [
+    {
+     "arquivo": "agu_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Naquele",
+       0.03,
+       0.749
+      ],
+      [
+       "momento,",
+       0.749,
+       0.921
+      ],
+      [
+       "finalmente",
+       1.389,
+       1.87
+      ],
+      [
+       "entendeu",
+       1.87,
+       2.349
+      ],
+      [
+       "o",
+       2.349,
+       2.429
+      ],
+      [
+       "Rabisco.",
+       2.429,
+       2.905
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agv",
+   "cena": "cidade",
+   "quadros": 86,
+   "inicio": 543.6666666666666,
+   "falas": [
+    {
+     "arquivo": "agv_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Ele",
+       0.062,
+       0.302
+      ],
+      [
+       "não",
+       0.302,
+       0.382
+      ],
+      [
+       "queria",
+       0.382,
+       0.783
+      ],
+      [
+       "destruir",
+       0.783,
+       1.342
+      ],
+      [
+       "sua",
+       1.342,
+       1.662
+      ],
+      [
+       "vida.",
+       1.662,
+       1.899
+      ],
+      [
+       "Só",
+       1.899,
+       2.159
+      ],
+      [
+       "queria",
+       2.159,
+       2.559
+      ],
+      [
+       "viver",
+       2.559,
+       2.879
+      ],
+      [
+       "a",
+       2.879,
+       3.039
+      ],
+      [
+       "dele.",
+       3.039,
+       3.278
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agw",
+   "cena": "cidade",
+   "quadros": 109,
+   "inicio": 547.25,
+   "falas": [
+    {
+     "arquivo": "agw_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.016,
+       0.256
+      ],
+      [
+       "voltou",
+       0.256,
+       0.656
+      ],
+      [
+       "até",
+       0.656,
+       0.896
+      ],
+      [
+       "a",
+       0.896,
+       1.056
+      ],
+      [
+       "cidade",
+       1.056,
+       1.376
+      ],
+      [
+       "flutuante",
+       1.376,
+       2.002
+      ],
+      [
+       "e",
+       2.096,
+       2.336
+      ],
+      [
+       "entregou",
+       2.336,
+       2.816
+      ],
+      [
+       "o",
+       2.816,
+       2.896
+      ],
+      [
+       "caderno",
+       2.896,
+       3.456
+      ],
+      [
+       "original",
+       3.456,
+       3.936
+      ],
+      [
+       "pra",
+       3.936,
+       4.096
+      ],
+      [
+       "ele.",
+       4.096,
+       4.542
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agx",
+   "cena": "cidade",
+   "quadros": 83,
+   "inicio": 551.7916666666666,
+   "falas": [
+    {
+     "arquivo": "agx_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Agora",
+       0.034,
+       0.434
+      ],
+      [
+       "ninguém",
+       0.434,
+       0.834
+      ],
+      [
+       "poderia",
+       0.834,
+       1.234
+      ],
+      [
+       "decidir",
+       1.234,
+       1.634
+      ],
+      [
+       "se",
+       1.634,
+       1.794
+      ],
+      [
+       "ele",
+       1.794,
+       1.954
+      ],
+      [
+       "deveria",
+       1.954,
+       2.354
+      ],
+      [
+       "existir",
+       2.354,
+       2.914
+      ],
+      [
+       "ou",
+       2.914,
+       3.154
+      ],
+      [
+       "não.",
+       3.154,
+       3.297
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agy",
+   "cena": "cidade",
+   "quadros": 79,
+   "inicio": 555.25,
+   "falas": [
+    {
+     "arquivo": "agy_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Rabisco",
+       0.096,
+       0.816
+      ],
+      [
+       "sorriu",
+       0.816,
+       1.146
+      ],
+      [
+       "e",
+       1.616,
+       1.856
+      ],
+      [
+       "vocês",
+       1.856,
+       2.096
+      ],
+      [
+       "fizeram",
+       2.096,
+       2.576
+      ],
+      [
+       "um",
+       2.576,
+       2.656
+      ],
+      [
+       "acordo.",
+       2.656,
+       2.996
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agz",
+   "cena": "papel",
+   "quadros": 202,
+   "inicio": 558.5416666666666,
+   "falas": [
+    {
+     "arquivo": "agz_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Nada",
+       0.084,
+       0.484
+      ],
+      [
+       "de",
+       0.484,
+       0.644
+      ],
+      [
+       "criar",
+       0.644,
+       1.044
+      ],
+      [
+       "criaturas",
+       1.044,
+       1.684
+      ],
+      [
+       "sem",
+       1.684,
+       1.924
+      ],
+      [
+       "responsabilidade,",
+       1.924,
+       2.725
+      ],
+      [
+       "nada",
+       3.204,
+       3.444
+      ],
+      [
+       "de",
+       3.444,
+       3.604
+      ],
+      [
+       "desenhar",
+       3.604,
+       4.164
+      ],
+      [
+       "monstros",
+       4.164,
+       4.644
+      ],
+      [
+       "gigantes",
+       4.644,
+       5.284
+      ],
+      [
+       "e,",
+       5.284,
+       5.604
+      ],
+      [
+       "principalmente,",
+       5.604,
+       6.404
+      ],
+      [
+       "nada",
+       6.404,
+       6.644
+      ],
+      [
+       "de",
+       6.644,
+       6.884
+      ],
+      [
+       "geladeiras",
+       6.884,
+       7.524
+      ],
+      [
+       "voadoras.",
+       7.524,
+       8.097
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aha",
+   "cena": "cidade",
+   "quadros": 81,
+   "inicio": 566.9583333333334,
+   "falas": [
+    {
+     "arquivo": "aha_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Durante",
+       0.068,
+       0.468
+      ],
+      [
+       "algum",
+       0.468,
+       0.868
+      ],
+      [
+       "tempo",
+       0.868,
+       1.348
+      ],
+      [
+       "tudo",
+       1.348,
+       1.588
+      ],
+      [
+       "funcionou",
+       1.588,
+       2.228
+      ],
+      [
+       "perfeitamente.",
+       2.228,
+       3.051
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ahb",
+   "cena": "aula",
+   "quadros": 63,
+   "inicio": 570.3333333333334,
+   "falas": [
+    {
+     "arquivo": "ahb_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.053,
+       0.373
+      ],
+      [
+       "voltou",
+       0.373,
+       0.773
+      ],
+      [
+       "pra",
+       0.773,
+       1.093
+      ],
+      [
+       "casa.",
+       1.093,
+       1.235
+      ],
+      [
+       "Terminou",
+       1.411,
+       1.971
+      ],
+      [
+       "seus",
+       1.971,
+       2.291
+      ],
+      [
+       "estudos",
+       2.291,
+       2.623
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ahc",
+   "cena": "praca",
+   "quadros": 86,
+   "inicio": 572.9583333333334,
+   "falas": [
+    {
+     "arquivo": "ahc_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "e",
+       0.306,
+       0.466
+      ],
+      [
+       "decidiu",
+       0.466,
+       1.026
+      ],
+      [
+       "usar",
+       1.026,
+       1.266
+      ],
+      [
+       "seu",
+       1.266,
+       1.506
+      ],
+      [
+       "poder",
+       1.506,
+       1.746
+      ],
+      [
+       "para",
+       1.746,
+       1.906
+      ],
+      [
+       "ajudar",
+       1.906,
+       2.386
+      ],
+      [
+       "outras",
+       2.386,
+       2.866
+      ],
+      [
+       "pessoas.",
+       2.866,
+       3.067
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ahd",
+   "cena": "sala",
+   "quadros": 85,
+   "inicio": 576.5416666666666,
+   "falas": [
+    {
+     "arquivo": "ahd_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Mas",
+       0.082,
+       0.402
+      ],
+      [
+       "numa",
+       0.402,
+       0.802
+      ],
+      [
+       "terça-feira,",
+       0.802,
+       1.438
+      ],
+      [
+       "Rabisco",
+       1.602,
+       2.322
+      ],
+      [
+       "apareceu",
+       2.322,
+       2.802
+      ],
+      [
+       "na",
+       2.802,
+       2.962
+      ],
+      [
+       "sua",
+       2.962,
+       3.122
+      ],
+      [
+       "porta.",
+       3.122,
+       3.274
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ahe",
+   "cena": "sala",
+   "quadros": 136,
+   "inicio": 580.0833333333334,
+   "falas": [
+    {
+     "arquivo": "ahe_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Ele",
+       0.061,
+       0.301
+      ],
+      [
+       "estava",
+       0.301,
+       0.541
+      ],
+      [
+       "segurando",
+       0.541,
+       1.021
+      ],
+      [
+       "um",
+       1.021,
+       1.181
+      ],
+      [
+       "caderno",
+       1.181,
+       1.511
+      ],
+      [
+       "e",
+       1.741,
+       1.981
+      ],
+      [
+       "tinha",
+       1.981,
+       2.221
+      ],
+      [
+       "uma",
+       2.221,
+       2.381
+      ],
+      [
+       "pergunta.",
+       2.381,
+       2.664
+      ],
+      [
+       "Você",
+       3.261,
+       3.661
+      ],
+      [
+       "sabe",
+       3.661,
+       4.061
+      ],
+      [
+       "desenhar",
+       4.061,
+       4.461
+      ],
+      [
+       "um",
+       4.461,
+       4.621
+      ],
+      [
+       "dinossauro?",
+       4.621,
+       5.163
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ahf",
+   "cena": "sala",
+   "quadros": 36,
+   "inicio": 585.75,
+   "falas": [
+    {
+     "arquivo": "ahf_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Você",
+       0.074,
+       0.394
+      ],
+      [
+       "respondeu",
+       0.394,
+       0.874
+      ],
+      [
+       "que",
+       0.874,
+       1.114
+      ],
+      [
+       "sim.",
+       1.114,
+       1.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ahg",
+   "cena": "rua",
+   "quadros": 84,
+   "inicio": 587.25,
+   "falas": [
+    {
+     "arquivo": "ahg_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "Infelizmente,",
+       0.014,
+       0.829
+      ],
+      [
+       "ele",
+       0.974,
+       1.214
+      ],
+      [
+       "não",
+       1.214,
+       1.374
+      ],
+      [
+       "perguntou",
+       1.374,
+       1.934
+      ],
+      [
+       "se",
+       1.934,
+       2.174
+      ],
+      [
+       "deveria",
+       2.174,
+       2.654
+      ],
+      [
+       "desenhar",
+       2.654,
+       3.134
+      ],
+      [
+       "um.",
+       3.134,
+       3.229
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ahh",
+   "cena": "rua",
+   "quadros": 115,
+   "inicio": 590.75,
+   "falas": [
+    {
+     "arquivo": "ahh_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "E",
+       0.034,
+       0.274
+      ],
+      [
+       "foi",
+       0.274,
+       0.514
+      ],
+      [
+       "assim",
+       0.514,
+       0.754
+      ],
+      [
+       "que",
+       0.754,
+       0.914
+      ],
+      [
+       "se",
+       0.914,
+       1.074
+      ],
+      [
+       "descobriu",
+       1.074,
+       1.554
+      ],
+      [
+       "que",
+       1.554,
+       1.714
+      ],
+      [
+       "correr",
+       1.714,
+       2.034
+      ],
+      [
+       "de",
+       2.034,
+       2.194
+      ],
+      [
+       "um",
+       2.194,
+       2.274
+      ],
+      [
+       "tiranossauro",
+       2.274,
+       2.994
+      ],
+      [
+       "era",
+       2.994,
+       3.314
+      ],
+      [
+       "muito",
+       3.314,
+       3.474
+      ],
+      [
+       "mais",
+       3.474,
+       3.634
+      ],
+      [
+       "difícil",
+       3.634,
+       4.034
+      ],
+      [
+       "do",
+       4.034,
+       4.194
+      ],
+      [
+       "que",
+       4.194,
+       4.434
+      ],
+      [
+       "desenhar",
+       4.434,
+       4.792
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ahi",
+   "cena": "papel",
+   "quadros": 70,
+   "inicio": 595.5416666666666,
+   "falas": [
+    {
+     "arquivo": "ahi_inteira.wav",
+     "quem": "narrador",
+     "t": 0,
+     "pronta": true,
+     "palavras": [
+      [
+       "um,",
+       0.042,
+       0.136
+      ],
+      [
+       "principalmente",
+       0.442,
+       1.002
+      ],
+      [
+       "quando",
+       1.002,
+       1.322
+      ],
+      [
+       "ele",
+       1.322,
+       1.642
+      ],
+      [
+       "também",
+       1.642,
+       1.962
+      ],
+      [
+       "tinha",
+       1.962,
+       2.202
+      ],
+      [
+       "um",
+       2.202,
+       2.362
+      ],
+      [
+       "lápis.",
+       2.362,
+       2.917
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ahj",
+   "cena": "cidade",
+   "quadros": 107,
+   "inicio": 598.4583333333334,
+   "falas": []
+  },
+  {
+   "id": "ahk",
+   "cena": "cidade",
+   "quadros": 86,
+   "inicio": 602.9166666666666,
+   "falas": []
+  }
+ ]
+}
