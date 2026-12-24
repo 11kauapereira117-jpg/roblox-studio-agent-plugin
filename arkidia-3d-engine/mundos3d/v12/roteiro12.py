@@ -24,6 +24,21 @@ def palavras(s): return re.findall(r"[a-z0-9]+", limpo(s))
 def lista(x): return x if isinstance(x, list) else [x] if x else []
 
 
+BLOCOS = {"BASE", "AMIGO", "FUNDO", "VIZ1", "VIZ2", "VIZ3", "VIZ4", "VIZ5"}   # habitantes da V1.5: 1,2 m de um braco ao outro
+CHAO = {}
+
+
+def ocupado(lug, x, z, bits=3):
+    """Tem coisa neste ponto do cenario? Mapa de v15/mapas (cenario15.py); cenario sem mapa responde que nao."""
+    for n in lug.get("cenario", []):
+        if n not in CHAO: f = f"{AQUI}/../v15/mapas/{n}.json"; CHAO[n] = json.load(open(f)) if os.path.exists(f) else None
+        m = CHAO[n]
+        if m:
+            i, j = int((x - m["x0"]) / m["passo"]), int((z - m["z0"]) / m["passo"])
+            if not (0 <= j < len(m["linhas"]) and 0 <= i < len(m["linhas"][0])) or int(m["linhas"][j][i]) & bits: return True
+    return False
+
+
 def vocabulario():
     """Gestos, caras, sons e musicas que existem de verdade no motor."""
     g = set()
@@ -32,7 +47,7 @@ def vocabulario():
     s = open(AQUI + "/projeto/ator.gd").read(); c = set(re.findall(r'^\t"(\w+)": \[', s[s.index("const CARAS"):], re.M))
     sons = {os.path.basename(f)[:-4] for f in glob.glob(BASE + "/biblioteca/som/efeitos/*.ogg")} | set(re.findall(r'"(\w+)": \w+', re.search(r"^PROPRIOS = \{.*", open(AQUI + "/som12.py").read(), re.M)[0])) | set(re.findall(r'"(\w+)": \(', re.search(r"^NOVOS = \{.*?^\}", open(BASE + "/producao/acervo.py").read(), re.M | re.S)[0]))
     mus = {k for k, v in json.load(open(BASE + "/mundos3d/trilha/catalogo.json")).items() if "incompetech" in v["origem"]}
-    return g | {"solto"}, c, sons, mus
+    return g | {"solto"}, c | {"neutro", "surpreso"}, sons, mus
 
 
 class Plano:
@@ -81,6 +96,7 @@ class Plano:
         o = s.ob.get(q)
         if o:
             if "mao" in o and t >= o["mao"][0]: p = s.lugar(k, o["mao"][1], t); return [p[0], 1.0, p[2]]
+            if "segura" in o and o["segura"][0] <= t < o["segura"][3]: p = s.lugar(k, o["segura"][1], t); return [p[0], .75, p[2]]
             K = o["chaves"]; j = max([0] + [i for i, x in enumerate(K) if x[0] <= t]); a, b = K[j], K[min(j + 1, len(K) - 1)]; u = 0 if b[0] <= a[0] else min(1, max(0, (t - a[0]) / (b[0] - a[0]))); u = u * u if b[5] == "cai" else u
             e = a[4] + (b[4] - a[4]) * u; return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u + o["alt"] * e * .45, a[3] + (b[3] - a[3]) * u]
 
@@ -94,6 +110,7 @@ class Plano:
         for n, o in s.P.get("coisas", {}).items():
             K = [[s.quando(q["em"]), *q["pos"], q.get("escala", 1.0), q.get("modo", "macio")] for q in o["chaves"]]; s.ob[n] = {"peca": o["peca"], "alt": o.get("altura", .06), "raio": o.get("raio", .03), "chaves": K, "ini": K[0][0], "fim": s.quando(o["ate"]) if "ate" in o else s.fim + 1}
             if "mao" in o: s.ob[n]["mao"] = [s.quando(o["mao"]["em"]), o["mao"]["quem"], o["mao"].get("escala", .03)]
+            if "segura" in o: g = o["segura"]; s.ob[n]["segura"] = [s.quando(g["em"]), g["quem"], g["escala"], s.quando(g["ate"]), g.get("lado", "E")]; s.ob[n]["ini"] = min(s.ob[n]["ini"], s.quando(g["em"]))
 
     # ---------- fala
     def falas(s):
@@ -123,12 +140,22 @@ class Plano:
             a = math.radians(ang); v = [-d[1] * lado * math.cos(a) + d[0] * math.sin(a), d[0] * lado * math.cos(a) + d[1] * math.sin(a)]; w = vista
             if len(gente) > 1: r = [v[1], -v[0]]; x = [p[0] * r[0] + p[2] * r[1] for p in P]; w = max(vista, (max(x) - min(x) + 1.0) / .5625)
             return v, w, w / (2 * math.tan(math.radians(fov) / 2))
+        fora = [s.lugar(k, q, t) for i_, q in s.tr if i_ == c["i"] and q not in F and s.P["elenco"][q]["modelo"] in BLOCOS for t in (k["t0"] + .05, tm, k["t1"] - .05)] if vista < 8 else []; livre = []
+        def limpa(v, d):
+            """Ninguem de costas entre a lente e quem importa; dois em foco ficam lado a lado na tela, nao um na frente do outro."""
+            for p in fora:
+                a = [p[0] - alvo[0], p[2] - alvo[2]]; u = a[0] * v[0] + a[1] * v[1]
+                if u > .15 and u < d + .5 and abs(a[0] * v[1] - a[1] * v[0]) < .62 + .30 * vista * (1 - min(1, u / d)): return False
+            G = [s.lugar(k, q, tm) for q in gente] if len(gente) == 2 and vista < 8 and all(s.P["elenco"][q]["modelo"] in BLOCOS for q in gente) else []
+            return not G or abs((G[0][0] - G[1][0]) * v[1] - (G[0][2] - G[1][2]) * v[0]) > .8 * min(1, math.dist((G[0][0], G[0][2]), (G[1][0], G[1][2])) / 1.05)
         ang, cabe = pede, []
         for passo in range(0, 180, 3):
             for sg in ((1, -1) if passo else (1,)):
                 x = pede + sg * passo
-                if abs(x) <= 87 and abs(alvo[0] + olha(x)[0][0] * olha(x)[2]) <= corr: cabe.append(x)
+                v_, _, d_ = olha(x); L_ = s.P["lugares"][c["lugar"]]                 # a lente nao entra em parede nem olha atraves de barraca
+                if abs(x) <= 87 and abs(alvo[0] + v_[0] * d_) <= corr and not (vista < 8 and any(ocupado(L_, alvo[0] + v_[0] * d_ * i / 12, alvo[2] + v_[1] * d_ * i / 12, 2) for i in range(3, 14))): cabe.append(x); livre += [x] if limpa(v_, d_) else []
         luz = lambda x: abs((SOL[0] - math.degrees(math.atan2(*olha(x)[0])) + 180) % 360 - 180)
+        cabe = livre or cabe
         if not cabe: s.erro(k["id"], "a camera nao cabe no cenario com esse mapa")
         else: ang = next((x for x in cabe if luz(x) >= 25 and abs(x - pede) <= 45), cabe[0])   # luz de lado: volume no rosto e sombra visivel
         if abs(ang - pede) > 40: s.aviso(k["id"], f"camera girou {ang - pede:+.0f} graus para nao entrar na parede")
@@ -204,12 +231,25 @@ class Plano:
             for q, a in k.get("atores", {}).items():
                 if "troca_roupa" in a or "veste" in a: E(k["id"], f"{s.nome(q)} mudaria de visual; o visual e fixo")
                 if a.get("faz") and a["faz"] not in s.G: E(k["id"], f"gesto \"{a['faz']}\" nao existe")
+                if a.get("toca"):
+                    u = a["toca"]; x, y = s.lugar(k, q, k["t0"] + u.get("em", 0)), s.lugar(k, u["quem"], k["t0"] + u.get("em", 0)) if u.get("quem") in P["elenco"] or u.get("quem") in s.ob else None
+                    if not y: E(k["id"], f"{s.nome(q)} toca em {u.get('quem')}, que nao existe na cena")
+                    elif u["quem"] in P["elenco"] and math.dist((x[0], x[2]), (y[0], y[2])) > (.95 if u.get("onde", "palma") == "palma" else 1.45): E(k["id"], f"{s.nome(q)} nao alcanca {s.nome(u['quem'])}: chegue mais perto")
                 if a.get("sente") and a["sente"] not in s.C: E(k["id"], f"cara \"{a['sente']}\" nao existe")
-        if pro and P["elenco"][pro[0]]["modelo"] != "TEL": W("elenco", "o protagonista do perfil e o Tel")
+        if pro and P["elenco"][pro[0]]["modelo"] not in ("TEL", "BASE"): W("elenco", "o protagonista do perfil e o BASE (V1.5) ou o Tel (antes dela)")
         # 3 e 4. mapa e camera
         for c in P["cenas"]:
             for q in c["mapa"]["eixo"]:
                 if q not in c["mapa"]["pos"] and q not in s.ob: E(c["id"], f"eixo com {q}, que nao esta no mapa")
+            Q = [q for q in P["elenco"] if (c["i"], q) in s.tr]; tq = {frozenset((q, a["toca"]["quem"])) for k in c["cortes"] for q, a in k.get("atores", {}).items() if "toca" in a}; L = P["lugares"][c["lugar"]]; k0 = c["cortes"][0]; perto, bate = {}, {}
+            for n in range(int((c["t1"] - c["t0"]) * 5)):
+                t = c["t0"] + n / 5; pp = {q: s.lugar(k0, q, t) for q in Q}
+                for i, q in enumerate(Q):
+                    if ocupado(L, pp[q][0], pp[q][2]): bate.setdefault(q, t)
+                    for r in Q[i + 1:]:
+                        if P["elenco"][q]["modelo"] in BLOCOS and P["elenco"][r]["modelo"] in BLOCOS and math.dist((pp[q][0], pp[q][2]), (pp[r][0], pp[r][2])) < (.78 if frozenset((q, r)) in tq else 1.35): perto.setdefault((q, r), t)
+            for (q, r), t in perto.items(): E(c["id"], f"{s.nome(q)} e {s.nome(r)} ficam perto demais em {t:.1f} s: os bracos se atravessam (minimo 1,35 m; com toque, 0,78 m)")
+            for q, t in bate.items(): E(c["id"], f"{s.nome(q)} atravessa um objeto do cenario em {t:.1f} s; mude o caminho")
             if not c["mapa"].get("ameaca"): E(c["id"], "o mapa precisa dizer onde esta a ameaca ou objeto")
         for k, n in zip(s.cortes, s.cortes[1:] + [None]):
             i = k["id"]
@@ -246,6 +286,7 @@ class Plano:
                 for x in range(len(q)):
                     for y in q[x + 1:]:
                         if (a[q[x]] - a[y]) * (b[q[x]] - b[y]) < 0 and abs(b[q[x]] - b[y]) > .08 and abs(a[q[x]] - a[y]) > .08 and not (n.get("quebra_eixo") or k.get("quebra_eixo")): E(n["id"], f"{s.nome(q[x])} e {s.nome(y)} trocam de lado na tela")
+        if any(x["modelo"] in BLOCOS for x in P["elenco"].values()) and s.fim / len(s.cortes) > 1.8: W("ritmo", f"cortes de {s.fim / len(s.cortes):.1f} s em media; nas referencias a media e 1,1 a 1,4 s")
         for i in range(len(s.cortes) - 2):
             if len({k["plano"] for k in s.cortes[i:i + 3]}) == 1: E(s.cortes[i + 2]["id"], f"tres cortes seguidos em {s.cortes[i]['plano']}: alterne a escala")
         cont = lambda f: sum(map(f, s.cortes)); ext = {"macro (textura)": cont(lambda k: k["plano"] == "macro"), "de baixo para cima": cont(lambda k: k["altura"] == "baixa"), "geral com sombra no chao": cont(lambda k: k["plano"] == "geral" and k["altura"] != "baixa")}
@@ -322,8 +363,10 @@ class Plano:
                 if b and math.dist((a[0], a[2]), (b[0], b[2])) > .3: fimv = min([p for p, _ in anda if p > t] + [999]); vir.append([z(t), round(math.atan2(b[0] - a[0], b[2] - a[2]), 3), z(fimv)] if fimv < 999 else [z(t), round(math.atan2(b[0] - a[0], b[2] - a[2]), 3)])
             for a, b, g in preso: vir.append([max(0, z(a) - .10), round(g, 3), z(b)])   # vale so dentro do corte
             at[f"{q}@{i}"] = {"modelo": x["modelo"], "escala": x.get("escala", 1.0), "cena": i, "caminho": [[z(t), p] for t, p in L], "faz": faz, "sente": sen, "olha": olh, "vira": vir, "pula": pul}
+            tc = [(k, w, a["toca"]) for k in c["cortes"] for w, a in k.get("atores", {}).items() if "toca" in a]
+            at[f"{q}@{i}"]["toca"] = [[z(k["t0"] + u.get("em", 0)), z(k["t0"] + u.get("em", 0) + u.get("dur", .16)), u.get("mao", "D") if w == q else "E" if u.get("mao", "D") == "D" else "D", u["quem"] if w == q else w, u.get("onde", "palma")] for k, w, u in tc if w == q or u["quem"] == q and u.get("onde", "palma") == "palma"]
         cor = [{"t0": k["t0"], "t1": k["t1"], "cena": k["cena"]["i"], "foco": lista(k["foco"]), "plano": k["plano"], "altura": k["altura"], "misto": k["cam"]["misto"], "move": k.get("move", "parado"), "golpe": k.get("golpe"), "forca": k.get("forca", .12), "detalhe": k.get("detalhe"), **{q: k["cam"][q] for q in ("vista", "az", "el", "fov")}} for k in s.cortes]
-        cs = [{"t0": c["t0"], "t1": c["t1"], "povo": c.get("povo", "andar")} for c in s.P["cenas"]]
+        cs = [{"t0": c["t0"], "t1": c["t1"], "povo": c.get("povo", "andar"), "lugar": c["lugar"]} for c in s.P["cenas"]]
         ef = {"poeira": [[s.quando(q["em"]), *q["pos"], q.get("r", 5)] for q in s.P.get("poeira", [])], "escuro": [[s.quando(a), b] for a, b in s.P.get("escuro", [])]}
         niv, mus, sons = [[0, 1]], [], []
         for k in s.cortes:
@@ -331,7 +374,7 @@ class Plano:
             if v is not None: niv += [[round(k["t0"], 3), niv[-1][1]], [round(k["t0"] + .12, 3), v]]
         for c in s.P["cenas"]:
             if c.get("musica"): mus.append([c["t0"], c["t1"], c["musica"], .16])
-        return {"fim": s.fim, "atores": at, "cortes": cor, "cenas": cs, "coisas": s.ob, **ef}, {"passos": .16, "ambiente": [["amb_fundo", .035]], "musica": mus, "nivel": niv + [[s.fim, niv[-1][1]]], "sons": sorted(sons)}
+        return {"fim": s.fim, "atores": at, "cortes": cor, "cenas": cs, "lugares": s.P.get("lugares", {}), "coisas": s.ob, **ef}, {"passos": .16, "ambiente": [["amb_fundo", .035]], "musica": mus, "nivel": niv + [[s.fim, niv[-1][1]]], "sons": sorted(sons)}
 
 
 # ---------- conferencia no desenho pronto

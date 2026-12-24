@@ -10,7 +10,7 @@ Fonte automatica: `perfis/motores.json` (lista de arquivos por perfil). Conferir
 | ARKIDIA_WORLDS_3D | `mundos3d/` (ramo `claude/experimento-hibrido-25d`, nunca apagar) | `ARKIDIA_WORLDS_3D_V1.1_STABLE` | `2cdd2fa4455066118eba16bf68a84a5f38dc778c` | trilha automatica aprovada; primeiro episodio completo (panetone) |
 | ARKIDIA_WORLDS_3D (experimental) | `mundos3d/v12/` (ramo `claude/experimento-hibrido-25d`, nunca apagar) | V1.2, AGUARDA APROVACAO | ultimo commit do ramo | nao usar em episodio antes do sim do usuario; restauracao da V1.1 conferida em 24/12/2026: arquivos identicos |
 | ARKIDIA_WORLDS_3D (experimental) | `mundos3d/v13/` (mesmo ramo; precisa de `mundos3d/v12/`) | V1.3, AGUARDA APROVACAO | ultimo commit do ramo | acabamento limpo; nao usar em episodio antes do sim do usuario |
-| ARKIDIA_WORLDS_3D (experimental) | `mundos3d/v15/` (mesmo ramo; precisa de `v14/`, `v13/` e `v12/`) | V1.5, AGUARDA APROVACAO DO PERSONAGEM | ultimo commit do ramo | personagens simples e materiais de brinquedo |
+| ARKIDIA_WORLDS_3D (experimental) | `mundos3d/v15/` (mesmo ramo; precisa de `v14/`, `v13/` e `v12/`) | V1.5, PERSONAGEM APROVADO em 24/12/2026; motor integrado, estreia no proximo episodio | ultimo commit do ramo | personagens simples e materiais de brinquedo |
 | ARKIDIA_WORLDS_3D (anterior) | `mundos3d/` (ramo `claude/experimento-hibrido-25d`, nunca apagar) | `ARKIDIA_WORLDS_3D_V1.0_STABLE` | `54ebea1eefc37a3359b4e306d566f45b8a77858e` | restaurado em pasta limpa, imagem igual a da previa aprovada; ainda sem episodio completo |
 
 Clones foi feito no commit `f702e81`, tambem guardado no historico.

@@ -116,7 +116,7 @@ Converter o resto do elenco (so TEL, CHEF, MENINA e DONA foram conferidos); vitr
 ## DIRECAO ARTISTICA ATUAL (24/12/2026, substitui qualquer mencao a la, trico ou feltro). Comandos em `mundos3d/v15/LEIA.md`
 - REPROVADOS pelo usuario: os 3 modelos da V1.4 (cabeca grande, cabelo artificial, mecha azul, olho exagerado, brilho de plastico, cara de boneco infantil). Tel antigo abandonado. Nunca voltar a eles.
 - Referencia unica: criador Gelo. Aprender a linguagem; nunca copiar o heroi dele (cabeca cinza, oculos amarelos, terno e chapeu vermelhos), roteiro ou cena.
-- Etapas: A auditoria, B um personagem parado (V1.5, aguarda aprovacao), C cena continua de no maximo 15 segundos, D integracao. Nenhum video antes da aprovacao do personagem.
+- Etapas: A auditoria, B um personagem parado (V1.5, APROVADO: geometria, rosto e roupa do BASE nao mudam mais), C cena continua de no maximo 15 segundos, D integracao. Nenhum video antes da aprovacao do personagem.
 - MEDIDO na referencia (heroi em 2 videos e prefeito em 1, regua no quadro, erro de uns 5%; figurante gordinho foge disso: cabeca perto de 0,75): cabeca 0,61 da largura do tronco; braco 0,47 a 0,53; as duas pernas juntas 0,94; tronco da mesma altura das pernas; ombro ao chao 1,9 a 2,1 larguras de tronco. Sem pescoco. Mao = ponta do bloco, sem dedos. Olho oval preto pequeno (0,10 x 0,15 da largura da cabeca), sobrancelha fina, boca de traco. Roupa lisa pintada, quina mais escura. Olho grande so em gigante, crianca ou vilao.
 - MEDIDO no ritmo (4 videos de 124 a 130 s): 91 a 111 planos, media 1,14 a 1,36 s por plano, 0 a 2 cortes nos 3 primeiros segundos, 3 a 8 nos 10 primeiros. Referencia, nao obrigacao.
 - Comum aos 4: heroi com UMA cor forte sobre povo cinza ou pastel; primeiro plano, cidade e fundo sempre cheios; objeto gigante corta o topo do quadro e joga sombra nas pessoas; legenda de uma frase com uma palavra colorida. Muda por universo: material do corpo (figurinha, brinquedo articulado, roupa de inverno), hora do dia e paleta.
@@ -150,3 +150,12 @@ Aprendido no teste: corte no rosto de quem olha para tras mostrava a nuca (agora
 ## Filosofia narrativa (pedido do usuario; roteiro vem dele com o ChatGPT)
 Gancho absurdo; UM conflito principal; personagens com personalidade; dialogo natural; humor de situacao brasileiro; constrangimento e quebra de expectativa; meme pontual; escolhas que facam comentar; climax de verdade; desfecho inteligente ou engracado.
 Sem palavrao como formula de humor. Sao possibilidades, nunca lista obrigatoria nem repeticao de episodio em episodio.
+
+## V1.5 integrada (24/12/2026)
+- Personagem APROVADO pelo usuario. Protagonista `BASE`, amigo `AMIGO`, figurantes `VIZ1` a `VIZ5` (mesma forma, cores apagadas). Nao reconstruir motor nem personagem.
+- Producao: plano -> `v12/roteiro12.py gerar` -> `v15/blocos15.sh` com `v15/projeto/cena15.gd` -> `v12/junta12.sh` -> `v12/som12.py`. Vigia antes do render final.
+- Plano ganhou: `lugares.X = {cenario, universo, povo}`, `toca` (contato: palma, ombro ou coisa), `segura` (coisa na mao que escapa e cai da mao).
+- Camera: nao entra em parede nem barraca, nao deixa pessoa de costas na frente do foco, dois em foco ficam lado a lado, avisa quando a media passa de 1,8 s por corte (referencia 1,1 a 1,4 s).
+- Movimento: distancia minima 1,35 m entre duas pessoas (0,78 m quando ha toque); caminho por dentro de objeto e erro; figurante escolhe chao livre, percebe, para, reage e foge para longe do acontecimento.
+- Cenarios inteiros: `A` (avenida), `S_feira_dia`, `S_floresta_dia`, `S_vila_dia`, `S_castelo_dia` (`v15/cenario15.py` traz qualquer cenario do motor Blender em ate 25 s). Universos: nublado, tarde, noite, neve, brinquedo; cada mundo tem de parecer outro mundo, como nas referencias.
+- Rosto de quem olha para o alto: camera ALTA (de cima), senao so aparece o queixo.

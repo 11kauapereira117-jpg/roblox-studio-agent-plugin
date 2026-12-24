@@ -9,7 +9,14 @@ K = corpo13.K; V, Malha, J, cor = K.V, K.Malha, K.J, K.cor
 # medidas em metros do boneco. Alvo: cabeca .61 da largura do tronco; tronco tao alto quanto largo; perna igual ao tronco; braco .48 do tronco
 M = dict(tronco=(.620, .292), topo=1.235, braco=(.300, .280), perna=(.292, .262), cabeca=(.374, .358, .362))
 ESC = M["cabeca"][2] / .54                                                 # unidade do rosto pintado
-GENTE = {"BASE": dict(pele="F8EEE1", casaco="D9730C", calca="46516A", sapato="332A28", bone="2F3A52")}
+# BASE = protagonista aprovado em 24/12/2026: nao mudar. Os outros usam a MESMA geometria; so muda a cor (vizinhos apagados, para o protagonista saltar).
+GENTE = {"BASE": dict(pele="F8EEE1", casaco="D9730C", calca="46516A", sapato="332A28", bone="2F3A52"),
+         "AMIGO": dict(pele="A9714B", casaco="2E7F78", calca="3A3F4C", sapato="D9D2C2"),
+         "VIZ1": dict(pele="EBD9C4", casaco="98A4B2", calca="545E6C", sapato="38383E"),
+         "VIZ2": dict(pele="CF9C74", casaco="C4BBA8", calca="6A655C", sapato="463B34", bone="87909C"),
+         "VIZ3": dict(pele="7E5238", casaco="A3B09E", calca="4B535E", sapato="2C2A2A"),
+         "VIZ4": dict(pele="F0D7BE", casaco="B9A2A2", calca="575154", sapato="4A4444", bone="A99A86"),
+         "VIZ5": dict(pele="BC8760", casaco="8799AE", calca="3E4652", sapato="6A625A")}
 
 
 def anel(hx, hy, r, z, seg=6, apoio=.012):
@@ -84,10 +91,16 @@ def medidas():
     K.G.J.update(J)
 
 
+def barra(p):
+    """Tronco com a barra do casaco levada pela coxa: em pe nada muda, com o joelho alto a calca nao fura o pano."""
+    W = K.peso_torso(p); q = np.clip(1 - (p[:, 2] - .612) / .13, 0, 1) ** 1.2 * .52; e = np.clip(.5 + p[:, 0] / .10, 0, 1); W *= (1 - q)[:, None]
+    W[:, K.OSSOS.index("coxaE")] += q * e; W[:, K.OSSOS.index("coxaD")] += q * (1 - e); return W
+
+
 def gente(nome):
     f = GENTE[nome]; S = []; (tw, td), zt = M["tronco"], M["topo"]; bw, bd = M["braco"]; pw, pd = M["perna"]; ox = J["uarmE"][0]; px = J["coxaE"][0]
     def por(vf, c, mat, W, uv=None): S.append([vf[0], vf[1], np.broadcast_to(cor(c), (len(vf[0]), 3)).copy(), mat, W(vf[0]) if callable(W) else W] + ([uv] if uv is not None else []))
-    por(bloco(tw, td, .612, zt, .030, 12, forma=lambda t: (.985 + .015 * min(1, t * 1.5), 1)), f["casaco"], "casaco_t", K.peso_torso)
+    por(bloco(tw, td, .612, zt, .030, 12, forma=lambda t: (.985 + .015 * min(1, t * 1.5), 1)), f["casaco"], "casaco_t", barra)
     for l, s in (("E", 1), ("D", -1)):
         def solto(vf, c, mat, W, perna=False):                               # impressao em coordenada propria da peca: nao sofre com a pose
             uv = np.c_[(vf[0][:, 0] - J[("coxa" if perna else "uarm") + l][0]) * s, vf[0][:, 2]]; p = K.abre(vf[0], l, perna); por((p, vf[1]), c, mat, W, uv)

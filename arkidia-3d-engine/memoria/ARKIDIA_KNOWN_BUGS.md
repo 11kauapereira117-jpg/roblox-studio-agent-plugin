@@ -57,3 +57,9 @@
 
 ## Ombro solto e joelho dobrado em boneco com medidas novas (V1.5)
 - Causa: o exportador grava as juntas antes de criar o corpo. Solucao: `medidas()` antes de `exportar`.
+
+## Integracao da V1.5
+- Blender fechava ao exportar cenario: material lido da copia avaliada depois de apagada -> ler do objeto original (`material_slots`).
+- Sombra de contato invisivel: a mancha feita para o pe antigo ficava toda embaixo do sapato em bloco -> `mancha` maior e mais firme em `palco15.gd`.
+- Calca riscando a barra do casaco ao andar: barra presa so ao tronco -> peso dividido com a coxa (`barra` em `gente15.py`).
+- Bracos se atravessando entre duas pessoas: corpo tem 1,2 m de largura -> distancia minima cobrada no plano.

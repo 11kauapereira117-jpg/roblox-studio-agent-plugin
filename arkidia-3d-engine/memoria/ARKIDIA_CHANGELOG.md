@@ -1,5 +1,9 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 24/12/2026: WORLDS 3D V1.5 integrada ao diretor de roteiro
+- Personagem aprovado. Novos: `cena15.gd` (diretor), `cenario15.py` + `mapas/`, `blocos15.sh`, universos em `palco15.gd`. `roteiro12.py` (so WORLDS 3D) ganhou distancia minima, chao livre, camera sem gente na frente, toque, objeto na mao e aviso de ritmo.
+- Os demais motores nao foram alterados.
+
 ## 24/12/2026: WORLDS 3D V1.5, habitante de blocos medido na referencia (EXPERIMENTAL)
 - Tudo em `mundos3d/v15/`, por cima da V1.4 (cujos 3 modelos foram reprovados). Corpo novo, acabamento fosco, rosto discreto, repouso mais quieto. 12.214 vertices. Nenhum outro motor mudou.
 
