@@ -7,7 +7,8 @@ Fonte automatica: `perfis/motores.json` (lista de arquivos por perfil). Conferir
 | ARKIDIA_YOUTUBE_LONG | `godot_longo/`, `producao/longo*.py`, `producao/direcao_longa.py`, `perfis/ARKIDIA_YOUTUBE_LONG.json` | `ARKIDIA_YOUTUBE_LONG_V1.0_STABLE` | `68134d2` | episodio 1 (10 min 6 s), aprovado |
 | ARKIDIA_SHORTS_3D | `arkidia/`, `godot/`, `producao/diretor.py`, `producao/direcao.py`, `producao/episodio.py`, `perfis/tiktok_facebook.json` e `perfis/curto.json` | `ARKIDIA_SHORTS_3D_V1.0_STABLE` | `2878690` | "O monstro dancarino" e "O problema dos clones", publicados |
 | ARKIDIA_SHORTS_2D | `godot2d/`, `producao/dois_d.py`, `perfis/curto2d.json` | `ARKIDIA_SHORTS_2D_V1.0_STABLE` | `2878690` | previa de 10 s; nunca fez episodio completo |
-| ARKIDIA_WORLDS_3D | `mundos3d/` (ramo `claude/experimento-hibrido-25d`, nunca apagar) | `ARKIDIA_WORLDS_3D_V1.0_STABLE` | `54ebea1eefc37a3359b4e306d566f45b8a77858e` | restaurado em pasta limpa, imagem igual a da previa aprovada; ainda sem episodio completo |
+| ARKIDIA_WORLDS_3D | `mundos3d/` (ramo `claude/experimento-hibrido-25d`, nunca apagar) | `ARKIDIA_WORLDS_3D_V1.1_STABLE` | `2cdd2fa4455066118eba16bf68a84a5f38dc778c` | trilha automatica aprovada; primeiro episodio completo (panetone) |
+| ARKIDIA_WORLDS_3D (anterior) | `mundos3d/` (ramo `claude/experimento-hibrido-25d`, nunca apagar) | `ARKIDIA_WORLDS_3D_V1.0_STABLE` | `54ebea1eefc37a3359b4e306d566f45b8a77858e` | restaurado em pasta limpa, imagem igual a da previa aprovada; ainda sem episodio completo |
 
 Clones foi feito no commit `f702e81`, tambem guardado no historico.
 

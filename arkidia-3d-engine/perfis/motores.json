@@ -157,16 +157,20 @@
    }
   },
   "ARKIDIA_WORLDS_3D": {
-   "situacao": "APROVADO PARA O PRIMEIRO TESTE COMERCIAL (24/12/2026)",
+   "situacao": "V1.1 APROVADO: trilha automatica (24/12/2026)",
    "estavel": {
-    "tag": "ARKIDIA_WORLDS_3D_V1.0_STABLE",
-    "commit": "54ebea1eefc37a3359b4e306d566f45b8a77858e"
+    "tag": "ARKIDIA_WORLDS_3D_V1.1_STABLE",
+    "commit": "2cdd2fa4455066118eba16bf68a84a5f38dc778c"
    },
    "arquivos": [
     "mundos3d/",
     "biblioteca/som/"
    ],
-   "aceitos": {}
+   "aceitos": {},
+   "anterior": {
+    "tag": "ARKIDIA_WORLDS_3D_V1.0_STABLE",
+    "commit": "54ebea1eefc37a3359b4e306d566f45b8a77858e"
+   }
   }
  }
 }
