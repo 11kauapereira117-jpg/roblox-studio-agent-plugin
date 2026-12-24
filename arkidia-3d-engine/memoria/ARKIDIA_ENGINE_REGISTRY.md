@@ -25,7 +25,7 @@ As tags com esses nomes ainda NAO estao no GitHub: a sessao de 24/12/2026 nao ti
 |---|---|---|
 | Codigo, personagens, cenarios, movimentos, sons, fontes, narracao e direcao do ep. 1 | repositorio, ramo `claude/clever-curie-sh23fc` | sim |
 | 193 cenas desenhadas do ep. 1 em 1080p (33 pacotes, 1,44 GB) | rascunho de release `longo-ep01_desenhos-v1` (id 495457622); somas em `ep01_pacotes.sha256` | 33 de 33 somas iguais; 193 de 193 planos; 14.556 de 14.556 quadros |
-| Quadros e videos dos curtos | rascunhos `video-clones`, `quadros-clones-1080`, `video-segunda_voz`, `quadros-segunda_voz-720`, `video-prova`, `quadros-prova-1080`, `video-abertura_*`, `video-quiet_town*` | existem; conteudo nao reconferido |
+| Quadros e videos dos curtos | rascunhos `video-clones`, `quadros-clones-1080`, `video-segunda_voz`, `quadros-segunda_voz-720`, `video-prova`, `quadros-prova-1080`, `video-abertura_*`, `video-quiet_town*` | 470 de 470 arquivos com soma igual (`shorts_backups.sha256`) |
 
 Rascunho de release so aparece para quem administra o repositorio. NAO apagar nem publicar.
 O MP4 final do ep. 1 (332 MB, SHA-256 em `ep01_pacotes.sha256`) NAO esta no GitHub: a sessao nao pode criar releases e o video e inedito num repositorio publico. O usuario deve guardar o arquivo entregue; sem ele, o guia remonta o video a partir dos pacotes.

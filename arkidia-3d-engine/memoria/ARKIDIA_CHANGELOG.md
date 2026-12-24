@@ -1,5 +1,8 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 24/12/2026: ponto de restauracao do SHORTS_3D
+- Backups antigos conferidos e restauracao provada do zero. Nenhum codigo de motor mudou.
+
 ## 24/12/2026: consolidacao
 - Versoes estaveis dos tres perfis (commit completo no registro; tags pendentes no GitHub). `producao/motor.py`, `perfis/motores.json` e `testes/test_motores.py` guardam a separacao.
 - `producao/direcao.py` devolvido ao 3D; o do longo agora e `producao/direcao_longa.py`. Roteiro do ep. 1 saiu identico.

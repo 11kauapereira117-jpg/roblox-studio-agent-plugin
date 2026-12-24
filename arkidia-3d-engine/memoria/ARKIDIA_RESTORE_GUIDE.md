@@ -13,7 +13,7 @@ Sem o `motor.py`: `git worktree add /abs/pasta_nova COMMIT`; o commit de cada ve
     docker build -t arkidia:godot -f producao/Dockerfile producao
     python3 -m venv /abs/venv && /abs/venv/bin/pip install -r producao/requisitos.txt
 Godot 4.8: baixar de ARKIDIA_ENGINE_REGISTRY.md e conferir a soma. Modelos de voz em uma pasta com `kokoro-v1.0.onnx`, `voices-v1.0.bin` e `ouvido/` (`producao/colab.py`, funcao `instalar_voz`, baixa e confere). Com narracao pronta, o longo nao usa esses modelos.
-3D: `producao/local.py --preparar` instala tambem o Blender.
+3D: comandos provados em ARKIDIA_SHORTS_3D_MEMORY.md, secao "Ponto de restauracao".
 
 ## 4. Conferir o longo sem refazer o episodio
     python3 producao/longo.py episodios/ep01_desenhos --obra /abs/obra --python /abs/venv/bin/python --voz /abs/voz --godot /abs/Godot --caixa arkidia:godot --so 240,4000,9000

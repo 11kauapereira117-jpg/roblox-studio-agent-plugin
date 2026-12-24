@@ -11,6 +11,7 @@
 | Longo | Termos comerciais da voz do Lovable nao verificados | usuario confirmar na pagina de termos |
 | Todos | Uso comercial diario do GitHub Actions e um risco | ver `../REGRAS.md` |
 | 2D | Pose nas emendas muda se `--partes` mudar | manter o mesmo numero num video |
+| 3D | `local.py --preparar` falha na versao estavel: dois arquivos `colab.py`, o de `godot/` e achado primeiro | carregar `import colab, local` nessa ordem; corrigir em `local.py` na proxima versao do 3D |
 | 3D | Mais itens em aberto | `../ESTADO.md`, secao "Em aberto" |
 
 ## Resolvidos (causa -> solucao)

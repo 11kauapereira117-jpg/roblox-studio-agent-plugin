@@ -11,6 +11,20 @@ Vertical 1080x1920, personagens 3D estilizados, edicao rapida, humor, acontecime
 - Publicados: "O problema dos clones" e "O monstro dancarino". Existe um rascunho de Facebook que NAO deve ser publicado.
 - Todo video do canal deve chamar para outro video e manter a mesma voz.
 
+## Ponto de restauracao (provado em 24/12/2026, antes da evolucao do motor)
+Versao: commit `2878690fa93b520568aa562d46ae7411daa7f452`. A partir de `arkidia-3d-engine/`:
+
+    python3 producao/motor.py abrir ARKIDIA_SHORTS_3D /abs/estavel
+    cd /abs/estavel/arkidia-3d-engine/producao
+    ARKIDIA_FERRAMENTAS=/abs/fer ARKIDIA_CAIXA=arkidia:godot python3 -c "import colab, local; local.preparar()"
+    ARKIDIA_FERRAMENTAS=/abs/fer ARKIDIA_CAIXA=arkidia:godot ARKIDIA_OBRA=/abs/obra python3 -c "import sys, colab, local; sys.argv = ['local.py', '/abs/estavel/arkidia-3d-engine/episodios/teste_10s', '--partes', '2']; local.main()"
+
+A primeira linha com `preparar` instala Blender, Godot e vozes. Nessa versao usar sempre `import colab, local` nessa ordem: `local.py --preparar` direto falha (ver KNOWN_BUGS).
+Prova: ferramentas baixadas do zero; `teste_10s` completo ate o MP4; planos a3, m2 e b2 do monstro dancarino (53 quadros) iguais aos do video publicado (PSNR 34 a 44 dB, so compressao).
+Backups antigos: 470 de 470 arquivos (3,5 GB) baixados com soma igual; lista em `shorts_backups.sha256`.
+Monstro dancarino: tempos e sons finais em `episodios/monstro_dancarino/pronto/`. O MP4 dele NAO esta no GitHub; os quadros podem ser refeitos por esta versao.
+Clones: MP4, trilhas e quadros estao nos rascunhos; o motor daquele dia e `f702e81` (nao redesenhado neste teste).
+
 ## Medido
 Clones: 2 h 34 min do pedido a entrega. "A prova": 57 min (meta de 20 a 35 NAO atingida; maquinas paradas na instalacao e rodadas de correcao). Teste de 10 s: 62 s de producao.
 Aprovar em 540x960; 1080x1920 so depois de aprovado.
