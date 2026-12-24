@@ -88,10 +88,11 @@ T = """0 0.74 NO DIA EM QUE
 83.42 84.8 DO MEU|*ARMÁRIO*"""
 # poucos sons, e so onde a historia pede; nenhum sopro nas trocas de cena (era o chiado)
 S = """.05 bicho .30;.34 impacto .50;8.62 impacto .30;15.40 toc .85;20.38 bicho_baixo .26;22.80 bicho .30;23.02 impacto .34
-35.14 grave .20;40.34 coracao .26;42.2 coracao .30;50.90 grave .22;53.84 bicho_baixo .16;55.75 impacto .34;57.04 bicho .28;60.0 grave .24
-67.24 impacto .42;67.26 bicho .28;68.98 vidro_quebra .34;76.60 toc .80;85.45 toc 1.0;87.35 range_porta .34;87.9 grave .40;89.15 bicho_baixo .22"""
+35.14 grave .12;40.34 coracao .26;42.2 coracao .30;50.90 grave .12;53.84 bicho_baixo .16;55.75 impacto .34;57.04 bicho .20;60.0 grave .10
+67.24 impacto .42;67.26 bicho .20;68.98 vidro_quebra .34;76.60 toc .80;85.45 toc 1.0;87.35 range_porta .34;87.9 grave .40;89.15 bicho_baixo .22"""
 M = [[0, 15.3, "misterio", .20], [16.9, 32.3, "misterio", .18], [32.0, 52.6, "medo", .22], [52.3, 70.4, "tensao", .22], [70.0, 76.5, "triste", .20], [78.0, 84.6, "medo", .20]]
-N = [[0, 1.3], [1.6, 1.2], [4.6, .8], [14.6, .7], [15.2, 0], [17, .6], [20, .7], [20.4, 1.2], [24.8, 1.1], [26, .7], [32, .7], [35, .8], [43, 1.1], [47.9, .7], [52, 1.0], [55.7, 1.5], [58.7, 1.0], [62.5, 1.1], [63, .6], [66.8, .9], [67.2, 1.6], [70, 1.3], [70.5, .8], [76, .6], [78.2, .7], [81.8, .9], [83.4, .7], [84.6, 0], [90, 0]]
+N = [[0, 1.3], [1.6, 1.2], [4.6, .8], [14.6, .7], [15.2, 0], [17, .6], [20, .7], [20.4, 1.2], [24.8, 1.1], [26, .7], [32, .7], [35, .8], [43, 1.1], [47.9, .7], [52, .8], [55.7, 1.0], [58.7, .7], [62.5, .8], [63, .6], [66.8, .9], [67.2, 1.1], [70, 1.1], [70.5, .8], [76, .6], [78.2, .7], [81.8, .9], [83.4, .7], [84.6, 0], [90, 0]]
 TOC = [[b + .36 * i, b + .36 * i + (.34 if i < 2 else .5), "*TOC*", .24] for b in (15.40, 76.60, 85.45) for i in range(3)]
-json.dump(dict(altura=.745, limpo=True, nivel=N, legendas=[[float(a), float(b), t] for a, b, t in (l.split(" ", 2) for l in T.split("\n"))] + TOC,
+ALTO = {"SEM *PISCAR*": .13, "*CINCO ANOS*|ANTES": .15, "NAQUELE MOMENTO": .15, "*ENTENDI*": .15}                # closes: a legenda sobe para nao cobrir a boca
+json.dump(dict(altura=.745, limpo=True, crf=21, nivel=N, legendas=[[float(a), float(b), t, *([ALTO[t]] if t in ALTO else [])] for a, b, t in (l.split(" ", 2) for l in T.split("\n"))] + TOC,
                sons=[[float(t), n, float(v), .5] for t, n, v in (x.split() for l in S.split("\n") for x in l.split(";"))], musica=M), open(sys.argv[1], "w"), ensure_ascii=False)

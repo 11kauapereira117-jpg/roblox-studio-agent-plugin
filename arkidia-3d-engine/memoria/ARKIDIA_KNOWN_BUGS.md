@@ -32,3 +32,6 @@
 | Longo | MP4 de 449 MB passou do limite de envio | CRF baixo -> CRF 22, 332 MB |
 | Longo | `montar` falha sem `falas/` | a obra precisa do passo `--so_tempo` antes |
 | Longo | Erro no codigo do palco deixava o Godot aberto | `dois_d.py` encerra ao ver SCRIPT ERROR |
+| Curtos 3D | Chiado no fundo | sopros `ar_*`, `amb_sombrio` e o volume automatico do loudnorm -> `limpo: true` (corte dos agudos e ganho fixo) |
+| Curtos 3D | Mao solta do braco no boneco de braco comprido | `reach` nao vale para os `pai_braco*` -> usar clipes prontos |
+| Curtos 3D | Pai piscava em "sem piscar" | `estatua: true` tira a piscada do boneco |

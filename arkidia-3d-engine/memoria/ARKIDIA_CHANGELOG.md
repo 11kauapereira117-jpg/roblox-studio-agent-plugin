@@ -1,5 +1,8 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 24/12/2026: SHORTS_3D hibrido (EXPERIMENTAL, ramo `claude/experimento-hibrido-25d`)
+- Novos: `hibrido/originais/episodio.py`, direcao e pistas do Sombra, coleira, armario e moldura, som `toc`. `horror.py`: modo `limpo`. Episodio completo entregue; versao estavel nao mudou.
+
 ## 24/12/2026: SHORTS_3D, perfil HORROR (EXPERIMENTAL, aguarda aprovacao; a versao estavel nao mudou)
 - Novos, so do 3D: `arkidia/gente.py`, `guardiao.py`, `encenar.py` (contato de maos e pes), `palco_horror.py`; `producao/horror.py` (som e legenda), `desenhar.py`, `amostra.py`, `preparar_gente.py`.
 - `episodio.py`, `movimento.py`, `exportar.py`: ganchos. Prova: 10 planos do Monstro Dancarino com impressao digital identica antes e depois.

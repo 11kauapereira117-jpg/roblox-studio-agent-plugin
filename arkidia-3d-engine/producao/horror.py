@@ -152,7 +152,7 @@ def volume_final(wav, P):
     if not P.get("limpo"):
         return "loudnorm=I=-14:TP=-1.2:LRA=9"
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
-    return f"volume={-14.0 - float(json.loads(r[r.rindex('{'):])['input_i']):.2f}dB,alimiter=limit=0.87:attack=3:release=60:level=disabled"
+    return f"volume={-14.0 - float(json.loads(r[r.rindex('{'):])['input_i']):.2f}dB,alimiter=limit=0.80:attack=3:release=60:level=disabled"
 
 
 def ass(P, w, h, arq):
@@ -186,7 +186,7 @@ if __name__ == "__main__":
     ass(P, w, h, a.saida + ".ass")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(a.fps), "-i", a.quadros + "/%05d.jpg", "-i", a.saida + ".wav",
                     "-vf", f"scale={w}:{h}:flags=lanczos,unsharp=5:5:0.45,ass={a.saida}.ass:fontsdir={FONTES},format=yuv420p", "-af", volume_final(a.saida + ".wav", P), "-ar", "48000",
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-metadata:s:a:0", "language=por", "-movflags", "+faststart", "-t", f"{d:.3f}", a.saida], check=True)
+                    "-c:v", "libx264", "-preset", "medium", "-crf", str(P.get("crf", 18)), "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-metadata:s:a:0", "language=por", "-movflags", "+faststart", "-t", f"{d:.3f}", a.saida], check=True)
     fala = np.abs(voz) > .05
     db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
     print(f"{n} quadros, {d:.2f} s; durante a fala a voz esta {db(voz[fala]) - db(resto.mean(1)[fala]):.1f} dB acima do resto")

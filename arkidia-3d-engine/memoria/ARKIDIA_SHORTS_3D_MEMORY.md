@@ -41,3 +41,11 @@ Massinha, brinquedo, pastel, tudo arredondado; stickman; humano arredondado feit
 - Legenda: Anton amarela com contorno preto, destaque branco, centro em 66% da altura.
 - Medido em 24/12/2026 (4 processadores, sem placa de video): 240 quadros 720x1280 em 10 min por versao; do pedido as duas aberturas, 64 min (inclui criar personagens, criaturas e quarto).
 - Em aberto: a rua (`avenida`) ainda tem cara de desenho perto do quarto; cena "ao nascer" merece um berco.
+
+## HIBRIDO (humanos 2D originais + criaturas e cenarios 3D), identidade aprovada para teste em 24/12/2026
+- Fluxo: `hibrido/originais/episodio.py DIRECAO OBRA roteiro|atores|montar CENA|conferir`; cenario por `hibrido/fazer.py exportar`; desenho por `hibrido/fazer.py desenhar`; som e legenda por `producao/horror.py`. Direcao modelo: `episodios/sombra_tres_batidas/hibrido.py` + `pistas.py`.
+- Refazer plano: exportar numa obra nova, `SO="a1 b2"` na montagem, desenhar so aqueles quadros. Nunca misturar versoes dentro de um plano.
+- Som: pistas com `limpo`, `nivel` (curva da trilha) e poucos efeitos. Trilha muda nas tres batidas (`toc`) e antes da revelacao.
+- Close: legenda sobe (quarto item) para nao cobrir a boca. Sempre dois olhos inteiros.
+- Medido: 2.694 quadros 720x1280; desenho ~1,4 a 2 s por quadro sem placa de video (77 min a primeira passada, 25 min as cenas finais e refeitas); humanos do episodio em 78 s; montagem ~2 min; MP4 ~1 min.
+- Gargalo: desenho do Godot. Proposta: nao rodar amostras junto (dobrou o tempo do primeiro bloco) e desenhar as cenas calmas so depois da direcao fechada.
