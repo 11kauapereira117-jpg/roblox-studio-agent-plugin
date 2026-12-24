@@ -16,3 +16,5 @@ Camada nova por cima da V1.1, que fica intacta. Cena nova herda de `palco12.gd`;
 Biblioteca: os `.glb` de `../exportar.py` e do episodio, mais `atores.*` e `pecas12.glb`, na mesma pasta com `Anton.ttf`.
 Ordem: `corpo.py` · `amostra.sh` · desenho pequeno com `--vigia ARQ --passos ARQ --passo 2` · `confere.py` · `blocos12.sh BIB SAIDA CENA.gd|- "ARGS" 0-59 60-119 ...` · `junta12.sh` · `som12.py`.
 Desligar para ganhar tempo: `--ssao 0`, `--lente 0`.
+
+Roteiro -> plano -> fichas -> cena: `ROTEIRO.md` (passo obrigatorio antes de desenhar).

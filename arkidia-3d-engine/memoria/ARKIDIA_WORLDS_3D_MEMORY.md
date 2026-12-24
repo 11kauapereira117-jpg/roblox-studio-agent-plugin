@@ -113,6 +113,16 @@ ESTIMATIVA: episodio de 97 s passaria de 8,4 para uns 16 min de desenho, e o tot
 ### Pendente
 Converter o resto do elenco (so TEL, CHEF, MENINA e DONA foram conferidos); vitrines ainda lisas; velocidade; checar letreiro coberto; legenda na faixa .60 a .74 cobre o Tel em plano aberto (descer ou subir naquele plano).
 
+## Direcao de roteiro e cenas: PADRAO OBRIGATORIO (pedido do usuario, 24/12/2026)
+Todo roteiro passa por `mundos3d/v12/roteiro12.py` antes de qualquer desenho. Formato, passos e tabela de regras em `mundos3d/v12/ROTEIRO.md`; modelo em `mundos3d/v12/exemplo/coxinha.json`.
+1. Uma crise so, de 60 a 120 s (inicio, escalada, climax, virada). Nunca resumo de vida. Regra absurda no 1o ato, pista visual que so faz sentido no terco final, fecho em eco (responde ou inverte a promessa).
+2. Visual do protagonista fixo. Pelo menos um secundario com nome, funcao e fala curta.
+3. Mapa da cena antes da camera (quem a esquerda e a direita, olhar, ameaca, luz). Eixo so se quebra com motivo dramatico escrito.
+4. Cada corte: revelar escala, aproximar ameaca, mostrar reacao ou quebrar expectativa. Alternar macro, camera baixa e geral com sombra. Ninguem parado so falando.
+5. Cada cena leva intencao da fala, reacao fisica e gancho sonoro.
+6. Entregar por corte: Beat/Funcao, Mapa Espacial, Enquadramento & Movimento, Acao/Reacao, Fala/Audio, Ligacao com o Proximo Corte. Mostrar as fichas ao usuario ANTES do desenho.
+Aprendido no teste: corte no rosto de quem olha para tras mostrava a nuca (agora olha por cima do ombro); gigante no ceu sem predios em volta perde o tamanho; pessoa pequena perto da lente com o gigante atras e o melhor plano de escala; ameaca no ar precisa de circulo escuro no chao.
+
 ## Filosofia narrativa (pedido do usuario; roteiro vem dele com o ChatGPT)
 Gancho absurdo; UM conflito principal; personagens com personalidade; dialogo natural; humor de situacao brasileiro; constrangimento e quebra de expectativa; meme pontual; escolhas que facam comentar; climax de verdade; desfecho inteligente ou engracado.
 Sem palavrao como formula de humor. Sao possibilidades, nunca lista obrigatoria nem repeticao de episodio em episodio.

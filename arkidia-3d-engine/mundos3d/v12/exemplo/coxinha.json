@@ -1,0 +1,1399 @@
+{
+ "titulo": "Demonstracao: o que cai volta gigante",
+ "aviso": "Teste do diretor de roteiro. Nao e episodio aprovado.",
+ "crise": "Tel derruba uma coxinha e tem menos de um minuto para escapar da versao gigante que cai atras dele",
+ "regra": {
+  "frase": "Nesta avenida, tudo que cai no chao volta gigante do ceu, em cima de quem derrubou.",
+  "corte": "a3"
+ },
+ "pista": {
+  "objeto": "balde",
+  "planta": "a2",
+  "paga": "d5",
+  "sentido": "o balde de pipoca que Tel tambem derrubou, e ninguem comentou, e o proximo a cair"
+ },
+ "eco": {
+  "modo": "inverte",
+  "abre": "a2",
+  "fecha": "d6",
+  "promessa": "Relaxa, Nando, foi so uma coxinha.",
+  "fecho": "Relaxa, Nando, foi so uma pipoca. (e a sombra cobre os dois)"
+ },
+ "elenco": {
+  "TEL": {
+   "nome": "Tel",
+   "papel": "protagonista",
+   "modelo": "TEL"
+  },
+  "NANDO": {
+   "nome": "Nando",
+   "papel": "secundario",
+   "funcao": "padeiro que conhece a regra e avisa tarde demais",
+   "modelo": "CHEF"
+  }
+ },
+ "lugares": {
+  "avenida": {
+   "corredor": 5.0
+  }
+ },
+ "coisas": {
+  "coxinhinha": {
+   "peca": "coxinha",
+   "altura": 14,
+   "raio": 5.2,
+   "chaves": [
+    {
+     "em": "a1",
+     "pos": [
+      -0.25,
+      1.0,
+      -5.2
+     ],
+     "escala": 0.016
+    },
+    {
+     "em": "a1+0.45",
+     "pos": [
+      -0.25,
+      0.062,
+      -5.2
+     ],
+     "escala": 0.016,
+     "modo": "cai"
+    }
+   ],
+   "ate": "b3"
+  },
+  "balde": {
+   "peca": "pipoca",
+   "altura": 0.34,
+   "raio": 0.15,
+   "chaves": [
+    {
+     "em": "a1",
+     "pos": [
+      0.12,
+      0.062,
+      -5.45
+     ],
+     "escala": 1.0
+    }
+   ],
+   "ate": "d5"
+  },
+  "coxona": {
+   "peca": "coxinha",
+   "altura": 14,
+   "raio": 5.2,
+   "chaves": [
+    {
+     "em": "a5",
+     "pos": [
+      0,
+      46,
+      -9
+     ]
+    },
+    {
+     "em": "b2",
+     "pos": [
+      0,
+      17,
+      -14
+     ]
+    },
+    {
+     "em": "b5",
+     "pos": [
+      0,
+      15,
+      -13
+     ]
+    },
+    {
+     "em": "b6",
+     "pos": [
+      -0.3,
+      14.5,
+      -3
+     ]
+    },
+    {
+     "em": "c1",
+     "pos": [
+      -0.3,
+      14,
+      -3.5
+     ]
+    },
+    {
+     "em": "c3+1.2",
+     "pos": [
+      0,
+      13,
+      -8
+     ]
+    },
+    {
+     "em": "c4+0.5",
+     "pos": [
+      0,
+      0.05,
+      -11.5
+     ],
+     "modo": "cai"
+    }
+   ]
+  },
+  "baldao": {
+   "peca": "pipoca",
+   "altura": 0.34,
+   "raio": 0.15,
+   "chaves": [
+    {
+     "em": "d5",
+     "pos": [
+      0.3,
+      16,
+      -9
+     ],
+     "escala": 30
+    },
+    {
+     "em": "d6",
+     "pos": [
+      0.3,
+      14,
+      -6
+     ],
+     "escala": 30
+    },
+    {
+     "em": "d6+3.4",
+     "pos": [
+      0.3,
+      2.3,
+      1.4
+     ],
+     "escala": 30,
+     "modo": "cai"
+    }
+   ]
+  }
+ },
+ "poeira": [
+  {
+   "em": "c4+0.5",
+   "pos": [
+    0,
+    -11.5
+   ],
+   "r": 7.4
+  }
+ ],
+ "escuro": [
+  [
+   "a5",
+   0
+  ],
+  [
+   "b1",
+   0.8
+  ],
+  [
+   "c4+0.5",
+   0.9
+  ],
+  [
+   "c4+0.7",
+   0
+  ],
+  [
+   "d5",
+   0
+  ],
+  [
+   "d6+1.8",
+   1.3
+  ]
+ ],
+ "cenas": [
+  {
+   "id": "C1",
+   "titulo": "A coxinha cai",
+   "ato": "inicio",
+   "tensao": 2,
+   "lugar": "avenida",
+   "musica": "carefree",
+   "mapa": {
+    "pos": {
+     "TEL": [
+      -0.55,
+      -6
+     ],
+     "NANDO": [
+      0.6,
+      -6
+     ]
+    },
+    "eixo": [
+     "TEL",
+     "NANDO"
+    ],
+    "ameaca": "o ceu acima dos dois, ainda vazio; a coxinha no chao, entre eles e a camera"
+   },
+   "cortes": [
+    {
+     "id": "a1",
+     "dur": 1.6,
+     "plano": "macro",
+     "altura": "olho",
+     "foco": [
+      "coxinhinha"
+     ],
+     "funcao": "aproximar ameaca",
+     "beat": "o erro que comeca tudo",
+     "reacao": "a coxinha bate no chao e o som para a conversa",
+     "liga": {
+      "tipo": "som",
+      "texto": "o baque corta para a cara dos dois"
+     },
+     "som": {
+      "ganchos": [
+       [
+        0.45,
+        "pesado",
+        0.5
+       ],
+       [
+        1.5,
+        "grilo",
+        0.3
+       ]
+      ]
+     },
+     "golpe": 0.45
+    },
+    {
+     "id": "a2",
+     "dur": 2.7,
+     "plano": "aberto",
+     "altura": "olho",
+     "foco": [
+      "TEL",
+      "NANDO"
+     ],
+     "funcao": "quebrar expectativa",
+     "beat": "promessa: nao foi nada",
+     "reacao": "Tel abre os bracos e da de ombros; Nando trava olhando o chao",
+     "liga": {
+      "tipo": "resposta",
+      "texto": "Nando responde com a regra"
+     },
+     "som": {
+      "ganchos": [
+       [
+        2.3,
+        "grilo",
+        0.3
+       ]
+      ],
+      "trilha": "cai"
+     },
+     "atores": {
+      "TEL": {
+       "faz": "que_isso",
+       "sente": "amarelo",
+       "olha": "NANDO"
+      },
+      "NANDO": {
+       "faz": "maoscabeca12",
+       "sente": "susto",
+       "olha": "chao",
+       "em": 0.2
+      }
+     },
+     "fala": [
+      {
+       "quem": "TEL",
+       "texto": "Relaxa, Nando, foi só uma coxinha.",
+       "intencao": "minimizar, com riso amarelo",
+       "em": 0.15
+      }
+     ],
+     "mostra": [
+      "coxinhinha",
+      "balde"
+     ]
+    },
+    {
+     "id": "a3",
+     "dur": 2.7,
+     "plano": "close",
+     "altura": "olho",
+     "foco": [
+      "NANDO"
+     ],
+     "funcao": "aproximar ameaca",
+     "beat": "a regra absurda",
+     "reacao": "Nando se inclina para Tel e aponta para cima",
+     "liga": {
+      "tipo": "resposta",
+      "texto": "Tel ri da regra"
+     },
+     "som": {
+      "ganchos": [
+       [
+        2.2,
+        "estalo",
+        0.4
+       ]
+      ]
+     },
+     "atores": {
+      "NANDO": {
+       "faz": "aponta",
+       "sente": "medo",
+       "olha": "TEL"
+      }
+     },
+     "fala": [
+      {
+       "quem": "NANDO",
+       "texto": "Aqui, o que cai volta gigante!",
+       "intencao": "avisar em panico, quase sussurrando",
+       "em": 0.1
+      }
+     ],
+     "move": "aproxima"
+    },
+    {
+     "id": "a4",
+     "dur": 1.9,
+     "plano": "medio",
+     "altura": "olho",
+     "foco": [
+      "TEL"
+     ],
+     "funcao": "mostrar reacao",
+     "beat": "Tel nao acredita",
+     "reacao": "Tel gargalha com o corpo todo",
+     "liga": {
+      "tipo": "escala",
+      "texto": "do riso dele para a sombra enorme"
+     },
+     "som": {
+      "ganchos": [
+       [
+        1.5,
+        "zumbido",
+        0.3
+       ]
+      ],
+      "trilha": "corta"
+     },
+     "atores": {
+      "TEL": {
+       "faz": "gargalhada",
+       "sente": "gargalhada"
+      }
+     },
+     "fala": [
+      {
+       "quem": "TEL",
+       "texto": "Gigante? Duvido!",
+       "intencao": "debochar",
+       "em": 0.1
+      }
+     ]
+    },
+    {
+     "id": "a5",
+     "dur": 2.6,
+     "plano": "geral",
+     "altura": "alta",
+     "foco": [
+      "TEL",
+      "NANDO"
+     ],
+     "funcao": "revelar escala",
+     "beat": "a sombra chega",
+     "reacao": "os dois param de se mexer dentro da sombra que cresce",
+     "liga": {
+      "tipo": "resposta",
+      "texto": "Tel levanta o rosto para ver o que tapou o sol"
+     },
+     "som": {
+      "ganchos": [
+       [
+        0.2,
+        "subida",
+        0.45
+       ]
+      ],
+      "silencio": true
+     },
+     "atores": {
+      "TEL": {
+       "faz": "olha_cima",
+       "sente": "susto",
+       "olha": "ceu",
+       "em": 1.1
+      },
+      "NANDO": {
+       "faz": "espanto",
+       "sente": "medo",
+       "olha": "ceu",
+       "em": 0.7
+      }
+     },
+     "move": "afasta"
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "titulo": "Ela segue quem derrubou",
+   "ato": "escalada",
+   "tensao": 6,
+   "elo": "portanto",
+   "causa": "Tel riu da regra em vez de juntar a coxinha, entao ela volta",
+   "lugar": "avenida",
+   "povo": "correr",
+   "musica": "scheming_weasel",
+   "mapa": {
+    "pos": {
+     "TEL": [
+      -0.55,
+      -6
+     ],
+     "NANDO": [
+      0.6,
+      -6
+     ]
+    },
+    "eixo": [
+     "TEL",
+     "NANDO"
+    ],
+    "ameaca": "a coxinha gigante no alto, atras deles, descendo"
+   },
+   "cortes": [
+    {
+     "id": "b1",
+     "dur": 1.6,
+     "plano": "close",
+     "altura": "baixa",
+     "foco": [
+      "TEL"
+     ],
+     "funcao": "mostrar reacao",
+     "beat": "Tel entende",
+     "reacao": "o queixo cai e os olhos sobem",
+     "liga": {
+      "tipo": "olhar",
+      "texto": "o que ele esta vendo"
+     },
+     "som": {
+      "ganchos": [
+       [
+        1.1,
+        "assobio_queda",
+        0.35
+       ]
+      ]
+     },
+     "atores": {
+      "TEL": {
+       "faz": "olha_cima",
+       "sente": "susto",
+       "olha": "ceu"
+      },
+      "NANDO": {
+       "faz": "espanto",
+       "sente": "medo",
+       "olha": "ceu"
+      }
+     },
+     "move": "aproxima"
+    },
+    {
+     "id": "b2",
+     "dur": 2.0,
+     "plano": "geral",
+     "altura": "baixa",
+     "foco": [
+      "coxona"
+     ],
+     "funcao": "revelar escala",
+     "beat": "a coxinha de 14 metros",
+     "reacao": "ela tapa o ceu entre os predios",
+     "liga": {
+      "tipo": "resposta",
+      "texto": "Nando grita o prazo"
+     },
+     "som": {
+      "ganchos": [
+       [
+        0.1,
+        "rugido",
+        0.4
+       ]
+      ]
+     },
+     "move": "aproxima"
+    },
+    {
+     "id": "b3",
+     "dur": 2.4,
+     "plano": "medio",
+     "altura": "olho",
+     "foco": [
+      "NANDO"
+     ],
+     "funcao": "aproximar ameaca",
+     "beat": "o prazo",
+     "reacao": "Nando sacode as maos e se vira para correr",
+     "liga": {
+      "tipo": "acao",
+      "texto": "ele comeca a correr e o corte pega a corrida"
+     },
+     "som": {
+      "ganchos": [
+       [
+        1.9,
+        "corre_desenho",
+        0.4
+       ]
+      ],
+      "trilha": "sobe"
+     },
+     "atores": {
+      "NANDO": {
+       "faz": "panico",
+       "sente": "grito",
+       "olha": "TEL"
+      },
+      "TEL": {
+       "faz": "solto",
+       "sente": "medo"
+      }
+     },
+     "fala": [
+      {
+       "quem": "NANDO",
+       "texto": "Tel, ela vai cair aqui! Corre!",
+       "intencao": "mandar, sem ar",
+       "em": 0.1
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "dur": 3.0,
+     "plano": "aberto",
+     "altura": "baixa",
+     "foco": [
+      "TEL",
+      "NANDO"
+     ],
+     "funcao": "aproximar ameaca",
+     "beat": "a fuga",
+     "reacao": "os dois correm para a camera com a sombra atras",
+     "liga": {
+      "tipo": "objeto",
+      "texto": "a sombra e a mesma coxinha, agora mais perto"
+     },
+     "som": {
+      "ganchos": [
+       [
+        2.5,
+        "zumbido",
+        0.3
+       ]
+      ]
+     },
+     "atores": {
+      "TEL": {
+       "faz": "correr",
+       "sente": "medo",
+       "vai": {
+        "para": [
+         -0.55,
+         -0.5
+        ],
+        "dur": 2.9
+       }
+      },
+      "NANDO": {
+       "faz": "correr",
+       "sente": "grito",
+       "vai": {
+        "para": [
+         0.6,
+         -0.5
+        ],
+        "dur": 2.9
+       }
+      }
+     },
+     "move": "segue",
+     "mostra": [
+      "coxona"
+     ]
+    },
+    {
+     "id": "b5",
+     "dur": 1.8,
+     "plano": "geral",
+     "altura": "olho",
+     "foco": [
+      "TEL",
+      "coxona"
+     ],
+     "funcao": "revelar escala",
+     "beat": "ela muda de rumo",
+     "reacao": "a coxinha desliza no ar para cima de Tel",
+     "liga": {
+      "tipo": "resposta",
+      "texto": "Tel percebe que e com ele"
+     },
+     "som": {
+      "ganchos": [
+       [
+        0.3,
+        "sobe",
+        0.4
+       ]
+      ]
+     },
+     "atores": {
+      "TEL": {
+       "faz": "espanto",
+       "sente": "susto",
+       "olha": "coxona"
+      },
+      "NANDO": {
+       "faz": "maoscabeca12",
+       "sente": "medo",
+       "olha": "coxona"
+      }
+     },
+     "move": "parado"
+    },
+    {
+     "id": "b6",
+     "dur": 2.5,
+     "plano": "medio",
+     "altura": "olho",
+     "foco": [
+      "TEL"
+     ],
+     "funcao": "mostrar reacao",
+     "beat": "a injustica",
+     "reacao": "Tel aponta para si mesmo, indignado",
+     "liga": {
+      "tipo": "resposta",
+      "texto": "Nando confirma a pior parte"
+     },
+     "som": {
+      "ganchos": [
+       [
+        2.1,
+        "estalo",
+        0.4
+       ]
+      ],
+      "trilha": "cai"
+     },
+     "atores": {
+      "TEL": {
+       "faz": "indignado",
+       "sente": "indignado",
+       "olha": "NANDO"
+      }
+     },
+     "fala": [
+      {
+       "quem": "TEL",
+       "texto": "Por que ela está me seguindo?",
+       "intencao": "indignacao, voz falhando",
+       "em": 0.1
+      }
+     ]
+    },
+    {
+     "id": "b7",
+     "dur": 2.4,
+     "plano": "close",
+     "altura": "olho",
+     "foco": [
+      "NANDO"
+     ],
+     "funcao": "quebrar expectativa",
+     "beat": "a letra miuda da regra",
+     "reacao": "Nando da um passo para longe de Tel",
+     "liga": {
+      "tipo": "acao",
+      "texto": "o passo para longe continua no plano aberto"
+     },
+     "som": {
+      "ganchos": [
+       [
+        1.9,
+        "boing",
+        0.35
+       ]
+      ]
+     },
+     "atores": {
+      "NANDO": {
+       "faz": "rendido",
+       "sente": "amarelo",
+       "olha": "TEL"
+      }
+     },
+     "fala": [
+      {
+       "quem": "NANDO",
+       "texto": "Porque foi você que derrubou.",
+       "intencao": "culpa empurrada, sem graca",
+       "em": 0.1
+      }
+     ]
+    },
+    {
+     "id": "b8",
+     "dur": 2.4,
+     "plano": "aberto",
+     "altura": "olho",
+     "foco": [
+      "TEL",
+      "NANDO"
+     ],
+     "funcao": "quebrar expectativa",
+     "beat": "o amigo se afasta",
+     "reacao": "Nando sai de fininho; Tel fica sozinho",
+     "liga": {
+      "tipo": "acao",
+      "texto": "Tel fica plantado e o corte sobe para mostrar a sombra em volta dele"
+     },
+     "som": {
+      "ganchos": [
+       [
+        1.9,
+        "trombone",
+        0.35
+       ]
+      ]
+     },
+     "atores": {
+      "NANDO": {
+       "faz": "rendido",
+       "sente": "amarelo",
+       "vai": {
+        "para": [
+         1.55,
+         -0.5
+        ],
+        "dur": 1.5,
+        "em": 0.1
+       }
+      },
+      "TEL": {
+       "faz": "que_isso",
+       "sente": "indignado",
+       "olha": "NANDO"
+      }
+     }
+    },
+    {
+     "id": "b9",
+     "dur": 2.3,
+     "plano": "geral",
+     "altura": "alta",
+     "foco": [
+      "TEL"
+     ],
+     "funcao": "revelar escala",
+     "beat": "o alvo",
+     "reacao": "o circulo de sombra fecha em volta de Tel",
+     "liga": {
+      "tipo": "impacto",
+      "texto": "a pancada vem no proximo ato"
+     },
+     "som": {
+      "ganchos": [
+       [
+        0.4,
+        "subida",
+        0.45
+       ]
+      ],
+      "trilha": "corta"
+     },
+     "atores": {
+      "TEL": {
+       "faz": "olha_cima",
+       "sente": "medo",
+       "olha": "ceu"
+      }
+     },
+     "move": "aproxima",
+     "golpe": 2.0,
+     "forca": 0.04
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "titulo": "Embaixo dela",
+   "ato": "climax",
+   "tensao": 10,
+   "elo": "mas",
+   "causa": "correr nao adianta, porque ela segue quem derrubou",
+   "lugar": "avenida",
+   "povo": "correr",
+   "musica": "run_amok",
+   "mapa": {
+    "pos": {
+     "TEL": [
+      -0.55,
+      -0.5
+     ],
+     "NANDO": [
+      1.55,
+      -0.5
+     ]
+    },
+    "eixo": [
+     "TEL",
+     "NANDO"
+    ],
+    "ameaca": "a coxinha logo atras e acima de Tel"
+   },
+   "cortes": [
+    {
+     "id": "c1",
+     "dur": 2.3,
+     "plano": "medio",
+     "altura": "baixa",
+     "foco": [
+      "TEL"
+     ],
+     "funcao": "mostrar reacao",
+     "beat": "sem saida",
+     "reacao": "Tel protege a cabeca e encolhe",
+     "liga": {
+      "tipo": "olhar",
+      "texto": "olha de canto e ve a textura gigante"
+     },
+     "som": {
+      "ganchos": [
+       [
+        1.8,
+        "rugido",
+        0.4
+       ]
+      ]
+     },
+     "atores": {
+      "TEL": {
+       "faz": "protege",
+       "sente": "medo",
+       "olha": "coxona"
+      },
+      "NANDO": {
+       "faz": "espanto",
+       "sente": "grito",
+       "olha": "coxona"
+      }
+     },
+     "fala": [
+      {
+       "quem": "TEL",
+       "texto": "Desculpa, coxinha! Desculpa!",
+       "intencao": "implorar",
+       "em": 0.1
+      }
+     ],
+     "move": "aproxima"
+    },
+    {
+     "id": "c2",
+     "dur": 1.7,
+     "plano": "macro",
+     "altura": "baixa",
+     "foco": [
+      "coxona"
+     ],
+     "funcao": "revelar escala",
+     "beat": "a casca",
+     "reacao": "a farinha gigante ocupa a tela inteira",
+     "liga": {
+      "tipo": "resposta",
+      "texto": "Nando tem uma ideia"
+     },
+     "som": {
+      "ganchos": [
+       [
+        0.1,
+        "zumbido",
+        0.4
+       ]
+      ]
+     },
+     "vista": 5.0,
+     "move": "aproxima"
+    },
+    {
+     "id": "c3",
+     "dur": 2.5,
+     "plano": "medio",
+     "altura": "olho",
+     "foco": [
+      "NANDO"
+     ],
+     "funcao": "aproximar ameaca",
+     "beat": "a ideia pessima",
+     "reacao": "Nando aponta para longe, gritando",
+     "liga": {
+      "tipo": "acao",
+      "texto": "Tel obedece e dispara"
+     },
+     "som": {
+      "ganchos": [
+       [
+        2.1,
+        "assobio_queda",
+        0.45
+       ]
+      ]
+     },
+     "atores": {
+      "NANDO": {
+       "faz": "aponta",
+       "sente": "grito",
+       "olha": "TEL"
+      },
+      "TEL": {
+       "faz": "correr",
+       "sente": "medo",
+       "vai": {
+        "para": [
+         -0.55,
+         2.2
+        ],
+        "dur": 1.4,
+        "em": 0.9
+       }
+      }
+     },
+     "fala": [
+      {
+       "quem": "NANDO",
+       "texto": "Pula, Tel! Agora! Pula!",
+       "intencao": "ordem curta, no limite",
+       "em": 0.1
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "dur": 2.6,
+     "plano": "geral",
+     "altura": "baixa",
+     "foco": [
+      "coxona"
+     ],
+     "funcao": "revelar escala",
+     "beat": "a queda",
+     "reacao": "ela esmaga o asfalto e a poeira engole a rua",
+     "liga": {
+      "tipo": "impacto",
+      "texto": "a onda da batida chega nos dois"
+     },
+     "som": {
+      "ganchos": [
+       [
+        0.5,
+        "pesado",
+        1.0
+       ],
+       [
+        0.5,
+        "estrondo",
+        0.9
+       ]
+      ],
+      "trilha": "corta"
+     },
+     "atores": {
+      "TEL": {
+       "faz": "protege",
+       "sente": "medo",
+       "pula": 0.45,
+       "em": 0.45
+      },
+      "NANDO": {
+       "faz": "protege",
+       "sente": "medo",
+       "pula": 0.35,
+       "em": 0.55,
+       "vai": {
+        "para": [
+         1.1,
+         2.2
+        ],
+        "dur": 0.9,
+        "em": 0
+       }
+      }
+     },
+     "golpe": 0.5,
+     "forca": 0.2
+    },
+    {
+     "id": "c5",
+     "dur": 2.7,
+     "plano": "aberto",
+     "altura": "olho",
+     "foco": [
+      "TEL",
+      "NANDO"
+     ],
+     "funcao": "mostrar reacao",
+     "beat": "vivos",
+     "reacao": "os dois abrem um olho, apalpam o proprio corpo",
+     "liga": {
+      "tipo": "olhar",
+      "texto": "Tel vira o rosto para o cheiro"
+     },
+     "som": {
+      "ganchos": [
+       [
+        0.6,
+        "grilo",
+        0.35
+       ]
+      ],
+      "silencio": true
+     },
+     "atores": {
+      "TEL": {
+       "faz": "ajeita",
+       "sente": "susto",
+       "olha": "coxona",
+       "em": 0.8
+      },
+      "NANDO": {
+       "faz": "cabeca",
+       "sente": "susto",
+       "em": 0.3
+      }
+     }
+    },
+    {
+     "id": "c6",
+     "dur": 2.6,
+     "plano": "geral",
+     "altura": "olho",
+     "foco": [
+      "coxona",
+      "TEL"
+     ],
+     "funcao": "revelar escala",
+     "beat": "o tamanho dela no chao",
+     "reacao": "Tel fica minusculo diante da coxinha",
+     "liga": {
+      "tipo": "resposta",
+      "texto": "a reacao dele e a errada"
+     },
+     "som": {
+      "ganchos": [
+       [
+        0.4,
+        "sobe",
+        0.4
+       ]
+      ],
+      "trilha": "volta"
+     },
+     "atores": {
+      "TEL": {
+       "faz": "espanto",
+       "sente": "susto",
+       "olha": "coxona"
+      }
+     },
+     "move": "afasta"
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "titulo": "So uma pipoca",
+   "ato": "virada",
+   "tensao": 7,
+   "elo": "mas",
+   "causa": "ela caiu e ninguem se machucou, mas Tel esqueceu do balde",
+   "lugar": "avenida",
+   "musica": "sneaky_snitch",
+   "mapa": {
+    "pos": {
+     "TEL": [
+      -0.55,
+      2.2
+     ],
+     "NANDO": [
+      1.1,
+      2.2
+     ]
+    },
+    "eixo": [
+     "TEL",
+     "NANDO"
+    ],
+    "ameaca": "a coxinha caida atras; o balde esquecido no chao, entre os dois, mais ao fundo"
+   },
+   "cortes": [
+    {
+     "id": "d1",
+     "dur": 2.4,
+     "plano": "close",
+     "altura": "olho",
+     "foco": [
+      "TEL"
+     ],
+     "funcao": "quebrar expectativa",
+     "beat": "o medo vira fome",
+     "reacao": "Tel lambe os beicos e sorri",
+     "liga": {
+      "tipo": "resposta",
+      "texto": "Nando nao acredita"
+     },
+     "som": {
+      "ganchos": [
+       [
+        1.9,
+        "boing",
+        0.35
+       ]
+      ]
+     },
+     "atores": {
+      "TEL": {
+       "faz": "olha_cima",
+       "sente": "riso",
+       "olha": "coxona"
+      }
+     },
+     "fala": [
+      {
+       "quem": "TEL",
+       "texto": "Será que tem recheio?",
+       "intencao": "fome, encantado",
+       "em": 0.3
+      }
+     ],
+     "move": "zoom"
+    },
+    {
+     "id": "d2",
+     "dur": 2.6,
+     "plano": "medio",
+     "altura": "olho",
+     "foco": [
+      "NANDO"
+     ],
+     "funcao": "mostrar reacao",
+     "beat": "o amigo desiste",
+     "reacao": "Nando poe a mao no rosto e depois congela olhando o fundo",
+     "liga": {
+      "tipo": "olhar",
+      "texto": "Nando ve o balde"
+     },
+     "som": {
+      "ganchos": [
+       [
+        2.0,
+        "estatico",
+        0.3
+       ]
+      ],
+      "trilha": "corta"
+     },
+     "atores": {
+      "NANDO": {
+       "faz": "vergonha",
+       "sente": "vergonha",
+       "olha": "balde",
+       "em": 0.2
+      }
+     },
+     "fala": [
+      {
+       "quem": "NANDO",
+       "texto": "Tel... você derrubou mais alguma coisa?",
+       "intencao": "medo crescendo devagar",
+       "em": 0.2
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "dur": 1.7,
+     "plano": "macro",
+     "altura": "olho",
+     "foco": [
+      "balde"
+     ],
+     "funcao": "aproximar ameaca",
+     "beat": "a pista volta",
+     "reacao": "o balde de pipoca, sozinho no asfalto desde o comeco",
+     "liga": {
+      "tipo": "resposta",
+      "texto": "Tel lembra"
+     },
+     "som": {
+      "ganchos": [
+       [
+        0.2,
+        "estalo",
+        0.5
+       ]
+      ],
+      "silencio": true
+     },
+     "move": "aproxima"
+    },
+    {
+     "id": "d4",
+     "dur": 2.0,
+     "plano": "close",
+     "altura": "olho",
+     "foco": [
+      "TEL"
+     ],
+     "funcao": "mostrar reacao",
+     "beat": "ele lembrou",
+     "reacao": "o sorriso some devagar",
+     "liga": {
+      "tipo": "escala",
+      "texto": "da cara dele para a rua inteira"
+     },
+     "som": {
+      "ganchos": [
+       [
+        1.5,
+        "assobio_queda",
+        0.35
+       ]
+      ]
+     },
+     "atores": {
+      "TEL": {
+       "faz": "solto",
+       "sente": "amarelo",
+       "olha": "lente"
+      }
+     },
+     "move": "aproxima",
+     "ang": 20
+    },
+    {
+     "id": "d5",
+     "dur": 2.6,
+     "plano": "geral",
+     "altura": "baixa",
+     "foco": [
+      "baldao"
+     ],
+     "funcao": "revelar escala",
+     "beat": "o balde de dez metros",
+     "reacao": "o balde gigante desce entre os predios",
+     "liga": {
+      "tipo": "objeto",
+      "texto": "o mesmo balde, agora em cima dos dois"
+     },
+     "som": {
+      "ganchos": [
+       [
+        0.2,
+        "rugido",
+        0.45
+       ]
+      ]
+     },
+     "atores": {
+      "NANDO": {
+       "olha": "TEL"
+      }
+     },
+     "mostra": [
+      "balde",
+      "baldao"
+     ],
+     "move": "aproxima"
+    },
+    {
+     "id": "d6",
+     "dur": 3.4,
+     "plano": "aberto",
+     "altura": "olho",
+     "foco": [
+      "TEL",
+      "NANDO"
+     ],
+     "funcao": "quebrar expectativa",
+     "beat": "o eco",
+     "reacao": "Tel abre os bracos de novo, igual ao comeco; a sombra cobre os dois",
+     "liga": {
+      "tipo": "eco",
+      "texto": "corta no escuro, um instante antes da queda"
+     },
+     "som": {
+      "ganchos": [
+       [
+        2.2,
+        "assobio_queda",
+        0.5
+       ],
+       [
+        3.3,
+        "pesado",
+        0.9
+       ]
+      ],
+      "trilha": "corta"
+     },
+     "atores": {
+      "TEL": {
+       "faz": "que_isso",
+       "sente": "amarelo",
+       "olha": "NANDO"
+      },
+      "NANDO": {
+       "faz": "maoscabeca12",
+       "sente": "grito",
+       "olha": "ceu",
+       "em": 0.3
+      }
+     },
+     "fala": [
+      {
+       "quem": "TEL",
+       "texto": "Relaxa, Nando, foi só uma pipoca.",
+       "intencao": "a mesma desculpa do comeco, sem acreditar nela",
+       "em": 0.2
+      }
+     ],
+     "mostra": [
+      "baldao"
+     ]
+    }
+   ]
+  }
+ ]
+}
