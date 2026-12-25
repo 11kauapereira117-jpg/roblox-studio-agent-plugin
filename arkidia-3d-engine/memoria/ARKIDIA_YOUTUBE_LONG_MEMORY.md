@@ -73,3 +73,6 @@ Aprovacao tecnica provisoria do teste de contato; a abertura de 17 s foi APROVAD
 - Feito com `longo21/palco.py` (linguagem de cena). Elenco de apoio em `elenco.py`, lugares novos em `lugares2.py`, objetos em `projeto/coisas.gd`: tudo reutilizavel.
 - Funcionou: escrever o bloco, conferir por numeros, ver uma folha pequena, corrigir, e desenhar uma vez so. Trilha troca com o clima, some antes do problema e volta no alivio.
 - Reprovado na conferencia: camera colada atras da cabeca, mao do gesto na frente do rosto, mae ou alvo escondido pela poeira ou por arvore.
+- Medido (7 min 23 s, 10.638 quadros; 10.230 novos): cenas e folhas 50 min; som 1 min; desenho 2 h 28 min de relogio (cerca de 0,87 s por quadro, 4 nucleos, com uma pausa e uma previa no meio); montagem e conferencia final 10 min. Do pedido ao arquivo final: 3 h 27 min. Custo: zero.
+- Gargalo: o desenho. Propostas, ainda nao testadas: comecar a desenhar cada bloco assim que a folha dele estiver certa, em vez de esperar os 14; e medir por que a multidao custa mais (1,25 s por quadro contra 0,6 s dentro de casa).
+- `revisa` (pulos entre quadros vizinhos fora dos cortes) achou uma mao que mudava de lugar em 1 quadro; vale rodar nos numeros, antes de desenhar.
