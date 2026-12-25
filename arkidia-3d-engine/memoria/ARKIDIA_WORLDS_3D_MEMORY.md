@@ -21,6 +21,14 @@ Nao redesenhar a pia. Nao comecar episodio sem o roteiro.
 - Conferido so em quadros: os 13 materiais, empurrar, puxar, levantar, saltar, cair e objeto gigante. `leva_golpe` so visto de longe; respingo grande (`impacto16` com agua) ainda nao visto.
 - Aprendido: braco dos blocos alcanca 0,50 m, peca para pegar precisa estar perto; ceramica clara estoura com o sol forte (por isso a cor dela e escurecida no material); vidro tem de ser desenhado depois da lente.
 
+### V2.0 CANDIDATA (25/12/2026): primeiro episodio inteiro no padrao novo. Comandos em `mundos3d/v20/LEIA.md`
+- O padrao de arte da V1.8 (previa de 10 s) foi APROVADO e e o minimo: proibido voltar a qualidade da pia e do panetone. A V2.0 so vira estavel quando o usuario aprovar o episodio; ate la a estavel e a V1.5.
+- Reaproveitavel: 7 mundos (geladeira, casa, aula, mercado noturno, lixo, cidade congelada, cozinha gigante), elenco com versao agasalhada, 16 etiquetas, 8 carimbos, 11 gestos, objetos que levam gente dentro.
+- MEDIDO (147,3 s, 1080x1920, 4 processos): desenho final 29 min; rascunho 270x480 em 6 min 40 s; fechamento 4 min 42 s. 108 planos, media 1,36 s por corte (referencia 1,1 a 1,4 s).
+- MEDIDO no som: voz 13,9 dB acima do resto (mediana, faixa da fala), 2,7% dos trechos com disputa; -15,1 LUFS; 507 efeitos. Antes da correcao 39% das palavras ficavam a menos de 3 dB. Ninguem ouviu: o gosto depende do ouvido do usuario.
+- Ordem que funcionou: folha de quadros por cenario -> rascunho inteiro com legenda -> corrigir tudo de uma vez -> final -> refazer so os blocos errados. Defeito de legenda sobre rosto so aparece no rascunho JA fechado.
+- Gargalo: escrever e corrigir os planos, nao desenhar. Proposta: modelos de plano prontos (dois conversando, troca de objeto, susto, multidao) com camera ja testada.
+
 ### V1.8 EXPERIMENTAL (25/12/2026, aguarda aprovacao): direcao de arte nova da geladeira. Comandos em `mundos3d/v18/LEIA.md`
 - Reprovado na V1.7: cenario generico, luz lavada, objetos vazios, movimento duro. Resposta: noite violeta com lampadas quentes e a porta trazendo o sol, cada casa e um objeto reconhecivel, teto e chao decorados, morador diferente um do outro.
 - Medido em 4 processos, 1080x1920: 10 s = 2 min 44 s de render + 23 s de fechamento.

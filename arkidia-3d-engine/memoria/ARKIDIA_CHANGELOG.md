@@ -1,5 +1,8 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 25/12/2026: WORLDS 3D (TikTok), V2.0 nasce candidata (AGUARDA APROVACAO DO EPISODIO)
+- Tudo novo em `mundos3d/v20/` + `testes/test_worlds20.py`: 6 cenarios novos, elenco, objetos que andam e levam gente, contato de mao em ponto exato, boca pelo volume da voz, direcao sonora automatica (`som20.py`), fechamento com nivel por pista. 3 musicas CC-BY na trilha. A V1.8 so ganhou uma trava em `kit_cidade18.py`; o que ela gera nao muda. Estavel continua a V1.5; longo e 2D intocados.
+
 ## 25/12/2026: WORLDS 3D (TikTok), V1.8 nasce experimental (AGUARDA APROVACAO)
 - Tudo novo em `mundos3d/v18/` + `testes/test_worlds18.py`: cidade de comida, porta que abre com a luz do dia, gigante com mao articulada, 8 moradores-comida, desfoque liso. A V1.7 so ganhou uma trava em `kit_geladeira.py` para as funcoes dele serem reaproveitadas; o que ela gera nao muda.
 
