@@ -157,17 +157,24 @@
    }
   },
   "ARKIDIA_WORLDS_3D": {
-   "situacao": "V1.1 APROVADO: trilha automatica (24/12/2026)",
+   "situacao": "V1.5 APROVADO: episodio A cidade dentro da pia (25/12/2026)",
    "estavel": {
-    "tag": "ARKIDIA_WORLDS_3D_V1.1_STABLE",
-    "commit": "2cdd2fa4455066118eba16bf68a84a5f38dc778c"
+    "tag": "ARKIDIA_WORLDS_3D_V1.5_STABLE",
+    "commit": "ec5bea6bd91baee3ba65a898ff2b39e8cd65a33b"
    },
    "arquivos": [
     "mundos3d/",
-    "biblioteca/som/"
+    "biblioteca/som/",
+    "episodios/panetone/projeto/",
+    "episodios/baterias/",
+    "episodios/pia/"
    ],
    "aceitos": {},
    "anterior": {
+    "tag": "ARKIDIA_WORLDS_3D_V1.1_STABLE",
+    "commit": "2cdd2fa4455066118eba16bf68a84a5f38dc778c"
+   },
+   "mais_antiga": {
     "tag": "ARKIDIA_WORLDS_3D_V1.0_STABLE",
     "commit": "54ebea1eefc37a3359b4e306d566f45b8a77858e"
    }
