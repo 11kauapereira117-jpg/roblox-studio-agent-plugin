@@ -1,5 +1,10 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 25/12/2026: WORLDS 3D, V1.5 vira estavel e V1.6 nasce experimental
+- Estavel em `perfis/motores.json`: V1.5 (`ec5bea6`), com o episodio da pia aprovado. V1.1 e V1.0 continuam guardadas.
+- `episodios/pia/ferramentas/restaura.sh` refaz os modelos do episodio em qualquer pasta; as outras ferramentas dele deixaram de depender de caminho fixo.
+- Novo `mundos3d/v16/` (luz, materiais, impacto, diretor de som) e `testes/test_direcao16.py`. Nenhum arquivo da V1.5 nem de outro motor mudou.
+
 ## 25/12/2026: WORLDS 3D, episodio A CIDADE DENTRO DA PIA
 - So conteudo novo: `episodios/pia/` (cenario, palco com agua, 66 planos, ferramentas) e elenco novo em `mundos3d/v15/gente15.py`. Protagonista e outros motores nao mudaram. Unica correcao no som da V1.2 (`som12.py`): a voz nao passa mais pelo filtro de velocidade quando o ritmo e 1,0.
 

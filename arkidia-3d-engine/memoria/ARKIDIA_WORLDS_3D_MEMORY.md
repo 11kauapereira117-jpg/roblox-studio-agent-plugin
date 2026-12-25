@@ -3,6 +3,24 @@
 Visual APROVADO pelo usuario em 24/12/2026 para o primeiro teste comercial. Versao `ARKIDIA_WORLDS_3D_V1.0_STABLE`, commit `54ebea1eefc37a3359b4e306d566f45b8a77858e`, ramo `claude/experimento-hibrido-25d` (nunca apagar nem reescrever).
 Motor em `mundos3d/` (comandos no `LEIA.md`). Historico visual e cores de referencia: `ARKIDIA_SHORTS_3D_MEMORY.md`, secao WORLDS 3D.
 
+**VERSAO ESTAVEL ATUAL: V1.5**, commit `ec5bea6bd91baee3ba65a898ff2b39e8cd65a33b` (episodio da pia, aprovado em 25/12/2026). Tudo abaixo que cite V1.0 ou V1.1 como estavel e historico.
+
+## PRIORIDADES PERMANENTES (pedido do usuario, 25/12/2026). Valem em todo episodio, um pouco melhor a cada um, sem reconstruir o motor
+1. **Luz**: profundidade, sombra de contato natural, sol e ambiente equilibrados, personagem separado do fundo pela luz.
+2. **Materiais**: agua, metal, ceramica, cabelo, madeira etc. proprios de cada universo; nada com cara rigida ou artificial; forma dos personagens continua simples.
+3. **Impacto**: antecipacao, acao, impacto e recuperacao em puxar, empurrar, saltar e cair; coisa pesada pesa; poeira, respingo, vibracao e reacao do tamanho do acontecimento.
+4. **Som**: achar tensao, revelacao, humor e impacto; pausa, musica que desce, efeito no quadro certo. Narracao vem de fora: nunca mudar velocidade nem interpretacao sem autorizacao.
+5. **Narrativa (preservar a estrutura da pia)**: gancho visual imediato, um conflito central, tensao que sobe, secundarios com personalidade, humor brasileiro natural, continuidade de espaco, solucao inteligente, final satisfatorio.
+6. **Tempo**: meta 20 min, limite 35. Reaproveitar materiais, animacoes, efeitos e cenarios antes de criar.
+Nao redesenhar a pia. Nao comecar episodio sem o roteiro.
+
+### V1.6 EXPERIMENTAL (25/12/2026): ferramentas dessas prioridades, em `mundos3d/v16/` (comandos no `LEIA.md` de la)
+- Estreia no proximo episodio; so vira estavel com aprovacao do usuario. Se der problema, a V1.5 produz sozinha.
+- MEDIDO na bancada (1080x1920, 4 processos, 32 quadros de cada): 0,85 s por quadro com e sem a camada: nao pesou. Falta medir num episodio inteiro com cenario cheio.
+- MEDIDO no som (narracao da pia, so audio): voz no mesmo tempo da aprovada (3 ms), -14,2 LUFS, 14 momentos achados. Ninguem ouviu ainda: escolha dos momentos precisa do ouvido do usuario.
+- Conferido so em quadros: os 13 materiais, empurrar, puxar, levantar, saltar, cair e objeto gigante. `leva_golpe` so visto de longe; respingo grande (`impacto16` com agua) ainda nao visto.
+- Aprendido: braco dos blocos alcanca 0,50 m, peca para pegar precisa estar perto; ceramica clara estoura com o sol forte (por isso a cor dela e escurecida no material); vidro tem de ser desenhado depois da lente.
+
 ## Congelado
 Personagens, identidade do Tel (mecha azul, jaqueta azul, camisa vermelha), estetica, cenarios modulares, otimizacoes. Nada de redesenho nem teste estetico sem pedido novo.
 Episodio novo = arquivos NOVOS (cenario, cena e pistas em `episodios/NOME/`), reaproveitando `gente.py`, `cidade.py`, `mundo.gd`, `boneco.gd`. Nao editar a cena da padaria.
