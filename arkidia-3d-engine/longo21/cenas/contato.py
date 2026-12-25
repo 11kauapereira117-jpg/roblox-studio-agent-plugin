@@ -37,15 +37,15 @@ cam.plano(T3, 5.1, (.10, 1.10, 2.20), (.0, .86, .2), 48, para=((.10, 1.08, 2.02)
 # ---------- 4. mae e filho: bracos nas costas, bochecha amassada
 AH, AM = V(.34, 0, .40), V(-.01, 0, .28)
 DEPE = dict(hip=[0, 0, 0], pd=[-.12, 0, 0], pe=[.12, 0, .03], pdr=[0, -9], per=[0, 9], jd=[-.18, 0, 1], je=[.18, 0, 1], mdw=0, mew=0, pdw=0, pew=0)
-h.poe(T4, **{**DEPE, "pos": AH + V(.22, 0, .05), "ang": -90, "esp": [2, 0, -2], "cab": [-10, 14, -4], "md": [-.24, .80, .30], "me": [.24, .84, .30]}); h.rosto(T4, "alegre", .02); h.anda(T4 + .02, T4 + .50, AH, .20)
-m.poe(T4, pos=AM, ang=90, hip=[0, -.03, 0], pel=[2, 0, 0], esp=[4, 0, -3], cab=[8, 0, -4], pd=[-.12, 0, -.05], pe=[.12, 0, .06], md=[-.28, .92, .34], me=[.28, .98, .34]); m.rosto(T4, "alegre", .02)
+h.poe(T4, **{**DEPE, "pos": AH + V(.30, 0, .10), "ang": -90, "esp": [5, 0, -12], "cab": [-8, 24, -14], "md": [-.24, .80, .30], "me": [.24, .84, .30]}); h.rosto(T4, "alegre", .02); h.anda(T4 + .02, T4 + .50, AH, .20); h.faz(T4 + .02, .05, dict(md=[-.34, .84, .34], me=[.34, .88, .34]))
+m.poe(T4, pos=AM, ang=90, hip=[0, -.03, 0], pel=[4, 0, 0], esp=[8, 0, -12], cab=[-8, 14, -14], pd=[-.12, 0, -.05], pe=[.12, 0, .06], md=[-.28, .92, .34], me=[.28, .98, .34]); m.rosto(T4, "alegre", .02)
 h.faz(T4 + .2, .4, dict(esp=[7, 0, -11], cab=[-6, 14, -13])); m.faz(T4 + .2, .4, dict(esp=[12, 0, -11], pel=[6, 0, 0], cab=[-10, 16, -14])); h.rosto(T4 + .5, "radiante", .15); m.rosto(T4 + .55, "radiante", .15)
 def costas(at, lado, alt, fundo, dedos): return lambda t: (lambda k: (k[0] + k[1] @ V(lado * .055, 0, fundo), -k[1][:, 2], k[1] @ V(*dedos)))(at.junta(t)["esp"][alt])
 gruda(m, T4 + .60, T5, "d", costas(h, 1.6, 3, -.135, (-.85, .35, 0)), .4, cot=[-1, -.3, .1]); gruda(m, T4 + .66, T5, "e", costas(h, -1.6, 2, -.125, (.85, .35, 0)), .4, cot=[1, -.3, .1])
 gruda(h, T4 + .66, T5, "d", costas(m, 1.9, 4, -.115, (-.6, .75, 0)), .4, cot=[-1, -.3, .1]); gruda(h, T4 + .60, T5, "e", costas(m, -1.9, 2, -.115, (.85, .4, 0)), .4, cot=[1, -.3, .1])
 for _ in range(3): AM = encosta(m, "cab", h, "cab", 7.8, .05, (0, 0, 1)); m.crua(T4 - 9e-4, dict(pos=AM))
 for k in range(4): b = .010 if k % 2 == 0 else -.008; m.faz(T4 + .75 + k * .3, .3, dict(hip=[b, -.03, 0])); h.faz(T4 + .75 + k * .3, .3, dict(hip=[-b, 0, 0]))
-cam.plano(T4, 7.8, (-.05, 1.22, 2.24), (.12, 1.08, .34), 54, para=((-.02, 1.24, 2.10), (.12, 1.14, .34), 50), foco=""); cam.plano(7.8, 8.5, (1.62, 1.62, -.40), (.05, 1.42, .30), 38, para=((1.52, 1.60, -.34), (.05, 1.42, .30), 37), foco="m"); cam.plano(8.5, T5, (-1.36, 1.38, 1.24), (.16, 1.30, .40), 38, para=((-1.26, 1.38, 1.18), (.16, 1.30, .40), 37), foco="h")
+cam.plano(T4, 7.8, (-1.42, 1.30, 1.86), (.24, 1.02, .36), 50, para=((-1.30, 1.32, 1.74), (.20, 1.08, .36), 48), foco="h"); cam.plano(7.8, 8.5, (1.62, 1.62, -.40), (.05, 1.42, .30), 38, para=((1.52, 1.60, -.34), (.05, 1.42, .30), 37), foco="m"); cam.plano(8.5, T5, (-1.36, 1.38, 1.24), (.16, 1.30, .40), 38, para=((-1.26, 1.38, 1.18), (.16, 1.30, .40), 37), foco="h")
 
 # ---------- 5. o cachorro grande chega trotando e vira abraco dos tres
 c.poe(T5, pos=[-1.75, 0, .35], ang=90, senta=0, esc=1.0, cab=[-6, 0, 0], esp=[0, 0, 0], cauda=[60, 30, 4.0]); c.rosto(T5, "alegre", .02); c.vai(T5, T6, [1.35, 0, .35], "galope"); c.faz(T5 + .35, .7, dict(esc=1.4))
