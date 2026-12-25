@@ -1,5 +1,8 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 25/12/2026: WORLDS 3D, V2.2 nasce candidata (AGUARDA APROVACAO DO EPISODIO 05)
+- Tudo novo em `mundos3d/v22/` + `testes/test_worlds22.py`: 10 racas de cachorro articuladas, guia com tensao, coleira, colo, mochila, sentar no chao, objeto na boca, seis lugares novos e som de cachorro (latidos CC0). Nada de V1.2 a V2.1 mudou; estavel continua a V2.0. Ponto de volta local: `ARKIDIA_WORLDS_3D_V2.1_ANTES_EP05`.
+
 ## 25/12/2026: WORLDS 3D, V2.0 vira estavel
 - Episodio aprovado visualmente; falta o usuario conferir audio e fluidez. Estavel: V2.0 (`9bc9d9a`); anterior: V1.5 (`ec5bea6`). V1.1 e V1.0 continuam guardadas.
 
