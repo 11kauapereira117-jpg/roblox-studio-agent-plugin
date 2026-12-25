@@ -28,7 +28,7 @@ void fragment(){
  vec2 m=g-vec2(ext.w,-.335+(boca.z>.05?.02:0.)); float cu=boca.y; float w=boca.x*.27;
  if(boca.z<.06){ vec2 q=m; q.y-=boca.w*q.x*.9; float a=arco(q-vec2(0.,cu*.045),w,-cu*.115)-.023; k=mix(tinta,k,smoothstep(-aa,aa,a)); }
  else { float h=boca.z*.24; float x=m.x/w; float topo=cu*.10*(x*x-.35)+(cu>=0.?.012:h*.42*sqrt(max(0.,1.-x*x))); float base=cu*.10*(x*x-.35)-h*(cu>=0.?1.:.62)*sqrt(max(0.,1.-x*x*.98)); vec2 z=m; z.y-=boca.w*m.x*.9; float ins=max(max(z.y-topo,base-z.y),abs(m.x)-w); vec3 dentro=vec3(.30,.06,.12); float lin=length((z-vec2(0.,base+h*.12))*vec2(1.,1.25))-w*.55; dentro=mix(vec3(.93,.40,.38),dentro,smoothstep(-aa,aa,lin)); if(cu>=-.2) dentro=mix(vec3(1.,.98,.94),dentro,smoothstep(-aa,aa,topo-h*.24-z.y)); k=mix(dentro,k,smoothstep(-aa,aa,ins)); k=mix(tinta,k,smoothstep(-aa,aa,abs(ins)-.013)); }
- c=mix(c,k,frente); c=pow(c,vec3(1.)); ALBEDO=c; float b=pow(1.-max(dot(NORMAL,VIEW),0.),3.); EMISSION=c*volume(normalize(wn),wp)*(1.+.2*b); }
+ c=mix(c,k,frente); c=pow(c,vec3(1.)); float nv=1.-exp(-length(wp-CAMERA_POSITION_WORLD)*nevoa.a); ALBEDO=c*(1.-nv); float b=pow(1.-max(dot(NORMAL,VIEW),0.),3.); EMISSION=mix(c*volume(normalize(wn),wp)*(1.+.2*b),nevoa.rgb,nv); }
 void light(){ float q=dot(NORMAL,LIGHT); DIFFUSE_LIGHT+=smoothstep(-.12,.42,q)*ATTENUATION*sol; }"
 func cor(k: String) -> Color: return Color(f[k])
 func criar(q) -> Boneco:

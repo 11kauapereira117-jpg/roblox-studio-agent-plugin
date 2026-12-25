@@ -1,0 +1,7 @@
+#!/bin/bash
+# junta.sh SAIDA.mp4 SOM.wav LEGENDA.ass|- QUADROS "FILTRO EXTRA"|- PASTA_DE_BLOCOS... : emenda os blocos sem mexer na cor (nada de scale nem de trocar a faixa; foi isso que lavou as cores uma vez) e confere
+set -e; O=$1; SOM=$2; L=$3; N=$4; X=$5; shift 5; T=$(mktemp); for d in "$@"; do cat "$d/lista.txt"; done > "$T"; V="format=yuv420p"; [ "$X" != - ] && V="$X,$V"; [ "$L" != - ] && V="ass=$L:fontsdir=$(cd "$(dirname "$0")" && pwd)/../fontes,$V"
+ffmpeg -v error -y -f concat -safe 0 -i "$T" -i "$SOM" -vf "$V" -frames:v "$N" -c:v libx264 -preset medium -crf 16 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -t "$(python3 -c "print($N/24)")" -movflags +faststart "$O"
+A=$(head -1 "$T" | sed "s/file '\(.*\)'/\1/"); m(){ ffmpeg -v error -i "$1" -frames:v 1 -vf "${2}signalstats,metadata=print:file=-" -f null - | grep -E "YAVG|SATAVG" | cut -d= -f2 | tr '\n' ' '; }
+echo "cor do bloco: $(m "$A" "crop=iw:ih*.7:0:0,") final: $(m "$O" "crop=iw:ih*.7:0:0,")"; Q=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 "$O"); echo "QUADROS $Q de $N"; [ "${Q%,}" = "$N" ]
+ffmpeg -hide_banner -i "$O" -vf "blackdetect=d=0.04:pix_th=0.08,freezedetect=n=-62dB:d=0.4" -af loudnorm=print_format=summary -f null - 2>&1 </dev/null | grep -E "black_start|freeze_start|Input Integrated|Input True Peak" || true; rm "$T"

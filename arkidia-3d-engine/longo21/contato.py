@@ -7,6 +7,7 @@ MOLE = {"cab": .55, "tor": .75, "cao": 1.0}                    # quem e mais mol
 
 def bolas(at, j):
     """volumes do corpo: nome -> (centro, raio, moleza)"""
+    if at.tipo == "coisa": return j["bolas"]
     if at.tipo == "cao":
         E = j["esc"]; H = j["cab"][1] / E; o = j["cab"][0]; c, Q = j["esp"][4]; Q = Q / E
         r = {"cab": (o + H @ V(0, -.012, .020) * E, .152 * E, .9), "foc": (o + H @ V(0, -.045, .150) * E, .070 * E, .5), "pesc": (c * .45 + o * .55 - Q[:, 1] * .02 * E, .108 * E, 1.0), "peito": (c + Q @ V(0, -.02, .05) * E, .128 * E, .9)}
@@ -34,19 +35,19 @@ def marca(tudo, dono=None, vistos=None, folga=.10):
                     for nb, (cb, rb, mb) in B[b].items():
                         d = cb - ca; D = np.linalg.norm(d); fundo = ra + rb - D
                         if fundo <= -.004 or D < 1e-4: continue
-                        u = d / D; ka = ma / (ma + mb); oa = ra - fundo * ka; ob = rb - fundo * (1 - ka)
+                        u = d / D; ka = ma / max(1e-6, ma + mb); oa = ra - fundo * ka; ob = rb - fundo * (1 - ka)
                         lim = .34 * min(ra, rb)
                         if fundo > lim and not (na[:3] in ("tor", "cor", "pei", "pes") and nb[:3] in ("tor", "cor", "pei", "pes")): erro.setdefault((a, na, b, nb), []).append((t, fundo))
                         for k, c, r, o, v, nm in ((a, ca, ra, oa, u, na), (b, cb, rb, ob, -u, nb)):
-                            p = [*map(float, c), r * 1.35, *map(float, v), float(o)]; sai[k]["plc" if nm == "cab" and tudo[k][0].tipo != "cao" else "pl"].append((fundo, p))
+                            p = [*map(float, c), r * 1.35, *map(float, v), float(o)]; sai[k]["plc" if nm == "cab" and tudo[k][0].tipo not in ("cao", "coisa") else "pl"].append((fundo, p))
         for a in ok:
-            if tudo[a][0].tipo == "cao": continue
+            if tudo[a][0].tipo in ("cao", "coisa"): continue
             for p, r in bracos(tudo[a][1][i]["_j"]):
                 for b in ok:
                     if b == a: continue
                     for nm, (c, R, m) in B[b].items():
                         D = np.linalg.norm(p - c)
-                        if D < R + r: sai[b]["amc" if nm == "cab" and tudo[b][0].tipo != "cao" else "am"].append((R + r - D, [*map(float, p), r]))
+                        if D < R + r: sai[b]["amc" if nm == "cab" and tudo[b][0].tipo not in ("cao", "coisa") else "am"].append((R + r - D, [*map(float, p), r]))
         for k in ok:
             q = tudo[k][1][i]
             for ch, mx in (("pl", 6), ("plc", 6), ("am", 12), ("amc", 12)):

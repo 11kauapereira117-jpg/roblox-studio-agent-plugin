@@ -9,4 +9,12 @@ Continua a V2 (`../longo2`, intocada) no episodio do tamanho das coisas. Usa de 
 
 Armadilhas ja vistas: camera fora do quarto da imagem branca (passar sempre a lista CENARIO para `conferir_foco`); depois de `anda` zerar pdw e pew.
 
-Falta: cenarios novos, objetos do episodio, direcao sincronizada com a narracao.
+## Consolidado em 25/12/2026 (aprovacao provisoria do teste de contato)
+- `gente.py`: `Gente` = Ator com **ombro vivo**: quando a mao presa nao chega, o ombro avanca ate 7 cm, depois o tronco inclina (menos mao afastada, sem esticar braco). `corre` (corrida sem pe escorregando, com `susto`), `montado`/`redea` (montar num bicho de qualquer tamanho), `Coisa` (objeto que entra no contato: `bolas` com moleza 0 = duro), `FICHA`/`TIPO` com 6 figurantes.
+- `gestos.py`: `carinho` (o bicho reage), `abraco` (bochecha amassa), `tamanho` (cresce ou encolhe com peso), `parte`, `costas`.
+- `projeto/coisas.gd`: hamburguer, louca, mesa que quebra, cadeira, carro, onibus, predio por andares, rachadura, entulho, poeira. Lista `coisas` no quadro: [nome, matriz, extra].
+- `lugares.py` + `assar.py`: `cozinha` e `avenida` (dia e tarde). Quadro aceita `borra` (velocidade) e `tom` (sombra que cai na cena).
+- `som.py`: mistura estereo com musica por trecho, ambiente e efeitos sinteticos (@grave, @ronco, @sobe, @incha, @encolhe).
+- `junta.sh`: emenda os blocos SEM mexer na cor e compara a cor antes e depois.
+
+Regras de direcao que o teste ensinou: por cima do ombro, camera a no maximo 70 cm da mao e a mao ao lado da cabeca (a cabeca e grande e tapa tudo); objeto gigante ao lado do rosto, nunca na frente; a parede e um corpo separado do objeto que aperta, senao o objeto incha; material novo tem de nascer antes de `hora`, senao fica sem luz.

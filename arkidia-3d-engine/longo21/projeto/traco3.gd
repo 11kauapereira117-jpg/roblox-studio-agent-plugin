@@ -3,7 +3,7 @@ extends MeshInstance3D
 # Malha refeita a cada quadro: tubos e bolas com contorno colorido de espessura igual na tela. Tudo que e gente ou objeto de cena passa por aqui.
 var P := PackedVector3Array(); var N := PackedVector3Array(); var C := PackedColorArray(); var I := PackedInt32Array(); var am := ArrayMesh.new()
 const LUZ := "
-uniform vec3 ceu=vec3(.62,.68,.80); uniform vec3 chao=vec3(.50,.40,.34); uniform vec3 sol=vec3(1.05,.92,.72); uniform vec3 abajur=vec3(0.); uniform vec3 abpos=vec3(0.);
+uniform vec3 ceu=vec3(.62,.68,.80); uniform vec3 chao=vec3(.50,.40,.34); uniform vec3 sol=vec3(1.05,.92,.72); uniform vec3 abajur=vec3(0.); uniform vec3 abpos=vec3(0.); uniform vec4 nevoa=vec4(0.);
 vec3 volume(vec3 n, vec3 w){ float h=n.y*.5+.5; vec3 a=mix(chao,ceu,h); vec3 d=abpos-w; float q=length(d); a+=abajur*clamp(dot(n,d/q)*.6+.4,0.,1.)/(.35+q*q); return a; }"
 const AM := "
 uniform vec4 am[12]; uniform int nam=0; uniform vec4 pc[6]; uniform vec4 pn[6]; uniform int npl=0; uniform float lim=.0175;
@@ -13,18 +13,18 @@ vec3 amassa(vec3 v, inout vec3 n){
  return v; }"
 const CHEIO := "shader_type spatial; render_mode ambient_light_disabled, specular_disabled;" + LUZ + AM + "
 varying vec3 wn; varying vec3 wp; void vertex(){ VERTEX=amassa(VERTEX,NORMAL); wn=normalize(mat3(MODEL_MATRIX)*NORMAL); wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz; }
-void fragment(){ vec3 c=COLOR.rgb; ALBEDO=c; float b=pow(1.-max(dot(NORMAL,VIEW),0.),3.); EMISSION=c*volume(normalize(wn),wp)*(1.+.25*b); }
+void fragment(){ vec3 c=COLOR.rgb; float nv=1.-exp(-length(wp-CAMERA_POSITION_WORLD)*nevoa.a); ALBEDO=c*(1.-nv); float b=pow(1.-max(dot(NORMAL,VIEW),0.),3.); EMISSION=mix(c*volume(normalize(wn),wp)*(1.+.25*b),nevoa.rgb,nv); }
 void light(){ float d=dot(NORMAL,LIGHT); DIFFUSE_LIGHT+=smoothstep(-.12,.42,d)*mix(.25,1.,ATTENUATION)*ATTENUATION*sol; }"
 const RISCO := "shader_type spatial; render_mode unshaded, cull_front, shadows_disabled;" + AM + " uniform float px=7.0; uniform vec4 tinta:source_color=vec4(.13,.09,.26,1.); varying vec3 c;
 void vertex(){ vec3 no=NORMAL; vec3 ve=amassa(VERTEX,no); vec4 v=MODELVIEW_MATRIX*vec4(ve,1.); vec3 n=normalize(mat3(MODELVIEW_MATRIX)*no); float w=px*(-v.z)/(abs(PROJECTION_MATRIX[1][1])*540.); w=min(w,lim); v.xyz+=n*w; POSITION=PROJECTION_MATRIX*v; c=COLOR.rgb; }
 void fragment(){ ALBEDO=mix(c*c*.30,tinta.rgb,.72); }"
-static var mc: ShaderMaterial; static var mr: ShaderMaterial
+static var todos := []; static var mc: ShaderMaterial; static var mr: ShaderMaterial
 static func novo(codigo: String) -> ShaderMaterial: var m := ShaderMaterial.new(); var s := Shader.new(); s.code = codigo; m.shader = s; return m
-static func par() -> ShaderMaterial: var a := novo(CHEIO); a.next_pass = novo(RISCO); return a      # material proprio de quem pode ser amassado
+static func par(li := .0175) -> ShaderMaterial: var a := novo(CHEIO); a.next_pass = novo(RISCO); a.next_pass.set_shader_parameter("lim", li); todos.append(a); return a      # material proprio de quem pode ser amassado
 static func contato(mats: Array, e: Dictionary, inv := Transform3D.IDENTITY, esc := 1.0) -> void:   # planos (corpo com corpo) e esferas (mao, braco) que afundam a superficie
-	var a := []; var c := []; var n := []
-	for q in e.get("am", []): a.append(Vector4(0, 0, 0, q[3])); var p := inv * Vector3(q[0], q[1], q[2]); a[-1] = Vector4(p.x, p.y, p.z, q[3])
-	for q in e.get("pl", []): var p := inv * Vector3(q[0], q[1], q[2]); var d := inv.basis * Vector3(q[4], q[5], q[6]); c.append(Vector4(p.x, p.y, p.z, q[3])); n.append(Vector4(d.x, d.y, d.z, q[7]))
+	var a := []; var c := []; var n := []; var s := inv.basis.x.length()
+	for q in e.get("am", []): a.append(Vector4(0, 0, 0, q[3])); var p := inv * Vector3(q[0], q[1], q[2]); a[-1] = Vector4(p.x, p.y, p.z, q[3] * s)
+	for q in e.get("pl", []): var p := inv * Vector3(q[0], q[1], q[2]); var d := (inv.basis * Vector3(q[4], q[5], q[6])).normalized(); c.append(Vector4(p.x, p.y, p.z, q[3] * s)); n.append(Vector4(d.x, d.y, d.z, q[7] * s))
 	var na := mini(a.size(), 12); var np := mini(c.size(), 6); a.resize(12); c.resize(6); n.resize(6)
 	for i in 12: if a[i] == null: a[i] = Vector4.ZERO
 	for i in 6: if c[i] == null: c[i] = Vector4.ZERO; n[i] = Vector4.ZERO
@@ -46,7 +46,9 @@ func anel(o: Vector3, x: Vector3, y: Vector3, rx: float, ry: float, c: Color, k:
 	for i in k: I.append_array([q + i, b + i, b + i + 1, q + i, b + i + 1, q + i + 1])
 # tubo com pontas redondas; achata = raio do lado / raio da frente; ref = direcao "de lado"
 func tubo(p: Array, r: Array, c: Color, k := 14, achata := 1.0, ref := Vector3.ZERO, redondo := true) -> void:
-	var n := p.size(); var tg: Vector3 = (p[1] - p[0]).normalized(); var x: Vector3 = ref - tg * ref.dot(tg)
+	var n := p.size()
+	if n < 2: return
+	var tg: Vector3 = (p[1] - p[0]).normalized(); var x: Vector3 = ref - tg * ref.dot(tg)
 	if x.length() < .001: x = tg.cross(Vector3.UP if absf(tg.y) < .9 else Vector3.RIGHT)
 	x = x.normalized(); var pr := true
 	if redondo:
