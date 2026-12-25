@@ -18,3 +18,4 @@ Armadilhas ja vistas: camera fora do quarto da imagem branca (passar sempre a li
 - `junta.sh`: emenda os blocos SEM mexer na cor e compara a cor antes e depois.
 
 Regras de direcao que o teste ensinou: por cima do ombro, camera a no maximo 70 cm da mao e a mao ao lado da cabeca (a cabeca e grande e tapa tudo); objeto gigante ao lado do rosto, nunca na frente; a parede e um corpo separado do objeto que aperta, senao o objeto incha; material novo tem de nascer antes de `hora`, senao fica sem luz.
+- `cortes.py`: assenta a pose depois de cada corte e mede pulos de 1 ou 2 quadros no video pronto.

@@ -59,3 +59,12 @@ Nasceu da auditoria de 25/12/2026 (referencia x episodio 1). Nada da V1.0 foi al
 - Regra de roteiro: o desenho acontece na mao do personagem, dentro do ambiente; pagina inteira do caderno so como detalhe rapido.
 - Custo medido do teste (782 quadros, 4 nucleos, sem placa de video): 512 s de desenho, 0,65 s por quadro; episodio de 10 min = cerca de 2 h 40 (ESTIMATIVA). Gargalo: abrir o programa a cada bloco de 24 quadros. Proposta: blocos de 96.
 - Teste medido: 33,2 cortes/min, plano medio 1,71 s, 1,3% de branco estourado, -14,3 LUFS. Camera em movimento em 82% do tempo contra 42% da referencia: deixar mais planos parados.
+
+## Motor V2.1 (`longo21/`, EXPERIMENTAL): primeira abertura completa (25/12/2026)
+Aprovacao tecnica provisoria do teste de contato; a abertura de 17 s aguarda aprovacao. Uso das pecas: `longo21/LEIA.md`.
+- Tempo medido, em minutos: preparo 4 · plano 3 · cenarios 8 · objetos e luz 3 · corpo e elenco 3 · direcao 9 (duas folhas) · som 2 · desenho e correcoes 13 · montagem menos de 1. Correcoes de corte e redesenho final: somar o que esta no relatorio da entrega.
+- Maquina: cozinha 132 s de luz e 53 a 58 s para 106 quadros; avenida 71 s de luz e 333 s para 302 quadros. A avenida custa o dobro por quadro.
+- Reutilizavel: cozinha e avenida (dia e tarde), figurantes com corrida, carro, onibus, predio que racha e tomba, lanche em camadas, poeira, moldura de zoom, montaria, objeto na palma e no bolso.
+- Funcionou: heroi ao LADO do objeto que cresce; rosto de frente para a camera no aperto; bicho gigante passando rente a lente; predio inteiro caindo por cima da camera ANTES da poeira.
+- Nao funcionou: heroi atras ou de costas; bicho gigante comecando longe; poeira cobrindo a queda.
+- Otimizar: (1) folha barata de todos os planos antes de calcular a luz definitiva; (2) `cortes.py` antes do desenho final, nao depois; (3) mudou a cena, redesenhar todos os blocos que vem depois no mesmo lugar, porque o sorteio da poeira muda; (4) semente de sorteio por plano, para poder refazer so um; (5) cenarios e elenco ja prontos no resto do episodio.

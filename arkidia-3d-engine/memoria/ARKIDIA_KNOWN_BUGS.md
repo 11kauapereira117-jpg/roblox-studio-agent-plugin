@@ -3,6 +3,8 @@
 ## Abertos
 | Perfil | Defeito ou oportunidade | O que fazer |
 |---|---|---|
+| Longo 2.1 | Primeiro ou segundo quadro do plano ainda com a pose do plano anterior | `cortes.assenta` antes de gravar o JSON; medir com `cortes.py VIDEO CORTES` |
+| Longo 2.1 | Poeira muda de forma na emenda de blocos feitos com versoes diferentes da cena | redesenhar do bloco alterado em diante; falta semente por plano |
 | Longo | Legenda gravada na imagem | gerar tambem versao sem legenda para dublagens |
 | Longo | Boca `feliz` com olho meio fechado mostra dentes fora do rosto em tamanho grande | usar abertura 1.0 ou `sorriso` |
 | Longo | Cotovelo troca de lado conforme `ang` (acima de 17,5 graus) | conferir no quadro solto; espelhar com `vira: -1` |
