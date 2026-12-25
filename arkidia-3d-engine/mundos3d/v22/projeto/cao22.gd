@@ -201,7 +201,7 @@ func viver(t: float) -> void:
 			if solta_["mao" + l] < .05: falta = maxf(falta, (Tt * (J["braco" + l] - J.peito)).distance_to(pul["mao" + l]) - (A1 + A2) * .992)
 			falta = maxf(falta, (Tp * (J["coxa" + l] - J.pelve)).distance_to(hoq[l]) - (B1 + B2) * .992)
 		if falta <= .0005 or ch > .02: break
-		pos.y = maxf(pos.y - falta * 1.05, J.pelve.y * .45)
+		pos.y = maxf(pos.y - falta * 1.05, J.pelve.y * .12)
 	G.pelve = Transform3D(Rp, pos); G.lombo = Transform3D(Rl, G.pelve * (J.lombo - J.pelve)); G.peito = Transform3D(Rt, G.lombo * (J.peito - J.lombo))
 	# pescoco e cabeca: mira o alvo, cabeca nivelada; latido joga para a frente
 	var chp: float = c.pp + c.lp + c.cp; var np: float = c.np + chp * .30 + pit * .3 - .30 * la[0] * -1.0 - .38 * la[1] + .30 * olhar.y + .03 * r1 - .10 * m * float(marcha == "galope") * sin(fa); var ny: float = clampf(olhar.x * .42, -.75, .75) + .03 * r2
