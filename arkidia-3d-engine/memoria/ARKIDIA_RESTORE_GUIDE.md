@@ -31,7 +31,7 @@ Se os pacotes sumirem: mudar `versao` em `pedidos/longo.json` e enviar; o GitHub
 2. Dentro da pasta nova: `bash arkidia-3d-engine/episodios/pia/ferramentas/restaura.sh /abs/blender /abs/pasta_dos_modelos` (14 s medidos).
 A narracao e o video pronto NAO estao no repositorio (publico): a narracao e o arquivo original do usuario. A etiqueta da versao existe so localmente; vale o commit.
 
-## WORLDS 3D V2.0 (candidata)
-1. `git worktree add /abs/pasta_nova COMMIT` (o commit esta em `candidata`, no perfil, em `perfis/motores.json`).
+## WORLDS 3D V2.0 (estavel)
+1. `python3 producao/motor.py abrir ARKIDIA_WORLDS_3D /abs/pasta_nova`
 2. Refazer os modelos para uma pasta LIB: `gigante20.py`, `v18/kit_cidade18.py`, `kit20.py`, `gente20.py`, `arte20.py`, `v13/junta_atores.py` (passos em `mundos3d/v20/LEIA.md`).
 3. O arquivo de cenas do episodio nao fica no repositorio enquanto o video for inedito.

@@ -157,10 +157,10 @@
    }
   },
   "ARKIDIA_WORLDS_3D": {
-   "situacao": "V1.5 APROVADO: episodio A cidade dentro da pia (25/12/2026); V2.0 candidata, aguarda aprovacao do episodio",
+   "situacao": "V2.0 APROVADO: episodio da validade (25/12/2026)",
    "estavel": {
-    "tag": "ARKIDIA_WORLDS_3D_V1.5_STABLE",
-    "commit": "ec5bea6bd91baee3ba65a898ff2b39e8cd65a33b"
+    "tag": "ARKIDIA_WORLDS_3D_V2.0_STABLE",
+    "commit": "9bc9d9acea592b9777d7361d693da513ca4b38da"
    },
    "arquivos": [
     "mundos3d/",
@@ -169,27 +169,20 @@
     "episodios/baterias/",
     "episodios/pia/"
    ],
-   "aceitos": {
-    "arkidia-3d-engine/mundos3d/trilha/CREDITOS.md": {
-     "hash": "420d4a67ceffdf867a273652381ba6d39f307182",
-     "motivo": "testado no rascunho do episodio V2.0; faixas antigas intactas"
+   "aceitos": {},
+   "mais_antigas": [
+    {
+     "tag": "ARKIDIA_WORLDS_3D_V1.1_STABLE",
+     "commit": "2cdd2fa4455066118eba16bf68a84a5f38dc778c"
     },
-    "arkidia-3d-engine/mundos3d/trilha/catalogo.json": {
-     "hash": "2db58462a331d55da764daebfcba8e26b6a3879d",
-     "motivo": "testado no rascunho do episodio V2.0; faixas antigas intactas"
+    {
+     "tag": "ARKIDIA_WORLDS_3D_V1.0_STABLE",
+     "commit": "54ebea1eefc37a3359b4e306d566f45b8a77858e"
     }
-   },
+   ],
    "anterior": {
-    "tag": "ARKIDIA_WORLDS_3D_V1.1_STABLE",
-    "commit": "2cdd2fa4455066118eba16bf68a84a5f38dc778c"
-   },
-   "mais_antiga": {
-    "tag": "ARKIDIA_WORLDS_3D_V1.0_STABLE",
-    "commit": "54ebea1eefc37a3359b4e306d566f45b8a77858e"
-   },
-   "candidata": {
-    "tag": "ARKIDIA_WORLDS_3D_V2.0_CANDIDATA",
-    "commit": "46bf7c62703bb4f655c8bdbbef6552652d34ccc2"
+    "tag": "ARKIDIA_WORLDS_3D_V1.5_STABLE",
+    "commit": "ec5bea6bd91baee3ba65a898ff2b39e8cd65a33b"
    }
   }
  }

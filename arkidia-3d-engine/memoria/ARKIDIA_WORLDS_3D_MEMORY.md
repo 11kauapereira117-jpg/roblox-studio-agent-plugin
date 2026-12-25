@@ -3,7 +3,9 @@
 Visual APROVADO pelo usuario em 24/12/2026 para o primeiro teste comercial. Versao `ARKIDIA_WORLDS_3D_V1.0_STABLE`, commit `54ebea1eefc37a3359b4e306d566f45b8a77858e`, ramo `claude/experimento-hibrido-25d` (nunca apagar nem reescrever).
 Motor em `mundos3d/` (comandos no `LEIA.md`). Historico visual e cores de referencia: `ARKIDIA_SHORTS_3D_MEMORY.md`, secao WORLDS 3D.
 
-**VERSAO ESTAVEL ATUAL: V1.5**, commit `ec5bea6bd91baee3ba65a898ff2b39e8cd65a33b` (episodio da pia, aprovado em 25/12/2026). Tudo abaixo que cite V1.0 ou V1.1 como estavel e historico.
+**VERSAO ESTAVEL ATUAL: V2.0**, commit `9bc9d9acea592b9777d7361d693da513ca4b38da` (episodio da validade, aprovado em 25/12/2026). A V1.5 e a anterior:
+
+V1.5, commit `ec5bea6bd91baee3ba65a898ff2b39e8cd65a33b` (episodio da pia, aprovado em 25/12/2026). Tudo abaixo que cite V1.0 ou V1.1 como estavel e historico.
 
 ## PRIORIDADES PERMANENTES (pedido do usuario, 25/12/2026). Valem em todo episodio, um pouco melhor a cada um, sem reconstruir o motor
 1. **Luz**: profundidade, sombra de contato natural, sol e ambiente equilibrados, personagem separado do fundo pela luz.
@@ -21,8 +23,8 @@ Nao redesenhar a pia. Nao comecar episodio sem o roteiro.
 - Conferido so em quadros: os 13 materiais, empurrar, puxar, levantar, saltar, cair e objeto gigante. `leva_golpe` so visto de longe; respingo grande (`impacto16` com agua) ainda nao visto.
 - Aprendido: braco dos blocos alcanca 0,50 m, peca para pegar precisa estar perto; ceramica clara estoura com o sol forte (por isso a cor dela e escurecida no material); vidro tem de ser desenhado depois da lente.
 
-### V2.0 CANDIDATA (25/12/2026): primeiro episodio inteiro no padrao novo. Comandos em `mundos3d/v20/LEIA.md`
-- O padrao de arte da V1.8 (previa de 10 s) foi APROVADO e e o minimo: proibido voltar a qualidade da pia e do panetone. A V2.0 so vira estavel quando o usuario aprovar o episodio; ate la a estavel e a V1.5.
+### V2.0 ESTAVEL (aprovada em 25/12/2026): primeiro episodio inteiro no padrao novo. Comandos em `mundos3d/v20/LEIA.md`
+- O padrao de arte da V1.8 (previa de 10 s) foi APROVADO e e o minimo: proibido voltar a qualidade da pia e do panetone. Episodio aprovado pelo usuario; publicacao precisa de autorizacao separada.
 - Reaproveitavel: 7 mundos (geladeira, casa, aula, mercado noturno, lixo, cidade congelada, cozinha gigante), elenco com versao agasalhada, 16 etiquetas, 8 carimbos, 11 gestos, objetos que levam gente dentro.
 - MEDIDO (147,3 s, 1080x1920, 4 processos): desenho final 29 min; rascunho 270x480 em 6 min 40 s; fechamento 4 min 42 s; refazer 8 blocos, 2 min. Arquivo: 215 MB na regra antiga, 115 MB na nova (SSIM 0,988), pesado para mandar ao celular acima disso. 108 planos, media 1,36 s por corte (referencia 1,1 a 1,4 s).
 - MEDIDO no som: voz 13,9 dB acima do resto (mediana, faixa da fala), 2,7% dos trechos com disputa; -15,1 LUFS; 507 efeitos. Antes da correcao 39% das palavras ficavam a menos de 3 dB. Ninguem ouviu: o gosto depende do ouvido do usuario.
