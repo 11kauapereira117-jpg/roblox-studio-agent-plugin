@@ -85,3 +85,5 @@
 | Gestos e camera repetidos | 1:15, 2:36, 6:21, 7:18 a 7:54 | 3 maos e camera frontal -> 8 maos, 15 rostos, aviso de repeticao |
 
 Da propria V2: rosto some no fim de um movimento embora o plano comece certo -> `conferir_foco` reprova trecho curto tambem. Contorno invisivel no Godot de compatibilidade: eixo Y da projecao vem invertido -> usar `abs()`. Luz comida por chao externo grande -> paisagem vira objeto separado (`fora`).
+
+WORLDS 3D V1.7: pontinhos pretos nas bordas em close -> raio da sombra de canto (ssao) era fixo; agora segue o foco. Boca vazava em preto na troca susto -> medo -> peso negativo da mola; `max(f4.z,0)`. Pontas soltas nas quinas das caixas -> faces viradas para dentro; `forma17.caixa` orienta todas. Efeitos do acervo sem arquivo (`susto_leve`, `murmurio`, `plim`, `multidao`...) derrubam o som -> usar os de `biblioteca/som/efeitos/`.

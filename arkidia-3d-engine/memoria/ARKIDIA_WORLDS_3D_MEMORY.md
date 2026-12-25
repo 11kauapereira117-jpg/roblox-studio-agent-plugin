@@ -21,6 +21,12 @@ Nao redesenhar a pia. Nao comecar episodio sem o roteiro.
 - Conferido so em quadros: os 13 materiais, empurrar, puxar, levantar, saltar, cair e objeto gigante. `leva_golpe` so visto de longe; respingo grande (`impacto16` com agua) ainda nao visto.
 - Aprendido: braco dos blocos alcanca 0,50 m, peca para pegar precisa estar perto; ceramica clara estoura com o sol forte (por isso a cor dela e escurecida no material); vidro tem de ser desenhado depois da lente.
 
+### V1.7 EXPERIMENTAL (25/12/2026, aguarda aprovacao): pecas prontas, video novo = 1 arquivo de cenas. Comandos em `mundos3d/v17/LEIA.md`
+- Heroi novo: BETO, sobre o corpo aprovado da V1.5 (medidas e juntas iguais). So ele, o amigo e bebes tem olho grande; moradores seguem com olho simples e cor apagada.
+- Medido em 4 processos: 10 s em 540x960 = 1 min 04 s; em 1080x1920 = 2 min 39 s (0,53 s por quadro, com tarefas leves ao lado); fechar 10 s em 1080p = 29 s. Um bloco refeito = 23 s.
+- Estimado, nao medido: 1:45 em 1080p = 28 min de render + 5 de fechamento; 2:00 = 32 + 6 (sem contar escrever as cenas e conferir). Gargalo: planos com 20 pessoas custam 40% mais. Otimizacao proposta: legenda ja no bloco e multidao de no maximo 12.
+- Aprendido: objeto da FRENTE so no canto e pequeno, senao tapa a acao; gesto `medo`/`espanto` leva a mao a frente do rosto de quem esta ao lado; tinta vermelha parece sangue; sombra de canto precisa acompanhar a distancia da camera.
+
 ## Congelado
 Personagens, identidade do Tel (mecha azul, jaqueta azul, camisa vermelha), estetica, cenarios modulares, otimizacoes. Nada de redesenho nem teste estetico sem pedido novo.
 Episodio novo = arquivos NOVOS (cenario, cena e pistas em `episodios/NOME/`), reaproveitando `gente.py`, `cidade.py`, `mundo.gd`, `boneco.gd`. Nao editar a cena da padaria.

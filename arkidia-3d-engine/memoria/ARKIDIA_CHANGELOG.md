@@ -1,5 +1,8 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 25/12/2026: WORLDS 3D (TikTok), V1.7 nasce experimental (AGUARDA APROVACAO)
+- Tudo novo em `mundos3d/v17/` + `testes/test_worlds17.py`: cameras com nome, diretor de um arquivo de cenas, kit geladeira, elenco com Beto, render em blocos, fechamento com legenda e -15 LUFS. A estavel continua a V1.5; nenhum arquivo das versoes antigas nem de outro motor mudou. Regras permanentes do perfil no `CLAUDE.md` da raiz.
+
 ## 25/12/2026: YOUTUBE LONG V2 nasce experimental (AGUARDA APROVACAO)
 - Tudo novo em `longo2/` + `testes/test_longo2.py`. A V1.0 (`68134d2`) segue estavel e abriu normalmente em pasta separada. Nenhum arquivo dela nem de outro motor mudou.
 
