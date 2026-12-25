@@ -62,7 +62,7 @@ Nasceu da auditoria de 25/12/2026 (referencia x episodio 1). Nada da V1.0 foi al
 
 ## Motor V2.1 (`longo21/`, EXPERIMENTAL): primeira abertura completa (25/12/2026)
 Aprovacao tecnica provisoria do teste de contato; a abertura de 17 s aguarda aprovacao. Uso das pecas: `longo21/LEIA.md`.
-- Tempo medido, em minutos: preparo 4 · plano 3 · cenarios 8 · objetos e luz 3 · corpo e elenco 3 · direcao 9 (duas folhas) · som 2 · desenho e correcoes 13 · montagem menos de 1. Correcoes de corte e redesenho final: somar o que esta no relatorio da entrega.
+- Tempo medido, em minutos: preparo 4 · plano 3 · cenarios 8 · objetos e luz 3 · corpo e elenco 3 · direcao 9 (duas folhas) · som 2 · desenho e correcoes 13 · montagem menos de 1. Correcoes de cortes e redesenho final da avenida: 10. Total 55 min, cerca de um quinto em redesenho evitavel.
 - Maquina: cozinha 132 s de luz e 53 a 58 s para 106 quadros; avenida 71 s de luz e 333 s para 302 quadros. A avenida custa o dobro por quadro.
 - Reutilizavel: cozinha e avenida (dia e tarde), figurantes com corrida, carro, onibus, predio que racha e tomba, lanche em camadas, poeira, moldura de zoom, montaria, objeto na palma e no bolso.
 - Funcionou: heroi ao LADO do objeto que cresce; rosto de frente para a camera no aperto; bicho gigante passando rente a lente; predio inteiro caindo por cima da camera ANTES da poeira.
