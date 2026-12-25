@@ -60,7 +60,7 @@ def poe(b, s, y, g, lado=.5):
 def montar(P, passos, d, narr=None):
     n = int(d * SR); m, e, a = np.zeros((n, 2)), np.zeros((n, 2)), np.zeros((n, 2)); cat = json.load(open(AQUI + "/../trilha/catalogo.json")); v = np.zeros(n)
     if narr:
-        w = "/tmp/narr12_%d.wav" % os.getpid(); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", narr, "-af", f"atempo={P.get('ritmo', 1.0)}", "-ac", "1", "-ar", str(SR), w], check=True); x = sf.read(w)[0][:n]; os.remove(w); v[:len(x)] = x / np.abs(x).max() * .80
+        w = "/tmp/narr12_%d.wav" % os.getpid(); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", narr, "-af", f"atempo={P['ritmo']}" if abs(P.get("ritmo", 1.0) - 1) > .001 else "anull", "-ac", "1", "-ar", str(SR), w], check=True); x = sf.read(w)[0][:n]; os.remove(w); v[:len(x)] = x / np.abs(x).max() * .80
     for q in P.get("musica", []):
         y = trilha.tocar(cat[q[2]], q[2], q[1] - q[0], q[4] if len(q) > 4 else None); y = y / np.percentile(np.abs(y), 99.8); k = int(.06 * SR); y[:k] *= np.linspace(0, 1, k)[:, None]; k = int(.12 * SR); y[-k:] *= np.linspace(1, 0, k)[:, None]; i = int(q[0] * SR); y = np.tanh(y[:n - i]); m[i:i + len(y)] += y * q[3]
     if "nivel" in P: m *= np.interp(np.arange(n) / SR, *zip(*P["nivel"]))[:, None]

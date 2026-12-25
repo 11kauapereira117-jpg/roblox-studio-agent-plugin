@@ -159,3 +159,10 @@ Sem palavrao como formula de humor. Sao possibilidades, nunca lista obrigatoria 
 - Movimento: distancia minima 1,35 m entre duas pessoas (0,78 m quando ha toque); caminho por dentro de objeto e erro; figurante escolhe chao livre, percebe, para, reage e foge para longe do acontecimento.
 - Cenarios inteiros: `A` (avenida), `S_feira_dia`, `S_floresta_dia`, `S_vila_dia`, `S_castelo_dia` (`v15/cenario15.py` traz qualquer cenario do motor Blender em ate 25 s). Universos: nublado, tarde, noite, neve, brinquedo; cada mundo tem de parecer outro mundo, como nas referencias.
 - Rosto de quem olha para o alto: camera ALTA (de cima), senao so aparece o queixo.
+
+## Episodio A CIDADE DENTRO DA PIA (25/12/2026, aguarda aprovacao para publicar)
+- Elenco novo em `v15/gente15.py`: PREFEITO, GERALDO (GERALDO2 com faixa), FORTE, RICO, RICA, MOR1 a MOR5. Protagonista `BASE` intocado.
+- Reaproveitavel em `episodios/pia/`: pia e banheiro gigantes, shopping, predios, escova, tampinhas-barco, carros, corda, alicate; agua com nivel continuo (`NIV`), respingo, redemoinho, mergulho e nado (`pia_palco.gd`). Tempos e numeros: `episodios/pia/RELATORIO.md`.
+- Funcionou: uma funcao por plano com o segundo da fala; folhas de amostra dos planos reais antes do desenho final; blocos retomaveis e pausa no limite.
+- Reprovado por mim no caminho: gota grande perto da lente (parece balao), dinheiro na frente dos olhos na piada final, mao do forte fora da corda.
+- Capa: a pia inteira com a cidade dentro explica a ideia melhor que o close.

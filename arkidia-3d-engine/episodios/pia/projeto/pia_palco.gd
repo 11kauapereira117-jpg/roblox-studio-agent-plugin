@@ -107,9 +107,11 @@ func fechar(t: float) -> void:
 	material("pc_agua").set_shader_parameter("onda", O); material("pc_agua").set_shader_parameter("n_onda", ondas.size())
 # ---------- poses do episodio (por cima do andar comum)
 func puxando(x: Ator, s: float, f: float, linha: Callable) -> void:         # de lado para a corda, pes firmes, corpo inteiro para tras (-x)
-	x.raiz.rotation.z = .10 + .22 * f + .015 * sin(s * 21) * f; x.raiz.position.x -= .06 * f
-	x.r("torso", .16 * f, 0, .10 * f); x.r("cabeca", .05, 0, -.10 - .10 * f); x.r("coxaE", 0, 0, .30); x.r("coxaD", 0, 0, -.12 - .10 * f); x.r("canelaD", .28 * f, 0, 0)
-	for l in ["E", "D"]: x.braco(l, linha.call(x.raiz.position.x + ((.50 if x.nome != "FORTE" else .78) if l == "E" else -.25)) - v(0, .12 if x.nome == "FORTE" and l == "E" else .0, 0), 1.0)
+	var gr := x.nome == "FORTE"; var kk := .12 if gr else 1.0                      # ombro largo: inclina menos, abaixa e chega perto, senao a mao nao alcanca a corda
+	x.raiz.rotation.z = (.10 + .22 * f) * kk + .015 * sin(s * 21) * f; x.raiz.position.x -= .06 * f
+	if gr: x.raiz.position.z += .10; x.raiz.position.y -= .0
+	x.r("torso", (.34 if gr else .16) * f, 0, .10 * f * kk); x.r("cabeca", .05, 0, -.10 - .10 * f); x.r("coxaE", 0, 0, .30); x.r("coxaD", 0, 0, -.12 - .10 * f); x.r("canelaD", .28 * f, 0, 0)
+	for l in ["E", "D"]: x.braco(l, linha.call(x.raiz.position.x + ((.50 if x.nome != "FORTE" else .46) if l == "E" else -.25)), 1.0)
 	x.vestir()
 func nadando(x: Ator, s: float) -> void:
 	x.raiz.position.y = L - .30 + .05 * sin(s * 5); x.raiz.rotation.x = 1.30; x.r("cabeca", -.75, .25 * sin(s * 5.2), 0); x.r("torso", -.10, .25 * sin(s * 5.2), 0)

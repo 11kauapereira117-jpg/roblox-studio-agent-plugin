@@ -1,5 +1,8 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 25/12/2026: WORLDS 3D, episodio A CIDADE DENTRO DA PIA
+- So conteudo novo: `episodios/pia/` (cenario, palco com agua, 66 planos, ferramentas) e elenco novo em `mundos3d/v15/gente15.py`. Protagonista e outros motores nao mudaram. Unica correcao no som da V1.2 (`som12.py`): a voz nao passa mais pelo filtro de velocidade quando o ritmo e 1,0.
+
 ## 24/12/2026: WORLDS 3D V1.5 integrada ao diretor de roteiro
 - Personagem aprovado. Novos: `cena15.gd` (diretor), `cenario15.py` + `mapas/`, `blocos15.sh`, universos em `palco15.gd`. `roteiro12.py` (so WORLDS 3D) ganhou distancia minima, chao livre, camera sem gente na frente, toque, objeto na mao e aviso de ritmo.
 - Os demais motores nao foram alterados.

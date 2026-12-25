@@ -63,3 +63,11 @@
 - Sombra de contato invisivel: a mancha feita para o pe antigo ficava toda embaixo do sapato em bloco -> `mancha` maior e mais firme em `palco15.gd`.
 - Calca riscando a barra do casaco ao andar: barra presa so ao tronco -> peso dividido com a coxa (`barra` em `gente15.py`).
 - Bracos se atravessando entre duas pessoas: corpo tem 1,2 m de largura -> distancia minima cobrada no plano.
+
+## Cidade da pia (24/12/2026)
+- Homem forte (tronco 1,3x) com o braco no ar em vez de na corda: ombro largo sobe quando o corpo inclina e a mao nao alcanca. O vigia NAO apontou. Solucao: `puxando()` inclina menos e aproxima quem e largo. Sempre OLHAR os planos de forca.
+- Superficies viradas para dentro (louca, marmore, agua): faces invertidas no construtor. Contato no toldo: marca so na altura do pe (`marca_y`). Agua dentro da tampinha: descarte no material da agua.
+- Camera dentro de predio: anotar a caixa de cada predio e o corredor livre antes de escolher a lente.
+- `caixa.sh` nao repassa variaveis: usar `caixa.sh env NOME=valor ...`.
+- Voz alterada de leve mesmo com ritmo 1,0: `atempo=1.0` recorta e recola a fala. Corrigido em `v12/som12.py` (so passa pelo filtro quando ha mudanca de ritmo).
+- Legenda aplicada em bloco ainda sendo gravado perdeu 57 quadros: comparar sempre a contagem do bloco cru com a do bloco legendado antes de emendar.
