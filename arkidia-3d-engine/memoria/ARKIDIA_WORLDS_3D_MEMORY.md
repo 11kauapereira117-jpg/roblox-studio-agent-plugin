@@ -210,3 +210,6 @@ Sem palavrao como formula de humor. Sao possibilidades, nunca lista obrigatoria 
 - Funcionou: uma funcao por plano com o segundo da fala; folhas de amostra dos planos reais antes do desenho final; blocos retomaveis e pausa no limite.
 - Reprovado por mim no caminho: gota grande perto da lente (parece balao), dinheiro na frente dos olhos na piada final, mao do forte fora da corda.
 - Capa: a pia inteira com a cidade dentro explica a ideia melhor que o close.
+
+## Episodio da Geladeira (V2.0): publicado em 25/12/2026, 9:30 de Brasilia
+TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@nesse_word/video/7723218386959879425 e https://www.facebook.com/reel/1870461334004253
