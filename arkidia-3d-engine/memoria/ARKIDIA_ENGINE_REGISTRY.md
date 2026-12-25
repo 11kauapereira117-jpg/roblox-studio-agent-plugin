@@ -5,6 +5,7 @@ Fonte automatica: `perfis/motores.json` (lista de arquivos por perfil). Conferir
 | Perfil | Onde fica | Versao estavel | Commit | Prova |
 |---|---|---|---|---|
 | ARKIDIA_YOUTUBE_LONG | `godot_longo/`, `producao/longo*.py`, `producao/direcao_longa.py`, `perfis/ARKIDIA_YOUTUBE_LONG.json` | `ARKIDIA_YOUTUBE_LONG_V1.0_STABLE` | `68134d2` | episodio 1 (10 min 6 s), aprovado |
+| ARKIDIA_YOUTUBE_LONG (experimental) | `longo2/` (ramo `claude/experimento-hibrido-25d`, nunca apagar) | V2, AGUARDA APROVACAO | ultimo commit do ramo | teste de 32,6 s; personagens e ambiente 3D |
 | ARKIDIA_SHORTS_3D | `arkidia/`, `godot/`, `producao/diretor.py`, `producao/direcao.py`, `producao/episodio.py`, `perfis/tiktok_facebook.json` e `perfis/curto.json` | `ARKIDIA_SHORTS_3D_V1.0_STABLE` | `2878690` | "O monstro dancarino" e "O problema dos clones", publicados |
 | ARKIDIA_SHORTS_2D | `godot2d/`, `producao/dois_d.py`, `perfis/curto2d.json` | `ARKIDIA_SHORTS_2D_V1.0_STABLE` | `2878690` | previa de 10 s; nunca fez episodio completo |
 | ARKIDIA_WORLDS_3D | `mundos3d/` ate `v15/` + `episodios/pia/` (ramo `claude/experimento-hibrido-25d`, nunca apagar) | `ARKIDIA_WORLDS_3D_V1.5_STABLE` | `ec5bea6bd91baee3ba65a898ff2b39e8cd65a33b` | episodio da pia aprovado; restaurado em pasta limpa em 25/12/2026: 7 modelos identicos byte a byte, 24 quadros iguais aos aprovados |

@@ -71,3 +71,17 @@
 - `caixa.sh` nao repassa variaveis: usar `caixa.sh env NOME=valor ...`.
 - Voz alterada de leve mesmo com ritmo 1,0: `atempo=1.0` recorta e recola a fala. Corrigido em `v12/som12.py` (so passa pelo filtro quando ha mudanca de ritmo).
 - Legenda aplicada em bloco ainda sendo gravado perdeu 57 quadros: comparar sempre a contagem do bloco cru com a do bloco legendado antes de emendar.
+
+## YouTube longo: auditoria do episodio 1 (25/12/2026) e correcao na V2
+| Defeito | Onde | Causa -> solucao permanente |
+|---|---|---|
+| Braco em toco, mao sumida | 0:33, 0:48, 1:24, 2:12, 2:51, 3:18, 5:09, 7:15, 7:36, 9:00 | boneco plano com ordem fixa de camadas -> corpo 3D |
+| Queda e deitado deformados | 1:42, 2:39, 3:12, 3:30, 4:30, 5:15 | so girava o recorte -> grupo pessoa + objeto tomba sobre o apoio |
+| Abraco sem contato | 6:14, 8:51 | alcance limitado e ponto solto -> palma presa as costas (`costas`) |
+| Branco estourado | 2:36 a 5:12, 5:42, 6:36 a 7:54, 9:03 | material branco + sol sem controle -> luz calculada + medicao no video |
+| Objeto com cara de adesivo | 1:18, 2:48, 3:33, 4:09, 5:30, 6:45 | desenho plano -> objeto 3D |
+| Pessoa na frente ou atras errado | 0:42, 8:48 | cenario era foto -> mesmo espaco 3D |
+| Lapis e caderno flutuando | 2:18, 4:06, 9:09 | movimentos separados -> mao segue o lapis, lapis segue o traco |
+| Gestos e camera repetidos | 1:15, 2:36, 6:21, 7:18 a 7:54 | 3 maos e camera frontal -> 8 maos, 15 rostos, aviso de repeticao |
+
+Da propria V2: rosto some no fim de um movimento embora o plano comece certo -> `conferir_foco` reprova trecho curto tambem. Contorno invisivel no Godot de compatibilidade: eixo Y da projecao vem invertido -> usar `abs()`. Luz comida por chao externo grande -> paisagem vira objeto separado (`fora`).

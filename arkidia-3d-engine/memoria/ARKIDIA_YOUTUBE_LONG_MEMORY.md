@@ -47,3 +47,13 @@ Milo e cores da primeira previa; Teo/Caju/Duda; estilos A/B/C; voz Kokoro em por
 - Fim: capa oficial do episodio e chamada escrita. Chamada falada so com audio da mesma voz enviado pelo usuario.
 - Textos: `episodios/ep01_desenhos/entrega/SHORTS_titulos_descricoes.txt`.
 - Tempo medido: 13 min 17 s para os tres (primeira gravacao em 9 min; legenda pequena e um rosto coberto obrigaram a gravar de novo). Proximo: por a legenda ja na folha de amostra.
+
+## Motor V2 (`longo2/`, EXPERIMENTAL, aguarda aprovacao; a estavel continua a V1.0)
+Nasceu da auditoria de 25/12/2026 (referencia x episodio 1). Nada da V1.0 foi alterado.
+- `moveis.py` biblioteca de moveis e materiais + `quarto()`; `assar.py` e `luz.py` calculam a luz rebatida uma vez por ambiente (cerca de 3 min para dia e tarde juntos).
+- `atuacao.py` corpo inteiro em numeros: alcance real, palma presa ao alvo, pe plantado, peso, piscar. `conferir` reprova defeito sem desenhar. `camera.py` planos + `conferir_foco` (camera dentro de movel, rosto fora, cortado, tampado ou de costas).
+- `cenas/teste30.py` trecho 1:37 a 2:10 do ep. 1 refeito; `cenas/identidade.py` folha do elenco; `cenas/capas.py` estudos de capa. `som.py` mistura; `monta.sh` desenha em blocos e retoma; `fecha.py` legenda, som e conferencia.
+- Medidas da referencia: 38,6 cortes/min, plano medio 1,55 s, 5 cortes nos 10 primeiros segundos, 1,2% de branco estourado. Ep. 1: 25/min, 2,39 s, 8,9% de branco.
+- Aprovado pelo usuario: NADA ainda. Heroi mantem cabeca creme, topete azul, moletom verde; mae mantem cabelo castanho e roupa coral.
+- Contorno: 7 px roxo escuro. Mais fino que isso o personagem perde presenca perto da referencia.
+- Regra de roteiro: o desenho acontece na mao do personagem, dentro do ambiente; pagina inteira do caderno so como detalhe rapido.

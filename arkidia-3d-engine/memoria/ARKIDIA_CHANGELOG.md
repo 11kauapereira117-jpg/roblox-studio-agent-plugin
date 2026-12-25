@@ -1,5 +1,8 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 25/12/2026: YOUTUBE LONG V2 nasce experimental (AGUARDA APROVACAO)
+- Tudo novo em `longo2/` + `testes/test_longo2.py`. A V1.0 (`68134d2`) segue estavel e abriu normalmente em pasta separada. Nenhum arquivo dela nem de outro motor mudou.
+
 ## 25/12/2026: WORLDS 3D, V1.5 vira estavel e V1.6 nasce experimental
 - Estavel em `perfis/motores.json`: V1.5 (`ec5bea6`), com o episodio da pia aprovado. V1.1 e V1.0 continuam guardadas.
 - `episodios/pia/ferramentas/restaura.sh` refaz os modelos do episodio em qualquer pasta; as outras ferramentas dele deixaram de depender de caminho fixo.
