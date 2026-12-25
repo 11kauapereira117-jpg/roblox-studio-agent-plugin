@@ -7,7 +7,7 @@ Camada nova por cima da V2.1; nada da V2.0 ou V2.1 foi alterado. Mesmo arquivo d
 | `caes22.py` | constroi as 10 racas (corpo, 30 e poucos ossos, pelo, rosto): CHIHUAHUA SALSICHA PUG BULLDOG POODLE HUSKY GOLDEN DALMATA ROTTWEILER PASTOR |
 | `projeto/cao22.gd` | anima: marcha com pata presa no chao (anda, trote, galope), poses, humor, latido, lambida, orelha e rabo |
 | `projeto/palco22.gd`, `cena22.gd` | coleiras, guia com tensao, cachorro no colo e na mochila, sentar no chao, objeto na boca |
-| `kit22.py` | seis lugares (`adocao lar bairro parque canil arena`) e cerca de 45 pecas soltas. Entra no repositorio publico so depois do episodio publicado (as placas contam a historia); ate la vai na copia privada |
+| `kit22.py` | seis lugares (`adocao lar bairro parque canil arena`) e cerca de 45 pecas soltas. |
 | `som22.py`, `fecha22.py` | latido no tom da raca, patas, lambida, tranco da coleira; ambientes dos lugares. Latidos CC0 em `som/` |
 | `ganchos22.py` | gancho pronto `pequeno_manda`: rosto bravo colado na lente, arrasto pela guia, os dois rostos |
 | `troca_gancho22.py` | troca so o comeco de um video pronto; imagem e som do resto sao copiados e conferidos |
