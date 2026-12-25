@@ -1,5 +1,8 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 25/12/2026: WORLDS 3D (TikTok), V1.8 nasce experimental (AGUARDA APROVACAO)
+- Tudo novo em `mundos3d/v18/` + `testes/test_worlds18.py`: cidade de comida, porta que abre com a luz do dia, gigante com mao articulada, 8 moradores-comida, desfoque liso. A V1.7 so ganhou uma trava em `kit_geladeira.py` para as funcoes dele serem reaproveitadas; o que ela gera nao muda.
+
 ## 25/12/2026: WORLDS 3D (TikTok), V1.7 nasce experimental (AGUARDA APROVACAO)
 - Tudo novo em `mundos3d/v17/` + `testes/test_worlds17.py`: cameras com nome, diretor de um arquivo de cenas, kit geladeira, elenco com Beto, render em blocos, fechamento com legenda e -15 LUFS. A estavel continua a V1.5; nenhum arquivo das versoes antigas nem de outro motor mudou. Regras permanentes do perfil no `CLAUDE.md` da raiz.
 

@@ -87,3 +87,4 @@
 Da propria V2: rosto some no fim de um movimento embora o plano comece certo -> `conferir_foco` reprova trecho curto tambem. Contorno invisivel no Godot de compatibilidade: eixo Y da projecao vem invertido -> usar `abs()`. Luz comida por chao externo grande -> paisagem vira objeto separado (`fora`).
 
 WORLDS 3D V1.7: pontinhos pretos nas bordas em close -> raio da sombra de canto (ssao) era fixo; agora segue o foco. Boca vazava em preto na troca susto -> medo -> peso negativo da mola; `max(f4.z,0)`. Pontas soltas nas quinas das caixas -> faces viradas para dentro; `forma17.caixa` orienta todas. Efeitos do acervo sem arquivo (`susto_leve`, `murmurio`, `plim`, `multidao`...) derrubam o som -> usar os de `biblioteca/som/efeitos/`.
+WORLDS 3D V1.8: linhas pretas finas por cima do fundo desfocado -> a sombra de canto (ssao) entra depois da lente; desligada na V1.8. Peca virada do avesso (olho, manga) -> `fora()` em `gigante18.py` acerta o lado das faces.

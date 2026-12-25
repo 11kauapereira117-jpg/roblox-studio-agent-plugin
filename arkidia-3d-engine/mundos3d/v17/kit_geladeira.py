@@ -199,8 +199,9 @@ def soltas():
     caixa("ervilha_moeda", (0, 0, 0), (.1, .1, .1), "86A654", "m16_casca", .04)
 
 
-rua(); casco(); gigantes(); moveis(); fora(); soltas()
-# ruas: x = +-7.6 (frente voltada para o meio), torres ao fundo
-leite((-8.2, .06, -.6), 1.32, 3.6, 3.4, 7.4, "5F86A6", "LEITE"); ovo((-7.4, .06, -5.4), 1.05, 1.65); pote((-7.9, .06, -10.0), .75, 1.75, 5.0, "A85A60", "B99A5C", "GELEIA"); copo((-5.4, .06, -14.6), .40, 1.75, 4.2, "D9C4CC", "IOGURTE")
-leite((8.3, .06, -2.2), -1.25, 3.8, 3.4, 8.6, "8A9E78", "INTEGRAL"); copo((7.3, .06, -6.9), -1.0, 1.6, 3.9, "C4D3DA", "NATURAL"); ovo((7.6, .06, -11.0), -.8, 1.5, "E2C4A4", "B98F6C"); leite((3.1, .06, -16.2), -.14, 3.6, 3.4, 11.5, "A87470", "DESNATADO"); leite((-1.6, .06, -17.4), .08, 4.0, 3.6, 14.0, "6E7FA4", "LEITE"); leite((-8.8, .06, -19.2), .3, 3.4, 3.2, 10.0, "8C80A0", "FRESCO"); leite((10.6, .06, -18.8), -.35, 3.6, 3.2, 12.2, "7C9AA0", "LEITE")
-exporta("geladeira"); json.dump(MAPA, open(sys.argv[sys.argv.index("--") + 1] + "/geladeira_mapa.json", "w"))
+if __name__ == "__main__":
+    rua(); casco(); gigantes(); moveis(); fora(); soltas()
+    # ruas: x = +-7.6 (frente voltada para o meio), torres ao fundo
+    leite((-8.2, .06, -.6), 1.32, 3.6, 3.4, 7.4, "5F86A6", "LEITE"); ovo((-7.4, .06, -5.4), 1.05, 1.65); pote((-7.9, .06, -10.0), .75, 1.75, 5.0, "A85A60", "B99A5C", "GELEIA"); copo((-5.4, .06, -14.6), .40, 1.75, 4.2, "D9C4CC", "IOGURTE")
+    leite((8.3, .06, -2.2), -1.25, 3.8, 3.4, 8.6, "8A9E78", "INTEGRAL"); copo((7.3, .06, -6.9), -1.0, 1.6, 3.9, "C4D3DA", "NATURAL"); ovo((7.6, .06, -11.0), -.8, 1.5, "E2C4A4", "B98F6C"); leite((3.1, .06, -16.2), -.14, 3.6, 3.4, 11.5, "A87470", "DESNATADO"); leite((-1.6, .06, -17.4), .08, 4.0, 3.6, 14.0, "6E7FA4", "LEITE"); leite((-8.8, .06, -19.2), .3, 3.4, 3.2, 10.0, "8C80A0", "FRESCO"); leite((10.6, .06, -18.8), -.35, 3.6, 3.2, 12.2, "7C9AA0", "LEITE")
+    exporta("geladeira"); json.dump(MAPA, open(sys.argv[sys.argv.index("--") + 1] + "/geladeira_mapa.json", "w"))

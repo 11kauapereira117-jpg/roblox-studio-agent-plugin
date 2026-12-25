@@ -21,6 +21,11 @@ Nao redesenhar a pia. Nao comecar episodio sem o roteiro.
 - Conferido so em quadros: os 13 materiais, empurrar, puxar, levantar, saltar, cair e objeto gigante. `leva_golpe` so visto de longe; respingo grande (`impacto16` com agua) ainda nao visto.
 - Aprendido: braco dos blocos alcanca 0,50 m, peca para pegar precisa estar perto; ceramica clara estoura com o sol forte (por isso a cor dela e escurecida no material); vidro tem de ser desenhado depois da lente.
 
+### V1.8 EXPERIMENTAL (25/12/2026, aguarda aprovacao): direcao de arte nova da geladeira. Comandos em `mundos3d/v18/LEIA.md`
+- Reprovado na V1.7: cenario generico, luz lavada, objetos vazios, movimento duro. Resposta: noite violeta com lampadas quentes e a porta trazendo o sol, cada casa e um objeto reconhecivel, teto e chao decorados, morador diferente um do outro.
+- Medido em 4 processos, 1080x1920: 10 s = 2 min 44 s de render + 23 s de fechamento.
+- Sincronia: medir a narracao antes de montar os planos; a virada do carimbo cai na palavra.
+
 ### V1.7 EXPERIMENTAL (25/12/2026, aguarda aprovacao): pecas prontas, video novo = 1 arquivo de cenas. Comandos em `mundos3d/v17/LEIA.md`
 - Heroi novo: BETO, sobre o corpo aprovado da V1.5 (medidas e juntas iguais). So ele, o amigo e bebes tem olho grande; moradores seguem com olho simples e cor apagada.
 - Medido em 4 processos: 10 s em 540x960 = 1 min 04 s; em 1080x1920 = 2 min 39 s (0,53 s por quadro, com tarefas leves ao lado); fechar 10 s em 1080p = 29 s. Um bloco refeito = 23 s.
