@@ -213,3 +213,9 @@ Sem palavrao como formula de humor. Sao possibilidades, nunca lista obrigatoria 
 
 ## Episodio da Geladeira (V2.0): publicado em 25/12/2026, 9:30 de Brasilia
 TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@nesse_word/video/7723218386959879425 e https://www.facebook.com/reel/1870461334004253
+
+## Episodio 05 (motor V2.2 candidata, 25/12/2026): aguarda avaliacao do usuario
+- Tecnicas que funcionaram: ajustes por plano num arquivo separado (`aj.py`) em cima do arquivo de cenas; folha com 4 momentos de cada plano ja no meio do desenho final, para corrigir antes de juntar; refazer so blocos afetados com `--so-cenas` apos apagar o cache deles; letreiro dos cenarios fica em `*_mapa.json`, muda sem reconstruir o cenario.
+- Conferir SEMPRE antes do desenho final: acento em toda placa (a fonte aceita), cachorro sentado encostado no chao, rosto do heroi visivel em todo plano dele.
+- Tempo de desenho medido: 4266 quadros em 21 min (3,4 por segundo, 4 desenhos ao mesmo tempo). Som e legenda: 2 min 27 s.
+- Gargalo: correcao depois do desenho final. Proposta: nao abrir o desenho em 1080p antes de passar a folha de 4 momentos do rascunho inteiro pela lista acima.
