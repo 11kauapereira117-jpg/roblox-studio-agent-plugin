@@ -7,6 +7,7 @@ import numpy as np, soundfile as sf
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQUI + "/../v12"]
 import som12 as S
 from som12 import H, SR, butter, filtro, poe, sosfilt, tom, trilha
+from scipy.signal import sosfiltfilt
 AMB = {"geladeira": [("amb_maquina", .016), ("murmurio", .009)], "casa": [("amb_maquina", .006), ("relogio", .012)], "aula": [("murmurio", .014), ("passaros", .006)], "mercado": [("murmurio", .030), ("multidao", .014), ("neon", .008)], "lixo": [("amb_sombrio", .020), ("mosca", .012)],
        "gelo": [("vento_frio", .024), ("murmurio", .008)], "mesa": [("passaros", .012), ("amb_fundo", .010)]}
 R_ = lambda s: np.random.default_rng(s); T_ = lambda d: np.arange(int(d * SR)) / SR
@@ -109,10 +110,13 @@ def montar(C, narr=None):
     for s, nome, g, *z in [q for q in F if not fora(q[0])] + P.get("sons", []): poe(e, s, tom(som(nome), z[1] if len(z) > 1 else 1.0), g, z[0] if z else .5)
     if "nivel" in P: m *= np.interp(x_, *zip(*P["nivel"]))[:, None]
     for i, f, k in P.get("silencio", []): q = np.interp(x_, [i - .12, i, f, f + .10], [1, k, k, 1])[:, None]; m *= q; a *= np.maximum(q, .25)
-    env = sosfilt(butter(1, 4, "lowpass", fs=SR, output="sos"), np.abs(v)); cede = np.clip(env / .08, 0, 1)[:, None]
+    env = sosfilt(butter(1, 4, "lowpass", fs=SR, output="sos"), np.abs(v)); cede = np.clip(env / .07, 0, 1); b = int(.05 * SR); q = np.maximum.reduceat(cede, np.arange(0, n, b)); q = np.max([np.pad(q, 4)[4 + j:4 + j + len(q)] for j in (-1, 0, 1, 2, 3)], 0); cede = np.interp(np.arange(n) / b, np.arange(len(q)), q)[:, None]   # abre espaco ANTES da palavra
+    fala = lambda y: sosfiltfilt(butter(2, (350, 3800), "bandpass", fs=SR, output="sos"), y, axis=0)      # so a faixa da fala recua; o peso grave e o brilho ficam
     pico = np.abs(e).max(1); k = int(.02 * SR); pico = np.maximum.reduceat(pico, np.arange(0, n, k)); g = np.ones(len(pico)); at = 0.0
     for i, x in enumerate(pico): at = max(x, at * .90); g[i] = 1 - .6 * min(1, max(0, at - .30) / .4)
     m *= np.repeat(g, k)[:n, None]; e = np.tanh(e * 1.15) / 1.15
-    t = np.repeat(v[:, None], 2, 1) + m * (1 - .55 * cede) + a * (1 - .4 * cede) + e * (1 - .45 * cede); t = np.tanh(t * 1.05) / np.tanh(1.05); t[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR))[:, None]
-    pistas = {"voz": v, "musica": m * (1 - .55 * cede), "ambiente": a, "efeitos": e * (1 - .45 * cede)}
+    nv = np.sqrt(np.maximum.reduceat((e ** 2).mean(1), np.arange(0, n, k))); nv = np.convolve(nv, np.ones(9) / 9, "same"); sobe = np.clip((.16 / np.maximum(nv, .004)) ** .5, 1, 2.4) * (nv > .004) + (nv <= .004); e *= np.interp(np.arange(n) / k, np.arange(len(sobe)), sobe)[:, None]   # efeito miudo (passo, papel, borracha) fica audivel; o forte nao muda
+    m = (m - .45 * cede * fala(m)) * (1 - .50 * cede); a = (a - .4 * cede * fala(a)) * (1 - .4 * cede); e = (e - .62 * cede * fala(e)) * (1 - .32 * cede)
+    t = np.repeat(v[:, None], 2, 1) + m + a + e; t = np.tanh(t * 1.05) / np.tanh(1.05); t[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR))[:, None]
+    pistas = {"voz": v, "musica": m, "ambiente": a, "efeitos": e}
     return t, cat, pistas, len(F) + len(P.get("sons", []))
