@@ -91,3 +91,18 @@ func elenco(P: Dictionary, dur: float) -> Dictionary:
 	for k in P._antes: gente[P.nome + k].viver(s)                          # quem e tocado ja esta na pose DESTE quadro quando a mao procura
 	for k in G: if G[k].has("carrega"): var L: Dictionary = G[k].carrega; var o := ob(L.peca, Vector3.ZERO); var T: Transform3D = L._onde.call(s); o.transform = T * Transform3D(Basis.from_scale(Vector3.ONE * L.get("esc", 1.0)), L._centro)
 	return G
+
+# ---------- GIGANTE DO ELENCO: sai da neblina e ganha luz no rosto (so ele e grande o bastante para receber)
+var luz_g: OmniLight3D
+func pose(t: float) -> void:
+	super.pose(t); var i := 0; var maior: Ator = null; var e := 6.0
+	while i < C.planos.size() - 1 and agora16 >= C.planos[i + 1].t - .001: i += 1
+	var P: Dictionary = C.planos[i]
+	for k in P.get("_g", {}):
+		if P._g[k].get("esc", 1.0) > e: e = P._g[k].esc; maior = gente[P.nome + k]
+	if luz_g == null: luz_g = OmniLight3D.new(); luz_g.shadow_enabled = false; luz_g.omni_attenuation = .8; luz_g.light_color = Color(1, .86, .70); add_child(luz_g)
+	luz_g.visible = maior != null
+	if maior != null:
+		var T := maior.osso("cabeca"); var o := T.basis.orthonormalized()
+		luz_g.position = T.origin + o * Vector3(-.42, .55, 1.0) * e; luz_g.omni_range = 1.7 * e; luz_g.light_energy = P.get("luz_gigante", 3.2)
+		amb.fog_depth_end = maxf(amb.fog_depth_end, foco * 1.3 + 48 + e * 9)

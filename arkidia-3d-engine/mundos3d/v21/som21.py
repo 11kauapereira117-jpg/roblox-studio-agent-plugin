@@ -1,5 +1,5 @@
 """som21.py: som da V2.0 (som20.py, intocado) + som que nasce do contato e da camera. Mesmo formato; `som.auto: false` desliga tudo; nao ha quantidade minima de efeitos."""
-import os, sys
+import json, os, sys
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)) + "/../v20"]
 import som20
 _antes = som20.automatica
@@ -7,7 +7,10 @@ PASSO = {"gelo": "passo_neve", "casa": "passo_madeira", "mesa": "passo_madeira"}
 
 
 def automatica(C):
-    F, A = _antes(C); P = C["planos"]
+    parado = json.loads(json.dumps(C))
+    for p in parado["planos"]:
+        for g in p.setdefault("gente", {}).values(): g.setdefault("em", [0, 0])          # quem continua ou cai nao tem caminho: sem passos automaticos
+    F, A = _antes(parado); P = C["planos"]
     for i, p in enumerate(P):
         t0 = p["t"]; z = P[i + 1]["t"] if i + 1 < len(P) else C["dur"]; W = p.get("mundo", "geladeira")
         poe = lambda s, nome, v, *q: t0 <= t0 + s < z and F.append([t0 + s, nome, v, *q])

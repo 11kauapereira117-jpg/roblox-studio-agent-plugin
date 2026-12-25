@@ -41,17 +41,17 @@ def camera_da_acao(acao, alvo, antes=None, **k):
 # ---------- ATUACAO: antecipa, age, assenta. Tempos em segundos do plano; jeito e semente mudam ritmo e intensidade para ninguem se mexer igual
 JEITO = {"neutro": 1.0, "agitado": .72, "lento": 1.35, "valente": .9, "timido": 1.15}
 ATOS = {
-    "conversar":   dict(faz=[[0, "peito"], [.7, "nada_nos", .25], [1.5, "aponta", .2]], sente=[[0, "fala_calmo"]]),
-    "contar_segredo": dict(faz=[[0, "solto"], [.25, "cochicha", .25]], sente=[[0, "desconfia"], [.5, "fala_calmo", .1]]),
+    "conversar":   dict(faz=[[0, "peito"], [.7, "nada_nos", .25], [1.5, "aponta", .2]], sente=[[0, "calmo"]]),
+    "contar_segredo": dict(faz=[[0, "solto"], [.25, "cochicha", .25]], sente=[[0, "desconfia"], [.5, "calmo", .1]]),
     "apontar":     dict(faz=[[0, "solto"], [.22, "aponta", .18]], sente=[[0, "surpreso"]]),
-    "surpresa":    dict(faz=[[0, "solto"], [.28, "espanto", .12], [1.0, "maoscabeca12", .2]], sente=[[0, "calmo"], [.24, "susto", .04]]),
-    "medo":        dict(faz=[[0, "solto"], [.25, "medo", .15], [1.1, "protege", .15]], sente=[[0, "surpreso"], [.22, "medo", .08]]),
-    "ver_gigante": dict(faz=[[0, "olha_cima"], [.55, "espanto", .2]], sente=[[0, "surpreso"], [.6, "susto", .08]]),
+    "surpresa":    dict(faz=[[0, "solto"], [.28, "espanto", .10], [.55, "maoscabeca12", .16]], sente=[[0, "calmo"], [.24, "susto", .04]]),
+    "medo":        dict(faz=[[0, "solto"], [.25, "protege", .15], [1.1, "medo", .15]], sente=[[0, "surpreso"], [.22, "medo", .08]]),
+    "ver_gigante": dict(faz=[[0, "olha_cima"], [.40, "aponta", .16], [1.05, "protege", .18]], sente=[[0, "surpreso"], [.6, "susto", .08]]),
     "alivio":      dict(faz=[[0, "maoscabeca12"], [.5, "mao_peito", .3]], sente=[[0, "medo"], [.55, "feliz", .3]]),
     "vergonha":    dict(faz=[[0, "solto"], [.3, "vergonha", .2], [1.0, "coca", .2]], sente=[[0, "amarelo"]]),
     "desafiar":    dict(faz=[[0, "que_isso"], [.5, "dedo_nao", .18]], sente=[[0, "indignado"], [.5, "bravo", .1]]),
     "negar":       dict(faz=[[0, "solto"], [.2, "dedo_nao", .18]], sente=[[0, "desconfia"]]),
-    "festejar":    dict(faz=[[0, "comemorar_leve"], [.5, "comemora", .15]], sente=[[0, "gargalhada"]], pula=[[.12, .42, .34], [.78, .4, .28]]),
+    "festejar":    dict(faz=[[0, "comemorar_leve"], [.5, "comemorar", .15]], sente=[[0, "gargalhada"]], pula=[[.12, .42, .34], [.78, .4, .28]]),
     "triste":      dict(faz=[[0, "solto"], [.4, "mao_peito", .35]], sente=[[0, "triste"]]),
     "pensar":      dict(faz=[[0, "pensa"]], sente=[[0, "pensando"]]),
     "empurrar":    dict(faz=[[0, "solto"], [.25, "empurra", .2]], sente=[[0, "forca"]]),
@@ -132,28 +132,37 @@ def corredor(alvo, az, vista, lente=35, larg=1.0):
     return [[alvo[0] + s * d * i / n, alvo[-1] + c * d * i / n, larg] for i in range(n + 1)]
 
 
-def moradores(tipos, n, area, livre=(), humor="calmo", folga=1.1): return {"n": n, "q": list(tipos), "area": list(area), "longe_de": [[a, b] for a, b, _ in livre], "folga": folga, "faz": {"calmo": ["solto", "acenar", "pensa", "aponta"], "medo": ["medo", "protege", "maoscabeca12", "espanto"], "festa": ["comemorar_leve", "comemora", "acenar"]}[humor],
+def moradores(tipos, n, area, livre=(), humor="calmo", folga=1.1): return {"n": n, "q": list(tipos), "area": list(area), "longe_de": [[a, b] for a, b, _ in livre], "folga": folga, "faz": {"calmo": ["solto", "acenar", "pensa", "aponta"], "medo": ["medo", "protege", "maoscabeca12", "espanto"], "festa": ["comemorar_leve", "comemorar", "acenar"]}[humor],
                                                                               "sente": {"calmo": ["calmo", "feliz", "desconfia"], "medo": ["medo", "susto", "grito"], "festa": ["riso", "gargalhada", "feliz"]}[humor]}
 
 
 # ---------- GANCHOS: cinco aberturas de ~6 s. Principio comum: quadro 0 ja mostra o impossivel, a regra e VISTA, alguem reage, o heroi ganha um problema pessoal
-def gancho(modelo, mundo, heroi, vizinhos, regra, t0=0.0, luz=None):
+INTERIOR = {"casa": dict(ate=6.6, el2=9), "aula": dict(ate=6.6, el2=9), "mesa": dict(ate=9, el2=12)}      # onde o cenario acaba: a REVELA nao recua alem disso
+
+
+def gigante(quem="MAE", sente="susto", x=-2.5, **k):
+    """Gigante = o proprio elenco ampliado: mesmo corpo, pele, rosto e acabamento dos moradores. Ajoelhado atras do balcao; rosto visivel nas cameras habitantes e aparicao."""
+    return dict({"q": quem, "em": [x, 24], "giro": 180, "y": -17.5, "esc": 19, "faz": "solto", "sente": sente, "olha": [[0, [.5, 1.5, 4]]], "firme": False}, **k)
+
+
+def gancho(modelo, mundo, heroi, vizinhos, regra, t0=0.0, luz=None, colosso=None):
     """regra: {"antes": {...plano}, "acontece": segundo, "fx": [...]} = o que prova a regra na tela (objeto, etiqueta, peca que some...).
     vizinhos: tres tipos do elenco. Devolve a lista de planos; troque alvo, vista e gestos conforme a historia."""
     a, b, c = vizinhos; ex = dict(luz or {}); ac = regra.get("acontece", .5); H = lambda ato, x=0, z=2.2, **k: atua(heroi, x, z, ato, foco=True, **k); prova = json.loads(json.dumps(regra.get("antes", {}))); ft = regra.get("fx", [])
     mundo_vivo = {"v1": atua(a, -1.6, 3.4, "apontar"), "v2": atua(b, 1.7, 4.2, "surpresa"), "v3": atua(c, -2.4, 5.6, "medo")}
     olha = [[0, [0, 7, 12]]]
     for g in mundo_vivo.values(): g["olha"] = olha
-    provar = lambda t, cam: dict({"t": t, "mundo": mundo, "camera": cam, "gente": {"v1": atua(a, 0, 1, "surpresa", t=ac, foco=True, olha=[[0, "lente"]])}, "fx": ft, "desfoque": 1.4}, **{**ex, **prova})
-    P = {"gigante_aparece": [(0, "habitantes", [0, 4.4, 7], "ver_gigante"), (1.8, "aparicao", [0, 3, 3], "medo")],
+    provar = lambda t, cam: dict({"t": t, "mundo": mundo, "camera": cam, "gente": {"v1": atua(a, 0, 1, "surpresa", t=ac - .22, foco=True, olha=[[0, "lente"]])}, "fx": ft, "desfoque": 1.4}, **{**ex, **prova})
+    P = {"gigante_aparece": [(0, "habitantes", [-1.0, 4.6, 7.4], "ver_gigante"), (1.8, "aparicao", [-1.0, 3.6, 5.2], "medo")],
          "regra_no_corpo": [(0, "contra", [0, 1.2, 2.2], "surpresa"), (1.4, "revelacao", [0, 1.4, 3], "medo")],
          "queda_no_mundo": [(0, "impacto", [0, 1.0, 2.2], None), (1.4, "revelacao", [0, 1.4, 3], "ver_gigante")],
          "contagem": [(0, "detalhe", [0, 1.35, 2.3], "medo"), (1.0, "revelacao", [0, 1.4, 3], "medo")],
          "mundo_errado": [(0, "atras", [0, 1.4, 2.2], "ver_gigante"), (1.6, "habitantes", [0, 3.4, 6], "surpresa")]}[modelo]; L = []
     for t, cam, alvo, ato in P:
-        q = camera(cam, alvo, impacto=.55 if cam == "impacto" else None); h = H(ato) if ato else cai(heroi, [.4, 6.5, 2.0], [0, 2.2], 0, .55, foco=True)
+        q = camera(cam, alvo, impacto=.55 if cam == "impacto" else None, **(INTERIOR.get(mundo, {}) if cam == "revelacao" else {"az": 66, "el": 20, "vista": 2.6, "ate": 3.4, "lente": 35} if cam == "impacto" else {})); h = H(ato) if ato else cai(heroi, [.4, 6.5, 2.0], [0, 2.2], 0, .55, foco=True)
         if ato: h["olha"] = olha
-        L.append(dict({"t": t0 + t, "mundo": mundo, "camera": q, "gente": {"heroi": h, **(mundo_vivo if q["vista"] > 3 or cam in ("revelacao", "atras") else {})}, "desfoque": FOCO.get(cam, 1.0)}, **ex))
+        dono = {"colosso": colosso or gigante()} if modelo == "gigante_aparece" else {}
+        L.append(dict({"t": t0 + t, "mundo": mundo, "camera": q, "gente": {"heroi": h, **(mundo_vivo if q["vista"] > 3 or cam in ("revelacao", "atras") else {}), **dono}, "desfoque": FOCO.get(cam, 1.0)}, **ex))
     t = t0 + {"gigante_aparece": 3.2, "regra_no_corpo": 2.9, "queda_no_mundo": 2.9, "contagem": 2.6, "mundo_errado": 3.0}[modelo]
     L += [provar(t, camera("reacao", [0, 1.4, 1], lado=-1, impacto=ac)), dict({"t": t + 1.5, "mundo": mundo, "camera": camera("emocao", "heroi.cabeca", impacto=.7), "gente": {"heroi": H("surpresa", 0, 1.2, t=.45), "v2": atua(b, 1.3, -.4, "medo"), "v3": atua(c, -1.4, -.8, "apontar")}, "desfoque": 1.5}, **ex)]
     for p in L: p["nivel"] = "A"
@@ -182,7 +191,7 @@ def confere(C):
         if d < .45: av(f"plano curto demais para ler: {d:.2f} s")
         if i:
             o = P[i - 1]["camera"]
-            if o["nome"] == c["nome"] and o.get("lente") == c.get("lente") and abs(o.get("az", 0) - c.get("az", 0)) < 12 and .75 < o.get("vista", 1) / c.get("vista", 1) < 1.33 and str(o["alvo"]) == str(c["alvo"]): av("camera igual a do plano anterior")
+            if o["nome"] == c["nome"] and o.get("lente") == c.get("lente") and abs(o.get("az", 0) - c.get("az", 0)) < 12 and .75 < o.get("vista", 1) / c.get("vista", 1) < 1.33 and str(o.get("alvo")) == str(c.get("alvo")): av("camera igual a do plano anterior")
         for k, g in G.items():
             if g.get("foco") and not g.get("continua") and g.get("faz", "solto") == "solto" and not isinstance(g.get("em", [0])[0], list) and not any(x in g for x in ("toca", "carrega", "livre", "preso", "pendura", "reage", "segura")) and d > 1.2: av(f"{k} em foco e sem acao")
             if g.get("continua") and (not i or k not in P[i - 1].get("gente", {})): av(f"{k} continua de um plano em que nao estava")
