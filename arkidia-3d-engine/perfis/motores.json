@@ -169,7 +169,16 @@
     "episodios/baterias/",
     "episodios/pia/"
    ],
-   "aceitos": {},
+   "aceitos": {
+    "arkidia-3d-engine/mundos3d/trilha/CREDITOS.md": {
+     "hash": "420d4a67ceffdf867a273652381ba6d39f307182",
+     "motivo": "testado no rascunho do episodio V2.0; faixas antigas intactas"
+    },
+    "arkidia-3d-engine/mundos3d/trilha/catalogo.json": {
+     "hash": "2db58462a331d55da764daebfcba8e26b6a3879d",
+     "motivo": "testado no rascunho do episodio V2.0; faixas antigas intactas"
+    }
+   },
    "anterior": {
     "tag": "ARKIDIA_WORLDS_3D_V1.1_STABLE",
     "commit": "2cdd2fa4455066118eba16bf68a84a5f38dc778c"

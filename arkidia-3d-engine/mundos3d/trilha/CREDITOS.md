@@ -43,3 +43,6 @@ Todas foram recortadas, tiveram o volume ajustado e foram recomprimidas.
 | curioso_maroto | curiosidade, comedia | Deliciously Sour | Matthew Pablo | CC-BY 3.0 | https://opengameart.org/content/deliciously-sour |
 | curioso_escola | curiosidade, comedia | School of Quirks | Zander Noriega | CC-BY 3.0 | https://opengameart.org/content/school-of-quirks |
 | tensao_ponta_de_pe | tensao_leve, curiosidade | Sneaking around | Umplix | CC0 | https://opengameart.org/content/sneaking-around |
+| congelador_valsa | descoberta, natal | Frost Waltz | Kevin MacLeod (incompetech.com) | CC-BY 4.0 | https://incompetech.com/music/royalty-free/ |
+| emocao_piano | emocao | Heartbreaking | Kevin MacLeod (incompetech.com) | CC-BY 4.0 | https://incompetech.com/music/royalty-free/ |
+| climax_reacao | climax | Volatile Reaction | Kevin MacLeod (incompetech.com) | CC-BY 4.0 | https://incompetech.com/music/royalty-free/ |

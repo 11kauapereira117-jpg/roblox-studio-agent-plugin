@@ -558,5 +558,42 @@
   "entrada": 13.72,
   "no_celular": 0.14,
   "oscila_db": 15.3
+ },
+ "congelador_valsa": {
+  "categorias": [
+   "descoberta",
+   "natal"
+  ],
+  "titulo": "Frost Waltz",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-25",
+  "segundos": 100.0,
+  "entrada": 0
+ },
+ "emocao_piano": {
+  "categorias": [
+   "emocao"
+  ],
+  "titulo": "Heartbreaking",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-25",
+  "segundos": 96.0,
+  "entrada": 0
+ },
+ "climax_reacao": {
+  "categorias": [
+   "climax"
+  ],
+  "titulo": "Volatile Reaction",
+  "autor": "Kevin MacLeod (incompetech.com)",
+  "licenca": "CC-BY 4.0",
+  "origem": "https://incompetech.com/music/royalty-free/",
+  "conferido": "2026-12-25",
+  "segundos": 100.0,
+  "entrada": 0
  }
 }

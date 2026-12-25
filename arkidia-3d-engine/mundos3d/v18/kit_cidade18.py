@@ -252,9 +252,10 @@ def fora18():
 
 
 # esquerda (da porta para o fundo) e direita; rua estreita: o quadro em pe so mostra 5 a 6 metros de cada lado
-sardinha((-6.0, Y, 9.0), 1.80, "S_18_a"); mel((-5.7, Y, 4.4), 1.55, "S_18_b"); caixinha((-6.1, Y, .2), 1.45, 3.2, 3.0, 8.4, "FFB7C9", "D94A7C", "MORANGO", "morango", "S_18_c"); queijaria((-6.2, Y, -4.6), 1.20, "S_18_d"); ovo18((-5.7, Y, -9.4), .85, 1.5, "BFE3E0", "7FC4BE", "FFF6E4", "S_18_e")
-caixinha((6.0, Y, 9.6), -1.85, 3.0, 3.0, 5.6, "FFE3A8", "F2792B", "SUCO", "sol", "S_18_f"); padaria((5.7, Y, 5.4), -1.60, "S_18_g"); caixinha((6.2, Y, .8), -1.45, 3.4, 3.0, 9.6, "35B5A8", "1F6E86", "INTEGRAL", "onda", "S_18_h"); K.pote((5.9, Y, -4.2), -1.15, 1.65, 4.7, "D8322F", "F6E3B0", "GELEIA", "S_18_i"); ovo18((5.7, Y, -9.0), -.85, 1.45, "F7C9A0", "E2574C", "C46A3A", "S_18_j")
-pudim((0, Y, -15.4), 0, "S_18_k"); caixinha((-5.2, Y, -19.6), .22, 3.4, 3.0, 12.4, "F7F3EA", "3E5FC1", "LEITE", "vaca", "S_18_l"); caixinha((5.0, Y, -19.8), -.22, 3.4, 3.0, 14.6, "E2574C", "8E2F3E", "TOMATE", "listra", "S_18_m"); caixinha((-.6, Y, -22.8), 0, 3.2, 2.6, 16.6, "9B7AD8", "5B3F9E", "UVA", "onda", "S_18_n")
-rua18(); casca18(); gigantes18(); porta18(); fora18(); K.soltas()
-for x, y, c, f in ((-6, 9.0, "FFB55E", 3.4), (5, 4.0, "FF8A5A", 2.6), (0, 15.5, "7FC8FF", 3.0), (7, 14, "FF9ECB", 2.4), (-8, 3.0, "8EDB9A", 2.0)): MAPA["lampadas"].append([x, y, 9.4, c, 9.0, f])
-exporta("cidade18"); json.dump(MAPA, open(sys.argv[sys.argv.index("--") + 1] + "/cidade18_mapa.json", "w")); print("lampadas", len(MAPA["lampadas"]))
+if __name__ == "__main__":
+    sardinha((-6.0, Y, 9.0), 1.80, "S_18_a"); mel((-5.7, Y, 4.4), 1.55, "S_18_b"); caixinha((-6.1, Y, .2), 1.45, 3.2, 3.0, 8.4, "FFB7C9", "D94A7C", "MORANGO", "morango", "S_18_c"); queijaria((-6.2, Y, -4.6), 1.20, "S_18_d"); ovo18((-5.7, Y, -9.4), .85, 1.5, "BFE3E0", "7FC4BE", "FFF6E4", "S_18_e")
+    caixinha((6.0, Y, 9.6), -1.85, 3.0, 3.0, 5.6, "FFE3A8", "F2792B", "SUCO", "sol", "S_18_f"); padaria((5.7, Y, 5.4), -1.60, "S_18_g"); caixinha((6.2, Y, .8), -1.45, 3.4, 3.0, 9.6, "35B5A8", "1F6E86", "INTEGRAL", "onda", "S_18_h"); K.pote((5.9, Y, -4.2), -1.15, 1.65, 4.7, "D8322F", "F6E3B0", "GELEIA", "S_18_i"); ovo18((5.7, Y, -9.0), -.85, 1.45, "F7C9A0", "E2574C", "C46A3A", "S_18_j")
+    pudim((0, Y, -15.4), 0, "S_18_k"); caixinha((-5.2, Y, -19.6), .22, 3.4, 3.0, 12.4, "F7F3EA", "3E5FC1", "LEITE", "vaca", "S_18_l"); caixinha((5.0, Y, -19.8), -.22, 3.4, 3.0, 14.6, "E2574C", "8E2F3E", "TOMATE", "listra", "S_18_m"); caixinha((-.6, Y, -22.8), 0, 3.2, 2.6, 16.6, "9B7AD8", "5B3F9E", "UVA", "onda", "S_18_n")
+    rua18(); casca18(); gigantes18(); porta18(); fora18(); K.soltas()
+    for x, y, c, f in ((-6, 9.0, "FFB55E", 3.4), (5, 4.0, "FF8A5A", 2.6), (0, 15.5, "7FC8FF", 3.0), (7, 14, "FF9ECB", 2.4), (-8, 3.0, "8EDB9A", 2.0)): MAPA["lampadas"].append([x, y, 9.4, c, 9.0, f])
+    exporta("cidade18"); json.dump(MAPA, open(sys.argv[sys.argv.index("--") + 1] + "/cidade18_mapa.json", "w")); print("lampadas", len(MAPA["lampadas"]))
