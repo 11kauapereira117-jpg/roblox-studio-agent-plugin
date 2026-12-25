@@ -157,7 +157,7 @@
    }
   },
   "ARKIDIA_WORLDS_3D": {
-   "situacao": "V1.5 APROVADO: episodio A cidade dentro da pia (25/12/2026)",
+   "situacao": "V1.5 APROVADO: episodio A cidade dentro da pia (25/12/2026); V2.0 candidata, aguarda aprovacao do episodio",
    "estavel": {
     "tag": "ARKIDIA_WORLDS_3D_V1.5_STABLE",
     "commit": "ec5bea6bd91baee3ba65a898ff2b39e8cd65a33b"
@@ -186,6 +186,10 @@
    "mais_antiga": {
     "tag": "ARKIDIA_WORLDS_3D_V1.0_STABLE",
     "commit": "54ebea1eefc37a3359b4e306d566f45b8a77858e"
+   },
+   "candidata": {
+    "tag": "ARKIDIA_WORLDS_3D_V2.0_CANDIDATA",
+    "commit": "46bf7c62703bb4f655c8bdbbef6552652d34ccc2"
    }
   }
  }
