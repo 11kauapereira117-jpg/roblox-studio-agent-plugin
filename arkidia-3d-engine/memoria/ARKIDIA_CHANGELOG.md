@@ -86,6 +86,7 @@ Arquivos novos em `mundos3d/`: `trilha.py`, `trilha_guardar.py`, `trilha/`. Nada
 ## Antes
 | Data | Perfil | Mudanca | Commit |
 |---|---|---|---|
+| 25/12 | Longo V2.1 (experimental) | `palco.py`, `lugares2.py`, `elenco.py`, 40 objetos, `cortes.assenta_tudo`; so `longo21/` | ramo experimental |
 | 24/12 | Longo | Ep. 1 oficial, desenho em 20 maquinas, elenco e cenarios novos | `38a6e39` a `caa5346` |
 | 24/12 | Longo | Direcao automatica 3.0 | `59d5654` |
 | 23/12 | Longo | Identidade oficial | `8396ab4` |

@@ -1,5 +1,5 @@
 """Mixagem cinematografica do motor longo V2.1 (estereo). O roteiro de som e um .py com:
-DUR, VOZ (segundo em que a narracao entra), MUSICA [(ini, fim, arquivo, ponto da musica, volume)], AMB [(ini, fim, efeito, volume)],
+DUR, VOZ (segundo em que a narracao entra), MUSICA [(ini, fim, arquivo, ponto da musica, volume[, entrada, saida em s])], AMB [(ini, fim, efeito, volume)],
 SONS [(t, efeito, volume, tom, lado -1..1)]; efeitos sinteticos: @grave (queda de subgrave), @ronco (terremoto, tom = duracao), @sobe (tensao que cresce ate t, tom = duracao), @incha (coisa crescendo, tom = duracao), @encolhe.
 python3 som.py ROTEIRO.py NARRACAO.flac PASTA_BIB SAIDA.wav -> a voz nao e cortada nem acelerada; musica e ambiente abaixam embaixo dela."""
 import sys, os, runpy, subprocess
@@ -32,7 +32,7 @@ def feito(q, d, R):
 def mistura(c, voz, bib):
     n = int(c["DUR"] * FS); R = np.random.default_rng(3); v = np.zeros((n, 2), np.float32); a = le(voz); i = int(c["VOZ"] * FS); a = a[:n - i]; v[i:i + len(a)] = a; v *= .125 / np.sqrt((a[np.abs(a).max(1) > .02] ** 2).mean())
     e = np.convolve(np.abs(v).max(1), np.ones(9600) / 9600, "same"); fala = np.clip(e / .035, 0, 1)[:, None]; m = np.zeros((n, 2), np.float32); s = np.zeros((n, 2), np.float32)
-    for x, y, f, p, k in c["MUSICA"]: b = le(f, 1.0, p, y - x)[:int((y - x) * FS)]; b *= .125 / np.sqrt((b ** 2).mean()) * k; j = int(x * FS); b = borda(b, .04, .12)[:n - j]; m[j:j + len(b)] += b
+    for x, y, f, p, k, *bo in c["MUSICA"]: b = le(f, 1.0, p, y - x)[:int((y - x) * FS)]; b *= .125 / np.sqrt((b ** 2).mean()) * k; j = int(x * FS); b = borda(b, *(bo or (.04, .12)))[:n - j]; m[j:j + len(b)] += b
     for x, y, q, k in c.get("AMB", []): b = le(f"{bib}/efeitos/{q}.ogg"); L = int((y - x) * FS); b = np.tile(b, (L // len(b) + 1, 1))[:L]; b *= .03 * k / np.sqrt((b ** 2).mean()); j = int(x * FS); b = borda(b, .05, .08)[:n - j]; s[j:j + len(b)] += b
     fx = np.zeros((n, 2), np.float32)
     for x, q, k, tom, lado in c["SONS"]:

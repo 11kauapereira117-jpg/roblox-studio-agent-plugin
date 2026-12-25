@@ -61,10 +61,15 @@ Nasceu da auditoria de 25/12/2026 (referencia x episodio 1). Nada da V1.0 foi al
 - Teste medido: 33,2 cortes/min, plano medio 1,71 s, 1,3% de branco estourado, -14,3 LUFS. Camera em movimento em 82% do tempo contra 42% da referencia: deixar mais planos parados.
 
 ## Motor V2.1 (`longo21/`, EXPERIMENTAL): primeira abertura completa (25/12/2026)
-Aprovacao tecnica provisoria do teste de contato; a abertura de 17 s aguarda aprovacao. Uso das pecas: `longo21/LEIA.md`.
+Aprovacao tecnica provisoria do teste de contato; a abertura de 17 s foi APROVADA pelo usuario em 25/12/2026, com autorizacao para produzir o resto. Uso das pecas: `longo21/LEIA.md`.
 - Tempo medido, em minutos: preparo 4 · plano 3 · cenarios 8 · objetos e luz 3 · corpo e elenco 3 · direcao 9 (duas folhas) · som 2 · desenho e correcoes 13 · montagem menos de 1. Correcoes de cortes e redesenho final da avenida: 10. Total 55 min, cerca de um quinto em redesenho evitavel.
 - Maquina: cozinha 132 s de luz e 53 a 58 s para 106 quadros; avenida 71 s de luz e 333 s para 302 quadros. A avenida custa o dobro por quadro.
 - Reutilizavel: cozinha e avenida (dia e tarde), figurantes com corrida, carro, onibus, predio que racha e tomba, lanche em camadas, poeira, moldura de zoom, montaria, objeto na palma e no bolso.
 - Funcionou: heroi ao LADO do objeto que cresce; rosto de frente para a camera no aperto; bicho gigante passando rente a lente; predio inteiro caindo por cima da camera ANTES da poeira.
 - Nao funcionou: heroi atras ou de costas; bicho gigante comecando longe; poeira cobrindo a queda.
 - Otimizar: (1) folha barata de todos os planos antes de calcular a luz definitiva; (2) `cortes.py` antes do desenho final, nao depois; (3) mudou a cena, redesenhar todos os blocos que vem depois no mesmo lugar, porque o sorteio da poeira muda; (4) semente de sorteio por plano, para poder refazer so um; (5) cenarios e elenco ja prontos no resto do episodio.
+
+## Episodio 2: producao completa (25/12/2026, aguarda aprovacao final)
+- Feito com `longo21/palco.py` (linguagem de cena). Elenco de apoio em `elenco.py`, lugares novos em `lugares2.py`, objetos em `projeto/coisas.gd`: tudo reutilizavel.
+- Funcionou: escrever o bloco, conferir por numeros, ver uma folha pequena, corrigir, e desenhar uma vez so. Trilha troca com o clima, some antes do problema e volta no alivio.
+- Reprovado na conferencia: camera colada atras da cabeca, mao do gesto na frente do rosto, mae ou alvo escondido pela poeira ou por arvore.

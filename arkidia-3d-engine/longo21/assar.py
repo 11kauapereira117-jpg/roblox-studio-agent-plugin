@@ -1,7 +1,7 @@
 """blender -b --factory-startup --python-exit-code 1 -P assar.py -- cozinha|avenida PASTA dia,tarde [lado] [amostras]  (copia da V2 com lugares ao ar livre)
 Exporta NOME.glb (com o segundo mapa) e NOME_HORA.png: a luz que rebate no ambiente, sem o sol direto."""
 import bpy, sys, os, math, time
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lugares, moveis as M
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lugares, lugares2, moveis as M
 a = sys.argv[sys.argv.index("--") + 1:]; nome, sai, horas = a[0], a[1], a[2].split(","); L = int(a[3]) if len(a) > 3 else 2048; N = int(a[4]) if len(a) > 4 else 96; t0 = time.time()
 # sol: rotacao do Godot (x, y), cor, forca | ceu: cor, forca
 HORAS = {"dia": ((-.62, 2.72), "FFE9C4", 3.4, "BFD9F2", 2.6, 14, "FFF1DC", 95), "tarde": ((-.36, 2.60), "FFB066", 3.4, "D9B6C4", 1.5, 34, "FFD9C0", 52)}
@@ -23,7 +23,7 @@ for p_, a_, b_, w_ in M.LUZES: l_ = bpy.data.lights.new("extra", "AREA"); ob = b
 from mathutils import Matrix, Euler
 def assa(filtro): bpy.ops.object.bake(type="DIFFUSE", pass_filter=filtro, use_clear=True); p = np.empty(L * L * 4, np.float32); im.pixels.foreach_get(p); return p.reshape(L, L, 4)[..., :3].copy()
 RUA = {"dia": ((-.86, 2.45), "FFEBCB", 3.2, "BFDCF6", 1.15, 0, "FFF1DC", 0), "tarde": ((-.50, 2.36), "FFB066", 3.2, "D8B4B8", .95, 0, "FFD9C0", 0)}      # ao ar livre: so ceu e sol
-if nome == "avenida": HORAS = RUA
+if nome in ("avenida", "quintal"): HORAS = RUA
 for h in horas:
     r, cs, fs, cc, fc, ab, ca, fa = HORAS[h]; G = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0))); so.rotation_euler = (G @ (Matrix.Rotation(r[1], 3, "Y") @ Matrix.Rotation(r[0], 3, "X"))).to_euler(); sl.color = M.lin(cs)[:3]; sl.energy = fs; fundo.inputs[0].default_value = M.lin(cc); fundo.inputs[1].default_value = fc
     for m in bpy.data.materials:

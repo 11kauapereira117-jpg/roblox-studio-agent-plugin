@@ -5,7 +5,8 @@ var mats := []; var luz := {}; var sol := DirectionalLight3D.new(); var agora :=
 const HORA := {"dia": [Vector3(-.62, 2.72, 0), Vector3(1.25, 1.08, .82), Vector3(.90, .92, .98), Vector3(.70, .56, .48), Vector3(.10, .07, .04), [Color("6fb6e6"), Color("d8eef4")], 2.7], "tarde": [Vector3(-.36, 2.60, 0), Vector3(1.16, .70, .38), Vector3(.80, .66, .76), Vector3(.66, .46, .42), Vector3(.30, .19, .08), [Color("7f86c8"), Color("ffc07a")], 2.7]}
 const TIPO := {"liso": 0, "parede": 1, "painel": 2, "piso": 3, "madeira": 4, "tecido": 5, "xadrez": 6, "metal": 7, "folha": 8, "tapete": 9, "luz": 10, "bolafut": 11}
 # ajustes por lugar ao ar livre: [sol, cor do sol, ceu, chao, abajur, [ceu alto, ceu baixo], forca da luz rebatida, nevoa(cor, densidade)]
-const FORA := {"avenida": {"dia": [Vector3(-.86, 2.45, 0), Vector3(.50, .43, .30), Vector3(.86, .90, .98), Vector3(.70, .60, .52), Vector3.ZERO, [Color("4fa3e0"), Color("d6eef6")], 1.75, Vector4(.74, .86, .92, .0062), 2.1], "tarde": [Vector3(-.50, 2.36, 0), Vector3(.72, .42, .22), Vector3(.74, .64, .80), Vector3(.62, .46, .44), Vector3.ZERO, [Color("6d6fb4"), Color("ffb271")], 2.3, Vector4(.92, .62, .46, .0085), .38]}}
+const FORA := {"avenida": {"dia": [Vector3(-.86, 2.45, 0), Vector3(.50, .43, .30), Vector3(.86, .90, .98), Vector3(.70, .60, .52), Vector3.ZERO, [Color("4fa3e0"), Color("d6eef6")], 1.75, Vector4(.74, .86, .92, .0062), 2.1], "tarde": [Vector3(-.50, 2.36, 0), Vector3(.72, .42, .22), Vector3(.74, .64, .80), Vector3(.62, .46, .44), Vector3.ZERO, [Color("6d6fb4"), Color("ffb271")], 2.3, Vector4(.92, .62, .46, .0085), .38]}, "quintal": {"dia": [Vector3(-.86, 2.45, 0), Vector3(.40, .34, .23), Vector3(.86, .90, .98), Vector3(.66, .66, .50), Vector3.ZERO, [Color("4fa3e0"), Color("d6eef6")], 1.15, Vector4(.74, .86, .92, .0050), 2.5]}}
+const INTERNO := {"cozinha": 1.0, "sala_aula": .50, "refeitorio": .48, "escritorio": .72}      # ajuste da luz rebatida de cada comodo
 const COD := "shader_type spatial; render_mode ambient_light_disabled, specular_disabled, cull_back; uniform vec3 cor:source_color; uniform sampler2D lm: filter_linear, repeat_disable; uniform sampler2D ru: filter_linear_mipmap, repeat_enable; uniform vec3 sol; uniform float mult=1.; uniform float fora=0.;  uniform int no=0; uniform vec4 oc[28]; uniform vec4 nevoa=vec4(0.);
 varying vec3 w; varying vec3 n;
 void vertex(){ w=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz; n=normalize(mat3(MODEL_MATRIX)*NORMAL); }
@@ -45,7 +46,7 @@ func _malhas(n: Node) -> Array:
 	return r
 func hora(h: String) -> void:
 	if h == agora: return
-	agora = h; var q: Array = FORA[nome][h] if FORA.has(nome) else HORA[h]; var nv: Vector4 = q[7] if q.size() > 7 else Vector4.ZERO; if nome == "cozinha": q = q.duplicate(); q[6] = COZINHA[0]; q[2] = COZINHA[1]; q[3] = COZINHA[2]; q[4] = Vector3.ZERO
+	agora = h; var q: Array = FORA[nome][h] if FORA.has(nome) else HORA[h]; var nv: Vector4 = q[7] if q.size() > 7 else Vector4.ZERO; if nome in INTERNO: q = q.duplicate(); q[6] = COZINHA[0] * INTERNO[nome]; q[2] = COZINHA[1]; q[3] = COZINHA[2]; q[4] = Vector3.ZERO
 	sol.rotation = q[0]; ceu.set_shader_parameter("a", q[5][0]); ceu.set_shader_parameter("b", q[5][1])
 	for m in mats: m.set_shader_parameter("lm", luz[h]); m.set_shader_parameter("sol", q[1]); m.set_shader_parameter("mult", q[6]); m.set_shader_parameter("nevoa", nv)
 	var pele := [Traco3.mc]; pele.append_array(Traco3.todos); for x in get_tree().get_nodes_in_group("rosto"): pele.append_array([x.mf, x.ms[0]])
