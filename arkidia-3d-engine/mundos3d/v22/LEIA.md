@@ -9,6 +9,8 @@ Camada nova por cima da V2.1; nada da V2.0 ou V2.1 foi alterado. Mesmo arquivo d
 | `projeto/palco22.gd`, `cena22.gd` | coleiras, guia com tensao, cachorro no colo e na mochila, sentar no chao, objeto na boca |
 | `kit22.py` | seis lugares (`adocao lar bairro parque canil arena`) e cerca de 45 pecas soltas. Entra no repositorio publico so depois do episodio publicado (as placas contam a historia); ate la vai na copia privada |
 | `som22.py`, `fecha22.py` | latido no tom da raca, patas, lambida, tranco da coleira; ambientes dos lugares. Latidos CC0 em `som/` |
+| `ganchos22.py` | gancho pronto `pequeno_manda`: rosto bravo colado na lente, arrasto pela guia, os dois rostos |
+| `troca_gancho22.py` | troca so o comeco de um video pronto; imagem e som do resto sao copiados e conferidos |
 | `render22.py`, `folha.sh` | desenha o video em blocos com cache; folha de conferencia |
 
 ## Chaves do plano
@@ -24,3 +26,5 @@ Camada nova por cima da V2.1; nada da V2.0 ou V2.1 foi alterado. Mesmo arquivo d
 - Cachorro de 30 cm ao lado de gente de 1,9 m: o quadro precisa caber os dois; medir a largura do elenco (0,5625 x vista) antes de desenhar.
 - Pata em `apoio` tem de ficar ao alcance do cachorro (chihuahua: ate 28 cm do chao).
 - Objeto que o cachorro carrega vai em `boca`, nunca solto no ar em `move`.
+- Gancho: rosto do bicho ocupa o quadro ja no quadro 0 (vista 0,74 a 0,64). No latido a cabeca sobe e mostra o focinho por baixo: mandar ele olhar para baixo, perto da lente (`olha` com y negativo), nunca `lente`. Conferir os quadros de PICO do latido, nao so os do meio.
+- Trocar o gancho: gravar um arquivo de cenas so com os planos novos (`dur` = segundo do corte), desenhar em pasta nova e colar com `troca_gancho22.py`. O corte cai no inicio de um plano, que ja e quadro-chave.

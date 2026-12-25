@@ -219,3 +219,4 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - Conferir SEMPRE antes do desenho final: acento em toda placa (a fonte aceita), cachorro sentado encostado no chao, rosto do heroi visivel em todo plano dele.
 - Tempo de desenho medido: 4266 quadros em 21 min (3,4 por segundo, 4 desenhos ao mesmo tempo). Som e legenda: 2 min 27 s.
 - Gargalo: correcao depois do desenho final. Proposta: nao abrir o desenho em 1080p antes de passar a folha de 4 momentos do rascunho inteiro pela lista acima.
+- Gancho refeito antes de publicar (25/12/2026, aguarda aprovacao): 6 planos novos em 5,07 s, resto do video copiado sem recodificar. Pedido do usuario que vale daqui em diante: o dono da piada enche a tela no primeiro segundo; contraste de tamanho ate 2,5 s; regra do mundo mostrada ate 5 s. Modelo em `mundos3d/v22/ganchos22.py`, troca em `troca_gancho22.py`. Gargalo: acertar o angulo do rosto no pico do latido (5 folhas de amostra).
