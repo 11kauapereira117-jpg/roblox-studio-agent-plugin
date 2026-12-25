@@ -57,7 +57,7 @@ def vigia(p, log, avi, limite):
 def main():
     A = argparse.ArgumentParser(); [A.add_argument(k) for k in ("lib", "cenas", "saida", "tam")]; A.add_argument("--np", type=int, default=4); A.add_argument("--lote", type=int, default=260); A.add_argument("--so", default=""); A.add_argument("--so-cenas", action="store_true"); A.add_argument("--cena", default=AQUI + "/projeto/cena21.gd"); a = A.parse_args()
     assert a.np <= 4, "mais de 4 desenhos ao mesmo tempo reinicia a maquina"
-    T0 = time.time(); O = os.path.abspath(a.saida); K = O + "/cache"; os.makedirs(K, exist_ok=True); C = json.load(open(a.cenas)); pj = O + "/proj"; shutil.rmtree(pj, ignore_errors=True)
+    a.lib, a.cenas = os.path.abspath(a.lib), os.path.abspath(a.cenas); T0 = time.time(); O = os.path.abspath(a.saida); K = O + "/cache"; os.makedirs(K, exist_ok=True); C = json.load(open(a.cenas)); pj = O + "/proj"; shutil.rmtree(pj, ignore_errors=True)
     r = subprocess.run(["bash", AQUI + "/monta.sh", pj, a.cena], capture_output=True, text=True); assert "SCRIPT ERROR" not in r.stdout, r.stdout; w, h = a.tam.split("x"); f = pj + "/project.godot"; s = open(f).read().replace("viewport_width=720", "viewport_width=" + w).replace("viewport_height=1280", "viewport_height=" + h); open(f, "w").write(s)
     motor = digital([pj, a.lib]); m_ = O + "/motor.txt"
     if a.so_cenas and os.path.exists(m_): motor = open(m_).read()

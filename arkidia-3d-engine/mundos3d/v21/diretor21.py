@@ -92,6 +92,7 @@ abraco = lambda a, b, t=.75, ate=99.0, forca=1.0: {"tipo": "abraco", "a": a, "b"
 carrega = lambda peca, t=None, de=None, ate=None, para=None, peso=.4, esc=1.0: {k: v for k, v in dict(peca=peca, t=t if t is not None else -9.0, de=de, ate=ate, para=para, peso=peso, esc=esc).items() if v is not None}
 golpe = lambda t, dx, dz, forca=1.0: [[t, dx, dz, forca]]
 encosta = lambda lado, ponto, t0=-1, t1=99: [t0, t1, lado, ponto]                 # ponto: [x,y,z], {"quem","osso","de"} ou {"move","de"}
+DE_MAOS = 1.28                                                                    # metros entre os dois: mais perto, as mangas se atravessam
 de_maos_dadas = lambda quem, lado="D": [encosta(lado, {"quem": quem, "osso": "mao" + ("E" if lado == "D" else "D"), "de": [0, -.05, 0]})]
 
 
