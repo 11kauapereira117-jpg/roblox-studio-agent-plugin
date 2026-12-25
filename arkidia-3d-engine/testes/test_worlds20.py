@@ -1,6 +1,9 @@
 """V2.0: o que nao pode quebrar em silencio."""
 import json, os, re, sys, unittest
-RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mundos3d"); ler = lambda p: open(os.path.join(RAIZ, p)).read()
+RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mundos3d")
+
+def ler(p):
+    with open(os.path.join(RAIZ, p), encoding="utf-8") as f: return f.read()
 
 
 class V20(unittest.TestCase):

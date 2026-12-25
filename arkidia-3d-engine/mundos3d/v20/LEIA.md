@@ -6,6 +6,7 @@ Camada por cima da V1.8 (que continua igual). Um video novo = 1 arquivo de cenas
 |---|---|
 | Elenco novo: MAE, GERALDO, LATA, PROFESSOR, SENHOR, PICOLE, SORVETE, VOVOGELO e os agasalhados `_F` | `gente20.py` |
 | Cenarios casa, aula, mercado, lixo, gelo (cidade congelada), mesa (cozinha gigante) e pecas soltas | `kit20.py -- PASTA QUAL` (gera `QUAL20.glb` e `QUAL20_mapa.json`: letreiros, lampadas, etiquetas) |
+| Gigante com o labio redondo fechado | `gigante20.py -- PASTA` |
 | Carimbos de data (8) e folha de 16 etiquetas coloridas | `arte20.py PASTA` |
 | Materiais: neve, gelo que guarda luz, picole, filme plastico, quadro de giz, tampo de mesa, ceu do congelador, etiqueta | `projeto/materiais20.gd` |
 | Mundos com luz, reflexo, neblina e lampadas proprios (`MUNDOS`) | `projeto/palco20.gd` |
@@ -38,3 +39,4 @@ Camada por cima da V1.8 (que continua igual). Um video novo = 1 arquivo de cenas
 - Letreiro usa tamanho por ponto (cerca de .006), nao metros.
 - Close de duas pessoas de frente uma para a outra: camera a uns 38 graus de quem fala; a 60 o cabelo do outro cobre.
 - Forro, ceu e fundo da cozinha nao fazem sombra (`palco20.iniciar`).
+- Legenda fica a 79% da altura: close de rosto (inclusive do gigante) tem de deixar boca e olhos acima de 70%. Conferir no rascunho ja com legenda (`fecha20.py` aceita o rascunho 270x480).
