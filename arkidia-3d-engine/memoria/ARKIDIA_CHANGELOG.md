@@ -1,5 +1,8 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 25/12/2026: WORLDS 3D, V2.3 nasce candidata (AGUARDA APROVACAO DO EPISODIO 06)
+- Tudo novo em `mundos3d/v23/` + `testes/test_worlds23.py`: corpo gigante feito de milhares de pessoas (anda, corre, muda de forma), multidao pelo chao, monstro, corredor de visao, sons de gigante. Nada de V1.2 a V2.2 mudou; a estavel continua a V2.0.
+
 ## 25/12/2026: YOUTUBE LONG, V2.1 consolida contato, tamanho e montaria (EXPERIMENTAL)
 - So em `longo21/` + `testes/test_longo21.py`: ombro que ajuda a mao, gestos prontos, corrida, montaria, objetos que participam do contato, cozinha, avenida, som estereo e emenda que preserva a cor. V1.0, V2 e os motores do TikTok nao mudaram.
 
