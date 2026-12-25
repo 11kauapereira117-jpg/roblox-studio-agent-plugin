@@ -157,7 +157,7 @@
    }
   },
   "ARKIDIA_WORLDS_3D": {
-   "situacao": "V2.0 APROVADO: episodio da validade (25/12/2026)",
+   "situacao": "V2.0 APROVADO VISUALMENTE: episodio da validade (25/12/2026); falta conferencia humana de audio e fluidez",
    "estavel": {
     "tag": "ARKIDIA_WORLDS_3D_V2.0_STABLE",
     "commit": "9bc9d9acea592b9777d7361d693da513ca4b38da"
