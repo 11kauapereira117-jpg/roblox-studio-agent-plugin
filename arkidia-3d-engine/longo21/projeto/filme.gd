@@ -7,7 +7,7 @@ func J(n): return JSON.parse_string(FileAccess.get_file_as_string(n))
 func _ready() -> void:
 	var v := OS.get_cmdline_user_args(); for i in range(0, v.size() - 1, 2): A[v[i].trim_prefix("--")] = v[i + 1]
 	D = J(A.cena); add_child(cam); cam.near = .04; cam.far = 60; cam.current = true; amb = Ambiente.new(); add_child(amb); amb.montar(D.ambiente, A.amb); obj = Objetos.new(); add_child(obj)
-	for n in D.elenco: gente[n] = Boneco.new().criar(D.elenco[n]); add_child(gente[n])
+	for n in D.elenco: var fi = D.elenco[n]; gente[n] = Bicho.new().criar(fi) if fi is Dictionary and fi.has("bicho") else Boneco.new().criar(fi); add_child(gente[n])
 	var cl := CanvasLayer.new(); add_child(cl); post = ColorRect.new(); post.set_anchors_preset(Control.PRESET_FULL_RECT); pm = Traco3.novo(POS); post.material = pm; cl.add_child(post)
 	lista = Array(A.lista.split(",")).map(func(x): return int(x)) if A.has("lista") else range(int(A.ini), int(A.fim)); _rodar()
 func _rodar() -> void:
@@ -25,6 +25,10 @@ func _quadro(q: Dictionary) -> void:
 		var e = q.gente.get(n); gente[n].visible = e != null
 		if e != null:
 			gente[n].por(e); var es: Array = e.esp
+			if e.has("bicho"):
+				var k: float = e.esc; for p in e.patas: oc.append(Vector4(p[3][0], p[3][1], p[3][2], .07 * k))
+				for i in [0, 2, 4]: oc.append(Vector4(es[i][0], es[i][1], es[i][2], .15 * k))
+				oc.append(Vector4(e.cab[0], e.cab[1], e.cab[2], .16 * k)); continue
 			for p in [e.pes[0], e.pes[1]]: oc.append(Vector4(p[0] + p[9] * .03, p[1] + .05, p[2] + p[11] * .03, .10))
 			oc.append(Vector4(es[0][0], es[0][1], es[0][2], .17)); oc.append(Vector4(es[4][0], es[4][1], es[4][2], .17)); oc.append(Vector4(e.cab[0], e.cab[1], e.cab[2], .26)); for m in e.pul: oc.append(Vector4(m[0], m[1], m[2], .055))
 			for m in e.joe: oc.append(Vector4(m[0], m[1], m[2], .08))

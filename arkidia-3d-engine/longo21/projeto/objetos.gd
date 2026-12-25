@@ -48,4 +48,8 @@ func por(l: Array, oc: Array) -> void:
 			"nota": t.tubo([m * Vector3(-.075, .010 * x.get("d", 1.0), 0), m * Vector3(-.03, -.006, 0), m * Vector3(.03, .006, 0), m * Vector3(.075, -.010 * x.get("d", 1.0), 0)], [.0015, .0015, .0015, .0015], Color("9bd79a"), 8, 22.0, m.basis.z, false); t.bola(m * Transform3D(Basis.IDENTITY, Vector3.ZERO), Vector3(.018, .005, .016), Color("e9f6d8"), 10, 4)
 			"po": for i in 9: var a := i * TAU / 9.0 + .3; var u: float = x.u; var r: float = (.05 + .02 * (i % 3)) * (1 - u) * sin(PI * minf(1, u * 2 + .25)); if r > .004: t.bola(Transform3D(Basis.IDENTITY, m * Vector3(cos(a) * (.16 + .42 * u) * x.get("r", 1.0), .04 + .10 * u + .03 * (i % 2), sin(a) * (.16 + .34 * u) * x.get("r", 1.0))), Vector3(r, r, r), Color("fbf0dc"), 10, 6)
 			"raio": for i in 10: var a := i * TAU / 10.0; var u: float = x.u; var p := m.basis * Vector3(cos(a), sin(a), 0); var r0: float = x.r * (.75 + .7 * u); t.tubo([m.origin + p * r0, m.origin + p * (r0 + x.r * .5 * (1 - u))], [.010 * (1 - u) + .001, .003], Color("ffd34d"), 6)
+			"poder":                                                # mira do poder: quatro cantos que abrem ou fecham com os dedos. x.r raio, x.a forca 0..1
+				var r: float = x.r; var fo: float = x.a; var g: float = .010 * fo * x.get("g", 1.0)
+				if fo > .02:
+					for sx in [-1, 1]: for sy in [-1, 1]: t.tubo([m * Vector3(sx * r, sy * r * .62, 0), m * Vector3(sx * r * .97, sy * r * .97, 0), m * Vector3(sx * r * .62, sy * r, 0)], [g * .5, g * 1.5, g * .5], Color("fff2b0"), 8)
 	t.fecha()

@@ -193,14 +193,16 @@ func _roupa2(es: Array, t: Traco3, L: float) -> void:
 			var p := []; for i in 13: var a := TAU * i / 12.0; p.append(c * (Vector3(cos(a) * .088, .026, sin(a) * .070) * G))
 			var r := []; r.resize(13); r.fill(.017 * G); t.tubo(p, r, br, 10, 1.0, Vector3.ZERO, false)
 		"colete":
-			for i in [2, 4]: var m: Transform3D = es[i]; var p := []; for k in 25: var a := TAU * k / 24.0; p.append(m * Vector3(cos(a) * .182 * L * lerpf(1.0, bz[i], .6), 0, sin(a) * .141 * G * bz[i]))
+			for i in [2, 4]:
+				var m: Transform3D = es[i]; var p := []; for k in 25: var a := TAU * k / 24.0; p.append(m * Vector3(cos(a) * .182 * L * lerpf(1.0, bz[i], .6), 0, sin(a) * .141 * G * bz[i]))
 				var r := []; r.resize(25); r.fill(.016 * G); t.tubo(p, r, Color("f6f0c8"), 8, 1.0, Vector3.ZERO, false)
 		"farda":
 			var m: Transform3D = es[0]; var p := []; for k in 25: var a := TAU * k / 24.0; p.append(m * Vector3(cos(a) * .172 * L, .01, sin(a) * .134 * G * bz[0]))
 			var r := []; r.resize(25); r.fill(.022 * G); t.tubo(p, r, Color("2a2440"), 8, 1.0, Vector3.ZERO, false); t.bola(m * Transform3D(Basis.IDENTITY, Vector3(0, .01, .138 * G * bz[0])), Vector3(.030, .022, .012), Color("f2b93b"), 10, 6)
 			for s in [-1, 1]: t.tubo([c * (Vector3(s * .070, .040, -.02) * G), c * (Vector3(s * .066, .030, .062) * G), c * (Vector3(s * .018, -.012, .100) * G)], [.020 * G, .022 * G, .012 * G], B.lightened(.18), 8)
 		"listra":
-			for i in [1, 2, 3, 4, 5]: var m: Transform3D = es[i]; var p := []; for k in 25: var a := TAU * k / 24.0; p.append(m * Vector3(cos(a) * [.180, .180, .177, .172, .160][i - 1] * L * 1.003, 0, sin(a) * [.138, .139, .137, .131, .116][i - 1] * G * 1.003))
+			for i in [1, 2, 3, 4, 5]:
+				var m: Transform3D = es[i]; var p := []; for k in 25: var a := TAU * k / 24.0; p.append(m * Vector3(cos(a) * [.180, .180, .177, .172, .160][i - 1] * L * 1.003, 0, sin(a) * [.138, .139, .137, .131, .116][i - 1] * G * 1.003))
 				var r := []; r.resize(25); r.fill(.013 * G); t.tubo(p, r, br, 6, 1.0, Vector3.ZERO, false)
 		"heroi":                                                   # uniforme: gola, cinto e emblema com as setas do poder
 			var p := []; for i in 13: var a := TAU * i / 12.0; p.append(c * (Vector3(cos(a) * .092, .026, sin(a) * .076)))

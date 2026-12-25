@@ -25,7 +25,7 @@ func tronco(es: Array, rx: Array, ry: Array) -> void:                    # aneis
 			var g := TAU * i / K; var d := X * cos(g) * w + Y * sin(g) * h; t.P.append(o + d); t.N.append((X * cos(g) * h + Y * sin(g) * w + Z * (av / k * 1.6 * maxf(w, h) / .1)).normalized()); var s := sin(g); t.C.append(cor("claro") if s < -.62 else (cor("dorso") if s > .72 else cor("pelo")))
 		if not pr:
 			var q := b - K - 1
-			for i in K: t.I.append_array([q + i, b + i + 1, b + i, q + i, q + i + 1, b + i + 1])
+			for i in K: t.I.append_array([q + i, b + i, b + i + 1, q + i, b + i + 1, q + i + 1])
 		pr = false
 func por(e: Dictionary) -> void:
 	k = e.esc; t.zera(); var es := []; for q in e.esp: es.append(Boneco.tf(q))
@@ -69,7 +69,7 @@ func _cabeca(H: Transform3D, e: Dictionary) -> void:
 		elif ab < .18: t.tubo([B * Vector3(-.030, .002, .004), B * Vector3(0, -.010, .010), B * Vector3(.030, .002, .004)], [.0065 * k, .0075 * k, .0065 * k], cor("nariz"), 8)
 		else:
 			t.bola(B, Vector3(.029, .040 * ab, .014), cor("nariz"), 18, 10); t.bola(B * Transform3D(Basis.IDENTITY, Vector3(-.009, .014 * ab, .013)), Vector3(.0095, .011 * ab, .004), Color.WHITE, 10, 6); t.bola(B * Transform3D(Basis.IDENTITY, Vector3(.009, -.014 * ab, .012)), Vector3(.0045, .005 * ab, .003), Color("b9b0e8"), 8, 5)
-		var so2: Array = e.sob; var an: float = so2[1] * s; t.tubo([B * Vector3(-.026, .062 + so2[0] * .03 - an * .026, .000), B * Vector3(0, .070 + so2[0] * .03, .004), B * Vector3(.026, .062 + so2[0] * .03 + an * .026, .000)], [.0060 * k, .0085 * k, .0060 * k], cor("orelha"), 8)
+		var so2: Array = [e.sob[0] + e.get("feliz", 0.0) * .5, e.sob[1]]; var an: float = so2[1] * s; t.tubo([B * Vector3(-.026, .062 + so2[0] * .03 - an * .026, .000), B * Vector3(0, .070 + so2[0] * .03, .004), B * Vector3(.026, .062 + so2[0] * .03 + an * .026, .000)], [.0060 * k, .0085 * k, .0060 * k], cor("orelha"), 8)
 	# orelhas caidas: base no alto da cabeca, meio dobrado, ponta solta (pontos ja com balanco)
 	for i in 2:
 		var o := []; for q in e.orelhas[i]: o.append(v3(q))

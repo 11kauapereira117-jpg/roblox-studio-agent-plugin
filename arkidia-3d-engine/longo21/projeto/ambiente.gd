@@ -39,7 +39,8 @@ func hora(h: String) -> void:
 	if h == agora: return
 	agora = h; var q: Array = HORA[h]; sol.rotation = q[0]; ceu.set_shader_parameter("a", q[5][0]); ceu.set_shader_parameter("b", q[5][1])
 	for m in mats: m.set_shader_parameter("lm", luz[h]); m.set_shader_parameter("sol", q[1]); m.set_shader_parameter("mult", q[6])
-	for m in [Traco3.mc] + get_tree().get_nodes_in_group("rosto").map(func(x): return x.mf): m.set_shader_parameter("sol", q[1] * (.42 if h == "tarde" else 1.0)); m.set_shader_parameter("ceu", q[2]); m.set_shader_parameter("chao", q[3]); m.set_shader_parameter("abajur", q[4]); m.set_shader_parameter("abpos", Vector3(-1.9, 1.06, -1.95))
+	var pele := [Traco3.mc]; for x in get_tree().get_nodes_in_group("rosto"): pele.append_array([x.mf, x.ms[0]])
+	for m in pele: m.set_shader_parameter("sol", q[1] * (.42 if h == "tarde" else 1.0)); m.set_shader_parameter("ceu", q[2]); m.set_shader_parameter("chao", q[3]); m.set_shader_parameter("abajur", q[4]); m.set_shader_parameter("abpos", Vector3(-1.9, 1.06, -1.95))
 func sombras(oc: Array) -> void:
 	var v := []; for i in 28: v.append(oc[i] if i < oc.size() else Vector4.ZERO)
 	for m in mats: m.set_shader_parameter("oc", v); m.set_shader_parameter("no", mini(oc.size(), 28))
