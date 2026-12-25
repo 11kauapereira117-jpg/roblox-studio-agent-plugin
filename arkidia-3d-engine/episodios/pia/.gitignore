@@ -1,8 +1,4 @@
-# inedito ate a publicacao: narracao, legendas, pistas e video ficam fora do repositorio publico
+# narracao e video nao ficam no repositorio publico; o texto entrou depois da publicacao (25/12/2026)
 *.mp3
 *.wav
 *.mp4
-pistas.json
-pistas.py
-leg.json
-palavras.json
