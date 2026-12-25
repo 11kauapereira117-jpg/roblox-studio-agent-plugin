@@ -57,3 +57,5 @@ Nasceu da auditoria de 25/12/2026 (referencia x episodio 1). Nada da V1.0 foi al
 - Aprovado pelo usuario: NADA ainda. Heroi mantem cabeca creme, topete azul, moletom verde; mae mantem cabelo castanho e roupa coral.
 - Contorno: 7 px roxo escuro. Mais fino que isso o personagem perde presenca perto da referencia.
 - Regra de roteiro: o desenho acontece na mao do personagem, dentro do ambiente; pagina inteira do caderno so como detalhe rapido.
+- Custo medido do teste (782 quadros, 4 nucleos, sem placa de video): 512 s de desenho, 0,65 s por quadro; episodio de 10 min = cerca de 2 h 40 (ESTIMATIVA). Gargalo: abrir o programa a cada bloco de 24 quadros. Proposta: blocos de 96.
+- Teste medido: 33,2 cortes/min, plano medio 1,71 s, 1,3% de branco estourado, -14,3 LUFS. Camera em movimento em 82% do tempo contra 42% da referencia: deixar mais planos parados.

@@ -13,7 +13,7 @@ def fileira(itens, camera, passo=.9):                       # itens: (tipo, giro
     quadros_.append(dict(cam=camera, hora="dia", gente=g, obj=[], porta=0.0, claro=0.0))
 
 
-corpo = [0, .80, Z + 7.6, 0, .74, Z, 13.5, 0]; busto = lambda y: [0, y, Z + 6.4, 0, y, Z, 21, 0]
+corpo = [0, .80, Z + 7.6, 0, .74, Z, 13.5, 0]; busto = lambda y: [0, y, Z + 6.4, 0, y, Z, 23, 0]
 def aponta(a): a.mao(-1, "d", [-.34, 1.02, .30], .1, "aponta", [-.3, .8, .4], [-.2, .2, 1]); a.mao(-1, "e", [.165, .655, .03], .1, "punho", cot=[1, -.1, -.55]); a.faz(-1, .1, dict(esp=[-4, 0, 4], cab=[0, 6, 6], hip=[.02, 0, 0]))
 def joga(a): a.mao(-1, "d", [-.42, 1.16, .14], .1, "aberta", [-.3, .95, 0], [0, 0, -1]); a.mao(-1, "e", [.42, 1.16, .14], .1, "aberta", [.3, .95, 0], [0, 0, -1]); a.faz(-1, .1, dict(esp=[-10, 0, 0], cab=[-8, 0, 0], omb=.02))
 def ombros(a): a.mao(-1, "d", [-.40, .86, .20], .1, "reta", [-.8, .1, .5], [0, -1, 0]); a.mao(-1, "e", [.40, .86, .20], .1, "reta", [.8, .1, .5], [0, -1, 0]); a.faz(-1, .1, dict(omb=.035, cab=[0, 0, 11]))
