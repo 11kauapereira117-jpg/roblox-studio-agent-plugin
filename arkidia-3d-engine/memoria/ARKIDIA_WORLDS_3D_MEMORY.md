@@ -290,3 +290,8 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - EP10 medido: 110,7 s de video em 50 min (meta 35): narracao, elenco e cenarios 25; render 1080p 18 (3.321 quadros, 4 processos) + 2,5 de correcao; fechar 0,5. Gargalo: render, e conferencias rodando junto o atrasam. Proposta: conferir 2 quadros por plano (comeco e fim) antes do render; o comeco dos planos REVELA escondeu camera dentro da cabeca.
 - Trava da Geladeira acusou no EP10: detalhe 6,19 (min 6,2), movimento 6,69 (min 7,0), sombra 30,45 (max 29,1), poucas trocas de rosto e gesto, sem luz propria. Melhorar no proximo.
 - Pendente V3.0: maos do motorista nao encostam no volante; par dancando nao segura as maos; lugar novo precisa entrar em `som20.AMB` (fecha30.py) senao o fechamento para.
+
+## V3.1 (experimental, espera aprovacao do usuario): corpo simples
+- O usuario achou o elenco V3.0 "infantil, artificial e generico". Regra: cabeca ~1/4 do corpo, olho menor, braco nascendo dentro do tronco, nada de anel em punho/barra/cintura, tecido liso fosco, uma silhueta por pessoa (Teo moletom, Camila jaqueta curta + coque + calca larga, Dudu encorpado + camisa aberta + mochila + bermuda).
+- Ombro parecia ombreira porque a junta ficava fora e acima do tronco: desceu .048 e entrou .046.
+- Teste de 8 s (240 quadros, 1080p): 88 s de render, contra 104 s do elenco antigo na mesma cena. Falta converter figurantes, versoes sentadas e o resto do elenco.
