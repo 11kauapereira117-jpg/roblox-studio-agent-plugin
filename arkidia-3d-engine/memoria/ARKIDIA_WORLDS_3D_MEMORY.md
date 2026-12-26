@@ -251,7 +251,8 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 
 - `190320cb` = referencia de qualidade dos GIGANTES (arredondados; so a gente pequena e de bloco). Pedido do usuario: pequenos com cara de anime.
 
-## Episodio 09 (motor V2.7 candidata): entregue em 26/12/2026, AGUARDA APROVACAO (nao publicado)
+## Episodio 09 (motor V2.7 candidata): aprovado e enviado ao TikTok e Facebook em 26/12/2026, por volta de 14 h de Brasilia
+- `kit27.py` e `gente27.py` ja estao no repositorio.
 - **Aprendido:** gigante = arredondado, pequeno = anime em blocos, juntos no mesmo quadro dao escala na hora. Rosto muda sozinho no meio do plano (89% dos planos). Conferir SEMPRE 3 instantes por plano: quem corre passa da camera e deixa o fim vazio.
 - **Aprovado nos testes:** corredor vindo para a camera com EMPURRA + alvo2; cesta ou bola na mao com `move` + `toca` (com `segura` ela sobe na frente do rosto); tapa-frente so com tufos de grama no canto.
 - **Reprovado:** SEGUE com `anda` (nao acompanha o corredor); bandeira, corda ou caixa na frente (cobrem rosto); verde e amarelo puros (neon 20, a trava reprova): fechar com saturacao 0.90 ou nascer com tinta mais mansa.
