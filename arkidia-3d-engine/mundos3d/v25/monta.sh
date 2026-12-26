@@ -1,0 +1,2 @@
+# monta.sh PASTA [CENA.gd] : projeto V2.5 = V2.4 inteira (intocada) + sombras vivas, elo e cinco lugares
+A=$(cd "$(dirname "$0")"; pwd); C=${2:-$A/projeto/cena25.gd}; bash $A/../v24/monta.sh $1 && cp $A/projeto/{palco25,materiais25,cena25}.gd $1/ && { [ $1/cena25.gd -ef $C ] || cp $C $1/; } && sed -i 's#res://palco24.gd#res://palco25.gd#' $1/base18.gd && sed -i "s#res://cena24.gd#res://$(basename $C)#" $1/principal.tscn && grep -q palco25 $1/base18.gd && grep -q cena25 $1/principal.tscn || echo "SCRIPT ERROR: V2.4 nao encaixou"
