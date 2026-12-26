@@ -1,5 +1,9 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 26/12/2026: WORLDS 3D, V2.4 nasce candidata (AGUARDA APROVACAO DO EPISODIO 07)
+- Tudo novo em `mundos3d/v24/` + `testes/test_worlds24.py`: desenho de giz que ganha corpo, buraco animado no chao, onibus com suspensao, rua brasileira, olhar que segue objeto, sons proprios e estilo de legenda por episodio (a padrao nao muda). Nada de V1.2 a V2.3 mudou; a estavel continua a V2.0.
+- Episodio 06 publicado: `kit23.py` e `gente23.py` entraram no repositorio.
+
 ## 25/12/2026: WORLDS 3D, V2.3 nasce candidata (AGUARDA APROVACAO DO EPISODIO 06)
 - Tudo novo em `mundos3d/v23/` + `testes/test_worlds23.py`: corpo gigante feito de milhares de pessoas (anda, corre, muda de forma), multidao pelo chao, monstro, corredor de visao, sons de gigante. Nada de V1.2 a V2.2 mudou; a estavel continua a V2.0.
 

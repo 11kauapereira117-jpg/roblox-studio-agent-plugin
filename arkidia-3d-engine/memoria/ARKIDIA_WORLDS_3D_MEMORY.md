@@ -222,8 +222,9 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - Gancho refeito antes de publicar (25/12/2026, aprovado pelo usuario): 6 planos novos em 5,07 s, resto do video copiado sem recodificar. Pedido do usuario que vale daqui em diante: o dono da piada enche a tela no primeiro segundo; contraste de tamanho ate 2,5 s; regra do mundo mostrada ate 5 s. Modelo em `mundos3d/v22/ganchos22.py`, troca em `troca_gancho22.py`. Gargalo: acertar o angulo do rosto no pico do latido (5 folhas de amostra).
 - Publicado no TikTok e no Facebook com o gancho novo, por pedido do usuario (YouTube nao). https://www.facebook.com/reel/1787389268990302 . O TikTok confirmou a entrega sem devolver o link.
 
-## Episodio 06 (motor V2.3 candidata): entregue em 25/12/2026, aguarda aprovacao do usuario
-- Novo e reaproveitavel (`mundos3d/v23/LEIA.md`): corpo gigante feito de pessoas que muda de forma, multidao, monstro, lugares `vale floresta muralha`, elenco IRMAO e PREFEITO. `kit23.py` e `gente23.py` so entram no repositorio depois de publicado; ficam na copia do motor entregue.
+## Episodio 06 (motor V2.3 candidata): publicado em 25/12/2026, por volta de 21 h de Brasilia
+- TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@nesse_word/video/7723397018651020565 e https://www.facebook.com/reel/2095715031816006
+- Novo e reaproveitavel (`mundos3d/v23/LEIA.md`): corpo gigante feito de pessoas que muda de forma, multidao, monstro, lugares `vale floresta muralha`, elenco IRMAO e PREFEITO. `kit23.py` e `gente23.py` ja estao no repositorio.
 - Funcionou: gancho com o gigante ja correndo no quadro 0; abertura de 15 s desenhada antes do resto; correcoes em arquivo separado refazendo so os blocos mudados.
 - Cuidado: narracao ja enviada com musica nao recebe trilha por cima; a licenca dessa musica precisa ser avisada ao usuario.
 - Tempo: cerca de 1 h no total; desenho de 2776 quadros cerca de 24 min com 4 desenhos juntos. Gargalo: criar o motor do gigante e corrigir 12 planos depois do desenho. Proposta: folha de 3 momentos com a camera em movimento antes do desenho final.
