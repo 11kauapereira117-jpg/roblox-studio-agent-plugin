@@ -157,10 +157,10 @@
    }
   },
   "ARKIDIA_WORLDS_3D": {
-   "situacao": "V2.0 APROVADO VISUALMENTE: episodio da validade (25/12/2026); falta conferencia humana de audio e fluidez",
+   "situacao": "V2.8 APROVADA pelo usuario em 26/12/2026 (atuacao e expressao facial). V2.9 candidata",
    "estavel": {
-    "tag": "ARKIDIA_WORLDS_3D_V2.0_STABLE",
-    "commit": "9bc9d9acea592b9777d7361d693da513ca4b38da"
+    "tag": "ARKIDIA_WORLDS_3D_V2.8_APROVADA",
+    "commit": "4fc42cb49f96a17f0edce233452a5e6a2af0cceb"
    },
    "arquivos": [
     "mundos3d/",
@@ -172,6 +172,10 @@
    "aceitos": {},
    "mais_antigas": [
     {
+     "tag": "ARKIDIA_WORLDS_3D_V1.5_STABLE",
+     "commit": "ec5bea6bd91baee3ba65a898ff2b39e8cd65a33b"
+    },
+    {
      "tag": "ARKIDIA_WORLDS_3D_V1.1_STABLE",
      "commit": "2cdd2fa4455066118eba16bf68a84a5f38dc778c"
     },
@@ -181,8 +185,8 @@
     }
    ],
    "anterior": {
-    "tag": "ARKIDIA_WORLDS_3D_V1.5_STABLE",
-    "commit": "ec5bea6bd91baee3ba65a898ff2b39e8cd65a33b"
+    "tag": "ARKIDIA_WORLDS_3D_V2.0_STABLE",
+    "commit": "9bc9d9acea592b9777d7361d693da513ca4b38da"
    }
   }
  }

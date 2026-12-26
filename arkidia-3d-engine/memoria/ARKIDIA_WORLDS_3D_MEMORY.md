@@ -273,3 +273,10 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - Quem ouve sempre reage; emocao forte leva o corpo junto; geral para mundo, close (vista ate 2,2) para piada e emocao. Rodar `diretor28.py` antes do render: no EP09 ele acha 25 avisos.
 - Pedido do usuario: efeitos sonoros conhecidos e bons. 14 em `som28.py`; no maximo 1 a cada 8 s; so CC0 ou criados aqui.
 - Reprovado: sombra de canto (ssao), braco cruzado, copiar audio de meme com dono. Mixkit bloqueia acesso automatico.
+
+## V2.8 APROVADA (26/12/2026) e V2.9 candidata: corpo menos artificial. Guia: `mundos3d/v29/LEIA.md`
+- V2.8 e a versao estavel no registro (atuacao e expressao aprovadas pelo usuario). V2.0 segue como volta.
+- V2.9 = V2.8 + `gente29.py` (cabelo em volume unico, ombro em rampa, pescoco sem fresta, numero em fonte) + `ator29.py` (peso no corpo parado, olho limpo, cabeca faz sombra).
+- Medido, 336 quadros 540x960, uma vez: 66,4 s -> 71,1 s (5,1 s de preparo contra 0,8; desenhar ficou igual). Gerar o elenco: 1 a 5 s por pessoa.
+- Causa de defeitos: bolinha = malha solta; mancha na camisa = so o nariz fazia sombra; fresta = pescoco preso so ao tronco; fonte some entre atores porque `K.limpar()` apaga (carregar sempre com check_existing).
+- Pendente: ombro e braco dos pequenos continuam quadrados (identidade deles); cabelos do elenco antigo com nome diferente dos listados em `CAB29` ainda usam o penteado antigo.
