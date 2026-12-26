@@ -232,7 +232,7 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 
 ## Episodio 07 (motor V2.4 candidata): publicado em 26/12/2026, por volta de 9 h de Brasilia
 - So no TikTok, por pedido do usuario. O TikTok confirmou a entrega.
-- Gancho refeito no mesmo dia, a pedido do usuario (5 planos, so os primeiros 5,73 s): quem causa o problema aparece DE FRENTE no quadro 0, e o perigo cresce atras dele sem ele ver. Antes estava pequeno e de costas. Troca sem refazer o resto: `mundos3d/v24/troca_gancho24.py`.
+- Gancho refeito e repostado no TikTok no mesmo dia, a pedido do usuario, que apagou o post antigo (5 planos, so os primeiros 5,73 s): quem causa o problema aparece DE FRENTE no quadro 0, e o perigo cresce atras dele sem ele ver. Antes estava pequeno e de costas. Troca sem refazer o resto: `mundos3d/v24/troca_gancho24.py`.
 - Novo e reaproveitavel (`mundos3d/v24/LEIA.md`): desenho de giz em 4 fases que vira objeto, buraco animado, onibus com suspensao, rua brasileira, sala de aula. `kit24.py`, `gente24.py` e `desenhos24.json` ja estao no repositorio.
 - Funcionou: conferir os blocos prontos enquanto o desenho ainda roda e anotar os ajustes em `aj.py`; refazer so os blocos errados numa pasta a parte e trocar.
 - Conferir antes do desenho final: legenda contra letreiro do cenario (placa no terco de baixo bate com a legenda), coluna de veiculo na frente de rosto, interior de veiculo escuro.
