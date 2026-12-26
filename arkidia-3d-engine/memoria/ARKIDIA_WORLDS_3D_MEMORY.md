@@ -280,3 +280,10 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - Medido, 336 quadros 540x960, uma vez: 66,4 s -> 71,1 s (5,1 s de preparo contra 0,8; desenhar ficou igual). Gerar o elenco: 1 a 5 s por pessoa.
 - Causa de defeitos: bolinha = malha solta; mancha na camisa = so o nariz fazia sombra; fresta = pescoco preso so ao tronco; fonte some entre atores porque `K.limpar()` apaga (carregar sempre com check_existing).
 - Pendente: ombro e braco dos pequenos continuam quadrados (identidade deles); cabelos do elenco antigo com nome diferente dos listados em `CAB29` ainda usam o penteado antigo.
+
+## V3.0 candidata (26/12/2026): elenco jovem, escola, festa, jardim, numeros. Guia: `mundos3d/v30/LEIA.md`
+- Pedido do usuario: proporcao equilibrada, olho menor, cabelo esculpido simples, roupa lisa, nada quadrado. Resolvido com o corpo mais fino por pessoa (`gente30.py`), sem redesenhar o rosto aprovado.
+- Numero sobre a cabeca conta e pula (cena30.gd). Fica legivel com `num_esc` 1.0 a 1.5 e a camera 10 a 20% mais aberta quando a pessoa esta na borda.
+- Close de conversa sentada: mandar o olhar para um ponto a frente do par (nao para a cabeca dele), senao o rosto vira perfil puro.
+- Trilha: comeca curiosa, some na cobranca e na revelacao, volta com piano; efeito conhecido com 8 s de folga.
+- Conferir folha de 1 quadro por plano ANTES do render pegou: contagem de numero ignorada, moita na escola, copo deitado, numero cortado, vestido furado pelo joelho.

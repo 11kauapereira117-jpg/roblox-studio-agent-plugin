@@ -114,3 +114,5 @@ Arquivos novos em `mundos3d/`: `trilha.py`, `trilha_guardar.py`, `trilha/`. Nada
 - 26/12/2026 WORLDS 3D V2.8 candidata: camada `mundos3d/v28/` sobre a V2.7 intocada (junta macia, 5 emocoes, quem ouve reage, camera firme, contato macio, efeitos conhecidos, conferidor de direcao). Estavel continua V2.0.
 
 - 26/12/2026 WORLDS 3D: V2.8 aprovada vira estavel (V2.0 vira anterior). V2.9 candidata em `mundos3d/v29/`: cabelo continuo, ombro, pescoco, numeros, rosto simplificado, peso no corpo parado.
+
+- 26/12/2026 WORLDS 3D V3.0 candidata em `mundos3d/v30/` sobre a V2.9 intocada: elenco jovem, escola, festa, jardim, carro de 4 lugares, numeros sobre a cabeca, danca com defeito.
