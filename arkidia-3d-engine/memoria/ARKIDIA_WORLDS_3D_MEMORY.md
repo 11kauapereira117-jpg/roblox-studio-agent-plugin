@@ -244,3 +244,16 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - Funcionou: ver 4 momentos de cada bloco pronto enquanto o resto ainda desenha; refazer so os planos mudados com `--so-cenas` (uma chave nova qualquer no plano, como `letra: 2`, forca refazer); trocar um lugar corrigido na pasta da biblioteca durante o desenho vale para os lotes seguintes.
 - Cuidado: nuvem de `poeirao` grande lava a cena (usar raio .8 e tamanho .16 perto da camera); luz quente deixa a sombra marrom (luz fria a noite); placa no terco de baixo bate com a legenda.
 - Tempo: 45 min ate o arquivo final; 3940 quadros em 19 min 35 s com 4 desenhos juntos (3,4 por segundo), 783 refeitos em 3 min 30 s, som e legenda 2 min 15 s. Gargalo: corrigir 20 planos depois do desenho. Proposta: folha de 4 momentos em rascunho antes do desenho final.
+
+## QUAL E O VIDEO DO GELO (26/12/2026, o usuario corrigiu duas vezes: nao confundir)
+- Gelo = heroi de terno e chapeu vermelhos, cabeca cinza, oculos amarelos, legenda em espanhol. Envios do usuario: `44c15b5e`, `734b34d5`, `78ddadc2` (gigante) e `b63dd524` (sofa). Os outros envios (boina preta, capuz amarelo com bone, monstro de galhos) sao de OUTROS canais e nao servem de referencia visual.
+- Linguagem medida nele: abertura num movimento unico do gigante inteiro ate o heroi; ceu azul claro, montanha na neblina, sol macio de lado; povo cinza ou bege e so o heroi com cor forte; gigante de olho grande e outro material, sempre cortando o topo do quadro; heroi no centro, camera na altura do peito; plano medio com fundo cheio. Nunca copiar o heroi, o gigante de pedra ou cenas dele.
+
+- `190320cb` = referencia de qualidade dos GIGANTES (arredondados; so a gente pequena e de bloco). Pedido do usuario: pequenos com cara de anime.
+
+## PADRAO MINIMO OBRIGATORIO: GELADEIRA (auditoria de 26/12/2026)
+- Versoes: Geladeira = V2.0 (`v20`, tag `ARKIDIA_WORLDS_3D_V2.0_STABLE`, commit 9bc9d9a); Desenhos = V2.4; Sombras = V2.5; atual = V2.7. Cada uma estende a anterior: `project.godot` e a compressao dos blocos (crf 17) sao IGUAIS; a oscilacao NAO veio de configuracao de desenho.
+- Causa medida da oscilacao: cada episodio escolhe luz, cor e atuacao de novo e ninguem comparava com a Geladeira. Sombras: cor 96 contra 136, movimento 7,6 contra 11,7, troca de gesto 15% contra 29%, luz propria 7% contra 25%. Primeira versao do episodio 09: sombra 8% contra 18% (luz ambiente demais), neon 13% contra 9%, troca de rosto 11% contra 25%.
+- Recurso guardado que NUNCA foi ligado: camada da frente (`frente`) = 0% em Geladeira, Desenhos e Sombras. Ligada a partir da V2.7.
+- Regra: antes de TODO desenho final, medir a folha contra a Geladeira; antes de TODA entrega, `padrao.py comparar`. Reprovou = achar a causa e corrigir. Passou = ainda falta olhar arte, piada e movimento.
+- Restaurar o padrao: `producao/motor.py abrir ARKIDIA_WORLDS_3D PASTA` (V2.0) e `mundos3d/padrao/padrao.json`.

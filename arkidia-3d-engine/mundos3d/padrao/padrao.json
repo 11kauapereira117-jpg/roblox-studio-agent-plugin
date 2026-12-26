@@ -1,0 +1,64 @@
+{
+ "geladeira": {
+  "imagem": {
+   "brilho": 131.09,
+   "contraste": 60.98,
+   "cor": 136.22,
+   "nitidez": 27.09,
+   "detalhe": 7.74,
+   "neon": 8.89,
+   "sombra": 18.2,
+   "movimento": 11.66
+  },
+  "uso": {
+   "planos": 108,
+   "segundos_por_plano": 1.36,
+   "mundos": 7,
+   "cameras": 9,
+   "gente_por_plano": 2.85,
+   "frente": 0.0,
+   "desfoque": 1.0,
+   "luz_propria": 0.25,
+   "multidao": 0.0,
+   "efeitos": 0.407,
+   "objetos_em_movimento": 0.148,
+   "olha": 0.753,
+   "contato_mao": 0.107,
+   "troca_rosto": 0.247,
+   "troca_gesto": 0.292,
+   "musicas": 16,
+   "sons": 248
+  }
+ },
+ "desenhos": {
+  "imagem": {
+   "brilho": 137.95,
+   "contraste": 59.48,
+   "cor": 113.81,
+   "nitidez": 29.71,
+   "detalhe": 7.98,
+   "neon": 9.44,
+   "sombra": 17.12,
+   "movimento": 9.65
+  },
+  "uso": {
+   "planos": 77,
+   "segundos_por_plano": 1.4,
+   "mundos": 2,
+   "cameras": 8,
+   "gente_por_plano": 2.71,
+   "frente": 0.0,
+   "desfoque": 1.0,
+   "luz_propria": 0.0,
+   "multidao": 0.0,
+   "efeitos": 0.247,
+   "objetos_em_movimento": 0.221,
+   "olha": 0.407,
+   "contato_mao": 0.177,
+   "troca_rosto": 0.177,
+   "troca_gesto": 0.148,
+   "musicas": 11,
+   "sons": 108
+  }
+ }
+}

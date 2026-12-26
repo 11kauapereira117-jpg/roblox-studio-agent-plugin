@@ -1,5 +1,12 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 26/12/2026: WORLDS 3D, V2.7 nasce candidata + TRAVA DE QUALIDADE
+- `mundos3d/v27/` + `testes/test_worlds27.py`: gigantes arredondados, gente pequena estilo anime, multidao arredondada, sons de estadio. V2.6 intacta; a estavel continua a V2.0.
+- `mundos3d/padrao/` + `testes/test_padrao.py`: Geladeira como minimo obrigatorio, com 6 quadros e numeros guardados. Vale para todo episodio novo do WORLDS 3D.
+
+## 26/12/2026: WORLDS 3D, V2.6 nasce candidata (AGUARDA APROVACAO DO REFINAMENTO)
+- Tudo novo em `mundos3d/v26/` + `testes/test_worlds26.py`: corpo vivo no ar, tropeco e pouso, luz macia, sombra grafite, fachadas variadas, legenda menta reutilizavel. V2.5 intacta; voltar = `v25/render25.py`.
+
 ## 26/12/2026: WORLDS 3D, V2.5 nasce candidata (AGUARDA APROVACAO DO EPISODIO 08)
 - Tudo novo em `mundos3d/v25/` + `testes/test_worlds25.py`: sombra viva de qualquer morador, elo no chao que rompe e volta, perda e volta da gravidade, seis lugares e sons proprios. Nada de V1.2 a V2.4 mudou; a estavel continua a V2.0.
 
