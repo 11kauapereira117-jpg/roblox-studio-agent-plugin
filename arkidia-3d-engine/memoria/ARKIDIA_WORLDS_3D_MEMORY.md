@@ -309,3 +309,5 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - Usuario aprovou o modelo 3 (Desenho) + simplicidade do 1 (Pia), ombro -10%. `mundos3d/v33/gente33.py` tem TEO, CAMILA, DUDU, BRUNA, NAMORADO e aceita todos os moradores antigos.
 - Queda com contato: `preso` em peca invisivel (`esc .001`) com `chaves`; deitado = y .26 e rz -86. `coca`, `cruzar` e `aponta` no boneco blocado tampam o rosto: usar `cintura`, `pensa`, `solto`.
 - Gancho do EP10 APROVADO em 26/12/2026 como base oficial do Mundo do Teo. Correcoes pedidas: motivo do zero evidente (plano so do contador com ela apontando) e nada da cobranca antes da piada (15,3 s).
+- EP10 completo entregue para avaliacao (61 planos, 3321 quadros): 32 min do pedido ao MP4. Render cheio 999 s; refazer 14 planos 234 s; fechar 109 s. Nao publicado.
+- Gargalo: disco cheio parou a primeira correcao (cerca de 6 min perdidos). Com menos de 1 GB livre usar `--lote 120`. Proposta: checar espaco livre antes do render.
