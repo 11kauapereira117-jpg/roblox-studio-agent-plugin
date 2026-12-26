@@ -251,6 +251,14 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 
 - `190320cb` = referencia de qualidade dos GIGANTES (arredondados; so a gente pequena e de bloco). Pedido do usuario: pequenos com cara de anime.
 
+## Episodio 09 (motor V2.7 candidata): entregue em 26/12/2026, AGUARDA APROVACAO (nao publicado)
+- **Aprendido:** gigante = arredondado, pequeno = anime em blocos, juntos no mesmo quadro dao escala na hora. Rosto muda sozinho no meio do plano (89% dos planos). Conferir SEMPRE 3 instantes por plano: quem corre passa da camera e deixa o fim vazio.
+- **Aprovado nos testes:** corredor vindo para a camera com EMPURRA + alvo2; cesta ou bola na mao com `move` + `toca` (com `segura` ela sobe na frente do rosto); tapa-frente so com tufos de grama no canto.
+- **Reprovado:** SEGUE com `anda` (nao acompanha o corredor); bandeira, corda ou caixa na frente (cobrem rosto); verde e amarelo puros (neon 20, a trava reprova): fechar com saturacao 0.90 ou nascer com tinta mais mansa.
+- **Reutilizavel (V2.7):** estadio, tunel, vestiario, arquibancada, trave com rede, grama gigante, interior de corpo com alavancas, chuva dentro, sons de torcida, apito, chute e rede.
+- **Tempo:** montagem completa em 1474 s com 4 maquinas (114 blocos); som e legenda 145 s. Passou do limite de 60 min.
+- **Gargalo:** refazer planos depois do render cheio (6 rodadas). Proposta: folha de 3 instantes de TODOS os planos em tela pequena e `padrao.py comparar` nela ANTES do render final.
+
 ## PADRAO MINIMO OBRIGATORIO: GELADEIRA (auditoria de 26/12/2026)
 - Versoes: Geladeira = V2.0 (`v20`, tag `ARKIDIA_WORLDS_3D_V2.0_STABLE`, commit 9bc9d9a); Desenhos = V2.4; Sombras = V2.5; atual = V2.7. Cada uma estende a anterior: `project.godot` e a compressao dos blocos (crf 17) sao IGUAIS; a oscilacao NAO veio de configuracao de desenho.
 - Causa medida da oscilacao: cada episodio escolhe luz, cor e atuacao de novo e ninguem comparava com a Geladeira. Sombras: cor 96 contra 136, movimento 7,6 contra 11,7, troca de gesto 15% contra 29%, luz propria 7% contra 25%. Primeira versao do episodio 09: sombra 8% contra 18% (luz ambiente demais), neon 13% contra 9%, troca de rosto 11% contra 25%.
