@@ -299,3 +299,8 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 ## V3.2 (experimental, espera aprovacao): direcao do gancho
 - V3.1 REPROVADA pela direcao: abria com 2 s de caminhada e conversa longa. Medido em 10 s: referencias do Gelo 9, 9 e 16 cortes.
 - Regra: o absurdo ja acontece no quadro 0; a regra do mundo vira OBJETO FISICO (o zero cai entre o casal, o 1.043 despenca na escola); 6 a 8 planos em 10 s, cada um com informacao nova; o publico descobre antes do heroi; olho oval simples.
+
+## 26/12/2026: V3.1 e V3.2 REPROVADAS no visual. Voltar aos bonecos blocados
+- Pedido do usuario: parar de mudar personagem; recuperar os modelos blocados antigos (estetica de boneco de montar), sem redesenhar. Malhas originais: `v15/gente15.py` (pia: BASE, AMIGO, RICA), `v17`/`v20` (Geladeira: BETO, MOCA, GERALDO), `v24` (Desenho: MIGUEL, ALUNA1, PROFA), `v25` (Sombras: CAUA, VIZINHA, PROFMAT). Funcionam no palco V3.0 sem mudar nada.
+- Contador e NUMERO LEGIVEL ACIMA DA CABECA, nunca objeto gigante. Cada historia pede sua propria composicao; o episodio do gigante nao e molde.
+- Manter: camera, luz, cenario, som, edicao, ciclos de curiosidade, humor, gancho. Nao animar antes da aprovacao dos modelos.
