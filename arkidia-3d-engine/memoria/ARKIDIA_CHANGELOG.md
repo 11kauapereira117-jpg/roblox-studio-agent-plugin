@@ -110,3 +110,5 @@ Arquivos novos em `mundos3d/`: `trilha.py`, `trilha_guardar.py`, `trilha/`. Nada
 | 23/12 | 3D | Monstro dancarino, criatura gigante, dancas | `9ec545b`, `2878690` |
 | 23/12 | 2D | Motor 2D articulado | `613956b`, `b3ff69e` |
 | 23/12 | 3D | Clones aprovado | `f702e81` |
+
+- 26/12/2026 WORLDS 3D V2.8 candidata: camada `mundos3d/v28/` sobre a V2.7 intocada (junta macia, 5 emocoes, quem ouve reage, camera firme, contato macio, efeitos conhecidos, conferidor de direcao). Estavel continua V2.0.

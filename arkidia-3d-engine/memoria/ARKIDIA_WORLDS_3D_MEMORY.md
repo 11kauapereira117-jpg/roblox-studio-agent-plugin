@@ -266,3 +266,10 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - Recurso guardado que NUNCA foi ligado: camada da frente (`frente`) = 0% em Geladeira, Desenhos e Sombras. Ligada a partir da V2.7.
 - Regra: antes de TODO desenho final, medir a folha contra a Geladeira; antes de TODA entrega, `padrao.py comparar`. Reprovou = achar a causa e corrigir. Passou = ainda falta olhar arte, piada e movimento.
 - Restaurar o padrao: `producao/motor.py abrir ARKIDIA_WORLDS_3D PASTA` (V2.0) e `mundos3d/padrao/padrao.json`.
+
+## V2.8 candidata (26/12/2026): atuacao e camera. Guia: `mundos3d/v28/LEIA.md`
+- Licao do nosso 2D de 70 mil (medido no video): pose forte e SEGURA, palpebra pesada, 63 cortes/min, quase nenhum tremor (1,4% de vai e volta). Os 3 videos do Gelo medidos: 5 a 10% e 90 a 367 cortes/min.
+- Medido em 11 s iguais: vai e volta da imagem 6,0% -> 2,8%; render 66,8 s -> 66,4 s (540x960, 336 quadros).
+- Quem ouve sempre reage; emocao forte leva o corpo junto; geral para mundo, close (vista ate 2,2) para piada e emocao. Rodar `diretor28.py` antes do render: no EP09 ele acha 25 avisos.
+- Pedido do usuario: efeitos sonoros conhecidos e bons. 14 em `som28.py`; no maximo 1 a cada 8 s; so CC0 ou criados aqui.
+- Reprovado: sombra de canto (ssao), braco cruzado, copiar audio de meme com dono. Mixkit bloqueia acesso automatico.
