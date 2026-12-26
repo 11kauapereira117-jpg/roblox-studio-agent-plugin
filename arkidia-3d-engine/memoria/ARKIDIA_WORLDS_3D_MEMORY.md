@@ -308,4 +308,4 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 ## PADRAO OFICIAL a partir de 26/12/2026: `mundos3d/v33/PADRAO.md` (ler antes de qualquer episodio)
 - Usuario aprovou o modelo 3 (Desenho) + simplicidade do 1 (Pia), ombro -10%. `mundos3d/v33/gente33.py` tem TEO, CAMILA, DUDU, BRUNA, NAMORADO e aceita todos os moradores antigos.
 - Queda com contato: `preso` em peca invisivel (`esc .001`) com `chaves`; deitado = y .26 e rz -86. `coca`, `cruzar` e `aponta` no boneco blocado tampam o rosto: usar `cintura`, `pensa`, `solto`.
-- Previa do gancho do EP10 espera aprovacao; episodio completo so depois.
+- Gancho do EP10 APROVADO em 26/12/2026 como base oficial do Mundo do Teo. Correcoes pedidas: motivo do zero evidente (plano so do contador com ela apontando) e nada da cobranca antes da piada (15,3 s).

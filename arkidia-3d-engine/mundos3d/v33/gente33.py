@@ -12,6 +12,12 @@ E.update({"TEO": H("E3A97E", "CF5A3C", "3A4766", "EFE9DC", "3B241B", ["espetado2
           "DUDU": P_("CF9468", "6F9A5C", "B49A6C", "3C3440", "8A5A30", ["curta24:5C834B", "polo24", "bermudao25:B49A6C", "curto", "oculos24", "mao"]),
           "BRUNA": P_("EDBE98", "D9708C", "3E5476", "F1E8D6", "B8803A", ["curta24:BF5A76", "longo17", "mao"]),
           "NAMORADO": H("C08A62", "57508A", "8C7B5E", "2E2A34", "1E1614", ["curto", "social25:C8443A", "mao"])})
+def roupa(n, casaco, calca, sapato, *tira_poe, tira=()):                       # mesma pessoa, outra roupa
+    f = dict(E[n], casaco=casaco, calca=calca, sapato=sapato); f.pop("manga", None); f["x"] = [x for x in f["x"] if x.split(":")[0] not in ("casaco33", "curta24", "polo24", "bermudao25", "social25", "raio24", "sofa25", *tira)] + list(tira_poe); return f
+E.update({"JULIA": P_("E6B48C", "E8C35A", "4C6A86", "F1E8D6", "5A2A22", ["curta24:D0A83E", "longo17", "brinco24", "mao"]), "PORTEIRO": E["MOTORISTA"]})
+E.update({"TEO_F": roupa("TEO", "4A66A8", "3C5288", "1E2230", "social25:C8443A"), "DUDU_F": roupa("DUDU", "F1E8D6", "7A6250", "2E2622", "social25:4F8A5A"),
+          "JULIA_F": roupa("JULIA", "4FA79A", "3F8A80", "F1E8D6", "colar24"), "CAMILA_F": roupa("CAMILA", "8E3450", "742A42", "E9C46A", "colar24"), "BRUNA_F": roupa("BRUNA", "B0527E", "8E3F66", "F1E8D6", "colar24"),
+          "X1_F": roupa("ALUNO2", "3E4A72", "2E3654", "22252E", "social25:E0A03A"), "X2_F": roupa("ALUNA1", "C8745A", "A85C48", "F1E8D6", "colar24"), "X3_F": roupa("MIGUEL", "5A6A5C", "3A443C", "22252E", "social25:8A3A4A"), "X4_F": roupa("ALUNA3", "7A62A0", "624E84", "F1E8D6")})
 _v33 = G.veste
 def veste33(nome, f, por):
     q = nome.split(":")
