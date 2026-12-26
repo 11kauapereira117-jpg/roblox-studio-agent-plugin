@@ -295,3 +295,7 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - O usuario achou o elenco V3.0 "infantil, artificial e generico". Regra: cabeca ~1/4 do corpo, olho menor, braco nascendo dentro do tronco, nada de anel em punho/barra/cintura, tecido liso fosco, uma silhueta por pessoa (Teo moletom, Camila jaqueta curta + coque + calca larga, Dudu encorpado + camisa aberta + mochila + bermuda).
 - Ombro parecia ombreira porque a junta ficava fora e acima do tronco: desceu .048 e entrou .046.
 - Teste de 8 s (240 quadros, 1080p): 88 s de render, contra 104 s do elenco antigo na mesma cena. Falta converter figurantes, versoes sentadas e o resto do elenco.
+
+## V3.2 (experimental, espera aprovacao): direcao do gancho
+- V3.1 REPROVADA pela direcao: abria com 2 s de caminhada e conversa longa. Medido em 10 s: referencias do Gelo 9, 9 e 16 cortes.
+- Regra: o absurdo ja acontece no quadro 0; a regra do mundo vira OBJETO FISICO (o zero cai entre o casal, o 1.043 despenca na escola); 6 a 8 planos em 10 s, cada um com informacao nova; o publico descobre antes do heroi; olho oval simples.

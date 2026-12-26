@@ -118,3 +118,4 @@ Arquivos novos em `mundos3d/`: `trilha.py`, `trilha_guardar.py`, `trilha/`. Nada
 - 26/12/2026 WORLDS 3D V3.0 candidata em `mundos3d/v30/` sobre a V2.9 intocada: elenco jovem, escola, festa, jardim, carro de 4 lugares, numeros sobre a cabeca, danca com defeito.
 
 - 26/12/2026 WORLDS V3.1 (experimental): `mundos3d/v31/`, personagem simples e fosco, andar com mais peso. V3.0 preservada em 4909f66. Motor do YouTube intocado.
+- 26/12/2026 WORLDS V3.2 (experimental): `mundos3d/v32/`, gancho com numeros gigantes fisicos, olho simples, casal e figurantes no corpo novo. V3.0 e V3.1 intactas.
