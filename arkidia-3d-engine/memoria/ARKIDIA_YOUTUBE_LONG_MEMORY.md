@@ -76,3 +76,7 @@ Aprovacao tecnica provisoria do teste de contato; a abertura de 17 s foi APROVAD
 - Medido (7 min 23 s, 10.638 quadros; 10.230 novos): cenas e folhas 50 min; som 1 min; desenho 2 h 28 min de relogio (cerca de 0,87 s por quadro, 4 nucleos, com uma pausa e uma previa no meio); montagem e conferencia final 10 min. Do pedido ao arquivo final: 3 h 27 min. Custo: zero.
 - Gargalo: o desenho. Propostas, ainda nao testadas: comecar a desenhar cada bloco assim que a folha dele estiver certa, em vez de esperar os 14; e medir por que a multidao custa mais (1,25 s por quadro contra 0,6 s dentro de casa).
 - `revisa` (pulos entre quadros vizinhos fora dos cortes) achou uma mao que mudava de lugar em 1 quadro; vale rodar nos numeros, antes de desenhar.
+
+## Shorts do episodio 2 (26/12/2026, entregues, nao publicados)
+- `episodios/ep02_tamanho/shorts.py OBRA SAIDA 1|2|3 [--folha]`: cachorro gigante, sapatos do ladrao, predio caindo (corta no suspense). Trecho continuo usa o som ja mixado, sem refazer trilha; a folha ja sai com legenda. Guardar `bl/`, `j/`, `w/ep14.wav` e `palavras_bruto.json`.
+- Trocar a camera pelo numero do quadro, nao pelo segundo (trocava 1 quadro antes do corte). Titulo de abertura sobre o corpo quando o rosto esta no alto. Tempo: cerca de 8 min.
