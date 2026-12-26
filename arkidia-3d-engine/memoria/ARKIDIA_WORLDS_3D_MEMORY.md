@@ -238,3 +238,9 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - Conferir antes do desenho final: legenda contra letreiro do cenario (placa no terco de baixo bate com a legenda), coluna de veiculo na frente de rosto, interior de veiculo escuro.
 - Tempo: cerca de 43 min no total (inclui publicar o episodio anterior); 3223 quadros em 14 min 39 s com 4 desenhos juntos (3,7 por segundo). Gargalo: criar motor novo no mesmo pedido. Proposta: folha de rascunho com a legenda ja por cima.
 - Legenda deste episodio (menta, duas linhas) vale so para ele; a padrao nao mudou.
+
+## Episodio 08 (motor V2.5 candidata): entregue em 26/12/2026, AGUARDA APROVACAO (nao publicado)
+- Novo e reaproveitavel (`mundos3d/v25/LEIA.md`): sombra viva de qualquer morador, elo no chao que rompe e volta, perda e volta da gravidade, sons proprios. `kit25.py`, `gente25.py` e a historia so entram no repositorio depois de publicado.
+- Funcionou: ver 4 momentos de cada bloco pronto enquanto o resto ainda desenha; refazer so os planos mudados com `--so-cenas` (uma chave nova qualquer no plano, como `letra: 2`, forca refazer); trocar um lugar corrigido na pasta da biblioteca durante o desenho vale para os lotes seguintes.
+- Cuidado: nuvem de `poeirao` grande lava a cena (usar raio .8 e tamanho .16 perto da camera); luz quente deixa a sombra marrom (luz fria a noite); placa no terco de baixo bate com a legenda.
+- Tempo: 45 min ate o arquivo final; 3940 quadros em 19 min 35 s com 4 desenhos juntos (3,4 por segundo), 783 refeitos em 3 min 30 s, som e legenda 2 min 15 s. Gargalo: corrigir 20 planos depois do desenho. Proposta: folha de 4 momentos em rascunho antes do desenho final.
