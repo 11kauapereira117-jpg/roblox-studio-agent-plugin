@@ -287,3 +287,6 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - Close de conversa sentada: mandar o olhar para um ponto a frente do par (nao para a cabeca dele), senao o rosto vira perfil puro.
 - Trilha: comeca curiosa, some na cobranca e na revelacao, volta com piano; efeito conhecido com 8 s de folga.
 - Conferir folha de 1 quadro por plano ANTES do render pegou: contagem de numero ignorada, moita na escola, copo deitado, numero cortado, vestido furado pelo joelho.
+- EP10 medido: 110,7 s de video em 50 min (meta 35): narracao, elenco e cenarios 25; render 1080p 18 (3.321 quadros, 4 processos) + 2,5 de correcao; fechar 0,5. Gargalo: render, e conferencias rodando junto o atrasam. Proposta: conferir 2 quadros por plano (comeco e fim) antes do render; o comeco dos planos REVELA escondeu camera dentro da cabeca.
+- Trava da Geladeira acusou no EP10: detalhe 6,19 (min 6,2), movimento 6,69 (min 7,0), sombra 30,45 (max 29,1), poucas trocas de rosto e gesto, sem luz propria. Melhorar no proximo.
+- Pendente V3.0: maos do motorista nao encostam no volante; par dancando nao segura as maos; lugar novo precisa entrar em `som20.AMB` (fecha30.py) senao o fechamento para.
