@@ -8,6 +8,7 @@ Camada nova por cima da V2.3; nada das versoes anteriores foi alterado. Mesmo ar
 | `projeto/palco24.gd`, `materiais24.gd` | lugar `rua`; risco de giz (`risco`), casca de giz (`veste_giz`), asfalto que abre |
 | `kit24.py`, `gente24.py`, `desenhos24.json` | rua, 33 objetos, 9 pessoas e os desenhos prontos (entram no repositorio depois do episodio publicado) |
 | `som24.py`, `fecha24.py` | giz riscando, nascendo e sumindo, freio, lataria, helice, latas; `estilo_legenda` por episodio |
+| `troca_gancho24.py` | troca so o comeco de um video pronto; o resto e copiado sem recodificar |
 | `render24.py`, `folha.sh`, `monta.sh` | iguais aos anteriores, com o projeto da V2.4 |
 
 ## Chaves do plano (metros)
