@@ -230,8 +230,9 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - Tempo: cerca de 1 h no total; desenho de 2776 quadros cerca de 24 min com 4 desenhos juntos. Gargalo: criar o motor do gigante e corrigir 12 planos depois do desenho. Proposta: folha de 3 momentos com a camera em movimento antes do desenho final.
 - Episodio 2 do Hipotiverso (YouTube) foi publicado pelo usuario. Capa que ele aprovou: bicho enorme, uma palavra, fundo simples e desfocado.
 
-## Episodio 07 (motor V2.4 candidata): entregue em 26/12/2026, AGUARDA APROVACAO, nao publicado
-- Novo e reaproveitavel (`mundos3d/v24/LEIA.md`): desenho de giz em 4 fases que vira objeto, buraco animado, onibus com suspensao, rua brasileira, sala de aula. Kit, elenco e desenhos do episodio entram no repositorio so depois da publicacao.
+## Episodio 07 (motor V2.4 candidata): publicado em 26/12/2026, por volta de 9 h de Brasilia
+- So no TikTok, por pedido do usuario. O TikTok confirmou a entrega.
+- Novo e reaproveitavel (`mundos3d/v24/LEIA.md`): desenho de giz em 4 fases que vira objeto, buraco animado, onibus com suspensao, rua brasileira, sala de aula. `kit24.py`, `gente24.py` e `desenhos24.json` ja estao no repositorio.
 - Funcionou: conferir os blocos prontos enquanto o desenho ainda roda e anotar os ajustes em `aj.py`; refazer so os blocos errados numa pasta a parte e trocar.
 - Conferir antes do desenho final: legenda contra letreiro do cenario (placa no terco de baixo bate com a legenda), coluna de veiculo na frente de rosto, interior de veiculo escuro.
 - Tempo: cerca de 43 min no total (inclui publicar o episodio anterior); 3223 quadros em 14 min 39 s com 4 desenhos juntos (3,7 por segundo). Gargalo: criar motor novo no mesmo pedido. Proposta: folha de rascunho com a legenda ja por cima.
