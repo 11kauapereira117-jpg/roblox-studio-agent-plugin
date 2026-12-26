@@ -8,6 +8,8 @@ O trabalho ativo deste repositorio fica em `arkidia-3d-engine/`. O contexto abai
 
 Valem em todo video novo desse perfil, sem o usuario repetir. Como usar as pecas: `arkidia-3d-engine/mundos3d/v17/LEIA.md`.
 
+**Padrao oficial (26/12/2026), vale sobre o que divergir abaixo:** `arkidia-3d-engine/mundos3d/v33/PADRAO.md`. Bonecos blocados simples, ombro 10% menor, contador acima da cabeca, acontecimento extraordinario no primeiro segundo.
+
 **Historia.** 0 a 3 s: frase impossivel com a imagem ja mostrando e se mexendo. 3 a 40 s: regras da cidade, cada uma com piada visual, quase todas voltam no fim. Um problema so, que piora em etapas. A descoberta muda o sentido de algo do comeco; um objeto apresentado antes resolve; a cidade entra junto; piada depois da solucao. Personagens, mundos e falas originais, nunca de outro canal. Mundo novo por video (escala, materiais, cores); heroi, cameras, luzes, expressoes e edicao se repetem.
 
 **Camera.** Chamar pelo nome: REVELA, EMPURRA, PUXA, RASTEIRA, ORBITA, SEGUE, DE_CIMA, BAIXO_PRA_CIMA, mais CHICOTE (`chega`/`sai`) e IMPACTO (`impacto`). Lentes 24 (mundo), 35 (acao), 70 (rosto e objeto). Altura do peito. Todo plano se move, com aceleracao e freada suaves; troca a cada 1,2 a 2 s; nunca dois iguais seguidos; personagem com 40 a 70% da altura nos planos medios.
