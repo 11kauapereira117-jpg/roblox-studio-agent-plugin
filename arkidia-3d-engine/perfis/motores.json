@@ -160,7 +160,7 @@
    "situacao": "V3.4 APROVADA pelo usuario em 27/12/2026: base de producao do Mundo do Teo",
    "estavel": {
     "tag": "ARKIDIA_WORLDS_3D_V3.4_STABLE",
-    "commit": "b12f2ce5f257a294fd1b20f300d89ee7e546ae3c"
+    "commit": "3c0d291a72989ad07f2ead2b52e849245cd0f221"
    },
    "arquivos": [
     "mundos3d/",
