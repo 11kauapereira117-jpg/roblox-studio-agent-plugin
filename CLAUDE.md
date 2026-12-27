@@ -1,12 +1,12 @@
 # Projeto ARKIDIA
 
-O trabalho ativo deste repositorio fica em `arkidia-3d-engine/`. O contexto abaixo vale para toda sessao de producao; leia tambem a memoria do perfil identificado antes de agir.
+O trabalho ativo deste repositorio fica em `arkidia-3d-engine/`. O contexto abaixo vale para toda sessao de producao; leia tambem a memoria do perfil identificado antes de agir (excecao: episodio do WORLDS 3D le so `arkidia-3d-engine/mundos3d/prod/MANUAL.md`).
 
 @arkidia-3d-engine/memoria/ARKIDIA_MASTER_CONTEXT.md
 
 ## Regras permanentes do WORLDS 3D (so TikTok; nao valem para YouTube longo, Shorts 3D ou 2D)
 
-Valem em todo video novo desse perfil, sem o usuario repetir. Como usar as pecas: `arkidia-3d-engine/mundos3d/v17/LEIA.md`.
+Valem em todo video novo desse perfil, sem o usuario repetir. Como produzir: `arkidia-3d-engine/mundos3d/prod/MANUAL.md`, que vale sobre o que divergir abaixo.
 
 **Padrao oficial (26/12/2026), vale sobre o que divergir abaixo:** `arkidia-3d-engine/mundos3d/v33/PADRAO.md`, produzido com a base aprovada em 27/12/2026: `arkidia-3d-engine/mundos3d/v34/LEIA.md` (ferramentas, conferencias e um degrau de melhoria por episodio). Bonecos blocados simples, ombro 10% menor, contador acima da cabeca, acontecimento extraordinario no primeiro segundo.
 

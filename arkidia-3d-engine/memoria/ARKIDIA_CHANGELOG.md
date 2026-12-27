@@ -1,5 +1,9 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 27/12/2026: WORLDS 3D, modo de producao economico
+- `mundos3d/prod/`: MANUAL compacto, `prod.py` (um comando por etapa, resposta curta, auditoria de todos os quadros, folha unica so do que importa), catalogo automatico, `consumo.json`. Motor V3.4 nao mudou.
+- Medido: 95% dos tokens do episodio do Teo foram releitura da conversa (42 passos de ~280 mil). Meta de -40% a -60% AINDA NAO validada: medir no proximo episodio com `prod.py consumo EP guardar`.
+
 ## 27/12/2026: WORLDS 3D, V3.4 APROVADA: base de producao do Mundo do Teo
 - `mundos3d/v34/` + `testes/test_worlds34.py`: andar de joelhos com apoio preso, levantar com peso, vida nas poses e no olhar, reacao olho-rosto-corpo, 11 enquadramentos com nome, 8 acoes de figurante, linha de limite discreta, calcados e roupas novos, conferencia de gancho e regua de contato e imagem. Uso: `v34/LEIA.md`. `biblioteca.sh` refaz cenarios e elenco; letras em `fontes/`; cena modelo sem narracao.
 - V3.3 intacta (ponto de volta: commit 20bf33c, pasta `v33/`). Nenhum episodio e nenhum motor do YouTube foi mexido.

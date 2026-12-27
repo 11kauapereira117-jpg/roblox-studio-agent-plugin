@@ -1,0 +1,14 @@
+{
+ "nota": "tokens = relidos + novos + escritos, medidos no registro da sessao; so numeros",
+ "episodios": [
+  {
+   "nome": "mundo_do_teo (antes do modo economico)",
+   "passos": 42,
+   "relidos": 11220000,
+   "novos": 580000,
+   "escritos": 97000,
+   "min": 49.5,
+   "dur": 110.7
+  }
+ ]
+}

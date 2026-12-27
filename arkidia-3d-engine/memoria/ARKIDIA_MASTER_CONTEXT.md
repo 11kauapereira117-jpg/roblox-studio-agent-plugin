@@ -7,12 +7,16 @@ Dono do canal: fala portugues, trabalha so pelo celular, quer respostas curtas e
 | O pedido fala de | Perfil | Ler tambem |
 |---|---|---|
 | "E Se Fosse Voce?", episodio longo, YouTube horizontal, narracao de varios minutos, estilo hibrido inspirado no TOI | `ARKIDIA_YOUTUBE_LONG` | `ARKIDIA_YOUTUBE_LONG_MEMORY.md` |
-| WORLDS 3D, mundo absurdo, cidade em miniatura, gigantes, Tel, referencia Gelo Roblox | `ARKIDIA_WORLDS_3D` | `ARKIDIA_WORLDS_3D_MEMORY.md` |
+| WORLDS 3D, mundo absurdo, cidade em miniatura, gigantes, Tel, referencia Gelo Roblox | `ARKIDIA_WORLDS_3D` | episodio: SO `../mundos3d/prod/MANUAL.md`; mexer no motor: `ARKIDIA_WORLDS_3D_MEMORY.md` |
 | TikTok, Facebook, YouTube Shorts, vertical, criatura, clones, personagens 3D | `ARKIDIA_SHORTS_3D` | `ARKIDIA_SHORTS_3D_MEMORY.md` |
 | Vertical em desenho 2D articulado | `ARKIDIA_SHORTS_2D` | `ARKIDIA_SHORTS_2D_MEMORY.md` |
 
 - Video curto sem dizer 2D ou 3D, ou pedido que sirva a dois perfis: PERGUNTAR antes de alterar qualquer motor.
 - Dizer ao usuario, em uma linha, qual perfil foi identificado.
+
+### Dois modos do WORLDS 3D, nunca misturados
+- **Producao** (roteiro, narracao, previa, correcao de plano): ler so o MANUAL, usar `mundos3d/prod/prod.py`, nao editar `mundos3d/v*`.
+- **Desenvolvimento** (so quando o usuario pedir melhoria do motor): ler a memoria, criar camada nova, testar, aprovar, registrar. `prod.py preparar` recusa produzir com motor em mudanca.
 
 ## 2. Regras de separacao
 1. Antes de editar: `python3 producao/motor.py quem ARQUIVO`. Se aparecer mais de um perfil, o arquivo e compartilhado.
