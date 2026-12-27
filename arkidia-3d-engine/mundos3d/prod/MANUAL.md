@@ -2,15 +2,15 @@
 
 **Nao ler** em producao: memorias, codigo do motor, LEIA de versoes, episodios antigos, logs inteiros. Falta um nome? `grep '"gestos"' prod/catalogo.json` (ou mundos, rostos, pessoas, objetos, na_mao, sons, musicas, coisas). Falta um recurso? Resolver com o que existe; se nao der, anotar para o modo desenvolvimento e seguir.
 
+## Duas conversas por episodio
+Esta e a conversa 1 (cenas, passos 0 a 4). Desenhar e entregar fica para a conversa 2, que le so `ENTREGA.md`. Se o usuario pedir tudo na mesma conversa, usar `P entrega EP` aqui mesmo.
+
 ## Roteiro de trabalho (meta: ate 20 passos). P = `python3 arkidia-3d-engine/mundos3d/prod/prod.py`
 0. Sessao nova: `ls CLAUDE.md arkidia-3d-engine` tem de existir; senao, `git fetch origin claude/experimento-hibrido-25d && git checkout claude/experimento-hibrido-25d`. Depois `bash arkidia-3d-engine/mundos3d/prod/instalar.sh` (2 min; repetido, 30 s ou menos): tem de terminar com "99 de 99 pecas identicas".
 1. `P preparar && P novo EP`; copiar a narracao; `voz/falas.txt` com `arquivo|texto exato`; `P voz EP` devolve cada frase com inicio e fim.
 2. Escrever `EP/ep.py` UMA vez, inteiro, usando `cam()`, `reacao()`, `reagem()`, `figurante()` de `v34/direcao34.py`; ele grava `EP/ep.json`. Rodar com `P confere EP` na mesma chamada; corrigir so com trocas pontuais no `ep.py`.
-3. `P mede EP && P ver EP`: UMA folha (gancho, cenas complexas, climax e sinais). Defeito: corrigir e `P ver EP planos 7,12`, so os mexidos.
-4. Previa do gancho (primeiros 10 s) para o usuario: `P render EP planos 0,1,2...`; esperar "aprovado".
-5. `P render EP && P fecha EP` em segundo plano, um so comando. `fecha` ja faz a auditoria.
-6. Se houver sinal: `P ver EP auto video`. Corrigir o plano e repetir 5: plano igual volta do cache, so o mudado e desenhado.
-7. Entregar `EP/final.mp4`; `P consumo EP guardar`; 3 linhas de aprendizado na memoria do perfil; commit.
+3. `P cenas EP`: confere + mede + UMA folha (gancho, cenas complexas, climax e sinais), ja com a legenda no lugar. Defeito: juntar TODAS as correcoes numa troca so e `P ver EP planos 7,12`, so os mexidos.
+4. Previa do gancho so se o usuario quiser: `P render EP planos 0,1,2...`. Folha aprovada: `P pacote EP`, enviar o arquivo ao usuario e pedir para abrir uma conversa nova, anexar o arquivo e escrever "gerar e entregar". Encerrar.
 `P etapa EP historia` marca o fim de uma etapa sem comando (historia, cenas). Elenco e feito sozinho; pessoa ja feita e reaproveitada.
 
 ## Gastar pouco
@@ -20,6 +20,10 @@
 - Relato ao usuario: so em previa pronta, bloqueio ou entrega; 1 a 3 linhas.
 - Mexeu no elenco ou na biblioteca depois do render? Tudo seria redesenhado: usar `render EP mesmo-elenco` se os planos prontos nao mudam de aparencia.
 - Uma sessao nova por episodio, so com os conectores usados (vidIQ apenas para postar). Correcao do mesmo episodio: mesma sessao. Meta: contexto medio ate 50 mil por passo; `P consumo EP` mostra entrada nova, saida, cache lido e cache gravado.
+
+## O que `confere` ja resolve ou barra
+- Falta de variedade de camera: troca sozinho os movimentos (grava `camera.json`, sem mexer no `ep.py`). Nao corrigir a mao.
+- Peca que pisca numa troca por tempo e legenda em cima de objeto preso ao tronco: ERRO antes de desenhar, com o valor sugerido. Objeto na mao ou no cenario ele nao ve: olhar na folha.
 
 ## ep.json
 Topo: `dur, planos, legendas [[ini,fim,"texto com *destaque*"]], som, voz, kits, estilo_legenda, porta, desenhos, regra {diz, prova:[chave que esta no plano 0]}`. So da producao: `olhar:[segundos do climax]`. Copiar `kits`, `estilo_legenda`, `porta`, `desenhos` de `v34/modelo34.json`. `voz` = abertura da boca, 0 a 1, 30 por segundo.

@@ -4,3 +4,5 @@ description: Producao economica de episodio do WORLDS 3D / Mundo do Teo (TikTok,
 ---
 
 Modo PRODUCAO. Ler SO `arkidia-3d-engine/mundos3d/prod/MANUAL.md` e seguir na ordem. Nao abrir memorias, codigo do motor nem episodios antigos. Nao editar `mundos3d/v*`. Falta de recurso no motor: anotar e avisar, nunca desenvolver no meio do episodio.
+
+Se o usuario anexar um pacote `*_privado.tar.gz` ou pedir "gerar e entregar": ler SO `arkidia-3d-engine/mundos3d/prod/ENTREGA.md`.

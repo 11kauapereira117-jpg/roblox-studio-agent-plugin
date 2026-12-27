@@ -1,6 +1,7 @@
 """MODO PRODUCAO do Mundo do Teo: um comando por etapa, resposta curta (o resto vai para EP/log/). Nao muda o motor. Uso: MANUAL.md
   prod.py preparar | novo EP | voz EP | elenco EP | confere EP | mede EP [passo] | ver EP [auto|gancho|planos 3,7|quadros 0,45] [video]
-  prod.py render EP [planos 3,7] [mesmo-elenco] | fecha EP | audita EP | etapa EP NOME | consumo EP [guardar] | pacote EP | abrir ARQUIVO | catalogo"""
+  prod.py render EP [planos 3,7] [mesmo-elenco] | fecha EP | audita EP | etapa EP NOME | consumo EP [guardar] | pacote EP | abrir ARQUIVO | catalogo
+  prod.py cenas EP (confere + mede + ver, fim da conversa 1) | entrega EP (confere + render + fecha + folha do video, conversa 2)"""
 import glob, hashlib, json, math, os, re, subprocess, sys, time
 AQ = os.path.dirname(os.path.abspath(__file__)); M = os.path.dirname(AQ); R = os.path.dirname(M); V = M + "/v34"; LOCAL = AQ + "/local.json"; MAX = 12
 L = json.load(open(LOCAL)) if os.path.exists(LOCAL) else {}
@@ -106,13 +107,112 @@ def elenco(P):
 # ---------- conferencias
 def limpo(P):
     """ep.json sem as chaves da producao: e o que o motor le."""
-    d = ler(P + "/ep.json"); m = {k: v for k, v in d.items() if not k.startswith(FORA)}; f = P + "/motor.json"; n = json.dumps(m, ensure_ascii=False)
+    d = ler(P + "/ep.json"); aplica_camera(P, d); m = {k: v for k, v in d.items() if not k.startswith(FORA)}; f = P + "/motor.json"; n = json.dumps(m, ensure_ascii=False)
     if not os.path.exists(f) or open(f).read() != n: open(f, "w").write(n)
     return d, f
+# ---------- conferencias que evitam desenhar duas vezes (nao mudam o motor nem o ep.json)
+def aplica_camera(P, d):
+    """camera.json: movimento trocado por variar(). So vale enquanto a camera original do plano for a mesma."""
+    J = ler(P + "/camera.json", {})
+    for i, p in enumerate(d["planos"]):
+        x = J.get(str(i))
+        if x and x["era"] == p["camera"]: p["camera"] = dict(p["camera"], **x["fica"])
+def variar(P, direcao34):
+    """Resolve de uma vez a regra dos 4 movimentos de camera em 10 s, com o minimo de trocas; devolve quantas fez (0 = nao achou)."""
+    import random; d = ler(P + "/ep.json"); Q = d["planos"]; T = [p["t"] for p in Q]; base = [p["camera"] for p in Q]
+    W = [w for i in range(len(Q)) if i == 0 or T[i] + 10 <= d["dur"] for w in [[j for j in range(len(Q)) if T[i] <= T[j] < T[i] + 10]]]
+    falta = lambda N: sum(max(0, min(4, max(2, len(w) - 1)) - len({N[j] for j in w})) for w in W)
+    def muda(c, n):
+        a2 = c.get("az2", c["az"]); r = dict(nome=n)
+        if n == "PUXA": r.update(vista=max(c["vista"], c["ate"]), ate=max(c["vista"], c["ate"])); r["vista"] = min(c["vista"], c["ate"])
+        if n == "RASTEIRA": r["anda"] = .3
+        if n == "ORBITA": r["az2"] = c["az"] + (14 if a2 >= c["az"] else -14)
+        return r
+    def erros(N):
+        e = dict(d, planos=[dict(p, camera=dict(c, **(muda(c, n) if n != c["nome"] else {}))) for p, c, n in zip(Q, base, N)]); return [x for x in direcao34.conferir(e) if x[0] == "ERRO"], e
+    N0 = [c["nome"] for c in base]; livres = [i for i in range(1, len(Q)) if N0[i] == "EMPURRA"]; antes = len(erros(N0)[0]); melhor = None
+    if not livres: return 0
+    peso = {i: 1.5 if base[i].get("quadro") == "close" else 1 for i in livres}; custo = lambda N: 10 * falta(N) + sum(peso[i] for i in livres if N[i] != N0[i])
+    for semente in range(8):
+        r = random.Random(semente); N = N0[:]; c = custo(N); bom = None; n = 12000
+        for k in range(n):
+            i = r.choice(livres); velho = N[i]; N[i] = r.choice(["EMPURRA", "PUXA", "ORBITA"] + ([] if peso[i] > 1 else ["RASTEIRA"])); z = custo(N); t = 6 * (1 - k / n) + .05
+            if z <= c or r.random() < math.exp((c - z) / t):
+                c = z
+                if not falta(N) and (bom is None or c < bom[0]): bom = (c, N[:])
+            else: N[i] = velho
+        if bom:
+            q = len(erros(bom[1])[0])
+            if q < antes and (melhor is None or (q, bom[0]) < melhor[0]): melhor = ((q, bom[0]), bom[1])
+    if not melhor: return 0
+    J = {str(i): dict(era=base[i], fica=muda(base[i], melhor[1][i])) for i in livres if melhor[1][i] != N0[i]}; gravar(P + "/camera.json", J); return len(J)
+def some(d):
+    """Peca trocada por tempo em "segura": tem de haver uma e so uma por quadro na troca. Falta de ate 4 quadros no meio = pisca."""
+    T = [round(p["t"] * 30) for p in d["planos"]] + [round(d["dur"] * 30)]; X = []
+    for i, p in enumerate(d["planos"]):
+        for k, g in p.get("gente", {}).items():
+            F = {}
+            for s in g.get("segura") or []:
+                if len(s) > 5: F.setdefault((s[0], s[1]), []).append((s[5], s[6] if len(s) > 6 else 1e9))
+            for (n, o), J in F.items():
+                if len(J) < 2: continue
+                c = [sum(a <= q / 30 <= b for a, b in J) for q in range(T[i + 1] - T[i])]; txt = "".join("0" if v == 0 else "1" for v in c); m = re.search(r"1(0{1,4})1", txt)
+                if m: X.append((p["t"] + (m.start() + 1) / 30, f"{k}: '{n}' some por {len(m[1])} quadro(s); arredondar os tempos para quadros inteiros"))
+                elif max(c, default=0) > 1: X.append((p["t"] + c.index(max(c)) / 30, f"{k}: '{n}' aparece duas vezes no mesmo quadro"))
+    return X
+def caixas(P, kits, nomes):
+    """Altura (min, max) e meia largura de cada peca, lidas do proprio .glb."""
+    import struct; C = {}
+    for f in [f"{P}/lib/{k}.glb" for k in kits]:
+        if not os.path.exists(f): continue
+        with open(f, "rb") as g: g.read(12); n = struct.unpack("<I4s", g.read(8))[0]; J = json.loads(g.read(n))
+        N = J.get("nodes", [])
+        def junta(i, ay, ax, e, raiz=False):
+            o = N[i]; t = o.get("translation", [0, 0, 0]); s = o.get("scale", [1, 1, 1]); B = []; y = ay + (0 if raiz else t[1] * e); x = ax + (0 if raiz else t[0] * e); q = e * max(s)
+            if "mesh" in o:
+                for r in J["meshes"][o["mesh"]]["primitives"]:
+                    a = J["accessors"][r["attributes"]["POSITION"]]; h = max(abs(v) for v in a["min"][:2] + a["max"][:2]) if "rotation" in o else None
+                    B.append((y + (-h if h else a["min"][1]) * q, y + (h or a["max"][1]) * q, max(abs(x + a["min"][0] * q), abs(x + a["max"][0] * q))))
+            for c in o.get("children", []): B += junta(c, y, x, q)
+            return B
+        for i, o in enumerate(N):
+            if o.get("name") in nomes and o["name"] not in C:
+                B = junta(i, 0, 0, 1, True)
+                if B: C[o["name"]] = (min(b[0] for b in B), max(b[1] for b in B), max(b[2] for b in B))
+    return C
+FOLGA = .07  # a conta erra ate 6% (corpo inclina, lente); abaixo disso so encosta
+LEG = (.785, .83)                                                           # faixa da legenda na altura do quadro (margem 330, tamanho 92)
+def tampa(P, d):
+    """Legenda em cima de peca presa ao tronco (botao, numero, placa), pela conta da camera."""
+    T = [p["t"] for p in d["planos"]] + [d["dur"]]; S = [(i, k, g, s) for i, p in enumerate(d["planos"]) for k, g in p.get("gente", {}).items() for s in g.get("segura") or [] if s[1] == "torso"]; C = caixas(P, d.get("kits", []), {s[0] for *_, s in S}); X = {}
+    ponto = lambda e, t: e if not isinstance(e[0], list) else [e[0][1:], e[-1][1:]][t > e[-1][0]] if t <= e[0][0] or t > e[-1][0] else next([a[1 + j] + (b[1 + j] - a[1 + j]) * (t - a[0]) / max(1e-6, b[0] - a[0]) for j in (0, 1)] for a, b in zip(e, e[1:]) if a[0] <= t <= b[0])
+    for i, k, g, s in S:
+        c = d["planos"][i]["camera"]; D = T[i + 1] - T[i]
+        if s[0] not in C or (i, k) in X: continue
+        for l in d.get("legendas", []):
+            for t in (max(l[0], T[i]) - T[i], min(l[1], T[i + 1]) - T[i] - .034):
+                if not (l[0] < T[i + 1] and l[1] > T[i]) or not 0 <= t <= D or (len(s) > 5 and not s[5] <= t <= (s[6] if len(s) > 6 else 1e9)): continue
+                u = t / D; v = c["vista"] + (c["ate"] - c["vista"]) * u; az = math.radians(c["az"] + (c.get("az2", c["az"]) - c["az"]) * u); e = g.get("esc", 1); em = ponto(g["em"], t); gi = g.get("giro", 0); gi = gi[-1][1] if isinstance(gi, list) else gi
+                if math.cos(math.radians(gi) - az) < .3: continue              # de costas: a peca nem aparece
+                me = s[4] if len(s) > 4 else 1; y = g.get("y", 0) + e * (.62 + s[2][1]); a, b, w = C[s[0]]; al = c["alvo"]
+                topo, base = [.5 + (al[1] - y - e * me * h) / v for h in (b, a)]; lado = abs((em[0] - al[0]) * math.cos(az) - (em[1] - al[2]) * math.sin(az)) / (v * .5625)
+                if topo < LEG[0] and base > LEG[0] + FOLGA and lado < .25 + e * me * w / (v * .5625): X[i, k] = (T[i] + t, v, f"{k}: legenda em cima de '{s[0]}'; baixar o alvo da camera para {al[1] - (base - LEG[0] + .01) * v:.2f} ou abrir a vista")
+    return [("ERRO" if v < 1.6 else "aviso", t, m) for t, v, m in X.values()]
+def poe_legenda(I, Q, d):
+    """Mostra a legenda na folha ANTES do desenho final, no lugar em que ela vai sair."""
+    import numpy as np; from PIL import Image, ImageDraw, ImageFont; F = ImageFont.truetype(L["fonte"], 20)
+    for n, q in enumerate(Q):
+        l = next((x for x in d.get("legendas", []) if x[0] <= q / 30 < x[1]), None)
+        if not l: continue
+        im = Image.fromarray(I[n][:, :, ::-1].copy()); ImageDraw.Draw(im).text((135, 387), l[2].replace("*", ""), font=F, fill="white", anchor="mm", stroke_width=2, stroke_fill="#111111"); I[n] = np.array(im)[:, :, ::-1].copy()
 def idx(d, t): return max(i for i, p in enumerate(d["planos"]) if p["t"] <= t + 1e-6)
 def confere(P):
     sys.path[:0] = [V, M + "/v28"]; import direcao34, diretor28
-    d, _ = limpo(P); so = d.get("som") or {}; sem_passo = dict(d, som=dict(so, sons=[x for x in so.get("sons", []) if not x[1].startswith("passo")])); X = [f"{g:5} plano {idx(d, max(0, t))} ({t:.2f} s) {m}" for g, t, m in direcao34.conferir(d)] + [f"aviso plano {idx(d, max(0, t))} ({t:.1f} s) {m}" for t, m in diretor28.olhar(sem_passo)]; C = ler(AQ + "/catalogo.json", {})
+    d, _ = limpo(P)
+    if any(x[0] == "ERRO" and "movimentos de camera" in x[2] for x in direcao34.conferir(d)):
+        n = variar(P, direcao34); diz(f"camera: {n} planos com movimento trocado (camera.json)" if n else "camera: sem solucao automatica; mudar enquadramentos no ep.py"); d, _ = limpo(P)
+    N = [("ERRO", *x) for x in some(d)] + tampa(P, d); sinais(P, "tampa", [[idx(d, t), round(t, 2), m] for _, t, m in N])
+    so = d.get("som") or {}; sem_passo = dict(d, som=dict(so, sons=[x for x in so.get("sons", []) if not x[1].startswith("passo")])); X = [f"{g:5} plano {idx(d, max(0, t))} ({t:.2f} s) {m}" for g, t, m in direcao34.conferir(d) + N] + [f"aviso plano {idx(d, max(0, t))} ({t:.1f} s) {m}" for t, m in diretor28.olhar(sem_passo)]; C = ler(AQ + "/catalogo.json", {})
     vocab = dict(faz="gestos", sente="rostos")
     for i, p in enumerate(d["planos"]):
         if C and p.get("mundo") not in C["mundos"]: X.append(f"aviso plano {i} mundo sem uso anterior: {p.get('mundo')}")
@@ -154,7 +254,9 @@ def ver(P, modo="auto", *a):
     else:
         O, er = folha(P, "ver", "360x640", list(Q), f); I = [cv2.imread(f"{O}/q_{q:04d}.png") for q in Q]
         if er: diz(f"{len(er)} erros do motor:"); curto(er, 4)
+        if all(x is None for x in I): diz("ERRO: nenhum quadro saiu (caixa parada? rodar instalar.sh de novo); ver log/ver.log"); return 1
     I = [np.zeros((480, 270, 3), np.uint8) if x is None else cv2.resize(x, (270, 480), interpolation=cv2.INTER_AREA) for x in I]
+    if not video: poe_legenda(I, Q, d)
     for x, q in zip(I, Q): cv2.putText(x, f"p{idx(d, q / 30)} q{q}", (6, 18), 0, .5, (0, 0, 0), 3); cv2.putText(x, f"p{idx(d, q / 30)} q{q}", (6, 18), 0, .5, (255, 255, 255), 1)
     n = min(8, len(I)); I += [np.zeros_like(I[0])] * (-len(I) % n); cv2.imwrite(P + "/ver.jpg", np.vstack([np.hstack(I[i:i + n]) for i in range(0, len(I), n)]), [1, 84]); diz(P + "/ver.jpg", f"{len(Q)} quadros"); return 0
 
@@ -208,7 +310,19 @@ def pacote(P):
     with tarfile.open(f, "w:gz") as t:
         for x in sorted(os.listdir(P)):
             if x == "voz" or x.endswith((".py", ".json", ".txt", ".flac", ".mp3")): t.add(f"{P}/{x}", f"{n}/{x}")
+        for x in sorted(os.listdir(P + "/lib")):                                # pecas so deste episodio: sem elas a conversa 2 nao desenha
+            if not os.path.islink(f"{P}/lib/{x}") and not x.startswith("atores."): t.add(f"{P}/lib/{x}", f"{n}/lib/{x}")
     diz(f, f"{os.path.getsize(f) / 1e6:.1f} MB"); return 0
+def cenas(P):
+    """Conversa 1, num comando so: confere, mede e folha. Aprovou a folha? `pacote` e encerrar a conversa."""
+    if confere(P): return 1
+    return elenco(P) or mede(P) or ver(P)
+def entrega(P):
+    """Conversa 2, num comando so (segundo plano): confere, desenha, fecha, confere o video e grava a folha final."""
+    if confere(P): return 1
+    r = elenco(P) or render(P) or fecha(P)
+    if r: return r
+    ver(P, "auto", "video"); consumo(P, True); return 0
 def abrir(f):
     import tarfile
     with tarfile.open(f) as t: n = t.getnames()[0].split("/")[0]; assert re.fullmatch(r"[\w-]+", n) and not os.path.exists(pasta(n)), "nome invalido ou episodio ja aberto"; t.extractall(L["trab"], filter="data")
@@ -234,7 +348,7 @@ def catalogo():
 
 
 def main(a):
-    if not a or a[0] not in ("preparar", "novo", "voz", "elenco", "confere", "mede", "ver", "render", "fecha", "audita", "etapa", "consumo", "catalogo", "pacote", "abrir"): diz(__doc__); return 2
+    if not a or a[0] not in ("preparar", "novo", "voz", "elenco", "confere", "mede", "ver", "render", "fecha", "audita", "etapa", "consumo", "catalogo", "pacote", "abrir", "cenas", "entrega"): diz(__doc__); return 2
     c, a = a[0], a[1:]
     if c in ("preparar", "catalogo"): return globals()[c]()
     if c == "abrir": return abrir(a[0])
@@ -245,5 +359,5 @@ def main(a):
     if c in ("mede", "ver", "render") and elenco(P): return 1
     r = globals()[c](P, *a[1:]); marca(P, c, t, time.time() - t); diz(f"[{c} {time.time() - t:.0f} s]" + (" NAO PASSOU" if r else "")); return r
 if __name__ == "__main__":
-    if L.get("py") and os.path.realpath(sys.executable) != os.path.realpath(L["py"]) and os.path.exists(L["py"]) and not os.environ.get("PROD"): os.environ["PROD"] = "1"; os.execv(L["py"], [L["py"], *sys.argv])
+    if L.get("py") and os.path.abspath(sys.executable) != os.path.abspath(L["py"]) and os.path.exists(L["py"]) and not os.environ.get("PROD"): os.environ["PROD"] = "1"; os.execv(L["py"], [L["py"], *sys.argv])
     sys.exit(main(sys.argv[1:]))
