@@ -55,6 +55,51 @@
      "vezes": 2
     }
    }
+  },
+  {
+   "nome": "altura",
+   "passos": 30,
+   "cache_lido": 7036782,
+   "cache_gravado": 428772,
+   "novos": 65,
+   "saida": 88756,
+   "min": 36.4,
+   "dur": 115.3,
+   "contexto_medio": 248854,
+   "contexto_inicio": 151234,
+   "contexto_max": 368218,
+   "etapas": {
+    "voz": {
+     "M": 1.45,
+     "min": 1.6,
+     "vezes": 1
+    },
+    "confere": {
+     "M": 4.74,
+     "min": 11.1,
+     "vezes": 12
+    },
+    "ver": {
+     "M": 0.67,
+     "min": 3.7,
+     "vezes": 11
+    },
+    "mede": {
+     "M": 0.0,
+     "min": 0.8,
+     "vezes": 2
+    },
+    "render": {
+     "M": 0.0,
+     "min": 1.5,
+     "vezes": 1
+    },
+    "entrega": {
+     "M": 0.34,
+     "min": 17.5,
+     "vezes": 1
+    }
+   }
   }
  ]
 }

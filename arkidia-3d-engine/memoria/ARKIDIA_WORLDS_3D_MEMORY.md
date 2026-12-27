@@ -324,3 +324,7 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 
 ## Episodio O BOTAO DE VOLUME (V3.4): aprovado e publicado em 27/12/2026
 - TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@nesse_word/video/7724026955347021064 e https://www.facebook.com/reel/1492805222297232 . Episodio finalizado: nao mexer.
+
+## Episodio do limite de 2 metros (V3.4): pronto em 27/12/2026, NAO publicado
+- 1:55, 69 planos, render de 91 blocos em 15 min. Medido fora da faixa da referencia: brilho 157 (ate 148), movimento 5,4 (minimo 7), 5 recursos de camera (minimo 7,2), luz propria 0 (minimo 0,1).
+- Licoes: `livre` e [t,x,y,z,GIRO,inclina,rola]; lente so 24/35/50/70 (outra derruba o `ver` inteiro); `perna` maior que 1 em pe precisa de `modo` "levanta" com quadril em .61+.53*(k-1), senao dobra os joelhos; deitado, inclinar o `tronco` 10 a 28 e olhar para os pes, senao o travesseiro engole o rosto; `mao_peito` deitado tapa o rosto.
