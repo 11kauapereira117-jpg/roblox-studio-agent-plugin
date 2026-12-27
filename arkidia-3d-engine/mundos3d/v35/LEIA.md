@@ -26,3 +26,6 @@ Cuidados: `corpo` usa o personagem parado (`em` fixo); quem anda e o quadril. Ro
 - Acoes em `acoes35.py`: `sai_do_portal(t, bate)` e `abraca_erguendo(t, sobe)` (devolve os dois corpos).
 - `som35.py`: fecha igual ao `fecha30.py`, com sons e trilha proprios (portal_abre, portal_ronco, portal_fecha, bolo_cai, chinelada, choro35).
 - Toda chave de `move` deve ter 8 numeros quando o mesmo plano mistura objetos com e sem escala.
+- Portal com material proprio (`PORT` em `materiais35.py`: `m22_portal` fundo, `m22_halo` fios e brilho); pecas `portal35` e `espiral35` (`aro35` saiu).
+- `barba=0..1` em `T35` pinta a barba no rosto e no maxilar. `FILHO35` mais alto, largo e com barba curta.
+- `som35.py`: tempos da trilha em `CHORO35=vira,para,acaba` (segundos).

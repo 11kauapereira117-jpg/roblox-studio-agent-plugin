@@ -5,7 +5,7 @@ import numpy as np
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQ + "/../v30"]
 import fecha30
 from som28 import S, H, SR, filtro, T_, R_, ru, osc, _sala, _iguala
-T_VIRA, T_PARA, T_FIM = 2.2, 7.42, 8.4
+T_VIRA, T_PARA, T_FIM = map(float, os.environ.get("CHORO35", "2.2,7.42,8.4").split(","))   # segundos: vira, para, acaba
 def portal_abre(): t = T_(1.5); f = 60 + 210 * np.exp(-t * 5); return H.est(_sala(1.1 * np.tanh(2.4 * osc(f)) * np.exp(-t * 3.2) + .9 * ru(351, t, 500, 6500) * np.minimum(t * 40, 1) * np.exp(-t * 4) + sum(.10 * osc(q * (1 + .012 * np.sin(2 * np.pi * 5 * t))) for q in (880, 1318, 1760, 2637)) * np.exp(-t * 2.2), 1.0, .3))
 def portal_ronco(): t = T_(3.0); m = .6 + .4 * np.sin(2 * np.pi * 3.1 * t); return H.est((.6 * osc(62 + 3 * np.sin(2 * np.pi * .8 * t)) + .25 * osc(124.6) * m + .5 * ru(352, t, 180, 1100) * m) * np.minimum(t * 5, 1) * np.minimum((3 - t) * 3, 1))
 def portal_fecha(): t = T_(.75); a = np.minimum(t / .42, 1); x = ru(353, t, 300, 5000) * a ** 3 * (t < .42) + .5 * osc(90 + 500 * a ** 2) * a ** 2 * (t < .42); u = np.maximum(0, t - .42); return H.est(x + 1.2 * osc(420 * np.exp(-u * 18) + 60) * np.exp(-u * 16) * (t >= .42))

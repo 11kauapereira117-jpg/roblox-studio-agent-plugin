@@ -114,21 +114,11 @@ def festa():
     L = Lug("coxinha35", (0, 0, 0)); L.torno([(.01, 0), (.045, .010), (.055, .040), (.040, .080), (.014, .115), (.002, .128)], (0, 0, 0), "D08A3C", "m22_reboco", 20); L.torno([(.050, .002), (.062, .038), (.01, -.004)], (0, -.003, 0), "F6F1E6", "m18_papel", 14, onda=(.05, 9, lambda y: 1.0))
     L = Lug("chinelo35", (0, 0, 0)); [L.caixa((0, y, 0), (.115, .018, .27), c, "m22_couro", .008) for y, c in ((.009, "2F5FA8"), (.026, "F1EADB"))]; [L.tubo([(0, .034, .075), (s * .030, .066, .040), (s * .052, .036, -.045)], .009, "2F5FA8", "m22_couro", 8) for s in (1, -1)]
     # portal: disco em espiral com luz propria, braco solto na frente e aro irregular (raio 1, olhando para +z)
-    def disco(nome, R0, R1, z, cor, na=200, nr=46, furo=None):
-        V = []; C_ = []; F = []
-        for j in range(nr):
-            q = R0 + (R1 - R0) * j / (nr - 1)
-            for i in range(na): t = 2 * pi * i / na; w = q * (1 + (.045 * math.sin(5 * t + 1) + .03 * math.sin(11 * t)) * (q / R1) ** 6); V.append((w * math.cos(t), w * math.sin(t), z - .16 * (1 - q / R1) ** 2)); C_.append(cor(q / R1, t))
-        for j in range(nr - 1):
-            for i in range(na):
-                k = (i + 1) % na
-                if furo is None or furo((j + .5) / (nr - 1), 2 * pi * i / na): F.append((j * na + i, (j + 1) * na + i, (j + 1) * na + k, j * na + k))
-        Lug(nome, (0, 0, 0)); G_ = {}
-        for f_ in F: G_.setdefault(tuple(np.round(np.mean([C_[v] for v in f_], 0) * 40) / 40), []).append(f_)
-        for c, fs in G_.items(): u = sorted({v for f_ in fs for v in f_}); d = {v: i for i, v in enumerate(u)}; poe(nome, "m22_tela", [V[v] for v in u], [tuple(d[v] for v in f_) for f_ in fs], np.array(c), True)
-    az, cl, br = np.array([.015, .05, .22]), np.array([.06, .36, .95]), np.array([.62, .93, 1.0])
-    def espiral(q, t): s = .5 + .5 * math.sin(3 * t + 9.5 * q + .6 * math.sin(2 * t)); s = s ** 1.8 * (.30 + .70 * q); c = az + (cl - az) * min(1, s * 1.5); c = c + (br - c) * max(0, s - .62) * 1.9; return c + (br - c) * max(0, 1 - q * 5.5) * .8
-    disco("portal35", .01, 1.0, 0, espiral); disco("espiral35", .28, .97, .05, lambda q, t: cl + (br - cl) * q ** 2, furo=lambda q, t: math.sin(4 * t + 7.5 * q) > .86); disco("aro35", .955, 1.05, .07, lambda q, t: br * (.85 + .15 * math.sin(9 * t)), nr=6)
+    Lug("portal35", (0, 0, 0)); Lug("espiral35", (0, 0, 0))
+    def chapa(nome, mat, R1, z, na=96, nr=20):                              # disco liso; o desenho e do material
+        V = [(R1 * j / nr * math.cos(2 * pi * i / na), R1 * j / nr * math.sin(2 * pi * i / na), z - .16 * max(0, 1 - R1 * j / nr) ** 2) for j in range(1, nr + 1) for i in range(na)] + [(0, 0, z - .16)]
+        F = [((j - 1) * na + i, j * na + i, j * na + (i + 1) % na, (j - 1) * na + (i + 1) % na) for j in range(1, nr) for i in range(na)] + [(na * nr, i, (i + 1) % na) for i in range(na)]; poe(nome, mat, V, F, np.array([1., 1., 1.]), True)
+    chapa("portal35", "m22_portal", 1.02, 0); chapa("espiral35", "m22_halo", 1.45, .05)
     L = Lug("faisca35", (0, 0, 0)); poe("faisca35", "m22_tela", [(0, .05, 0), (.014, 0, 0), (0, -.05, 0), (-.014, 0, 0), (0, 0, .014), (0, 0, -.014)], [(0, 4, 1), (1, 4, 2), (2, 4, 3), (3, 4, 0), (0, 1, 5), (1, 2, 5), (2, 3, 5), (3, 0, 5)], np.array([.70, .95, 1.0]), False)
 if __name__ == "__main__":
     q = sys.argv[sys.argv.index("--") + 2]; MAPA["lampadas"].clear(); globals()[q](); exporta(q + "35")

@@ -91,7 +91,7 @@ def cabelo35(q, c, por):
             for x0 in np.linspace(-.84, .66, 6): a = pt(x0 + r.uniform(-.015, .015), y0, -.012); h = .055 + .030 * (1 - abs(x0)); m([a, a + V(.02, -.008 + .05 * (y0 > .5), h + .012), a + V(.115, .040 + .05 * (y0 > .5), min(.030, h * .4) - .035 * max(0, x0 - .35))], .044, .022, 1.0, .35)
         for x0, y0 in ((-.52, -.62), (-.34, -.84), (-.12, -.92), (.10, -.92), (.30, -.84), (.50, -.64)): a = pt(x0, y0, -.034); m([a, a + V(.006, -.045, .070), a + V(.045, -.005, .100), a + V(.105, .085, .050)], .040, .022, 1.05, .6)
         for s in (1, -1):
-            for y, z_ in ((-.055, .24), (-.015, .25), (.03, .25)): m([(s * (cw / 2 + .004), y, Z0 + z_), (s * (cw / 2 + .016), y + .015, Z0 + z_ - .05), (s * (cw / 2 + .008), y + .02, Z0 + z_ - .11)], .020, .009, 1.0, 0, "8E8078", raiz=.9, claro=1.1)
+            for y, z_ in ((-.055, .24), (-.015, .25), (.03, .25)): m([(s * (cw / 2 + .004), y, Z0 + z_), (s * (cw / 2 + .016), y + .015, Z0 + z_ - .05), (s * (cw / 2 + .008), y + .02, Z0 + z_ - .11)], .024, .011, 1.0, 0, "A39A94", raiz=.95, claro=1.15)
     elif q == "curto35":                                                    # degrade com o topo texturizado
         calota(por, c, .262, .125, .04, .034, .70)
         for y0 in np.linspace(.85, -.85, 7):
@@ -278,7 +278,7 @@ def corpo35(nome):
     # cabeca: queixo definido, orelhas, nariz; a cara e pintada pelo rosto
     w, d, h = cw * f.get("cab", (1, 1))[0], cd_, ch * f.get("cab", (1, 1))[1]; v, F = cranio(V(0, 0, Z0 + ch / 2), cw, cd_, ch); v = np.array(v); t = np.clip((v[:, 2] - Z0) / ch, 0, 1); q = f.get("queixo", .90); v[:, 0] *= q + (1 - q) * sm(0, .42, t); cc = np.broadcast_to(hx(pele), (len(v), 3)).copy()
     if f.get("barba"):                                                      # barba por fazer: sombra no maxilar, com a boca livre
-        k = sm(.36, .20, t) * np.clip(1 - np.exp(-((v[:, 0] / .062) ** 2 + ((t - .235) / .055) ** 2)) * (v[:, 1] < 0), 0, 1); k = np.maximum(k, .8 * np.exp(-((t - .315) / .020) ** 2) * (np.abs(v[:, 0]) < .07) * (v[:, 1] < -.1)); cc = cc * (1 - k * f["barba"])[:, None] + hx(f["cabelo"][1])[None] * (k * f["barba"])[:, None]
+        costela = (np.abs(v[:, 0]) > cw * .40) * (v[:, 1] < .03) * sm(.66, .50, t) * .9; k = np.maximum(sm(.36, .20, t), costela) * np.clip(1 - np.exp(-((v[:, 0] / .062) ** 2 + ((t - .235) / .055) ** 2)) * (v[:, 1] < 0), 0, 1); k = np.maximum(k, .8 * np.exp(-((t - .315) / .020) ** 2) * (np.abs(v[:, 0]) < .07) * (v[:, 1] < -.1)); cc = cc * (1 - k * f["barba"])[:, None] + hx(f["cabelo"][1])[None] * (k * f["barba"])[:, None]
     por((v, F), cc, "rosto35", T); ng = f.get("nariz", 1.0); zn = Z0 + .168
     v, F = loft(suave([(zn - .026, .010 * ng, .006, .005, 0, FC - .002), (zn - .020, .0205 * ng, .014 * ng, .012, 0, FC - .003), (zn - .008, .0215 * ng, .0165 * ng, .013, 0, FC - .003), (zn + .006, .0165 * ng, .0110 * ng, .010, 0, FC - .001), (zn + .020, .0135, .0065, .006, 0, FC + .001), (zn + .032, .0115, .0022, .002, 0, FC + .004)], 14), seg=6); por((v, F), np.clip(hx(pele) * 1.02, 0, 1), "nariz35", T)
     for s in (1, -1):
@@ -295,7 +295,7 @@ def corpo35(nome):
 P35 = lambda pele, cab, roupa, cor_, calca, cs, **k: dict(pele=pele, cabelo=cab, roupa=roupa, cor=cor_, calca=calca, cs=cs, **k)
 T35 = {
     "TEO35": P35("DDA27A", ("teo35", "5A3828"), "jaqueta", "BC4E30", "323E55", "E9E2D2", camisa="EDE6D8", friso="C4502F", perna=1.14, queixo=.90, olho=1.0, iris="4A2E1A"),
-    "FILHO35": P35("DDA27A", ("pai35", "553628"), "social", "4E6A72", "3A3B44", "3A2C24", camisa="4E6A72", bolso=1, gola="5B7982", baixo="social", sapato="social", barba=.42, perna=1.27, braco=1.12, largo=1.10, grosso=1.06, barriga=.030, queixo=.97, nariz=1.12, idade=.75, olho=1.0, iris="4A2E1A"),
+    "FILHO35": P35("DDA27A", ("pai35", "553628"), "social", "4E6A72", "3A3B44", "3A2C24", camisa="4E6A72", bolso=1, gola="5B7982", baixo="social", sapato="social", barba=.74, perna=1.37, braco=1.18, largo=1.20, grosso=1.16, barriga=.050, queixo=1.03, nariz=1.22, idade=1.0, olho=1.0, iris="4A2E1A"),
     "MAE35": P35("D79C78", ("mae35", "4A2A1E"), "camiseta", "B5574E", "3E4C68", "EDE6D8", camisa="B5574E", avental="E8DFCB", friso="7A8FA8", perna=1.06, largo=1.03, barriga=.018, queixo=.93, idade=.85, brinco=1, nariz=.95, iris="4A2E1A", mulher=1),
     "MAEM35": None,
     "CAMILA35": P35("94603F", ("coque35", "452C22"), "camiseta", "2F6F78", "7A3B4C", "F1E8D6", camisa="2F6F78", estampa=[(.93, 1.00, "E9B44C")], friso="E9B44C", perna=1.18, largo=.92, grosso=.86, queixo=.86, brinco=1, nariz=.90, iris="3A2414", mulher=1),
@@ -313,7 +313,7 @@ if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:]; os.makedirs(a[0], exist_ok=True); assert len(a) == 2, "um por vez: as juntas mudam por pessoa"; n = a[1]; K.limpar(); G5.medidas(); K.G.CAB = 1.0; f = T35.get(n) or E[n]
     K.exportar(a[0], {n: dict(pele=f["pele"], cabc=f["cabelo"][1] if n in T35 else f["cabc"], tcab=G5.ESC, iris=f.get("iris", "4A2E1A"))}, lambda n: 1.0); j = json.load(open(a[0] + "/atores.json")); g = j["gente"][n]
     if n in T35:
-        g["junta"] = {k: [float(v[0]), float(v[2]), float(-v[1])] for k, v in J.items()}; g["junta"].update({"_" + k: v for k, v in JX.items()}); g["junta"]["_forma"] = [f.get("perna", 1.15), f.get("braco", 1.04), 0]; g.update(rosto=[3.0, 0.0, .2, .82, M["topo"] - .004], olho=1.0, curativo=0, idade=f.get("idade", 0), mulher=f.get("mulher", 0), forma=dict(perna=f.get("perna", 1.15), braco=f.get("braco", 1.04)))
+        g["junta"] = {k: [float(v[0]), float(v[2]), float(-v[1])] for k, v in J.items()}; g["junta"].update({"_" + k: v for k, v in JX.items()}); g["junta"]["_forma"] = [f.get("perna", 1.15), f.get("braco", 1.04), 0]; g.update(rosto=[3.0, 0.0, .2, .82, M["topo"] - .004], olho=1.0, curativo=0, idade=f.get("idade", 0), barba=f.get("barba", 0.0), mulher=f.get("mulher", 0), forma=dict(perna=f.get("perna", 1.15), braco=f.get("braco", 1.04)))
     else:
         kk = E[n].get("perna", 1.0); g["junta"] = {k: [v[0] * KX, *v[1:]] for k, v in j["junta"].items()}; g.update(rosto=[3.0, 0.0, .2, .82, M["topo"] - .004], olho=E[n]["olho"], curativo=0)
         if kk != 1:
