@@ -149,7 +149,7 @@ def coisas():
     # celular: tela para +z; versoes de tela
     def fone(n, tela, cor="1E2226"): L = N(n); L.caixa((0, 0, 0), (.150, .285, .018), cor, "m16_plastico", .008); L.caixa((0, 0, .010), (.136, .268, .004), tela, "m22_tela" if tela != "1E2226" else "m16_plastico", .002); L.caixa((-.035, .105, -.011), (.045, .055, .008), "3A3E44", "m16_plastico", .004); L.bola((-.035, .112, -.015), .012, "0E1012", "m16_vidrop", 8); return L
     L = fone("cel_grava35", "F1DFB8"); mini(L, .0, -.02, .013, .16, "E8DFCB"); L.torno([(.010, 0), (.001, .002)], (-.045, .110, .014), "E8302A", "m22_tela", 12, giro(math.pi / 2, "x")); escreve("cel_grava35", "REC", (-.005, .110, .014), .028, "2A2C30", None, .001, "m18_papel")
-    L = fone("cel_fotos35", "F6F1E6"); escreve("cel_fotos35", "MÃE  368 FOTOS", (0, .113, .013), .0165, "2A2C30", None, .001, "m18_papel")
+    L = fone("cel_fotos35", "F6F1E6"); escreve("cel_fotos35", "MÃE  236 FOTOS", (0, .113, .013), .0165, "2A2C30", None, .001, "m18_papel")
     for k in range(12): x, y = -.044 + .044 * (k % 3), .078 - .050 * (k // 3); L.caixa((x, y, .013), (.040, .045, .002), CO[(k * 5) % 7], "m18_papel", .001); mini(L, x, y - .002, .0145, .042, CO[(k * 3 + 1) % 7])
     L = fone("cel_videos35", "20242A"); escreve("cel_videos35", "VÍDEOS", (0, .03, .013), .034, "F6F1E6", None, .001, "m18_papel"); escreve("cel_videos35", "0", (0, -.045, .013), .095, "F06A54", None, .001, "m22_tela")
     L = fone("cel_selfie35", "F1DFB8"); mini(L, .0, -.02, .013, .075, "E8DFCB"); mini(L, -.045, .0, .013, .07, "BC4E30", True, "teo"); mini(L, .045, .012, .013, .075, "4E6A72", True, "filho")

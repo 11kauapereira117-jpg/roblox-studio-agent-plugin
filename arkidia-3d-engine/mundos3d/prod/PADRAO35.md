@@ -47,3 +47,4 @@ Quadro 0: o impossivel ja acontecendo, entendido sem som. Acontecimento cai na p
 ## Antes de entregar
 `P cenas EP` (ou `P mede EP planos 7,12`) mede pe (limite 2,6 cm) e tranco. Olhar: objeto grande atravessando cabeca, mao dentro de roupa, rosto coberto, abraco que parece beijo. Dizer o que nao foi visto em movimento nem ouvido.
 Mudou modelo? `guarda35.sh`, `testa35.py`; `testa35.py aprova` so depois do sim do dono.
+Texto pequeno em objeto (tela, cartaz): a fonte fecha o miolo do 1, 4 e 8; usar outros numeros e olhar em tamanho real. Mudou so um objeto: `P render EP mesmo-elenco` aproveita o resto do cache.
