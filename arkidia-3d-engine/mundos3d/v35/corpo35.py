@@ -43,7 +43,7 @@ tr(at, '	if q == "solto": andando(t)\n', '	if novo35 and gesto35(q, t, t - t0): 
 tr(at, "func andando(t: float) -> void:", "func andando(t: float) -> void:\n	if novo35: andando35(t); return\n	velho35(t)\nfunc velho35(t: float) -> void:")
 tr(at, "perna(l, a, alvo[l][1] - g, alvo[l][2] +", "perna(l, a, alvo[l][1] - g + ((.13 if l == \"E\" else -.13) * (1 - m) if novo35 else 0.0), alvo[l][2] +")
 tr("palco30.gd", 'MUNDOS.merge({"escola"', 'MUNDOS.merge({"sala35": mundo_(["S_35_sala", "S_35_teto"], SALA35, {}, .8, .05), "escola"')
-tr("palco30.gd", "const NOI :=", 'const SALA35 := {"giro": -62, "altura": 30, "luz": "FFD2A0", "forca": 3.4, "amb": "8C97A8", "ambf": .62, "alto": "9DB4C8", "baixo": "C8B89A", "nevoa": "C8B8A0", "expo": .98, "sat": .98, "cont": 1.08, "contra": .35, "frente": .22}\nconst NOI :=')
+tr("palco30.gd", "const NOI :=", 'const SALA35 := {"giro": -62, "altura": 30, "luz": "FFD2A0", "forca": 3.4, "amb": "8C97A8", "ambf": .62, "alto": "9DB4C8", "baixo": "C8B89A", "nevoa": "C8B8A0", "expo": 1.08, "sat": .96, "cont": 1.08, "contra": .35, "frente": .22}\nconst NOI :=')
 tr(at, "		L.append([ini, 999.0, pt, gg]); pisadas[l] = L\n", "		L.append([ini, 999.0, pt, gg]); pisadas[l] = L\n	if novo35 and modo_j == \"\": pisa35()\n")
 tr(at, "		quadril.position.y = y - desce21\n", "		if novo35: y = maxf(quadril35(y, t), .53 + .53 * (pk - 1) - .06 * c)\n		quadril.position.y = y - desce21\n")
 tr(at, "		else: g = lerp_angle(g, alvo, 1 - exp(-PASSO / .075))\n", "		elif novo35: gv35 += (angle_difference(g, alvo) * 150.0 - gv35 * 23.0) * PASSO; g += gv35 * PASSO      # virar tem peso: arranca, gira e assenta\n		else: g = lerp_angle(g, alvo, 1 - exp(-PASSO / .075))\n")

@@ -34,8 +34,8 @@ def agacha_pega(t, volta=.75, lado=0):                                      # ma
             k(t + .14 + volta, quadril=[0, .632, .02], gira=[0, 0, 0], torso=[-2, 0, 0], cabeca=[8, 0, 0], uarmE=[-4, 0, 6], farmE=[-24, 0, 0], uarmD=[-30, 0, -4], farmD=[-88, 0, 10], maoD=[0, 0, 0], peE=p1, peD=p2),
             k(t + .40 + volta, quadril=[0, .615, .0], gira=[0, 0, 0], torso=[2, 0, 0], cabeca=[6, 0, 0], uarmE=[-3, 0, 5], farmE=[-18, 0, 0], uarmD=[-28, 0, -4], farmD=[-86, 0, 10], maoD=[0, 0, 0], peE=p1, peD=p2)]
 def tropeca_cai_levanta(t, chao=1.05):                                      # a ponta do pe trava em t; tres apoios; maos no chao; joelho; levanta e sacode
-    f = 1.0; mao = dict(maoE=[-62, 0, 0], maoD=[-62, 0, 0]); T = t
-    return [k(T - .14), k(T, quadril=[0, .60, .12], gira=[10, 0, 0], torso=[14, 0, 0], cabeca=[-4, 0, 0], uarmE=[-50, 0, 14], farmE=[-50, 0, 0], uarmD=[34, 0, -14], farmD=[-40, 0, 0], peE=[.12, 0, .26, 0, 4], peD=[-.12, .03, -.08, 26, -4]),
+    mao = dict(maoE=[-62, 0, 0], maoD=[-62, 0, 0]); T = t
+    return ([k(T - .14), k(T, quadril=[0, .60, .12], gira=[10, 0, 0], torso=[14, 0, 0], cabeca=[-4, 0, 0], uarmE=[-50, 0, 14], farmE=[-50, 0, 0], uarmD=[34, 0, -14], farmD=[-40, 0, 0], peE=[.12, 0, .26, 0, 4], peD=[-.12, .03, -.08, 26, -4]),
             k(T + .16, quadril=[0, .575, .42], gira=[24, 0, 4], torso=[30, 0, 6], cabeca=[-26, 0, -6], uarmE=[-96, 0, 44], farmE=[-30, 0, 0], uarmD=[-60, 0, -66], farmD=[-24, 0, 0], peE=[.12, .02, .26, 34, 4], peD=[-.12, .05, .30, 20, -4]),
             k(T + .34, quadril=[0, .50, .82], gira=[34, 0, -4], torso=[34, 0, -4], cabeca=[-34, 0, 4], uarmE=[-112, 0, 30], farmE=[-24, 0, 0], uarmD=[-112, 0, -30], farmD=[-24, 0, 0], **mao, peE=[.13, .10, .60, 44, 4], peD=[-.12, 0, .92, 0, -4]),
             k(T + .56, quadril=[0, .30, 1.12], gira=[52, 0, 0], torso=[26, 0, 0], cabeca=[-40, 0, 0], uarmE=[-104, 0, 14], farmE=[-20, 0, 0], uarmD=[-104, 0, -14], farmD=[-20, 0, 0], **mao, peE=[.14, .04, .62, 58, 4], peD=[-.13, .03, .74, 52, -4]),
@@ -44,6 +44,8 @@ def tropeca_cai_levanta(t, chao=1.05):                                      # a 
             k(T + 1.45, quadril=[.02, .33, 1.04], gira=[30, 0, 0], torso=[20, 8, 0], cabeca=[-6, 0, 0], uarmE=[-50, 0, 6], farmE=[-46, 0, 0], maoE=[-20, 0, 0], uarmD=[-66, 0, -8], farmD=[-16, 0, 0], maoD=[-50, 0, 0], peE=[.14, 0, 1.24, 0, 6], peD=[-.13, .05, .70, 58, -4]),
             k(T + 1.90, quadril=[0, .52, 1.10], gira=[14, 0, 0], torso=[30, 0, 0], cabeca=[-10, 0, 0], uarmE=[-28, 0, 4], farmE=[-50, 0, 0], maoE=[0, 0, 0], uarmD=[-30, 0, -8], farmD=[-40, 0, 0], maoD=[0, 0, 0], peE=[.14, 0, 1.24, 0, 6], peD=[-.13, .06, .92, 30, -6]),
             k(T + 2.25, quadril=[0, .60, 1.14], gira=[2, 0, 0], torso=[24, 0, 0], cabeca=[14, 0, 0], uarmE=[-34, 0, 2], farmE=[-28, 0, 0], maoE=[0, 0, 0], uarmD=[-30, 0, -2], farmD=[-28, 0, 0], maoD=[0, 0, 0], peE=[.14, 0, 1.24, 0, 6], peD=[-.13, 0, 1.08, 0, -8])]
+    + [k(T + 2.42 + .17 * i, quadril=[.01 * (-1) ** i, .60 + .004 * i, 1.15], gira=[2, 0, 0], torso=[24 - 4 * i, 5 * (-1) ** i, 0], cabeca=[12 - 2 * i, 0, 0], uarmE=[-34 + 14 * (i % 2), 0, 4], farmE=[-26 - 16 * (i % 2), 0, 0], maoE=[0, 0, 0], uarmD=[-20 - 14 * (i % 2), 0, -4], farmD=[-42 + 16 * (i % 2), 0, 0], maoD=[0, 0, 0], peE=[.14, 0, 1.24, 0, 6], peD=[-.13, 0, 1.08, 0, -8]) for i in range(4)]      # bate a poeira da calca
+    + [k(T + 3.25, quadril=[.03, .618, 1.16], gira=[0, 0, 0], torso=[2, 10, 2], cabeca=[-2, 14, 5], uarmE=[-6, 0, 8], farmE=[-26, 0, 0], maoE=[0, 0, 0], uarmD=[-4, 0, -8], farmD=[-20, 0, 0], maoD=[0, 0, 0], peE=[.14, 0, 1.24, 0, 6], peD=[-.13, 0, 1.08, 0, -8])])
 # ---------- fisica
 def _q(ax, an): ax = np.array(ax) / (np.linalg.norm(ax) + 1e-9); return np.r_[math.cos(an / 2), ax * math.sin(an / 2)]
 def _m(a, b): w, x, y, z = a; W, X, Y, Z = b; return np.array([w*W-x*X-y*Y-z*Z, w*X+x*W+y*Z-z*Y, w*Y-x*Z+y*W+z*X, w*Z+x*Y-y*X+z*W])

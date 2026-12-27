@@ -14,7 +14,7 @@ func luz35(t: float) -> void:
 		if i >= omni35.size(): var l := OmniLight3D.new(); l.omni_attenuation = 1.1; l.light_specular = .08; add_child(l); omni35.append(l)
 		var l: OmniLight3D = omni35[i]; i += 1; var f: float = curva(q.forca, s)[0] if q.forca is Array else float(q.forca); l.visible = f > .001; l.position = ponto_de(q.em, P, s); l.light_color = Color(q.get("cor", "FFD0A0")); l.light_energy = f * (1 + q.get("pisca", 0.0) * (sin(t * 47) * .5 + sin(t * 31 + 1) * .5)); l.omni_range = q.get("alcance", 4.0); l.shadow_enabled = q.get("sombra", false)
 	if P.has("calma35") or C.has("calma35"):                                    # luz com direcao: preenche menos, contorna mais
-		var k: float = P.get("calma35", C.get("calma35", 1.0)); frente.light_energy *= lerpf(1, .75, k); amb.ambient_light_energy *= lerpf(1, 1.05, k); recorte.light_energy *= lerpf(1, 1.35, k); amb.adjustment_saturation = lerpf(amb.adjustment_saturation, .92, k); amb.adjustment_contrast = lerpf(amb.adjustment_contrast, 1.03, k); sol.light_energy *= lerpf(1, 1.05, k)
+		var k: float = P.get("calma35", C.get("calma35", 1.0)); frente.light_energy *= lerpf(1, 1.55, k); amb.ambient_light_energy *= lerpf(1, 1.22, k); recorte.light_energy *= lerpf(1, 1.35, k); amb.adjustment_saturation = lerpf(amb.adjustment_saturation, .92, k); amb.adjustment_contrast = lerpf(amb.adjustment_contrast, 1.03, k); sol.light_energy *= lerpf(1, 1.05, k)
 func mede35(t: float) -> void:                                                # ferramenta: ARK_MEDE=arquivo escreve onde esta cada ponto pedido em "mede" [[quem, osso, [x,y,z]]]
 	var arq := OS.get_environment("ARK_MEDE"); if arq == "": return
 	var P := plano35(t); var L := []
