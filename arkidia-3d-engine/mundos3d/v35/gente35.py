@@ -95,7 +95,7 @@ def cabelo35(q, c, por):
         for s in (1, -1):
             for y, z_ in ((-.055, .24), (-.015, .25), (.03, .25)): m([(s * (cw / 2 + .004), y, Z0 + z_), (s * (cw / 2 + .016), y + .015, Z0 + z_ - .05), (s * (cw / 2 + .008), y + .02, Z0 + z_ - .11)], .020, .009, 1.0, 0, "8E8078", raiz=.9, claro=1.1)
     elif q == "curto35":                                                    # degrade com o topo texturizado
-        calota(por, c, .262, .125, .04, .014, .70)
+        calota(por, c, .262, .125, .04, .034, .70)
         for y0 in np.linspace(.85, -.85, 7):
             for x0 in np.linspace(-.80, .80, 6): a = pt(x0 + r.uniform(-.08, .08), y0, -.012); d = r.uniform(-.045, .045); m([a, a + V(d * .4, -.012, .045), a + V(d, -.040, .055 + r.uniform(0, .02))], .032, .020, 1.0, .25)
     elif q == "black35":                                                    # crespo cheio em cachinhos, com faixa opcional
