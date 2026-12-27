@@ -13,14 +13,14 @@
   },
   {
    "nome": "volume",
-   "passos": 43,
-   "cache_lido": 9391927,
-   "cache_gravado": 319219,
-   "novos": 85,
-   "saida": 92431,
-   "min": 47.1,
+   "passos": 55,
+   "cache_lido": 12313524,
+   "cache_gravado": 348880,
+   "novos": 113,
+   "saida": 99612,
+   "min": 55.2,
    "dur": 124.63333333333334,
-   "contexto_medio": 225843,
+   "contexto_medio": 230228,
    "contexto_inicio": 222844,
    "contexto_max": 365373,
    "etapas": {
@@ -30,29 +30,29 @@
      "vezes": 1
     },
     "ver": {
-     "M": 0.66,
-     "min": 3.3,
-     "vezes": 19
+     "M": 0.92,
+     "min": 3.8,
+     "vezes": 22
     },
     "confere": {
-     "M": 6.72,
-     "min": 10.9,
-     "vezes": 22
+     "M": 7.92,
+     "min": 11.9,
+     "vezes": 25
     },
     "mede": {
      "M": 0.0,
-     "min": 4.0,
-     "vezes": 8
+     "min": 4.5,
+     "vezes": 9
     },
     "render": {
-     "M": 0.23,
-     "min": 19.1,
-     "vezes": 1
+     "M": 1.48,
+     "min": 23.7,
+     "vezes": 2
     },
     "fecha": {
      "M": 0.0,
-     "min": 3.5,
-     "vezes": 1
+     "min": 5.0,
+     "vezes": 2
     }
    }
   }
