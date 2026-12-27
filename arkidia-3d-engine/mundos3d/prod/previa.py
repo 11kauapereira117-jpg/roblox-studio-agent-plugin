@@ -5,7 +5,7 @@
 import copy, math, re
 LENTE = {24: 73.7, 35: 54.4, 50: 39.6, 70: 28.8}                            # palco17.gd: abertura vertical
 FRENTE = ("frente_media", "tres_quartos", "outro_lado", "rasteira", "contra_baixo", "de_cima", "close", "reacao_dupla")      # sem os que mostram o fundo do cenario ou as costas
-ROSTO = .42                                                                 # metros do peito ao centro do rosto, vezes o tamanho do corpo
+ROSTO = .78                                                                 # metros da base do tronco (osso torso) ao centro do rosto, vezes o tamanho do corpo; lido em 4 rostos da V3.4 (.77 a 1.02)
 CURTO = .16                                                                 # folga maxima (s) entre duas pecas da mesma mao para ser troca, e nao sumico de proposito
 
 
@@ -131,12 +131,12 @@ def tela(d, L):
         for k, z in g.items():                                              # contato: ninguem entre a camera e o ponto tocado
             for q in z.get("toca") or []:
                 if not q[0] <= s <= q[1]: continue
-                alvo = q[3]; de = alvo.get("quem") if isinstance(alvo, dict) else None; c = next((m["q"] for m in M if m["quem"] == de), None) if de else alvo if isinstance(alvo, list) else None
+                alvo = q[3]; de = alvo.get("quem") if isinstance(alvo, dict) else None; c = next(([m["q"][0], m["q"][1] + m["esc"] * (alvo.get("de", [0, 0, 0])[1] + (ROSTO if alvo.get("osso", "cabeca") == "cabeca" else 0)), m["q"][2]] for m in M if m["quem"] == de), None) if de else alvo if isinstance(alvo, list) else None
                 if not c: continue
                 a = ponto(o, c)
                 if not a or not (0 < a[0] < 1 and 0 < a[1] < 1): poe(f"o toque de {k} esta fora do quadro"); continue
                 for m in M:
                     if m["quem"] == de: continue
                     b = ponto(o, m["q"])
-                    if b and b[2] < a[2] - .15 and abs(b[0] - a[0]) * 2 * o[4] * b[2] * .5625 < .24 * m["esc"] and -.40 * m["esc"] < (b[1] - a[1]) * 2 * o[4] * b[2] < .62 * m["esc"]: poe(f"{'o corpo de quem toca' if m['quem'] == k else m['quem']} tampa o toque de {k}", "; camera para o outro lado")
+                    if b and b[2] < a[2] - .15 and abs(b[0] - a[0]) * 2 * o[4] * b[2] * .5625 < .24 * m["esc"] and -.15 * m["esc"] < (b[1] - a[1]) * 2 * o[4] * b[2] < 1.05 * m["esc"]: poe(f"{'o corpo de quem toca' if m['quem'] == k else m['quem']} tampa o toque de {k}", "; camera para o outro lado")
     return [(i, t, m + x) for (i, m), (t, x) in sorted(A.items())]
