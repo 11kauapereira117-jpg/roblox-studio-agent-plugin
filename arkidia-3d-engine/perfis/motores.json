@@ -157,20 +157,26 @@
    }
   },
   "ARKIDIA_WORLDS_3D": {
-   "situacao": "V2.8 APROVADA pelo usuario em 26/12/2026 (atuacao e expressao facial). V2.9 candidata",
+   "situacao": "V3.4 APROVADA pelo usuario em 27/12/2026: base de producao do Mundo do Teo",
    "estavel": {
-    "tag": "ARKIDIA_WORLDS_3D_V2.8_APROVADA",
-    "commit": "4fc42cb49f96a17f0edce233452a5e6a2af0cceb"
+    "tag": "ARKIDIA_WORLDS_3D_V3.4_STABLE",
+    "commit": "b12f2ce5f257a294fd1b20f300d89ee7e546ae3c"
    },
    "arquivos": [
     "mundos3d/",
     "biblioteca/som/",
     "episodios/panetone/projeto/",
     "episodios/baterias/",
-    "episodios/pia/"
+    "episodios/pia/",
+    "fontes/FredokaForte.ttf",
+    "fontes/FredokaPredios.ttf"
    ],
    "aceitos": {},
    "mais_antigas": [
+    {
+     "tag": "ARKIDIA_WORLDS_3D_V2.0_STABLE",
+     "commit": "9bc9d9acea592b9777d7361d693da513ca4b38da"
+    },
     {
      "tag": "ARKIDIA_WORLDS_3D_V1.5_STABLE",
      "commit": "ec5bea6bd91baee3ba65a898ff2b39e8cd65a33b"
@@ -185,8 +191,8 @@
     }
    ],
    "anterior": {
-    "tag": "ARKIDIA_WORLDS_3D_V2.0_STABLE",
-    "commit": "9bc9d9acea592b9777d7361d693da513ca4b38da"
+    "tag": "ARKIDIA_WORLDS_3D_V2.8_APROVADA",
+    "commit": "4fc42cb49f96a17f0edce233452a5e6a2af0cceb"
    }
   }
  }
