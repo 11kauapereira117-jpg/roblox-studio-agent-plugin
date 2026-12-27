@@ -1,6 +1,6 @@
 """MODO PRODUCAO do Mundo do Teo: um comando por etapa, resposta curta (o resto vai para EP/log/). Nao muda o motor. Uso: MANUAL.md
   prod.py preparar | novo EP | voz EP | elenco EP | confere EP | mede EP [passo] | ver EP [auto|gancho|planos 3,7|quadros 0,45] [video]
-  prod.py render EP [planos 3,7] [mesmo-elenco] | fecha EP | audita EP | etapa EP NOME | consumo EP [guardar] | catalogo"""
+  prod.py render EP [planos 3,7] [mesmo-elenco] | fecha EP | audita EP | etapa EP NOME | consumo EP [guardar] | pacote EP | abrir ARQUIVO | catalogo"""
 import glob, hashlib, json, math, os, re, subprocess, sys, time
 AQ = os.path.dirname(os.path.abspath(__file__)); M = os.path.dirname(AQ); R = os.path.dirname(M); V = M + "/v34"; LOCAL = AQ + "/local.json"; MAX = 12
 L = json.load(open(LOCAL)) if os.path.exists(LOCAL) else {}
@@ -32,10 +32,12 @@ def tokens(desde, offs=None):
                 m = d.get("message") or {}; u = m.get("usage")
                 if d.get("type") != "assistant" or not u: continue
                 t = time.strptime(d["timestamp"][:19], "%Y-%m-%dT%H:%M:%S"); import calendar; t = calendar.timegm(t)
-                if t >= desde: U[m["id"]] = (t, u.get("cache_read_input_tokens") or 0, (u.get("cache_creation_input_tokens") or 0) + (u.get("input_tokens") or 0), u.get("output_tokens") or 0)
+                if t >= desde: U[m["id"]] = (t, u.get("cache_read_input_tokens") or 0, u.get("cache_creation_input_tokens") or 0, u.get("input_tokens") or 0, u.get("output_tokens") or 0)
     return sorted(U.values())
-def soma(U): return dict(passos=len(U), relidos=sum(u[1] for u in U), novos=sum(u[2] for u in U), escritos=sum(u[3] for u in U))
-def total(s): return s["relidos"] + s["novos"] + s["escritos"]
+TIPOS = (("novos", "entrada nova"), ("saida", "saida"), ("cache_lido", "cache lido"), ("cache_gravado", "cache gravado")); META = 50000
+def soma(U): return dict(passos=len(U), cache_lido=sum(u[1] for u in U), cache_gravado=sum(u[2] for u in U), novos=sum(u[3] for u in U), saida=sum(u[4] for u in U))
+def total(s): return sum(s[k] for k, _ in TIPOS)
+def contexto(s): return round((s["novos"] + s["cache_lido"] + s["cache_gravado"]) / max(1, s["passos"]))
 def marca(P, nome, ini=None, seg=None):
     e = ler(P + "/estado.json"); e["etapas"].append(dict(nome=nome, t=time.time(), ini=ini or time.time(), maquina_s=round(seg or 0, 1))); gravar(P + "/estado.json", e)
 def consumo(P, guardar=False):
@@ -46,8 +48,9 @@ def consumo(P, guardar=False):
     s = soma(U); s["min"] = round((time.time() - e["t0"]) / 60, 1); b = ler(AQ + "/consumo.json")["episodios"]; ref = b[0]
     if not U: diz("tokens: metrica nao disponivel nesta sessao (so tempo)")
     for n, j in sorted(J.items(), key=lambda x: -x[1]["t"]): diz(f"  {n:10} {j['t'] / 1e6:6.2f} M tokens  {j['passos']:3} passos  {j['min']:5.1f} min  maquina {j['maquina_s']:.0f} s  {j['vezes']}x")
-    dur = (ler(P + "/ep.json") or {}).get("dur"); s["dur"] = dur
-    diz(f"TOTAL {total(s) / 1e6:.2f} M ({s['passos']} passos, conversa media {(s['relidos'] + s['novos']) / max(1, s['passos']) / 1e3:.0f} mil), {s['min']} min | referencia {ref['nome']}: {total(ref) / 1e6:.2f} M, {ref['passos']} passos, {ref['min']} min" + (f" | diferenca {100 * (total(s) / total(ref) - 1):+.0f}%" if U else ""))
+    s["dur"] = (ler(P + "/ep.json") or {}).get("dur"); s["contexto_medio"] = contexto(s); C = [sum(u[1:4]) for u in U] or [0]; s["contexto_inicio"], s["contexto_max"] = C[0], max(C)
+    for k, n in TIPOS: diz(f"  {n:14} {s[k] / 1e3:9.1f} mil   ({ref['nome']}: {ref[k] / 1e3:.1f} mil" + (f", {100 * (s[k] / ref[k] - 1):+.0f}%)" if U and ref[k] else ")"))
+    diz(f"contexto por passo: inicio {C[0] / 1e3:.0f} mil, media {s['contexto_medio'] / 1e3:.0f} mil, maximo {max(C) / 1e3:.0f} mil; meta ate {META // 1000} mil: " + ("sem medida" if not U else "CUMPRIDA" if s["contexto_medio"] <= META else "NAO CUMPRIDA") + f" | {s['passos']} passos, {s['min']} min (referencia {contexto(ref) / 1e3:.0f} mil, {ref['passos']} passos, {ref['min']} min)")
     if guardar:
         d = ler(AQ + "/consumo.json"); n = os.path.basename(P); d["episodios"] = [x for x in d["episodios"] if x["nome"] != n] + [dict(nome=n, **s, etapas={k: dict(M=round(j["t"] / 1e6, 2), min=round(j["min"], 1), vezes=j["vezes"]) for k, j in J.items()})]; json.dump(d, open(AQ + "/consumo.json", "w"), ensure_ascii=False, indent=1)
 
@@ -199,9 +202,22 @@ def audita(P):
     diz(f"{n} quadros {w}x{h}, {F.get('LUFS')} LUFS: " + (f"{len(X)} DEFEITOS" if X else "arquivo sem defeito") + f", {len(S)} trechos para olhar, {len(G)} itens fora da faixa da Geladeira"); curto(X + [f"plano {i} ({t} s) {m}" for i, t, m in S] + ["Geladeira: " + g for g in G]); return int(bool(X))
 
 
+def pacote(P):
+    """Tudo o que e privado e nao se refaz sozinho, num arquivo pequeno para o usuario guardar."""
+    import tarfile; n = os.path.basename(P); f = f"{L['trab']}/{n}_privado.tar.gz"
+    with tarfile.open(f, "w:gz") as t:
+        for x in sorted(os.listdir(P)):
+            if x == "voz" or x.endswith((".py", ".json", ".txt", ".flac", ".mp3")): t.add(f"{P}/{x}", f"{n}/{x}")
+    diz(f, f"{os.path.getsize(f) / 1e6:.1f} MB"); return 0
+def abrir(f):
+    import tarfile
+    with tarfile.open(f) as t: n = t.getnames()[0].split("/")[0]; assert re.fullmatch(r"[\w-]+", n) and not os.path.exists(pasta(n)), "nome invalido ou episodio ja aberto"; t.extractall(L["trab"], filter="data")
+    P = pasta(n); os.path.exists(P + "/estado.json") and os.remove(P + "/estado.json"); return novo(P)
+
+
 def catalogo():
     """Vocabulario que JA funcionou em episodio + pecas prontas. Refazer so depois de mudar o motor."""
-    C = {k: set() for k in ("mundos", "gestos", "rostos", "efeitos_visuais", "sons", "musicas", "ambientes", "coisas")}; seg = {}; val = lambda v: [z[1] for z in v] if isinstance(v, list) else [v] if v else []
+    C = {k: set() for k in ("mundos", "gestos", "rostos", "efeitos_visuais", "sons", "musicas", "ambientes", "coisas")}; seg = {}; v0 = ler(AQ + "/catalogo.json", {}); [C[k].update(v0.get(k, [])) for k in C]; seg.update(v0.get("na_mao", {})); val = lambda v: [z[1] for z in v] if isinstance(v, list) else [v] if v else []
     for f in L.get("episodios", []) + [V + "/modelo34.json"]:
         for p in ler(f)["planos"]:
             C["mundos"].add(p.get("mundo")); C["efeitos_visuais"] |= {x.get("nome") for x in p.get("fx", [])}; C["coisas"] |= {x[0] for x in p.get("coisas", []) if x}
@@ -218,11 +234,12 @@ def catalogo():
 
 
 def main(a):
-    if not a or a[0] not in ("preparar", "novo", "voz", "elenco", "confere", "mede", "ver", "render", "fecha", "audita", "etapa", "consumo", "catalogo"): diz(__doc__); return 2
+    if not a or a[0] not in ("preparar", "novo", "voz", "elenco", "confere", "mede", "ver", "render", "fecha", "audita", "etapa", "consumo", "catalogo", "pacote", "abrir"): diz(__doc__); return 2
     c, a = a[0], a[1:]
     if c in ("preparar", "catalogo"): return globals()[c]()
+    if c == "abrir": return abrir(a[0])
     P = pasta(a[0]); t = time.time()
-    if c == "novo": return novo(P)
+    if c in ("novo", "pacote"): return globals()[c](P)
     if c == "etapa": marca(P, a[1]); return 0
     if c == "consumo": consumo(P, "guardar" in a); return 0
     if c in ("mede", "ver", "render") and elenco(P): return 1

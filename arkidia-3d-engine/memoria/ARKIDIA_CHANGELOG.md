@@ -1,5 +1,10 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 27/12/2026: WORLDS 3D, uma sessao nova por episodio
+- `CLAUDE.md` compacto (regras antigas inteiras em `ARKIDIA_WORLDS_3D_REGRAS.md`), `prod/instalar.sh` (maquina limpa em 2 min, 99 pecas conferidas por sha256), `prod/cenarios_fixos.tar.xz` (5 cenarios que o programa atual ja nao refaz igual), `prod.py pacote/abrir` (privados fora do GitHub), quatro medidas de tokens separadas.
+- Reconhecedor de voz: a copia oficial do GitHub foi trocada em 25/12; fixado na revisao aprovada do Hugging Face.
+- `.claude/settings.json`: conectores nunca usados no projeto ficam bloqueados aqui.
+
 ## 27/12/2026: WORLDS 3D, modo de producao economico
 - `mundos3d/prod/`: MANUAL compacto, `prod.py` (um comando por etapa, resposta curta, auditoria de todos os quadros, folha unica so do que importa), catalogo automatico, `consumo.json`. Motor V3.4 nao mudou.
 - Medido: 95% dos tokens do episodio do Teo foram releitura da conversa (42 passos de ~280 mil). Meta de -40% a -60% AINDA NAO validada: medir no proximo episodio com `prod.py consumo EP guardar`.

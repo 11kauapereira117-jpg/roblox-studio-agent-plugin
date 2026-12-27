@@ -1,0 +1,11 @@
+{
+ "permissions": {
+  "deny": [
+   "mcp__ElevenLabs",
+   "mcp__Gemini",
+   "mcp__HyperFrames_by_HeyGen",
+   "mcp__Replit",
+   "mcp__Speko"
+  ]
+ }
+}
