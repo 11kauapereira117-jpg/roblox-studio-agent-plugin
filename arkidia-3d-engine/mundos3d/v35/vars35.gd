@@ -17,3 +17,4 @@ var k_maos := []                                                             # [
 var w35 := 0.0
 var pes35 := {}
 var jeito := {}                                                              # maneira de andar de cada um
+var gv35 := 0.0

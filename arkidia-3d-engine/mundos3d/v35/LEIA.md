@@ -1,0 +1,20 @@
+# V3.5 (CANDIDATA: so vale depois da aprovacao do dono)
+A V3.4 continua intacta e e o reserva estavel. A V3.5 e uma camada por cima: `monta.sh` monta a V3.4 e `corpo35.py` encaixa as trocas (para se algo nao bater).
+
+| Arquivo | O que faz |
+|---|---|
+| `gente35.py` | elenco novo: TEO35, TEOR35 (tenis que abre), FILHO35, MAE35, MAEM35 (uniforme), CAMILA35, DUDU35, BRUNA35, NEGO35, SEUZE35. Cabelo em mechas, dedos, roupa com espessura |
+| `materiais35.py` | pano, jeans, couro, borracha, cabelo, pele e rosto (iris, palpebra) |
+| `ator35.gd`, `vars35.gd` | dedos, cabelo e barra soltos, crescimento continuo, pose por chaves, andar com antecipacao, giro com peso, quadril sem degrau |
+| `acoes35.py` | acoes prontas: `arremessa`, `recebe_tropeca`, `agacha_pega`, `tropeca_cai_levanta`; fisica: `voo`, `quica`, `quebra` |
+| `cena35.gd` | chaves novas do plano (abaixo) |
+| `kit35.py` | sala brasileira `sala35`, vaso inteiro e em cacos, mesinha, bola |
+| `testes35.py` | os 4 testes e os equivalentes na V3.4 |
+| `mede35.py` | escorregao do pe e trancos, quadro a quadro |
+| `render35.py` | igual ao da V3.4, com preto mais fundo e cor contida |
+
+Por pessoa: `corpo` (chaves de corpo inteiro), `cresce` {perna, braco, pe, mao, tronco, largura, cabeca, tudo: [[t, v]]}, `rasga` {E: t, D: t} (so TEOR35), `maos` [[t, esquerda, direita, dur]].
+Por plano: `luzes35` [{em, cor, forca, alcance, pisca, sombra}], `calma35` 0 a 1 (menos preenchimento), camera com caminho `alvo: [[t, x, y, z]]`, `mede`.
+Gestos novos: conversa35 cobra35 cintura35 cruzados35 recuo35 gelou35 olha_pe35 encolhe35 mostra_mao35 cansado35 disfarca35. Lentes: so 24, 35, 50, 70.
+
+Cuidados: `corpo` usa o personagem parado (`em` fixo); quem anda e o quadril. Rosto virado mais de 160 graus do alvo nao tenta olhar. Sempre rodar `mede35.py`: foto parada nao mostra tranco.

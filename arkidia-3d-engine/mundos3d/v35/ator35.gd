@@ -33,8 +33,8 @@ func medidas35(t: float) -> void:                                            # t
 	ESC35.bacia = Vector3(la, 1, la); ESC35.cabeca = Vector3.ONE * ca; ESC35.pescoco = Vector3.ONE * lerpf(1, ca, .5); ESC35.tufo = Vector3.ONE * ca; ESC35.tufo2 = Vector3.ONE * ca
 	for l in ["E", "D"]:
 		var g := lerpf(1, la, .8); var solta := lerpf(1.0, g, .45)
-		ESC35["uarm" + l] = Vector3(g, br, g); ESC35["ombro" + l] = Vector3(g, lerpf(1, br, .5), g); ESC35["cotov" + l] = Vector3(g, br, g); ESC35["farm" + l] = Vector3(g, br, g); ESC35["manga" + l] = Vector3(solta, 1, solta)
-		ESC35["coxa" + l] = Vector3(g, pe_, g); ESC35["viril" + l] = Vector3(g, lerpf(1, pe_, .5), g); ESC35["joelho" + l] = Vector3(g, pe_, g); ESC35["canela" + l] = Vector3(g, pe_, g); ESC35["barra" + l] = Vector3(solta, 1, solta)
+		ESC35["uarm" + l] = Vector3(g, br, g); ESC35["ombro" + l] = Vector3(g, lerpf(1, br, .5), g); ESC35["cotov" + l] = Vector3(g, br, g); ESC35["farm" + l] = Vector3(g, 1 + (br - 1) * .55, g); ESC35["manga" + l] = Vector3(solta, 1, solta)
+		ESC35["coxa" + l] = Vector3(g, pe_, g); ESC35["viril" + l] = Vector3(g, lerpf(1, pe_, .5), g); ESC35["joelho" + l] = Vector3(g, pe_, g); ESC35["canela" + l] = Vector3(g, 1 + (pe_ - 1) * .30, g); ESC35["barra" + l] = Vector3(solta, 1, solta)
 		for o in ["mao", "indic", "dedos", "ponta", "pole"]: ESC35[o + l] = Vector3.ONE * ma
 		var rt: float = k_rasga.get(l, 999.0); var forca := clampf((p_ - 1.0) / .16, 0, 1); var cabe := 1 + minf(p_ - 1, .10); var u := t - rt      # o tenis cede 10% e nao mais; depois disso alguma coisa abre
 		var tensao: float = forca * (1 - macio(0, .05, u)); var tr_ := .012 * sin(t * 55) * tensao * macio(-.6, 0, u)
@@ -164,3 +164,29 @@ func andando35(t: float) -> void:
 		r("farm" + l, lerpf(-.20 - .03 * r1 * g - .10 * g * ld, lerpf(-.22 - .30 * maxf(0, -bf) + .05 * maxf(0, bf), -1.45 - .40 * maxf(0, -bf) + .30 * maxf(0, bf), c), m) - .15 * maxf(0, emp), 0, -g * (.05 + .22 * c))
 		r("mao" + l, -.08 + .22 * bf * m * (1 - .5 * c) - .1 * emp, 0, g * .05)
 	ombros = (.010 + .010 * c) * cos(2 * f - 1.0) * m + .006 * r1 * par
+
+# ---------- V3.5: o pe solta o chao antes de a perna acabar, e o quadril sobe e desce sem degrau na troca de apoio
+func longe35(l: String, pt: Vector3, t: float) -> float: var x: float = (base["coxa" + l] as Vector3).x; var q: Vector3 = no("p", t) + Basis(Vector3.UP, no("g", t)) * Vector3(x, 0, 0) * e_corpo - pt; return Vector2(q.x, q.z).length() / e_corpo
+func alcance35(t: float) -> float: return .33 * pk + .055 * no("v", t)
+func pisa35() -> void:
+	for l: String in ["E", "D"]:
+		var L: Array = pisadas[l]
+		for i in L.size():
+			var a: float = maxf(0, L[i][0]); var b: float = minf(L[i][1], ate + .5)
+			if i > 0:                                                        # chega: so encosta quando o corpo ja esta perto
+				var t0 := a
+				while t0 < b - .08 and longe35(l, L[i][2], t0) > alcance35(t0): t0 += PASSO
+				L[i][0] = t0 if t0 < b - .08 else L[i][0]
+			if i + 1 < L.size():
+				var t1: float = maxf(0, L[i][0]) + .05
+				while t1 < b and longe35(l, L[i][2], t1) <= alcance35(t1): t1 += PASSO
+				L[i][1] = minf(L[i][1], maxf(t1, maxf(0, L[i][0]) + .05))
+func teto35(l: String, i: int, t: float) -> float: var z := maxf(0, longe35(l, pisadas[l][i][2], t) - .085); return .085 + sqrt(maxf(.02, .5296 * .5296 * pk * pk - z * z))
+func quadril35(y: float, t: float) -> float:
+	var r := y
+	for l: String in ["E", "D"]:
+		var L: Array = pisadas[l]
+		for i in L.size():
+			if i + 1 < L.size() and t >= L[i][1] and t < L[i][1] + .20: r = minf(r, lerpf(minf(y, teto35(l, i, L[i][1])), y, smoothstep(0, .20, t - L[i][1])))
+			if i > 0 and t < L[i][0] and t > L[i][0] - .16: r = minf(r, lerpf(minf(y, teto35(l, i, L[i][0])), y, smoothstep(0, .16, L[i][0] - t)))
+	return r

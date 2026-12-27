@@ -112,7 +112,7 @@ def cabelo35(q, c, por):
         for x0 in np.linspace(-.92, .92, 13): a = pt(x0, -.88 + .25 * abs(x0), -.024); m([a, pt(x0 * .95, -.2, .045), pt(x0 * .75, .5, .050), pt(x0 * .22, .92, .012)], .032, .014, 1.0, 0, n=15, ponta=.4)
         for s in (1, -1):
             for z_ in (.28, .22, .165): m([(s * (cw / 2 + .002), -.115, Z0 + z_), (s * (cw / 2 + .020), .0, Z0 + z_ + .01), (s * (cw / 2 - .02), .15, Z0 + z_ + .07), (s * .05, cd_ / 2 + .02, topo - .03)], .030, .012, .95, 0, n=15, ponta=.4)
-            m([(s * .150, FC + .004, Z0 + .315), (s * .205, FC - .035, Z0 + .22), (s * .188, FC - .012, Z0 + .055)], .013, .009, 1.05, .9)
+            m([(s * .160, FC + .030, Z0 + .315), (s * .200, FC + .018, Z0 + .22), (s * .192, FC + .040, Z0 + .075)], .013, .009, 1.05, .9)
         ce = V(0, .145, topo + .055)
         for k in range(9): g = k * .7; X = [ce + V(np.cos(g + q_ * 4.2) * .068 * np.cos((k - 4) * .30), np.sin(g + q_ * 4.2) * .068 * np.cos((k - 4) * .30), (k - 4) * .019 + .014 * np.sin(q_ * 4)) for q_ in np.linspace(0, 1, 4)]; m(X, .026, .026, 1.0, .3, centro=ce, ponta=.35, n=12)
         por(bola_(ce, .066), np.clip(hx(c) * .7, 0, 1), "cabelo35", TB); por(tubo([(ce[0] + .066 * np.cos(t), ce[1] + .066 * np.sin(t) - .012, ce[2] - .062) for t in np.linspace(0, 6.284, 25)], .014, 8)[:2], "C8443A", "pano35", TB)
@@ -148,7 +148,7 @@ def corpo35(nome):
     roupa = f["roupa"]; r = np.random.default_rng(sum(map(ord, nome))); T = TB
     def tronco(z): return z
     # tronco: camisa por baixo, sempre inteira (e o que aparece quando a jaqueta rasga)
-    PERFIL = [(.560, tw * .86, td * .94, .055), (.600, tw * .93, td * .99 + ba * .3, .060), (.680, tw * .92, td * .99 + ba * .8, .062), (.780, tw * .93, td * 1.0 + ba, .066), (.900, tw * .97, td * 1.03 + ba * .7, .070), (1.020, tw * 1.0, td * 1.05 + ba * .2, .072), (1.110, tw * 1.0, td * 1.0, .076), (1.165, tw * .965, td * .90, .074), (1.200, tw * .74, td * .78, .062), (1.222, .110, .092, .050), (1.232, .088, .080, .045)]
+    PERFIL = [(.560, tw * (.86 if roupa == "jaqueta" else .98), td * (.94 if roupa == "jaqueta" else 1.10), .055), (.600, tw * (.93 if roupa == "jaqueta" else .975), td * (.99 if roupa == "jaqueta" else 1.06) + ba * .3, .060), (.680, tw * .92, td * .99 + ba * .8, .062), (.780, tw * .93, td * 1.0 + ba, .066), (.900, tw * .97, td * 1.03 + ba * .7, .070), (1.020, tw * 1.0, td * 1.05 + ba * .2, .072), (1.110, tw * 1.0, td * 1.0, .076), (1.165, tw * .965, td * .90, .074), (1.200, tw * .74, td * .78, .062), (1.222, .110, .092, .050), (1.232, .088, .080, .045)]
     def peso_t(p): W = barra(p)[:, :] if barra(p).shape[1] == len(K.OSSOS) else np.pad(barra(p), ((0, 0), (0, len(K.OSSOS) - barra(p).shape[1]))); return W
     casca_t = lambda o, z0=.560, z1=1.233, n=26: suave([(z, a + o, b + o, c + o * .5, 0, -ba * .45 * np.sin(np.pi * np.clip((z - .60) / .5, 0, 1))) for z, a, b, c in PERFIL if z0 <= z <= z1], n)
     camisa = f.get("camisa", f["cor"]); mt = f.get("tecido", "pano35")
@@ -216,6 +216,7 @@ def corpo35(nome):
         cx_ = s * ox; hg = f.get("mao", 1.0); H_ = lambda v: (np.asarray(v) - V(cx_, 0, zm)) * hg + V(cx_, 0, zm); y0 = -.049
         def dedo(P, R_, o): v, F, u, w = tubo([tuple(q) for q in P], R_, 8, .92); solto((H_(v), F), hx(pele)[None] * (1.0 - .10 * (np.cos(u * 6.28 * 2) > .93))[:, None], SKIN, rig(o + l))
         v, F = loft(suave([(zm - .096, .023, .047, .018, cx_, 0), (zm - .070, .028, .052, .022, cx_, 0), (zm - .030, .029, .050, .022, cx_, 0), (zm + .004, .026, .037, .020, cx_, 0), (zm + .026, .025, .031, .018, cx_, 0)], 12)); solto((H_(v), F), pele, SKIN, rig("mao" + l))
+        if f.get("rompe"): v, F = loft([(zm + .010, .025, .031, .018, cx_, 0), (zm + .06, .029, .033, .022, cx_, 0), (zm + .12, .032, .035, .024, cx_, 0)]); solto((v, F), pele, SKIN, rig("mao" + l), False)      # pulso que aparece quando a manga fica curta
         zk = zm - .092
         for i, (y, c1, c2, g) in enumerate(((-.036, .040, .036, .0145), (-.012, .044, .040, .0150), (.012, .041, .037, .0145), (.034, .033, .030, .0128))):
             o1, o2 = ("indic", "indic") if i == 0 else ("dedos", "ponta"); a = (cx_, y, zk + .012); b = (cx_, y * 1.04, zk - c1); c_ = (cx_ - s * (.010 if i else .004), y * 1.05, zk - c1 - c2)
@@ -276,7 +277,7 @@ def corpo35(nome):
     if f.get("barba"):                                                      # barba por fazer: sombra no maxilar, com a boca livre
         k = sm(.36, .20, t) * np.clip(1 - np.exp(-((v[:, 0] / .062) ** 2 + ((t - .235) / .055) ** 2)) * (v[:, 1] < 0), 0, 1); k = np.maximum(k, .8 * np.exp(-((t - .315) / .020) ** 2) * (np.abs(v[:, 0]) < .07) * (v[:, 1] < -.1)); cc = cc * (1 - k * f["barba"])[:, None] + hx(f["cabelo"][1])[None] * (k * f["barba"])[:, None]
     por((v, F), cc, "rosto35", T); ng = f.get("nariz", 1.0); zn = Z0 + .168
-    v, F = loft(suave([(zn - .026, .010 * ng, .006, .005, 0, FC - .002), (zn - .020, .0205 * ng, .014 * ng, .012, 0, FC - .003), (zn - .008, .0215 * ng, .0165 * ng, .013, 0, FC - .003), (zn + .008, .0165 * ng, .0120 * ng, .010, 0, FC - .001), (zn + .030, .011, .007, .006, 0, FC + .001), (zn + .044, .007, .003, .0025, 0, FC + .003)], 14), seg=6); por((v, F), np.clip(hx(pele) * 1.02, 0, 1), "nariz35", T)
+    v, F = loft(suave([(zn - .026, .010 * ng, .006, .005, 0, FC - .002), (zn - .020, .0205 * ng, .014 * ng, .012, 0, FC - .003), (zn - .008, .0215 * ng, .0165 * ng, .013, 0, FC - .003), (zn + .006, .0165 * ng, .0110 * ng, .010, 0, FC - .001), (zn + .020, .0135, .0065, .006, 0, FC + .001), (zn + .032, .0115, .0022, .002, 0, FC + .004)], 14), seg=6); por((v, F), np.clip(hx(pele) * 1.02, 0, 1), "nariz35", T)
     for s in (1, -1):
         v, F = loft([(Z0 + .125, .012, .022, .010, s * (cw / 2 + .004), .002), (Z0 + .150, .017, .034, .014, s * (cw / 2 + .008), .0), (Z0 + .195, .018, .038, .015, s * (cw / 2 + .012), .002), (Z0 + .212, .012, .026, .010, s * (cw / 2 + .010), .004)]); por((v, F), pele, SKIN, T)
         v, F = loft([(Z0 + .150, .004, .016, .003, s * (cw / 2 + .024), -.002), (Z0 + .190, .004, .020, .003, s * (cw / 2 + .029), .0)]); por((v, F), np.clip(hx(pele) * .70, 0, 1), SKIN, T)
@@ -294,7 +295,7 @@ T35 = {
     "FILHO35": P35("DDA27A", ("pai35", "553628"), "social", "4E6A72", "3A3B44", "3A2C24", camisa="4E6A72", bolso=1, gola="5B7982", baixo="social", sapato="social", barba=.42, perna=1.27, braco=1.12, largo=1.10, grosso=1.06, barriga=.030, queixo=.97, nariz=1.12, idade=.75, olho=1.0, iris="4A2E1A"),
     "MAE35": P35("D79C78", ("mae35", "4A2A1E"), "camiseta", "B5574E", "3E4C68", "EDE6D8", camisa="B5574E", avental="E8DFCB", friso="7A8FA8", perna=1.06, largo=1.03, barriga=.018, queixo=.93, idade=.85, brinco=1, nariz=.95, iris="4A2E1A", mulher=1),
     "MAEM35": None,
-    "CAMILA35": P35("94603F", ("coque35", "2A1B18"), "camiseta", "2F6F78", "7A3B4C", "F1E8D6", camisa="2F6F78", estampa=[(.93, 1.00, "E9B44C")], friso="E9B44C", perna=1.18, largo=.92, grosso=.86, queixo=.86, brinco=1, nariz=.90, iris="3A2414", mulher=1),
+    "CAMILA35": P35("94603F", ("coque35", "452C22"), "camiseta", "2F6F78", "7A3B4C", "F1E8D6", camisa="2F6F78", estampa=[(.93, 1.00, "E9B44C")], friso="E9B44C", perna=1.18, largo=.92, grosso=.86, queixo=.86, brinco=1, nariz=.90, iris="3A2414", mulher=1),
     "DUDU35": P35("C78C60", ("curto35", "7A4A28"), "polo", "5F8450", "A08A62", "3C3440", camisa="5F8450", gola="EFE6D2", friso="E9E2D2", baixo="bermuda", largo=1.20, grosso=1.16, barriga=.050, perna=1.04, queixo=1.0, nariz=1.15, oculos="2E2A30", iris="3E4E2A"),
     "BRUNA35": P35("E2B08C", ("longo35", "9A6430"), "camiseta", "8E5A86", "3E5476", "EDE6D8", camisa="8E5A86", friso="E9B44C", perna=1.16, largo=.92, grosso=.86, queixo=.87, nariz=.88, iris="4E6A4A", mulher=1),
     "NEGO35": P35("6E4630", ("black35", "1E1614"), "camiseta", "D8A23C", "3A3F52", "C8443A", camisa="D8A23C", friso="EFE9DC", estampa=[(.86, .90, "EDE6D8"), (.94, .98, "EDE6D8")], perna=1.20, queixo=.92, nariz=1.15, iris="2A1C14"),
