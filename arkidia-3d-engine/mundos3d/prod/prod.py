@@ -1,10 +1,10 @@
 """MODO PRODUCAO do Mundo do Teo: um comando por etapa, resposta curta (o resto vai para EP/log/). Nao muda o motor. Uso: MANUAL.md
-  prod.py preparar | novo EP | voz EP | elenco EP | confere EP | mede EP [passo] | ver EP [auto|gancho|planos 3,7|quadros 0,45] [video]
+  prod.py preparar | novo EP | voz EP | elenco EP | confere EP | mede EP [passo] | checa EP (os tres juntos) | ver EP [auto|gancho|planos 3,7|quadros 0,45] [video]
   prod.py render EP [planos 3,7] [mesmo-elenco] | fecha EP | audita EP | etapa EP NOME | consumo EP [guardar] | pacote EP | abrir ARQUIVO | catalogo"""
 import glob, hashlib, json, math, os, re, subprocess, sys, time
 AQ = os.path.dirname(os.path.abspath(__file__)); M = os.path.dirname(AQ); R = os.path.dirname(M); V = M + "/v34"; LOCAL = AQ + "/local.json"; MAX = 12
 L = json.load(open(LOCAL)) if os.path.exists(LOCAL) else {}
-FORA = ("olhar", "_")                                                       # chaves so da producao: nunca chegam ao motor, para nao invalidar bloco pronto
+FORA = ("olhar", "camera_auto", "_")                                                       # chaves so da producao: nunca chegam ao motor, para nao invalidar bloco pronto
 def diz(*a): print(*a)
 def curto(X, n=MAX):
     for x in X[:n]: diz(" ", str(x)[:170])
@@ -34,21 +34,24 @@ def tokens(desde, offs=None):
                 t = time.strptime(d["timestamp"][:19], "%Y-%m-%dT%H:%M:%S"); import calendar; t = calendar.timegm(t)
                 if t >= desde: U[m["id"]] = (t, u.get("cache_read_input_tokens") or 0, u.get("cache_creation_input_tokens") or 0, u.get("input_tokens") or 0, u.get("output_tokens") or 0)
     return sorted(U.values())
-TIPOS = (("novos", "entrada nova"), ("saida", "saida"), ("cache_lido", "cache lido"), ("cache_gravado", "cache gravado")); META = 50000
+TIPOS = (("novos", "entrada nova"), ("saida", "saida"), ("cache_lido", "cache lido"), ("cache_gravado", "cache gravado")); META = 140000; CHEIO = 180000      # medido: sessao limpa ja abre com ~97 mil; 50 mil era impossivel
 def soma(U): return dict(passos=len(U), cache_lido=sum(u[1] for u in U), cache_gravado=sum(u[2] for u in U), novos=sum(u[3] for u in U), saida=sum(u[4] for u in U))
 def total(s): return sum(s[k] for k, _ in TIPOS)
 def contexto(s): return round((s["novos"] + s["cache_lido"] + s["cache_gravado"]) / max(1, s["passos"]))
 def marca(P, nome, ini=None, seg=None):
     e = ler(P + "/estado.json"); e["etapas"].append(dict(nome=nome, t=time.time(), ini=ini or time.time(), maquina_s=round(seg or 0, 1))); gravar(P + "/estado.json", e)
 def consumo(P, guardar=False):
-    e = ler(P + "/estado.json"); U = tokens(e["t0"], e["offs"]); a = e["t0"]; J = {}
+    e = ler(P + "/estado.json"); U = tokens(e["t0"], e["offs"]); a = e["t0"]; J = {}; W = tokens(0); piso = sum(W[0][1:4]) if W else 0; antes = soma([u for u in W if u[0] < e["t0"]]); cheio = soma(W); cortes = sum(sum(y[1:4]) < .7 * sum(x[1:4]) for x, y in zip(W, W[1:]))
+    diz(f"SESSAO INTEIRA: {total(cheio) / 1e6:.2f} M tokens em {cheio['passos']} passos; antes do episodio (abrir + instalar): {total(antes) / 1e6:.2f} M em {antes['passos']} passos; abriu com {piso / 1e3:.0f} mil; {cortes} resumos por conversa cheia")
+    ant = (ler(P + "/pacote.json") or {}).get("consumo", [])
+    if ant: diz(f"SOMA das {len(ant) + 1} sessoes do episodio: {(sum(map(total, ant)) + total(cheio)) / 1e6:.2f} M tokens em {sum(x['passos'] for x in ant) + cheio['passos']} passos")
     for k in e["etapas"]:                                                   # cada etapa = do fim da anterior ate o fim dela (inclui pensar e escrever)
         q = [u for u in U if a <= u[0] < k["t"]]; j = J.setdefault(k["nome"], dict(min=0.0, maquina_s=0.0, vezes=0, t=0, passos=0)); s = soma(q)
         j["min"] += (k["t"] - a) / 60; j["maquina_s"] += k["maquina_s"]; j["vezes"] += 1; j["t"] += total(s); j["passos"] += s["passos"]; a = k["t"]
     s = soma(U); s["min"] = round((time.time() - e["t0"]) / 60, 1); b = ler(AQ + "/consumo.json")["episodios"]; ref = b[0]
     if not U: diz("tokens: metrica nao disponivel nesta sessao (so tempo)")
     for n, j in sorted(J.items(), key=lambda x: -x[1]["t"]): diz(f"  {n:10} {j['t'] / 1e6:6.2f} M tokens  {j['passos']:3} passos  {j['min']:5.1f} min  maquina {j['maquina_s']:.0f} s  {j['vezes']}x")
-    s["dur"] = (ler(P + "/ep.json") or {}).get("dur"); s["contexto_medio"] = contexto(s); C = [sum(u[1:4]) for u in U] or [0]; s["contexto_inicio"], s["contexto_max"] = C[0], max(C)
+    s["dur"] = (ler(P + "/ep.json") or {}).get("dur"); s["contexto_medio"] = contexto(s); C = [sum(u[1:4]) for u in U] or [0]; s["contexto_inicio"], s["contexto_max"] = C[0], max(C); s["sessao"] = dict(cheio, piso=piso, resumos=cortes, antes=antes, sessoes_anteriores=ant)
     for k, n in TIPOS: diz(f"  {n:14} {s[k] / 1e3:9.1f} mil   ({ref['nome']}: {ref[k] / 1e3:.1f} mil" + (f", {100 * (s[k] / ref[k] - 1):+.0f}%)" if U and ref[k] else ")"))
     diz(f"contexto por passo: inicio {C[0] / 1e3:.0f} mil, media {s['contexto_medio'] / 1e3:.0f} mil, maximo {max(C) / 1e3:.0f} mil; meta ate {META // 1000} mil: " + ("sem medida" if not U else "CUMPRIDA" if s["contexto_medio"] <= META else "NAO CUMPRIDA") + f" | {s['passos']} passos, {s['min']} min (referencia {contexto(ref) / 1e3:.0f} mil, {ref['passos']} passos, {ref['min']} min)")
     if guardar:
@@ -106,7 +109,10 @@ def elenco(P):
 # ---------- conferencias
 def limpo(P):
     """ep.json sem as chaves da producao: e o que o motor le."""
-    d = ler(P + "/ep.json"); m = {k: v for k, v in d.items() if not k.startswith(FORA)}; f = P + "/motor.json"; n = json.dumps(m, ensure_ascii=False)
+    sys.path[:0] = [AQ, V]; import direcao34, previa; d = ler(P + "/ep.json"); velho = json.dumps(d, sort_keys=True); g = P + "/log/ajustes.json"; k = hashlib.sha256((velho + open(AQ + "/previa.py").read() + open(V + "/direcao34.py").read()).encode()).hexdigest(); j = ler(g, {})
+    if j.get("de") != k:                                                    # camera variada e trocas de peca no meio do quadro: uma vez por versao do ep.json
+        cam = previa.camera(d, direcao34) if d.get("camera_auto", True) else []; n, av = previa.pecas(d); j = dict(de=k, cam=cam, trocas=n, avisos=av, d=d); gravar(g, j)
+    d = j["d"]; m = {k: v for k, v in d.items() if not k.startswith(FORA)}; f = P + "/motor.json"; n = json.dumps(m, ensure_ascii=False)
     if not os.path.exists(f) or open(f).read() != n: open(f, "w").write(n)
     return d, f
 def idx(d, t): return max(i for i, p in enumerate(d["planos"]) if p["t"] <= t + 1e-6)
@@ -119,19 +125,21 @@ def confere(P):
         for k, g in p.get("gente", {}).items():
             for c, w in vocab.items():
                 v = g.get(c); v = [z[1] for z in v] if isinstance(v, list) else [v] if v else []; X += [f"aviso plano {i} {k}: {c} '{x}' nunca usado, olhar" for x in v if C and x not in C[w]]
+    aj = ler(P + "/log/ajustes.json"); X += [f"PECA plano {i} ({t} s) {m}" for i, t, m in aj["avisos"]]
+    if aj["cam"] or aj["trocas"]: diz(f"acertado sozinho: {len(aj['cam'])} cameras ({', '.join(f'p{i} {b}' for i, a, b in aj['cam'][:12])}), {aj['trocas']} trocas de peca")
     J = {}                                                                  # aviso repetido vira uma linha so
     for x in X: k = re.sub(r"[\d.]+", "#", re.sub(r"^\w+ +plano \d+ \([\d.]+ s\)", "", x)) if not x.startswith("ERRO") else x; J.setdefault(k, []).append(x)
-    X = [v[0] + (f"  (+{len(v) - 1} iguais)" if len(v) > 1 else "") for v in J.values()]; X.sort(key=lambda x: not x.startswith("ERRO")); open(P + "/log/confere.txt", "w").write("\n".join(X)); e = sum(x.startswith("ERRO") for x in X); diz(f"{len(d['planos'])} planos, {d['dur']} s: {e} erros, {len(X) - e} avisos"); curto(X, max(MAX, min(e, 30))); return int(e > 0)
+    X = [v[0] + (f"  (+{len(v) - 1} iguais)" if len(v) > 1 else "") for v in J.values()]; X.sort(key=lambda x: (not x.startswith("ERRO"), not x.startswith("PECA"))); open(P + "/log/confere.txt", "w").write("\n".join(X)); e = sum(x.startswith("ERRO") for x in X); diz(f"{len(d['planos'])} planos, {d['dur']} s: {e} erros, {len(X) - e} avisos"); curto(X, max(MAX, min(e, 30))); return int(e > 0)
 def folha(P, nome, tam, Q, f, *mais):
     O = f"{P}/t/{nome}"; subprocess.run(["rm", "-rf", O]); os.makedirs(O); r, o = roda(caixa("LIM=" + str(max(100, len(Q) // 2)), "bash", V + "/folha.sh", P + "/lib", O, tam, " ".join([f, *mais]), ",".join(map(str, Q))), f"{P}/log/{nome}.log", 1500); return O, [l for l in o.splitlines() if "ERR" in l]
 def sinais(P, origem, S):
     e = ler(P + "/estado.json"); e["sinais"] = [s for s in e["sinais"] if s[0] != origem] + [[origem, *s] for s in S]; gravar(P + "/estado.json", e)
 def mede(P, passo=6):
-    sys.path[:0] = [V]; import regressao34; d, f = limpo(P); O, er = folha(P, "mede", "90x160", list(range(1, round(d["dur"] * 30), int(passo))), f, "--medir", "1"); A = regressao34.ler(O); X = {}
+    sys.path[:0] = [V]; import regressao34; d, f = limpo(P); import previa; O, er = folha(P, "mede", "90x160", sorted({*range(1, round(d["dur"] * 30), int(passo)), *previa.momentos(d)}), f, "--medir", "1"); A = regressao34.ler(O); X = {}
     for x in regressao34.contato(A):
         m = re.match(r"([\d.]+) s[,:] (.*)", x); t = float(m[1]) if m else 0.0; i = idx(d, t); k = (i, re.sub(r"[\d.]+ cm|\([\d.]+\)", "", m[2] if m else x).strip()); X.setdefault(k, []).append((t, x))
-    S = [[i, round(v[0][0], 2), f"{k} ({len(v)}x)"] for (i, k), v in sorted(X.items())]; sinais(P, "contato", S); [os.remove(q) for q in glob.glob(O + "/q_*.png")]
-    diz(f"{len(A)} medidas de contato, {len(S)} sinais" + (f"; {len(er)} erros do motor" if er else "")); curto(er[:3] + [f"plano {i} ({t} s) {m}" for i, t, m in S]); return int(bool(er) or not A)
+    S = sorted([[i, round(v[0][0], 2), f"{k} ({len(v)}x)"] for (i, k), v in X.items()] + [list(x) for x in previa.tela(d, A)]); sinais(P, "contato", S); [os.remove(q) for q in glob.glob(O + "/q_*.png")]
+    diz(f"{len(A)} medidas de contato e legenda, {len(S)} sinais" + (f"; {len(er)} erros do motor" if er else "")); curto(er[:3] + [f"plano {i} ({t} s) {m}" for i, t, m in S]); return int(bool(er) or not A)
 def importantes(d, e):
     """Quadros para olhar: gancho, cenas complexas (muita gente, toque, levantar, efeito), climax marcado em "olhar" e trechos com sinal."""
     P = d["planos"]; T = [p["t"] for p in P] + [d["dur"]]; meio = lambda i: round((T[i] * .45 + T[i + 1] * .55) * 30); Q = {0: "gancho", 15: "gancho", 30: "gancho"}
@@ -154,9 +162,21 @@ def ver(P, modo="auto", *a):
     else:
         O, er = folha(P, "ver", "360x640", list(Q), f); I = [cv2.imread(f"{O}/q_{q:04d}.png") for q in Q]
         if er: diz(f"{len(er)} erros do motor:"); curto(er, 4)
+    import previa                                                          # caixa da legenda por cima, no lugar em que ela entra no final
+    if not video:
+        for x, q in zip(I, Q):
+            for a_, b_, s in d.get("legendas", []):
+                if x is not None and a_ <= q / 30 < b_: h, w = x.shape[:2]; r = previa.faixa(d, s); p0, p1 = (int(r[0] * w), int(r[1] * h)), (int(r[2] * w), int(r[3] * h)); cv2.rectangle(x, p0, p1, (255, 255, 255), 2); cv2.rectangle(x, p0, p1, (0, 0, 0), 1)
     I = [np.zeros((480, 270, 3), np.uint8) if x is None else cv2.resize(x, (270, 480), interpolation=cv2.INTER_AREA) for x in I]
     for x, q in zip(I, Q): cv2.putText(x, f"p{idx(d, q / 30)} q{q}", (6, 18), 0, .5, (0, 0, 0), 3); cv2.putText(x, f"p{idx(d, q / 30)} q{q}", (6, 18), 0, .5, (255, 255, 255), 1)
     n = min(8, len(I)); I += [np.zeros_like(I[0])] * (-len(I) % n); cv2.imwrite(P + "/ver.jpg", np.vstack([np.hstack(I[i:i + n]) for i in range(0, len(I), n)]), [1, 84]); diz(P + "/ver.jpg", f"{len(Q)} quadros"); return 0
+
+
+def checa(P, *a):
+    """confere + mede + UMA folha, numa chamada: todos os defeitos juntos, para corrigir todos de uma vez no ep.py."""
+    r = confere(P)
+    if r: return r                                                          # erro de roteiro: corrigir todos antes de gastar maquina
+    return elenco(P) or mede(P) or ver(P, *(a or ("auto",)))
 
 
 # ---------- desenho e fechamento
@@ -203,16 +223,23 @@ def audita(P):
 
 
 def pacote(P):
-    """Tudo o que e privado e nao se refaz sozinho, num arquivo pequeno para o usuario guardar."""
-    import tarfile; n = os.path.basename(P); f = f"{L['trab']}/{n}_privado.tar.gz"
+    """Tudo o que e privado e nao se refaz sozinho (inclusive pecas novas em lib/), com lista de sha256, para o usuario guardar ou abrir noutra sessao."""
+    import tarfile, io; n = os.path.basename(P); f = f"{L['trab']}/{n}_privado.tar.gz"; X = [x for x in sorted(os.listdir(P)) if x.endswith((".py", ".json", ".txt", ".flac", ".mp3", ".wav")) and x not in ("estado.json", "pacote.json", "motor.json")]
+    X += sorted(os.path.relpath(y, P) for y in glob.glob(P + "/voz/**/*", recursive=True) if os.path.isfile(y)); X += sorted("lib/" + x for x in os.listdir(P + "/lib") if not os.path.islink(P + "/lib/" + x) and os.path.isfile(P + "/lib/" + x) and not x.startswith(("atores.", "elenco.txt")))
+    c = (ler(P + "/pacote.json") or {}).get("consumo", []); W = tokens(0); c = c + ([soma(W)] if W else [])
+    m = dict(sha={x: hashlib.sha256(open(f"{P}/{x}", "rb").read()).hexdigest() for x in X}, consumo=c)
     with tarfile.open(f, "w:gz") as t:
-        for x in sorted(os.listdir(P)):
-            if x == "voz" or x.endswith((".py", ".json", ".txt", ".flac", ".mp3")): t.add(f"{P}/{x}", f"{n}/{x}")
-    diz(f, f"{os.path.getsize(f) / 1e6:.1f} MB"); return 0
+        for x in X: t.add(f"{P}/{x}", f"{n}/{x}")
+        b = json.dumps(m).encode(); q = tarfile.TarInfo(f"{n}/pacote.json"); q.size = len(b); t.addfile(q, io.BytesIO(b))
+    with tarfile.open(f) as t: ruim = [x for x, h in m["sha"].items() if hashlib.sha256(t.extractfile(f"{n}/{x}").read()).hexdigest() != h]
+    diz(f, f"{os.path.getsize(f) / 1e6:.1f} MB, {len(X)} arquivos, " + ("CONFERIDO" if not ruim else "DEFEITO: " + ", ".join(ruim[:4]))); return int(bool(ruim))
 def abrir(f):
     import tarfile
     with tarfile.open(f) as t: n = t.getnames()[0].split("/")[0]; assert re.fullmatch(r"[\w-]+", n) and not os.path.exists(pasta(n)), "nome invalido ou episodio ja aberto"; t.extractall(L["trab"], filter="data")
-    P = pasta(n); os.path.exists(P + "/estado.json") and os.remove(P + "/estado.json"); return novo(P)
+    P = pasta(n); os.path.exists(P + "/estado.json") and os.remove(P + "/estado.json"); m = ler(P + "/pacote.json", {}).get("sha", {})
+    ruim = [x for x, h in m.items() if not os.path.exists(f"{P}/{x}") or hashlib.sha256(open(f"{P}/{x}", "rb").read()).hexdigest() != h]
+    if ruim: diz("ERRO pacote incompleto:", ", ".join(ruim[:5])); return 1
+    diz(f"{len(m)} arquivos recuperados e conferidos" if m else "pacote antigo, sem lista de conferencia"); return novo(P)
 
 
 def catalogo():
@@ -234,7 +261,7 @@ def catalogo():
 
 
 def main(a):
-    if not a or a[0] not in ("preparar", "novo", "voz", "elenco", "confere", "mede", "ver", "render", "fecha", "audita", "etapa", "consumo", "catalogo", "pacote", "abrir"): diz(__doc__); return 2
+    if not a or a[0] not in ("preparar", "novo", "voz", "elenco", "confere", "mede", "checa", "ver", "render", "fecha", "audita", "etapa", "consumo", "catalogo", "pacote", "abrir"): diz(__doc__); return 2
     c, a = a[0], a[1:]
     if c in ("preparar", "catalogo"): return globals()[c]()
     if c == "abrir": return abrir(a[0])
@@ -243,7 +270,9 @@ def main(a):
     if c == "etapa": marca(P, a[1]); return 0
     if c == "consumo": consumo(P, "guardar" in a); return 0
     if c in ("mede", "ver", "render") and elenco(P): return 1
-    r = globals()[c](P, *a[1:]); marca(P, c, t, time.time() - t); diz(f"[{c} {time.time() - t:.0f} s]" + (" NAO PASSOU" if r else "")); return r
+    r = globals()[c](P, *a[1:]); marca(P, c, t, time.time() - t); diz(f"[{c} {time.time() - t:.0f} s]" + (" NAO PASSOU" if r else "")); u = tokens(time.time() - 900)
+    if u and sum(u[-1][1:4]) > CHEIO: diz(f"CONVERSA PESADA: {sum(u[-1][1:4]) / 1e3:.0f} mil por passo. Juntar tudo que falta em 1 ou 2 comandos; nao abrir codigo nem imagem a mais")
+    return r
 if __name__ == "__main__":
-    if L.get("py") and os.path.realpath(sys.executable) != os.path.realpath(L["py"]) and os.path.exists(L["py"]) and not os.environ.get("PROD"): os.environ["PROD"] = "1"; os.execv(L["py"], [L["py"], *sys.argv])
+    if L.get("py") and os.path.realpath(sys.prefix) != os.path.realpath(os.path.dirname(os.path.dirname(L["py"]))) and os.path.exists(L["py"]) and not os.environ.get("PROD"): os.environ["PROD"] = "1"; os.execv(L["py"], [L["py"], *sys.argv])
     sys.exit(main(sys.argv[1:]))

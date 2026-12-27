@@ -321,3 +321,10 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - Mao de um boneco no peito de outro: quem age fica de lado (0,44 para o lado, 0,64 a frente, girado 90 graus) e a camera vai para o lado oposto; de frente, o braco tampa o objeto.
 - Peca que troca por tempo (`segura` com de/ate): arredondar os tempos para quadros inteiros, senao a peca some por alguns quadros; contar uma peca por quadro antes do render.
 - Close com objeto no peito: alvo y 1,08 e vista final 1,15 ou mais, para a legenda nao cobrir o objeto.
+
+### Consumo do episodio "volume": causa medida no registro da sessao (27/12/2026)
+- Sessao limpa abre com 97 mil tokens (ferramentas, conectores e lista de habilidades), antes de ler qualquer arquivo. A meta antiga de 50 mil era impossivel.
+- 10:47 a 10:54: de 111 para 223 mil lendo codigo do motor, `prod.py`, catalogo e projetos do Lovable (a producao precisava de cenario e botao novos). A instalacao em si quase nao pesou.
+- 10:54 a 11:07: de 223 para 365 mil (mais codigo, vozes, `ep.py` de 50 mil letras). Bateu no limite, a conversa foi resumida e voltou a 107 mil; imagens e trechos do `ep.py` levaram de novo a 225 mil.
+- Resposta: `prod/previa.py` (camera, pecas, legenda, contato), `P checa`, `P consumo` da sessao inteira, `P pacote` conferido. Motor V3.4 intocado. Economia ainda NAO medida: comparar no proximo episodio.
+- `prod.py` nao trocava para o Python da caixa (atalho do venv); corrigido.
