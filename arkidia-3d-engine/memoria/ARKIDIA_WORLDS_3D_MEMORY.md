@@ -311,3 +311,8 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - Gancho do EP10 APROVADO em 26/12/2026 como base oficial do Mundo do Teo. Correcoes pedidas: motivo do zero evidente (plano so do contador com ela apontando) e nada da cobranca antes da piada (15,3 s).
 - EP10 completo entregue para avaliacao (61 planos, 3321 quadros): 32 min do pedido ao MP4. Render cheio 999 s; refazer 14 planos 234 s; fechar 109 s. Nao publicado.
 - Gargalo: disco cheio parou a primeira correcao (cerca de 6 min perdidos). Com menos de 1 GB livre usar `--lote 120`. Proposta: checar espaco livre antes do render.
+
+## V3.4 (27/12/2026, candidata): ler `mundos3d/v34/LEIA.md` antes de episodio novo
+- Usuario pediu consolidar o teste de 8 s: peso, contato, reacao, angulos, figurantes, efeito discreto, calcados, gancho. Pediu previa e que nenhum episodio pronto fosse mexido.
+- Medido: 240 quadros em 1080x1920 em 118 a 129 s; regua de contato (80 quadros) em 10 a 20 s; 382 medidas dentro da regua. Desfoque .8 deixou a nitidez abaixo da Geladeira; .45 resolveu.
+- Vistos so de longe ou nao vistos em close: chinelo34, avental34, colete34, meia34.

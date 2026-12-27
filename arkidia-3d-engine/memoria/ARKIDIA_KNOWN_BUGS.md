@@ -109,3 +109,5 @@ WORLDS 3D V2.6: `desce` com inicio depois do 0 deixava a pessoa de pe no chao e 
 
 WORLDS 3D V2.7: vidro, agua e rede TRANSPARENTES somem, porque o desfoque copia a tela antes deles -> desenhar opaco com `discard`. Camera olhando do lado oposto (az perto de 180) deixa o rosto cinza -> girar o sol junto (`luz.giro`). `borda` (camada da frente) usa objeto parado no mundo: com camera que sobe ou anda ele entra no meio do quadro -> so em EMPURRA, PUXA, ORBITA e RASTEIRA, objeto baixo e na quina. Olho do rosto redondo com `olho` maior que 1.0 fecha.
 - 26/12/2026 `ARKIDIA_WORLDS_3D`: "SCRIPT ERROR: disco cheio" no meio do render deixa blocos faltando e o fechamento recusa o arquivo. Solucao: apagar sobras proprias e repetir com `--lote 120`; os blocos prontos vem do cache.
+
+WORLDS 3D V3.4: pessoa de perna longa flutuando 30 cm -> `perna` da malha diferente da cena; `regressao34.py contato` reprova. Calca furando a barra do casaco -> topo da calca afinado em `gente34.py`; a regua NAO ve isso, olhar a folha. Joelheira rasgada ao esticar a perna -> peca da perna so desce, nao estica.

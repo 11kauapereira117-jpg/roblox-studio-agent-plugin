@@ -1,5 +1,9 @@
 # Mudancas dos motores (mais nova primeiro)
 
+## 27/12/2026: WORLDS 3D, V3.4 nasce candidata (AGUARDA APROVACAO DA PREVIA)
+- `mundos3d/v34/` + `testes/test_worlds34.py`: andar de joelhos com apoio preso, levantar com peso, vida nas poses e no olhar, reacao olho-rosto-corpo, 11 enquadramentos com nome, 8 acoes de figurante, linha de limite discreta, calcados e roupas novos, conferencia de gancho e regua de contato e imagem. Uso: `v34/LEIA.md`.
+- V3.3 intacta (ponto de volta: commit 20bf33c, pasta `v33/`). Nenhum episodio e nenhum motor do YouTube foi mexido.
+
 ## 26/12/2026: WORLDS 3D, V2.7 nasce candidata + TRAVA DE QUALIDADE
 - `mundos3d/v27/` + `testes/test_worlds27.py`: gigantes arredondados, gente pequena estilo anime, multidao arredondada, sons de estadio. V2.6 intacta; a estavel continua a V2.0.
 - `mundos3d/padrao/` + `testes/test_padrao.py`: Geladeira como minimo obrigatorio, com 6 quadros e numeros guardados. Vale para todo episodio novo do WORLDS 3D.
