@@ -21,6 +21,8 @@ um() { v=$1; q=$2; f=$P/Anton-Regular.ttf; case $v in 25|26|27) f=$P/FredokaPred
 if ! (cd lib && sha256sum --quiet -c $A/biblioteca.sha256 >/dev/null 2>&1); then
 for x in "18 cidade" "20g gigante" "22c TODOS" 20\ {casa,aula,mercado,lixo,gelo,mesa,soltas} 22\ {adocao,lar,bairro,parque,canil,arena,soltas} 23\ {vale,floresta,muralha,ceu,soltas} 24\ {rua,soltas} "26 predios" "25 soltas" 27\ {estadio,vestiario,grama,torso,peito,pernas,pe,cabeca,oficina,soltas} 30\ {escola,festa,jardim,soltas}; do echo $x; done | xargs -P 4 -L 1 bash -c 'um $0 $1'
 $PY $M/v20/arte20.py lib; cp $P/Anton-Regular.ttf lib/Anton.ttf; tar xJf $A/cenarios_fixos.tar.xz -C lib; fi; diz "cenarios"
+# padrao 3.5: elenco quadrado pronto (modelos e ossos) e kits de casa e festa
+( cd $F && sha256sum --quiet -c $A/padrao35.sha256 >/dev/null 2>&1 ) || tar xJf $A/padrao35.tar.xz -C $F; diz "padrao 3.5: $(cd $F && sha256sum -c $A/padrao35.sha256 2>/dev/null | grep -c ': OK') de $(wc -l <$A/padrao35.sha256) pecas identicas"
 python3 - <<P
 import json
 F="$F"; json.dump(dict(caixa="$A/caixa.sh",casa=F+"/casa",godot=F+"/Godot",blender=F+"/blender/blender",py=F+"/py/bin/python",ouvido=F+"/ouvido",lib=F+"/lib",trab="$T",fonte="$P/FredokaForte.ttf",imagem="arkidia:prod34",episodios=[]),open("$A/local.json","w"),indent=1)

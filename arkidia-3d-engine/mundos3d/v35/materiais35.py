@@ -22,6 +22,10 @@ COD = {
     "nariz35": "shader_type spatial; " + RUI + REL + TRI + VT + "void fragment(){ vec3 c = COLOR.rgb; ALBEDO = mix(c, c*vec3(1.05,.88,.82), .55); ROUGHNESS = .58; } " + MACIA,
 }
 
+LISO = lambda rug, spec, m=.06: CAB + "float m = n3(r,1.3); ALBEDO = c*(%.3f+%.3f*m); NORMAL = relevo(NORMAL, VERTEX, m*.0012, 1.); ROUGHNESS = %.2f; SPECULAR = %.2f; RIM = .10; RIM_TINT = .8;" % (1 - m * .5, m, rug, spec) + FIM
+QUAD = not __import__("os").environ.get("REAL35")                          # estilo quadrado: cor limpa e quina macia, sem trama, dobra nem fio
+if QUAD: COD.update({"pano35": LISO(.88, .18), "jaqueta35": LISO(.74, .28, .08), "canelado35": LISO(.90, .14), "jeans35": LISO(.86, .18, .14), "couro35": LISO(.50, .42), "borracha35": LISO(.64, .30), "cabelo35": LISO(.62, .26, .04)})
+
 
 def rosto35(l):
     """Mesmo rosto pintado de 24 numeros da V3.4; o ponto preto vira olho com branco, iris, palpebra e cilio. l = linhas do rosto5 (texto GDScript)."""
@@ -47,4 +51,7 @@ def rosto35(l):
     tr("mix(.082,.094,gr), mix(.097,.110,gr)", ".086, .094"); tr("mix(1.10,.62,gr)", ".80"); tr("float g = mix(.0056,.0128,gr)*(1.-.35*smoothstep(-.01,.04,bx));", "float g = .0098*(1.-.30*mulher)*(1.-.45*smoothstep(-.005,.045,bx));")
     tr("mix(.036,.046,gr)", ".041"); tr("mix(-.100,-.112,olhao) - f4.w))/mix(.74,1.04,olhao)", "-.116 - f4.w))/.86")
     tr("c = por(c, vec3(.075,.050,.052), cob(li, w)*.96);", "c = por(c, mix(pele*vec3(.50,.26,.24), vec3(.15,.060,.060), .55), cob(li, w)*.96); c = por(c, pele*vec3(.84,.56,.52), .55*(1.-step(.5,f4.z))*cob(max(abs(m.y-(base-hd)+.0125)-.0036, abs(m.x)-L*.46), w)); c = por(c, pele*.66, idade*.50*max(cob(seg(vec2(abs(p.x),p.y), vec2(.060,-.052), vec2(.083,-.100))-.0014,w),0.)*(1.-.0*idade));")
+    if QUAD:                                                                # olho maior e mais simples, sem prega, olheira nem poro; sobrancelha em bloco; barba de borda limpa
+        tr("vec2(.0365,.0455), gr)", "vec2(.0405,.0500), gr)"); tr("float pr = .0262*clamp(f1.x,.70,1.08);", "float pr = .0325*clamp(f1.x,.70,1.08);"); tr(".62*dentro_*cob(max(abs(q.y-topo_-.0125)", ".0*dentro_*cob(max(abs(q.y-topo_-.0125)"); tr(".50*dentro_*cob(max(abs(q.y+R.y*(1.-1.3*ri)", ".14*dentro_*cob(max(abs(q.y+R.y*(1.-1.3*ri)")
+        tr("c = por(c, pele*.62, .60*idade*", "c = por(c, pele*.72, .45*idade*"); tr(".55*idade*clamp(.35+ri", ".30*idade*clamp(.35+ri"); tr("float g = .0098*", "float g = .0128*"); tr("(.62+.60*gr_)", "(.90+.06*gr_)"); tr("*barba*.66)", "*min(1.,barba*1.15)*.74)")
     i = l.index("ALBEDO = mix(fundo_, c.rgb, c.a);"); return l[:i] + 'float m_ = texture(ruido, r.xy*1.6).r; fundo_ *= mix(vec3(.95,.90,.88), vec3(1.04,1.02,1.0), m_); fundo_ = mix(fundo_, fundo_*vec3(1.10,.80,.74), .30*step(UV2.x,-.05)*(smoothstep(.055,.0,length((abs(p.x)-.0 > 0. ? vec2(abs(p.x),p.y) : p)-vec2(.135,-.058))))); ALBEDO = mix(fundo_, c.rgb, c.a); ROUGHNESS = .60; } ' + MACIA + '",\n'

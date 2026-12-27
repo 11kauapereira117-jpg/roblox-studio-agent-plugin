@@ -2,8 +2,8 @@
   prod.py preparar | novo EP | voz EP | elenco EP | confere EP | mede EP [passo] | ver EP [auto|gancho|planos 3,7|quadros 0,45] [video]
   prod.py render EP [planos 3,7] [mesmo-elenco] | fecha EP | audita EP | etapa EP NOME | consumo EP [guardar] | pacote EP | abrir ARQUIVO | catalogo
   prod.py cenas EP (confere + mede + ver, fim da conversa 1) | entrega EP (confere + render + fecha + folha do video, conversa 2)"""
-import glob, hashlib, json, math, os, re, subprocess, sys, time
-AQ = os.path.dirname(os.path.abspath(__file__)); M = os.path.dirname(AQ); R = os.path.dirname(M); V = M + "/v34"; LOCAL = AQ + "/local.json"; MAX = 12
+import glob, hashlib, json, math, os, re, shutil, subprocess, sys, time
+AQ = os.path.dirname(os.path.abspath(__file__)); M = os.path.dirname(AQ); R = os.path.dirname(M); V = M + "/v34"; V35 = M + "/v35"; LOCAL = AQ + "/local.json"; MAX = 12
 L = json.load(open(LOCAL)) if os.path.exists(LOCAL) else {}
 FORA = ("olhar", "_")                                                       # chaves so da producao: nunca chegam ao motor, para nao invalidar bloco pronto
 def diz(*a): print(*a)
@@ -12,6 +12,7 @@ def curto(X, n=MAX):
     if len(X) > n: diz(f"  ... e mais {len(X) - n} (EP/log/)")
 def ler(f, p=None): return json.load(open(f)) if os.path.exists(f) else p
 def gravar(f, d): json.dump(d, open(f, "w"), ensure_ascii=False)
+def novo35(d): return any(q.endswith("35") for q in gente(d)) or any(k.endswith("35") for k in d.get("kits", []))      # episodio no padrao 3.5: pessoa ou kit terminado em 35
 def pasta(ep): return ep if os.path.isabs(ep) else L["trab"] + "/" + ep
 def roda(cmd, log, lim=3000, **amb):
     with open(log, "w") as g: r = subprocess.run(cmd, stdout=g, stderr=subprocess.STDOUT, timeout=lim, env=dict(os.environ, **amb))
@@ -83,15 +84,23 @@ def voz(P):
     if r: diz("ERRO voz:"); curto(o.strip().splitlines()[-4:]); return 1
     diz(open(P + "/falas_tempo.txt").read().strip()); return 0
 def gente(d): return sorted({g["q"] for p in d["planos"] for g in p.get("gente", {}).values()})
+def fonte35():
+    """Impressao digital do que gera os modelos 3.5: se mudar, o pacote pronto deixa de valer e a pessoa e refeita."""
+    h = hashlib.sha256(); [h.update(open(f, "rb").read()) for f in sorted(glob.glob(M + "/v*/gente*.py") + glob.glob(M + "/v*/corpo1*.py") + [V35 + "/quadrado35.py", V35 + "/base35.py"])]; return h.hexdigest()[:16]
+def pacote35(): f = L["lib"] + "/../elenco35/FONTE"; return os.path.exists(f) and open(f).read().strip() == fonte35()
 def elenco(P):
-    d = ler(P + "/ep.json"); N = gente(d); ex = P + "/gente_ep.py"; prog = ex if os.path.exists(ex) else V + "/gente34.py"; h = hashlib.sha256()
-    for f in sorted(glob.glob(M + "/v*/gente*.py") + glob.glob(M + "/v*/corpo*.py")) + ([ex] if prog == ex else []): h.update(open(f, "rb").read())
+    d = ler(P + "/ep.json"); N = gente(d); ex = P + "/gente_ep.py"; prog = ex if os.path.exists(ex) else V35 + "/gente35.py" if novo35(d) else V + "/gente34.py"; h = hashlib.sha256()
+    for f in sorted(glob.glob(M + "/v*/gente*.py") + glob.glob(M + "/v*/corpo*.py")) + ([ex] if prog == ex else []) + ([V35 + "/quadrado35.py"] if novo35(d) else []): h.update(open(f, "rb").read())
     K = f"{L['trab']}/_atores/{h.hexdigest()[:10]}"; os.makedirs(K, exist_ok=True); F = [n for n in N if not os.path.exists(f"{K}/{n}/atores.bin")]; Q = [F[i::4] for i in range(4) if F[i::4]]; pr = []
     def um(q):
         for n in q:
             t = f"{K}/{n}.novo"; r, o = roda([L["blender"], "-b", "--factory-startup", "--python-exit-code", "1", "-P", prog, "--", t, n], f"{P}/log/ator_{n}.log", 150)
             if r or not os.path.exists(t + "/atores.bin"): pr.append(f"{n}: " + (re.findall(r"^\w*Error.*", o, re.M) or ["falhou"])[-1])
             else: os.rename(t, f"{K}/{n}")
+    for n in F[:]:                                                          # modelo do padrao ja pronto no pacote: nao refaz
+        q = f"{L['lib']}/../elenco35/at_{n}"
+        if novo35(d) and prog != ex and pacote35() and os.path.exists(q + "/atores.bin"): shutil.copytree(q, f"{K}/{n}", dirs_exist_ok=True)
+    Q = [[n for n in q if not os.path.exists(f"{K}/{n}/atores.bin")] for q in Q]
     import threading; T = [threading.Thread(target=um, args=(q,)) for q in Q]; [t.start() for t in T]; [t.join() for t in T]
     if pr: diz("ERRO elenco:"); curto(pr); return 1
     velho = ler(P + "/lib/elenco.txt.json"); novo_ = [h.hexdigest()[:10], N]
@@ -223,10 +232,29 @@ def confere(P):
     for x in X: k = re.sub(r"[\d.]+", "#", re.sub(r"^\w+ +plano \d+ \([\d.]+ s\)", "", x)) if not x.startswith("ERRO") else x; J.setdefault(k, []).append(x)
     X = [v[0] + (f"  (+{len(v) - 1} iguais)" if len(v) > 1 else "") for v in J.values()]; X.sort(key=lambda x: not x.startswith("ERRO")); open(P + "/log/confere.txt", "w").write("\n".join(X)); e = sum(x.startswith("ERRO") for x in X); diz(f"{len(d['planos'])} planos, {d['dur']} s: {e} erros, {len(X) - e} avisos"); curto(X, max(MAX, min(e, 30))); return int(e > 0)
 def folha(P, nome, tam, Q, f, *mais):
-    O = f"{P}/t/{nome}"; subprocess.run(["rm", "-rf", O]); os.makedirs(O); r, o = roda(caixa("LIM=" + str(max(100, len(Q) // 2)), "bash", V + "/folha.sh", P + "/lib", O, tam, " ".join([f, *mais]), ",".join(map(str, Q))), f"{P}/log/{nome}.log", 1500); return O, [l for l in o.splitlines() if "ERR" in l]
+    d35 = ler(f); O = f"{P}/t/{nome}"; subprocess.run(["rm", "-rf", O]); os.makedirs(O); r, o = roda(caixa("LIM=" + str(max(100, len(Q) // 2)), "ARK_MEDE=" + (O + "/med" if nome == "mede" and novo35(d35) else ""), "bash", (V35 if novo35(d35) else V) + "/folha.sh", P + "/lib", O, tam, " ".join([f, *mais]), ",".join(map(str, Q))), f"{P}/log/{nome}.log", 1500); return O, [l for l in o.splitlines() if "ERR" in l]
 def sinais(P, origem, S):
     e = ler(P + "/estado.json"); e["sinais"] = [s for s in e["sinais"] if s[0] != origem] + [[origem, *s] for s in S]; gravar(P + "/estado.json", e)
+PE_CM, TRANCO_CM = 2.6, 16                                                  # limites do padrao 3.5: pe apoiado escorrega ate 2,6 cm por quadro; mao/cabeca sem salto acima de 16 cm por quadro ao quadrado
+def mede35(P):
+    """Padrao 3.5: todos os quadros, pe apoiado e trancos de cabeca e maos de cada pessoa."""
+    import numpy as np; d, f = limpo(P); m = ler(f); O_ = ("peE", "peD", "cabeca", "maoE", "maoD"); T = [round(p["t"] * 30) for p in d["planos"]] + [round(d["dur"] * 30)]
+    for p in m["planos"]: p["mede"] = [[k, o, [0, 0, 0]] for k, g in p.get("gente", {}).items() if g["q"].endswith("35") for o in O_]
+    fm = P + "/mede.json"; gravar(fm, m); O, er = folha(P, "mede", "90x160", list(range(T[-1])), fm); S = []; n = 0; pior = 0
+    for i in range(len(T) - 1):
+        D = [{(v[0], v[1]): np.array(v[2:5]) for v in json.loads(open(f"{O}/med_{q}").read().split(" ", 1)[1])} for q in range(T[i] + 1, T[i + 1] - 1) if os.path.exists(f"{O}/med_{q}")]
+        if len(D) < 5: continue
+        for k in {k for k, _ in D[0]}:
+            X = {o: np.array([x[k, o] for x in D if (k, o) in x]) for o in O_}; n += len(D)
+            for o in ("peE", "peD"):
+                y = X[o][:, 1]; c = (y[1:] < y.min() + .012) & (y[:-1] < y.min() + .012); z = 100 * np.linalg.norm(np.diff(X[o][:, [0, 2]], axis=0), axis=1) * c; pior = max(pior, z.max()) if y.min() < .25 else pior
+                if y.min() < .25 and z.max() > PE_CM: S.append([i, round((T[i] + 1 + int(z.argmax())) / 30, 2), f"{k}: pe apoiado escorrega {z.max():.1f} cm"])
+            for o in O_[2:]:
+                a = 100 * np.linalg.norm(np.diff(X[o], 2, axis=0), axis=1)
+                if a.max() > TRANCO_CM: S.append([i, round((T[i] + 2 + int(a.argmax())) / 30, 2), f"{k}: tranco em {o} ({a.max():.0f})"])
+    sinais(P, "contato", S); [os.remove(q) for q in glob.glob(O + "/q_*.png")]; diz(f"{n} medidas de corpo, pe pior {pior:.1f} cm, {len(S)} sinais" + (f"; {len(er)} erros do motor" if er else "")); curto(er[:3] + [f"plano {i} ({t} s) {x}" for i, t, x in S]); return int(bool(er) or not n)
 def mede(P, passo=6):
+    if novo35(ler(P + "/ep.json")): return mede35(P)
     sys.path[:0] = [V]; import regressao34; d, f = limpo(P); O, er = folha(P, "mede", "90x160", list(range(1, round(d["dur"] * 30), int(passo))), f, "--medir", "1"); A = regressao34.ler(O); X = {}
     for x in regressao34.contato(A):
         m = re.match(r"([\d.]+) s[,:] (.*)", x); t = float(m[1]) if m else 0.0; i = idx(d, t); k = (i, re.sub(r"[\d.]+ cm|\([\d.]+\)", "", m[2] if m else x).strip()); X.setdefault(k, []).append((t, x))
@@ -267,13 +295,13 @@ def render(P, *a):
     if "planos" in a:                                                       # so estes planos (todos os blocos deles)
         W = {int(i) for i in a[a.index("planos") + 1].split(",")}; sys.path[:0] = [M + "/v22"]; import render22; x = ["--so", ",".join(str(b[0]) for b in render22.blocos(ler(f)) if b[2] in W)]
     if "mesmo-elenco" in a: x += ["--so-cenas"]
-    r, o = roda(caixa("python3", V + "/render34.py", P + "/lib", f, P + "/fim", "1080x1920", "--np", "4", "--lote", "120", *x), P + "/log/render.log"); j = re.findall(r'^\{"blocos.*', o, re.M)
+    r, o = roda(caixa("python3", V35 + "/render35.py" if novo35(d) else V + "/render34.py", P + "/lib", f, P + "/fim", "1080x1920", "--np", "4", "--lote", "120", *x), P + "/log/render.log"); j = re.findall(r'^\{"blocos.*', o, re.M)
     if not j: diz("ERRO render:"); curto(o.strip().splitlines()[-3:]); return 1
     j = json.loads(j[-1]); diz(f"{j['blocos']} blocos: {j['do_cache']} prontos de antes, {j['blocos'] - j['do_cache']} desenhados; {j['quadros']} quadros em {j['total_s']:.0f} s"); er = j["erros"] + ["falta bloco " + str(b) for b in j["faltando"]]; curto(er, 5); return int(bool(er))
 def fecha(P):
     d, f = limpo(P); sys.path[:0] = [M + "/v22"]; import render22
     if len(glob.glob(P + "/fim/[0-9]*.mp4")) != len(render22.blocos(ler(f))) and render(P): return 1      # depois de "planos" faltam os outros blocos: voltam do cache
-    n = [P + "/narracao.flac"] if os.path.exists(P + "/narracao.flac") else []; r, o = roda([L["py"], M + "/v30/fecha30.py", f, P + "/fim", L["fonte"], P + "/final.mp4", *n], P + "/log/fecha.log"); j = re.findall(r'^\{"tela.*', o, re.M)
+    n = [P + "/narracao.flac"] if os.path.exists(P + "/narracao.flac") else []; r, o = roda([L["py"], V35 + "/som35.py" if novo35(d) else M + "/v30/fecha30.py", f, P + "/fim", L["fonte"], P + "/final.mp4", *n], P + "/log/fecha.log", CHORO35=",".join(map(str, (d.get("som") or {}).get("choro35", [2.2, d["dur"] - 1, d["dur"]])))); j = re.findall(r'^\{"tela.*', o, re.M)
     if r or not j: diz("ERRO fechamento:"); curto(o.strip().splitlines()[-3:]); return 1
     gravar(P + "/fecho.json", json.loads(j[-1])); return audita(P)
 def varre(v, d):
@@ -344,6 +372,7 @@ def catalogo():
     for f in sorted(glob.glob(L["lib"] + "/*.glb")):
         with open(f, "rb") as g: g.seek(12); n = int.from_bytes(g.read(4), "little"); g.read(4); j = json.loads(g.read(n))
         O[os.path.basename(f)[:-4]] = sorted({x["name"] for x in j["nodes"] if "mesh" in x and not x["name"].startswith("S_")})
+    C["pessoas35"] = re.findall(r'^    "(\w+35)": P35', open(V35 + "/gente35.py").read() + open(V35 + "/quadrado35.py").read(), re.M) + ["MAEM35", "TEOR35"]
     C["objetos"] = {k: v for k, v in O.items() if v}; open(AQ + "/catalogo.json", "w").write("{\n" + ",\n".join(json.dumps(k) + ": " + json.dumps(v, ensure_ascii=False) for k, v in C.items()) + "\n}\n"); diz({k: len(v) for k, v in C.items()}); return 0
 
 

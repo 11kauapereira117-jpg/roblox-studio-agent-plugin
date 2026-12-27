@@ -1,4 +1,5 @@
-# MUNDO DO TEO: manual de PRODUCAO (base V3.4). E so isto que se le para fazer episodio
+# MUNDO DO TEO: manual de PRODUCAO. Ler este e `PADRAO35.md` (personagens, atuacao, direcao, etapas com nota). Mais nada
+Episodio novo usa o padrao 3.5. A base V3.4 fica como reserva: pessoas sem `35` no nome.
 
 **Nao ler** em producao: memorias, codigo do motor, LEIA de versoes, episodios antigos, logs inteiros. Falta um nome? `grep '"gestos"' prod/catalogo.json` (ou mundos, rostos, pessoas, objetos, na_mao, sons, musicas, coisas). Falta um recurso? Resolver com o que existe; se nao der, anotar para o modo desenvolvimento e seguir.
 
@@ -6,9 +7,9 @@
 Esta e a conversa 1 (cenas, passos 0 a 4). Desenhar e entregar fica para a conversa 2, que le so `ENTREGA.md`. Se o usuario pedir tudo na mesma conversa, usar `P entrega EP` aqui mesmo.
 
 ## Roteiro de trabalho (meta: ate 20 passos). P = `python3 arkidia-3d-engine/mundos3d/prod/prod.py`
-0. Sessao nova: `ls CLAUDE.md arkidia-3d-engine` tem de existir; senao, `git fetch origin claude/experimento-hibrido-25d && git checkout claude/experimento-hibrido-25d`. Depois `bash arkidia-3d-engine/mundos3d/prod/instalar.sh` (2 min; repetido, 30 s ou menos): tem de terminar com "99 de 99 pecas identicas".
+0. Sessao nova: `ls CLAUDE.md arkidia-3d-engine` tem de existir; e `prod/PADRAO35.md` tambem; senao, `git fetch origin claude/epic-pasteur-lfm72m && git checkout claude/epic-pasteur-lfm72m`. Depois `bash arkidia-3d-engine/mundos3d/prod/instalar.sh` (2 min; repetido, 30 s ou menos): tem de terminar com "99 de 99" e "padrao 3.5: 41 de 41". Provar com `testa35.py` (1 min).
 1. `P preparar && P novo EP`; copiar a narracao; `voz/falas.txt` com `arquivo|texto exato`; `P voz EP` devolve cada frase com inicio e fim.
-2. Escrever `EP/ep.py` UMA vez, inteiro, usando `cam()`, `reacao()`, `reagem()`, `figurante()` de `v34/direcao34.py`; ele grava `EP/ep.json`. Rodar com `P confere EP` na mesma chamada; corrigir so com trocas pontuais no `ep.py`.
+2. Escrever `EP/ep.py` UMA vez, inteiro, copiando a forma de `v35/exemplo35.py` e usando `v35/presets35.py` (reserva: `v34/direcao34.py`); ele grava `EP/ep.json`. Rodar com `P confere EP` na mesma chamada; corrigir so com trocas pontuais no `ep.py`.
 3. `P cenas EP`: confere + mede + UMA folha (gancho, cenas complexas, climax e sinais), ja com a legenda no lugar. Defeito: juntar TODAS as correcoes numa troca so e `P ver EP planos 7,12`, so os mexidos.
 4. Previa do gancho so se o usuario quiser: `P render EP planos 0,1,2...`. Folha aprovada: `P pacote EP`, enviar o arquivo ao usuario e pedir para abrir uma conversa nova, anexar o arquivo e escrever "gerar e entregar". Encerrar.
 `P etapa EP historia` marca o fim de uma etapa sem comando (historia, cenas). Elenco e feito sozinho; pessoa ja feita e reaproveitada.
@@ -26,7 +27,7 @@ Esta e a conversa 1 (cenas, passos 0 a 4). Desenhar e entregar fica para a conve
 - Peca que pisca numa troca por tempo e legenda em cima de objeto preso ao tronco: ERRO antes de desenhar, com o valor sugerido. Objeto na mao ou no cenario ele nao ve: olhar na folha.
 
 ## ep.json
-Topo: `dur, planos, legendas [[ini,fim,"texto com *destaque*"]], som, voz, kits, estilo_legenda, porta, desenhos, regra {diz, prova:[chave que esta no plano 0]}`. So da producao: `olhar:[segundos do climax]`. Copiar `kits`, `estilo_legenda`, `porta`, `desenhos` de `v34/modelo34.json`. `voz` = abertura da boca, 0 a 1, 30 por segundo.
+Topo: `dur, planos, legendas [[ini,fim,"texto com *destaque*"]], som, voz, kits, estilo_legenda, porta, desenhos, regra {diz, prova:[chave que esta no plano 0]}`. So da producao: `olhar:[segundos do climax]`. `kits`, `estilo_legenda` e `porta`: iguais aos de `exemplo35.py`. `voz` = abertura da boca, 0 a 1, 30 por segundo.
 Plano: `t, mundo, camera, gente{}, desfoque .45, nivel "A" ou "B", coisas [[nome,x,y,z,giro,escala]], fx [{nome,em,t,n,r,e,cor}] (1 por plano), move {k:{peca,chaves}}, plateia, limite`. Dentro do plano o tempo comeca em 0.
 Pessoa: `q` nome do elenco; `em` [x,z] ou [[t,x,z]...]; `giro` graus; `y` do chao; `esc`; `faz`, `sente`, `olha` = valor ou [[t,valor,transicao]]; `olha` aceita ponto, "lente" ou "k.cabeca"; `foco` quem importa; `ouve` boca fechada; `segura` ver `na_mao` no catalogo; `toca [[ini,fim,"D",[x,y,z]]]`; `num` contador sobre a cabeca; `senta`, `danca`, `preso`; `perna`+`fase`+`modo` andar de joelhos.
 Som: `{auto, ambiente, musica [[ini,fim,nome,vol .15 a .24]], sons [[t,nome,vol,lado,tom]], silencio}`; ate 1 efeito a cada 2 s sem contar passos; efeito conhecido no maximo 1 a cada 8 s.
@@ -37,7 +38,7 @@ Quadro 0: fato impossivel ja acontecendo, alguem se mexendo. Primeiro corte ate 
 Olho humano obrigatorio (a maquina nao ve): roupa furando, mao no rosto, rosto cortado, piada que nao se entende. Dizer o que nao foi visto em movimento nem ouvido.
 
 ## Detalhes aprovados
-Elenco: TEO, CAMILA, DUDU, BRUNA, JULIA, NAMORADO, PORTEIRO; `_F` roupa de festa; `_J` com joelheira. Carro: `esc .82`; plateia da escola `esc .80`, lente ate 35; terno nunca quase preto; maos dadas a distancia original. Contador legivel acima da cabeca, nunca objeto gigante. Mundos ja iluminados: usar pelo nome; `ambiente` so para pedir outra hora do dia.
+Elenco da reserva V3.4: TEO, CAMILA, DUDU, BRUNA, JULIA, NAMORADO, PORTEIRO; `_F` roupa de festa; `_J` com joelheira. Carro: `esc .82`; plateia da escola `esc .80`, lente ate 35; terno nunca quase preto; maos dadas a distancia original. Contador legivel acima da cabeca, nunca objeto gigante. Mundos ja iluminados: usar pelo nome; `ambiente` so para pedir outra hora do dia.
 Legenda: FredokaForte 92, menta `76E6BC`, contorno `111111`, margem 330, 1 linha de 2 a 4 palavras. Musica muda com a emocao, 1 s de silencio na revelacao.
 Roteiro: um problema que piora em etapas; responder uma pergunta abrindo outra; humor brasileiro; objeto apresentado antes resolve; virada muda o sentido do comeco; piada depois da solucao, sem moral nem pedido de curtida.
 

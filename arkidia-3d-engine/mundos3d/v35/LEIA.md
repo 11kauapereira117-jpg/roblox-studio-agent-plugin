@@ -30,4 +30,7 @@ Cuidados: `corpo` usa o personagem parado (`em` fixo); quem anda e o quadril. Ro
 - `barba=0..1` em `T35` pinta a barba no rosto e no maxilar. `FILHO35` mais alto, largo e com barba curta.
 - `som35.py`: tempos da trilha em `CHORO35=vira,para,acaba` (segundos).
 
+## Estilo quadrado e presets
+`quadrado35.py` da forma de bloco a todo o elenco sobre o mesmo esqueleto (`REAL35=1` devolve o estilo de fios e dobras); `presets35.py` tem cameras, luzes e interacoes; `exemplo35.py` e a cena de teste. Uso em producao: `prod/PADRAO35.md`.
+
 Direcao de cena, portal que mexe na sala e recursos da previa de 8 s: ver `DIRECAO.md` (candidata).
