@@ -75,29 +75,32 @@ def cabelo35(q, c, por):
             for i in range(n):
                 a = np.pi * (.03 + .94 * (i + .5 * j) / (n - 1 + .5)); x, y = np.cos(a), np.sin(a); f = (abs(x) ** 2.6 + abs(y) ** 2.6) ** (-1 / 2.6); X = lambda o, z_: (x * f * (cw / 2 + o), y * f * (cd_ / 2 + o) + .004, Z0 + z_)
                 m([X(.006, z + .11 - .07 * j), X(.026, z + .03 - .07 * j), X(.010 + abre_, z - comp - .05 * j + r.uniform(-.015, .015))], l, .017, .92, solto, raiz=.8, claro=1.05)
-    if q == "teo35":                                                        # laterais baixas, massa alta jogada para o lado, franja caindo na testa: a silhueta do Teo
-        calota(por, c, .325, .150, .085, .013, .92); nuca(13, .085, .262, .027, niveis=2)
-        for y0 in np.linspace(1.04, -.30, 6):                                # fileiras de tras para a frente, cada uma cobrindo a raiz da anterior
-            for i, x0 in enumerate(np.linspace(-.86, .74, 6)):
-                a = pt(x0 + r.uniform(-.05, .05), y0 + r.uniform(-.06, .06), -.012); h = .085 + .055 * (1 - abs(x0)) + .035 * (y0 < .2); v = r.uniform(-.02, .02)
-                m([a, a + V(.02 + v, -.015 + .06 * (y0 > .5), h + .02), a + V(.115 + v, -.045 + .09 * (y0 > .5), h * .80 + r.uniform(-.015, .03))], .040, .026, 1.0, .8, torce=r.uniform(-.3, .3))
-        for x0, dx, dy, h, comp, l in ((-.80, .10, -.055, .085, -.010, .042), (-.52, .13, -.080, .110, -.035, .046), (-.22, .15, -.095, .120, -.060, .048), (.08, .14, -.090, .115, -.072, .046), (.38, .11, -.070, .095, -.066, .042), (.66, .07, -.045, .070, -.050, .036)):
-            a = pt(x0, -.80, -.030); m([a, a + V(.012, -.062, h + .030), a + V(dx * .7, dy - .02, h + .01), a + V(dx, dy - .012, comp)], l, .028, 1.06, 1.0, n=17, claro=1.34, abre=.8)          # topete em S
-        for x0 in np.linspace(-.90, .86, 8): a = pt(x0, -.90, -.040); m([a, a + V(.012, -.026, .055), a + V(.040, -.010, .095), a + V(.085, .055, .085)], .034, .016, 1.0, .5)      # raiz da frente: nasce na testa e sobe
-        for x0, z0_, dz in ((-.62, -.02, -.120), (-.36, .0, -.135)): a = pt(x0, -.86, z0_); m([a, a + V(-.012, -.055, .015), a + V(.030, -.060, dz)], .024, .013, 1.0, 1.0, claro=1.25)          # dois fios fora do lugar
-        for s in (1, -1):                                                   # lateral: mechas curtas penteadas para tras, coladas, da tempora ate a orelha
-            for y, z_, cp in ((-.128, .285, .085), (-.095, .270, .105), (-.060, .262, .125), (-.028, .285, .070), (.006, .290, .060), (.040, .290, .065)): m([(s * (cw / 2 + .002), y, Z0 + z_ + .04), (s * (cw / 2 + .017), y + .012, Z0 + z_ - .01), (s * (cw / 2 + .006), y + .034, Z0 + z_ - cp)], .025, .012, .95, 0, raiz=.8, claro=1.05)
+    if q == "teo35":                                                        # penteado para o lado: mechas largas e paralelas, em camadas, franja inteira caindo na mesma direcao
+        calota(por, c, .325, .150, .085, .030, .84); nuca(13, .085, .262, .028, niveis=2)
+        for k, y0 in enumerate(np.linspace(1.00, -.42, 6)):                  # camadas de tras para a frente
+            for i, x0 in enumerate(np.linspace(-.92, .70, 6)):
+                a = pt(x0 + r.uniform(-.015, .015), y0 + .05 * (i % 2), -.010); tr_ = .07 * (y0 > .4); h = (.074 + .040 * (1 - abs(x0 + .1)) + .012 * (k > 2)); b = a + V(.165, -.035 + tr_, 0); b[2] = min(b[2], a[2]) + (.052 if x0 < .45 else .012)
+                m([a, a + V(.035, -.018 + tr_ * .5, h), a + V(.110, -.030 + tr_, h * .98), b], .046, .024, 1.0, .55, n=14, abre=.9, torce=.10, claro=1.24)
+        for i, x0 in enumerate((-.80, -.52, -.24, .04, .32, .60)):           # franja: nasce na esquerda, sobe um pouco e cai para a direita, cada mecha encostada na outra
+            a = pt(x0, -.82, -.026); q_ = i / 5; m([a, a + V(.022, -.048, .082 - .018 * q_), a + V(.098, -.080, .070 - .030 * q_), a + V(.150 - .035 * q_, -.066 + .012 * q_, -.030 - .030 * np.sin(np.pi * q_))], .047, .024, 1.04, .8, n=18, claro=1.26, abre=.95)
+        for s in (1, -1):                                                   # lateral curta, penteada para tras
+            for y, z_, cp in ((-.128, .285, .075), (-.095, .275, .095), (-.060, .268, .115), (-.028, .285, .070), (.006, .290, .060), (.040, .290, .065)): m([(s * (cw / 2 + .002), y, Z0 + z_ + .04), (s * (cw / 2 + .016), y + .012, Z0 + z_ - .01), (s * (cw / 2 + .006), y + .034, Z0 + z_ - cp)], .027, .012, .95, 0, raiz=.8, claro=1.05)
     elif q == "pai35":                                                      # o mesmo cabelo dezoito anos depois: entradas fundas, penteado para tras, grisalho na lateral
         calota(por, c, .358, .150, .085, .012, .92); nuca(13, .085, .262, .027)
         for y0 in np.linspace(1.0, -.30, 6):
-            for x0 in np.linspace(-.84, .74, 6): a = pt(x0 + r.uniform(-.05, .05), y0, -.012); h = .055 + .030 * (1 - abs(x0)); m([a, a + V(.02, -.008 + .05 * (y0 > .5), h + .012), a + V(.095, .030 + .06 * (y0 > .5), h * .70 + r.uniform(-.012, .018))], .040, .022, 1.0, .5)
-        for x0, y0 in ((-.52, -.62), (-.34, -.84), (-.12, -.92), (.10, -.92), (.30, -.84), (.50, -.64)): a = pt(x0, y0, -.034); m([a, a + V(.006, -.045, .070), a + V(.045, -.010, .125), a + V(.100, .075, .095)], .040, .022, 1.05, .6)
+            for x0 in np.linspace(-.84, .66, 6): a = pt(x0 + r.uniform(-.015, .015), y0, -.012); h = .055 + .030 * (1 - abs(x0)); m([a, a + V(.02, -.008 + .05 * (y0 > .5), h + .012), a + V(.115, .040 + .05 * (y0 > .5), min(.030, h * .4) - .035 * max(0, x0 - .35))], .044, .022, 1.0, .35)
+        for x0, y0 in ((-.52, -.62), (-.34, -.84), (-.12, -.92), (.10, -.92), (.30, -.84), (.50, -.64)): a = pt(x0, y0, -.034); m([a, a + V(.006, -.045, .070), a + V(.045, -.005, .100), a + V(.105, .085, .050)], .040, .022, 1.05, .6)
         for s in (1, -1):
             for y, z_ in ((-.055, .24), (-.015, .25), (.03, .25)): m([(s * (cw / 2 + .004), y, Z0 + z_), (s * (cw / 2 + .016), y + .015, Z0 + z_ - .05), (s * (cw / 2 + .008), y + .02, Z0 + z_ - .11)], .020, .009, 1.0, 0, "8E8078", raiz=.9, claro=1.1)
     elif q == "curto35":                                                    # degrade com o topo texturizado
         calota(por, c, .262, .125, .04, .034, .70)
         for y0 in np.linspace(.85, -.85, 7):
             for x0 in np.linspace(-.80, .80, 6): a = pt(x0 + r.uniform(-.08, .08), y0, -.012); d = r.uniform(-.045, .045); m([a, a + V(d * .4, -.012, .045), a + V(d, -.040, .055 + r.uniform(0, .02))], .032, .020, 1.0, .25)
+    elif q == "careca35":                                                   # sobrou so a lateral, e quatro fios fazendo o que podem
+        nuca(15, .10, .20, .032)
+        for s in (1, -1):
+            for y in (-.085, -.05, -.015, .02, .05): m([(s * (cw / 2 + .002), y, Z0 + .27), (s * (cw / 2 + .018), y + .012, Z0 + .21), (s * (cw / 2 + .006), y + .03, Z0 + .13)], .026, .012, .95, 0, raiz=.85, claro=1.05)
+        for i, y0 in enumerate((-.50, -.28, -.05, .18)): a = pt(-.86, y0, -.02); b = pt(.62, y0 + .1, .004); m([a, a + V(.06, 0, .085), b + V(-.12, 0, .045), b], .013, .006, 1.0, .4, n=18, abre=.9)
     elif q == "black35":                                                    # crespo cheio em cachinhos, com faixa opcional
         calota(por, c, .30, .13, .02, .030, .55); B = []
         for i in range(190):
@@ -297,6 +300,7 @@ T35 = {
     "MAEM35": None,
     "CAMILA35": P35("94603F", ("coque35", "452C22"), "camiseta", "2F6F78", "7A3B4C", "F1E8D6", camisa="2F6F78", estampa=[(.93, 1.00, "E9B44C")], friso="E9B44C", perna=1.18, largo=.92, grosso=.86, queixo=.86, brinco=1, nariz=.90, iris="3A2414", mulher=1),
     "DUDU35": P35("C78C60", ("curto35", "7A4A28"), "polo", "5F8450", "A08A62", "3C3440", camisa="5F8450", gola="EFE6D2", friso="E9E2D2", baixo="bermuda", largo=1.20, grosso=1.16, barriga=.050, perna=1.04, queixo=1.0, nariz=1.15, oculos="2E2A30", iris="3E4E2A"),
+    "DUDUF35": P35("C78C60", ("careca35", "6A4630"), "polo", "5F8450", "A08A62", "3C3440", camisa="5F8450", gola="EFE6D2", friso="E9E2D2", baixo="bermuda", largo=1.32, grosso=1.40, barriga=.105, perna=1.16, braco=1.08, queixo=1.04, nariz=1.30, oculos="2E2A30", iris="3E4E2A", idade=.95, barba=.35),      # o filho do Dudu
     "BRUNA35": P35("E2B08C", ("longo35", "9A6430"), "camiseta", "8E5A86", "3E5476", "EDE6D8", camisa="8E5A86", friso="E9B44C", perna=1.16, largo=.92, grosso=.86, queixo=.87, nariz=.88, iris="4E6A4A", mulher=1),
     "NEGO35": P35("6E4630", ("black35", "1E1614"), "camiseta", "D8A23C", "3A3F52", "C8443A", camisa="D8A23C", friso="EFE9DC", estampa=[(.86, .90, "EDE6D8"), (.94, .98, "EDE6D8")], perna=1.20, queixo=.92, nariz=1.15, iris="2A1C14"),
     "SEUZE35": P35("C08A66", ("grisalho35", "BDB6AC"), "social", "C9B78E", "5A4E44", "4A3426", camisa="C9B78E", baixo="social", sapato="social", manga_curta=1, barriga=.055, largo=1.08, perna=1.06, idade=1.0, nariz=1.25, oculos="6A5A44", iris="3A2A1E")}

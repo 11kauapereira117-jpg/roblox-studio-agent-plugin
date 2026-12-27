@@ -81,3 +81,23 @@ def quica(p0, v0, t0, fim, raio=.105, chao=.062, fps=30, e=.55):            # bo
             v[1] -= 9.8 * h; p = p + v * h; a[1] += math.degrees(v[2] * h / raio); a[2] -= math.degrees(v[0] * h / raio)
             if p[1] < chao + raio: p[1] = chao + raio; v[1] = -v[1] * e if v[1] < -.4 else 0; v[[0, 2]] *= .90 if v[1] else .9985
     return K
+# ---------- V3.5b: portal e abraco
+def sai_do_portal(t, bate=.80):                                             # atravessa em t, dois passos tortos, bate o quadril no movel em t+.50 e apoia as maos; bate = distancia do quadril ate o movel
+    B = bate
+    return [k(t - .30, quadril=[0, .60, -.50], gira=[0, 0, 0], peE=[.12, 0, -.50, 0, 4], peD=[-.12, 0, -.60, 0, -4]),
+            k(t, quadril=[0, .60, -.16], gira=[10, 6, 0], torso=[8, -10, 0], cabeca=[-6, 0, 0], uarmE=[-66, 0, 34], farmE=[-40, 0, 0], maoE=[-30, 0, 0], uarmD=[28, 0, -30], farmD=[-50, 0, 0], maoD=[0, 0, 0], peE=[.12, .16, .12, -16, 4], peD=[-.12, .02, -.42, 26, -4]),
+            k(t + .17, quadril=[.02, .575, B * .38], gira=[16, -6, 4], torso=[18, 10, 5], cabeca=[-16, 0, -5], uarmE=[-58, 0, 76], farmE=[-24, 0, 0], maoE=[-40, 0, 0], uarmD=[-40, 0, -88], farmD=[-24, 0, 0], maoD=[-40, 0, 0], peE=[.13, 0, B * .55, 0, 6], peD=[-.12, .10, B * .05, 40, -4]),
+            k(t + .34, quadril=[.0, .57, B * .78], gira=[18, 0, -3], torso=[26, 0, -3], cabeca=[-26, 0, 3], uarmE=[-92, 0, 36], farmE=[-26, 0, 0], maoE=[-50, 0, 0], uarmD=[-92, 0, -36], farmD=[-26, 0, 0], maoD=[-50, 0, 0], peE=[.13, .01, B * .55, 20, 6], peD=[-.14, .06, B * .80, -14, -8]),
+            k(t + .50, quadril=[.0, .565, B], gira=[20, 0, 0], torso=[34, 0, 0], cabeca=[-30, 0, 0], uarmE=[-76, 0, 20], farmE=[-24, 0, 0], maoE=[-56, 0, 0], uarmD=[-76, 0, -20], farmD=[-24, 0, 0], maoD=[-56, 0, 0], peE=[.13, .04, B * .55, 34, 6], peD=[-.14, 0, B * .96, 0, -8]),
+            k(t + .64, quadril=[.0, .55, B - .01], gira=[24, 0, 0], torso=[42, 0, 0], cabeca=[-44, 0, 0], uarmE=[-74, 0, 24], farmE=[-40, 0, 0], maoE=[-60, 0, 0], uarmD=[-74, 0, -24], farmD=[-40, 0, 0], maoD=[-60, 0, 0], peE=[.13, .06, B * .60, 40, 6], peD=[-.14, 0, B * .96, 0, -8]),
+            k(t + 1.0, quadril=[.0, .60, B - .04], gira=[8, 0, 0], torso=[14, 0, 0], cabeca=[-18, 0, 0], uarmE=[-34, 0, 20], farmE=[-30, 0, 0], maoE=[-30, 0, 0], uarmD=[-34, 0, -20], farmD=[-30, 0, 0], maoD=[-30, 0, 0], peE=[.13, 0, B * .92, 0, 6], peD=[-.14, 0, B * .96, 0, -8])]
+def abraca_erguendo(t, sobe=.15):                                           # dois elencos: (quem abraca, quem e abracado). Fecha em t, ergue em t+.28, sacode
+    A = dict(uarmE=[-70, 0, -10], farmE=[-52, 0, -52], uarmD=[-70, 0, 10], farmD=[-52, 0, 52]); pe1 = dict(peE=[.17, 0, .10, 0, 12], peD=[-.17, 0, -.12, 0, -14])
+    a = [k(t - .22, quadril=[0, .59, -.16], gira=[4, 0, 0], torso=[8, 0, 0], cabeca=[0, 0, 0], uarmE=[-72, 0, 42], farmE=[-24, 0, 0], uarmD=[-72, 0, -42], farmD=[-24, 0, 0], peE=[.16, 0, .02, 0, 10], peD=[-.16, .03, -.30, 18, -10]),
+         k(t, quadril=[0, .545, .0], gira=[8, 0, 0], torso=[14, 0, 0], cabeca=[-4, 0, 12], **A, **pe1), k(t + .28, quadril=[0, .605, -.03], gira=[-7, 0, 0], torso=[-9, 0, 0], cabeca=[4, 0, 16], **A, **pe1)]
+    b = [k(t - .22, quadril=[0, .62, -.04], gira=[-6, 0, 0], torso=[-8, 0, 0], cabeca=[-4, 0, 0], uarmE=[-30, 0, 24], farmE=[-60, 0, 0], maoE=[-40, 0, 0], uarmD=[-30, 0, -24], farmD=[-60, 0, 0], maoD=[-40, 0, 0], peE=[.13, 0, .02, 0, 8], peD=[-.13, 0, -.06, 0, -8])]
+    rig = dict(uarmE=[-6, 0, 26], farmE=[-26, 0, 0], maoE=[-46, 0, 20], uarmD=[-6, 0, -26], farmD=[-26, 0, 0], maoD=[-46, 0, -20])
+    b += [k(t, quadril=[0, .625, .0], gira=[0, 0, 0], torso=[0, 0, 0], cabeca=[-6, 0, -8], **rig, peE=[.10, 0, .02, 0, 6], peD=[-.10, 0, -.02, 0, -6]), k(t + .28, quadril=[0, .62 + sobe, .03], gira=[7, 0, 0], torso=[-3, 0, 0], cabeca=[-8, 0, -10], **rig, peE=[.09, sobe + .015, .03, 30, 6], peD=[-.09, sobe + .025, -.02, 36, -6])]
+    for i in range(4):
+        q = t + .46 + .17 * i; s = (-1) ** i; a.append(k(q, quadril=[.022 * s, .60, -.03], gira=[-7, 0, 5 * s], torso=[-9, 7 * s, 0], cabeca=[4, 0, 16], **A, **pe1)); b.append(k(q, quadril=[-.022 * s, .62 + sobe + .01 * s, .03], gira=[7, 0, -5 * s], torso=[-3, -4 * s, 0], cabeca=[-8, 0, -10 - 3 * s], **rig, peE=[.09 - .05 * s, sobe + .02, .03 + .06 * s, 30 + 8 * s, 6], peD=[-.09 - .05 * s, sobe + .03, -.02 - .06 * s, 36 - 8 * s, -6]))
+    return a, b

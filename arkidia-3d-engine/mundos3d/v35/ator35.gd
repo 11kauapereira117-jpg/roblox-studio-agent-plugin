@@ -72,7 +72,7 @@ func solto35(t: float, _R: Dictionary) -> void:
 	var ac := func(z: float) -> Vector3: var a := lugar(z) + Vector3(0, altura(z)[0], 0); var b := lugar(z - .08) + Vector3(0, altura(z - .08)[0], 0); var c := lugar(z + .08) + Vector3(0, altura(z + .08)[0], 0); return (a * 2 - b - c) / .0064
 	var g: float = no("g", t); var a_: Vector3 = Basis(Vector3.UP, -g) * (ac.call(t - .05) as Vector3) * .011; var f: float = no("f", t) * TAU; var m := macio(.1, .8, no("v", t)); var c := macio(1.7, 3.0, no("v", t))
 	var b := -.05 * cos(2 * f - 2.2) * m * (1 + c) - .10 * c; var v35 := Vector3(clampf(-a_.z + atraso.x * 1.3 + b + clampf(a_.y, -.35, .35), -.45, .45), clampf(atraso.y * .9, -.5, .5), clampf(a_.x + atraso.z * 1.2 - atraso.y * .25, -.40, .40))
-	GIR35.tufo = Quaternion.from_euler(v35 * .55); GIR35.tufo2 = Quaternion.from_euler(v35 * 1.0)
+	GIR35.tufo = Quaternion.from_euler(v35 * .32); GIR35.tufo2 = Quaternion.from_euler(v35 * .62)
 	for l in ["E", "D"]:
 		var s := 1.0 if l == "E" else -1.0; var sobe: float = clampf(-(p["coxa" + l].basis.get_euler().x) - .55, 0, 1.0); var cx: float = p.torso.basis.get_euler().x
 		GIR35["aba" + l] = Quaternion.from_euler(Vector3(clampf(-.55 * sobe - maxf(0, cx) * .35 - .05 * sin(f + (0.0 if l == "E" else PI)) * m - a_.z * .5, -.75, .12), 0, s * clampf(.05 * c + .10 * sobe + a_.x * .4, -.12, .25)))
