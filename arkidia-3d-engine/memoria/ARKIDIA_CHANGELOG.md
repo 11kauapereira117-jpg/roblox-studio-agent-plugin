@@ -1,7 +1,7 @@
 # Mudancas dos motores (mais nova primeiro)
 
-## 27/12/2026: WORLDS 3D, V3.4 nasce candidata (AGUARDA APROVACAO DA PREVIA)
-- `mundos3d/v34/` + `testes/test_worlds34.py`: andar de joelhos com apoio preso, levantar com peso, vida nas poses e no olhar, reacao olho-rosto-corpo, 11 enquadramentos com nome, 8 acoes de figurante, linha de limite discreta, calcados e roupas novos, conferencia de gancho e regua de contato e imagem. Uso: `v34/LEIA.md`.
+## 27/12/2026: WORLDS 3D, V3.4 APROVADA: base de producao do Mundo do Teo
+- `mundos3d/v34/` + `testes/test_worlds34.py`: andar de joelhos com apoio preso, levantar com peso, vida nas poses e no olhar, reacao olho-rosto-corpo, 11 enquadramentos com nome, 8 acoes de figurante, linha de limite discreta, calcados e roupas novos, conferencia de gancho e regua de contato e imagem. Uso: `v34/LEIA.md`. `biblioteca.sh` refaz cenarios e elenco; letras em `fontes/`; cena modelo sem narracao.
 - V3.3 intacta (ponto de volta: commit 20bf33c, pasta `v33/`). Nenhum episodio e nenhum motor do YouTube foi mexido.
 
 ## 26/12/2026: WORLDS 3D, V2.7 nasce candidata + TRAVA DE QUALIDADE

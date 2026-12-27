@@ -111,3 +111,4 @@ WORLDS 3D V2.7: vidro, agua e rede TRANSPARENTES somem, porque o desfoque copia 
 - 26/12/2026 `ARKIDIA_WORLDS_3D`: "SCRIPT ERROR: disco cheio" no meio do render deixa blocos faltando e o fechamento recusa o arquivo. Solucao: apagar sobras proprias e repetir com `--lote 120`; os blocos prontos vem do cache.
 
 WORLDS 3D V3.4: pessoa de perna longa flutuando 30 cm -> `perna` da malha diferente da cena; `regressao34.py contato` reprova. Calca furando a barra do casaco -> topo da calca afinado em `gente34.py`; a regua NAO ve isso, olhar a folha. Joelheira rasgada ao esticar a perna -> peca da perna so desce, nao estica.
+Letra das legendas e das placas dos predios so existia na maquina -> agora em `fontes/` com licenca. Kits 25 e 26 usam `FredokaPredios.ttf`; os outros, `Anton-Regular.ttf`: letra trocada muda as placas.

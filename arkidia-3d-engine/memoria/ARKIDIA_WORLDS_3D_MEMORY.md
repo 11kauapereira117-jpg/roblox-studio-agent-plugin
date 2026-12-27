@@ -3,7 +3,7 @@
 Visual APROVADO pelo usuario em 24/12/2026 para o primeiro teste comercial. Versao `ARKIDIA_WORLDS_3D_V1.0_STABLE`, commit `54ebea1eefc37a3359b4e306d566f45b8a77858e`, ramo `claude/experimento-hibrido-25d` (nunca apagar nem reescrever).
 Motor em `mundos3d/` (comandos no `LEIA.md`). Historico visual e cores de referencia: `ARKIDIA_SHORTS_3D_MEMORY.md`, secao WORLDS 3D.
 
-**VERSAO ESTAVEL ATUAL: V2.0**, commit `9bc9d9acea592b9777d7361d693da513ca4b38da` (episodio da validade, aprovado VISUALMENTE em 25/12/2026; aprovacao definitiva depende de o usuario conferir audio e fluidez). A V1.5 e a anterior:
+**VERSAO ESTAVEL ATUAL: V3.4** (27/12/2026, base de producao do Mundo do Teo; `mundos3d/v34/LEIA.md`). A V2.0 abaixo e historico:, commit `9bc9d9acea592b9777d7361d693da513ca4b38da` (episodio da validade, aprovado VISUALMENTE em 25/12/2026; aprovacao definitiva depende de o usuario conferir audio e fluidez). A V1.5 e a anterior:
 
 V1.5, commit `ec5bea6bd91baee3ba65a898ff2b39e8cd65a33b` (episodio da pia, aprovado em 25/12/2026). Tudo abaixo que cite V1.0 ou V1.1 como estavel e historico.
 
@@ -312,7 +312,9 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - EP10 completo entregue para avaliacao (61 planos, 3321 quadros): 32 min do pedido ao MP4. Render cheio 999 s; refazer 14 planos 234 s; fechar 109 s. Nao publicado.
 - Gargalo: disco cheio parou a primeira correcao (cerca de 6 min perdidos). Com menos de 1 GB livre usar `--lote 120`. Proposta: checar espaco livre antes do render.
 
-## V3.4 (27/12/2026, candidata): ler `mundos3d/v34/LEIA.md` antes de episodio novo
+## V3.4 (27/12/2026, APROVADA): ler `mundos3d/v34/LEIA.md` antes de episodio novo
 - Usuario pediu consolidar o teste de 8 s: peso, contato, reacao, angulos, figurantes, efeito discreto, calcados, gancho. Pediu previa e que nenhum episodio pronto fosse mexido.
 - Medido: 240 quadros em 1080x1920 em 118 a 129 s; regua de contato (80 quadros) em 10 a 20 s; 382 medidas dentro da regua. Desfoque .8 deixou a nitidez abaixo da Geladeira; .45 resolveu.
 - Vistos so de longe ou nao vistos em close: chinelo34, avental34, colete34, meia34.
+- Usuario aprovou como base: nao reconstruir o motor, episodios finalizados intactos, esforco em historias novas; melhorar aos poucos corpo, expressao, contato e primeiro segundo (escada no `LEIA.md`).
+- Biblioteca refeita do zero em 10 s: 29 arquivos identicos byte a byte aos da previa aprovada.

@@ -1,5 +1,5 @@
 """V3.4: V3.3 intacta por baixo; corpo, direcao e regua reprovam os defeitos que ja aconteceram."""
-import ast, copy, os, subprocess, sys, tempfile, unittest
+import ast, copy, json, os, subprocess, sys, tempfile, unittest
 A = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mundos3d", "v34")); sys.path.insert(0, A)
 import direcao34 as D, regressao34 as R
 def ep():
@@ -35,6 +35,12 @@ class V34(unittest.TestCase):
         d = ep(); d["planos"][2]["gente"]["p"] = dict(q="P", em=[3, 0], faz="solto", sente="calmo"); self.assertIn("parado sem acao: p", erros(d))
         d = ep(); d["planos"][2]["gente"]["z"] = dict(copy.deepcopy(d["planos"][2]["gente"]["f"]), q="Z"); self.assertIn("identico", erros(d))
         d = ep(); d["planos"][1]["fx"] = [{}, {}]; self.assertIn("efeito visual", erros(d))
+    def test_base_aprovada_se_refaz(self):
+        F = A + "/../../fontes/"
+        for f in ("FredokaForte.ttf", "FredokaPredios.ttf", "Anton-Regular.ttf", "OFL-Fredoka.txt"): self.assertTrue(os.path.getsize(F + f))
+        self.assertEqual(subprocess.run(["bash", "-n", A + "/biblioteca.sh"]).returncode, 0); b = open(A + "/biblioteca.sh").read(); m = json.load(open(A + "/modelo34.json"))
+        for k in m["kits"]: self.assertIn(k[:-2], b)
+        self.assertEqual(erros(m), ""); self.assertNotIn("voz", m); self.assertLessEqual(json.load(open(A + "/regua34.json"))["contato"]["pe"], .012)
     def test_reacoes_nunca_iguais(self):
         x = [D.reacao(.3, "bravo", n, "c.cabeca", [0, 1, 0]) for n in range(4)]; self.assertEqual(len({r["faz"][1][1] for r in x}), 4); self.assertEqual(len({r["olha"][1][0] for r in x}), 4)
         for r in x: self.assertLess(r["olha"][1][0], r["sente"][1][0]); self.assertLess(r["sente"][1][0], r["faz"][1][0])      # olho, rosto, corpo
