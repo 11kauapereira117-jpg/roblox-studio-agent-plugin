@@ -10,6 +10,51 @@
    "cache_gravado": 578835,
    "min": 49.5,
    "dur": 110.7
+  },
+  {
+   "nome": "volume",
+   "passos": 43,
+   "cache_lido": 9391927,
+   "cache_gravado": 319219,
+   "novos": 85,
+   "saida": 92431,
+   "min": 47.1,
+   "dur": 124.63333333333334,
+   "contexto_medio": 225843,
+   "contexto_inicio": 222844,
+   "contexto_max": 365373,
+   "etapas": {
+    "voz": {
+     "M": 2.19,
+     "min": 6.3,
+     "vezes": 1
+    },
+    "ver": {
+     "M": 0.66,
+     "min": 3.3,
+     "vezes": 19
+    },
+    "confere": {
+     "M": 6.72,
+     "min": 10.9,
+     "vezes": 22
+    },
+    "mede": {
+     "M": 0.0,
+     "min": 4.0,
+     "vezes": 8
+    },
+    "render": {
+     "M": 0.23,
+     "min": 19.1,
+     "vezes": 1
+    },
+    "fecha": {
+     "M": 0.0,
+     "min": 3.5,
+     "vezes": 1
+    }
+   }
   }
  ]
 }

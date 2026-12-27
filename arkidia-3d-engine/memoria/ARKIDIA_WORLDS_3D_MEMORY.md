@@ -318,3 +318,6 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - Vistos so de longe ou nao vistos em close: chinelo34, avental34, colete34, meia34.
 - Usuario aprovou como base: nao reconstruir o motor, episodios finalizados intactos, esforco em historias novas; melhorar aos poucos corpo, expressao, contato e primeiro segundo (escada no `LEIA.md`).
 - Biblioteca refeita do zero em 10 s: 29 arquivos identicos byte a byte aos da previa aprovada.
+- Mao de um boneco no peito de outro: quem age fica de lado (0,44 para o lado, 0,64 a frente, girado 90 graus) e a camera vai para o lado oposto; de frente, o braco tampa o objeto.
+- Peca que troca por tempo (`segura` com de/ate): arredondar os tempos para quadros inteiros, senao a peca some por alguns quadros; contar uma peca por quadro antes do render.
+- Close com objeto no peito: alvo y 1,08 e vista final 1,15 ou mais, para a legenda nao cobrir o objeto.
