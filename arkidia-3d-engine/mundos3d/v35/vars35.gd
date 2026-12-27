@@ -1,0 +1,19 @@
+# ---------- V3.5
+var novo35 := false
+var pk := 1.0                                                                # comprimento da perna e do braco desta pessoa agora
+var bk := 1.0
+var pk0 := 1.0
+var bk0 := 1.0
+var kpe := 1.0
+var kge := 1.0
+var ktr := Vector3.ONE
+var jx := {}                                                                 # osso a mais -> [pai, Vector3]
+var ESC35 := {}                                                              # escala de cada osso neste quadro
+var GIR35 := {}                                                              # giro de cada osso a mais neste quadro
+var k_cresce := {}                                                           # {"tudo"|"perna"|"braco"|"pe"|"mao"|"tronco"|"cabeca"|"largura": [[t, valor], ...]}
+var k_rasga := {}                                                            # {"E": t, "D": t}: quando o tenis daquele pe abre
+var k_corpo := []                                                            # [[t, {quadril, torso, cabeca, uarmE, ..., peE, peD, peso}], ...]
+var k_maos := []                                                             # [[t, "mao esquerda", "mao direita"], ...]
+var w35 := 0.0
+var pes35 := {}
+var jeito := {}                                                              # maneira de andar de cada um
