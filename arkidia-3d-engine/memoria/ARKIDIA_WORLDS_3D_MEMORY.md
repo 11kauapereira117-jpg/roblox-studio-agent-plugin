@@ -321,3 +321,6 @@ TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@
 - Mao de um boneco no peito de outro: quem age fica de lado (0,44 para o lado, 0,64 a frente, girado 90 graus) e a camera vai para o lado oposto; de frente, o braco tampa o objeto.
 - Peca que troca por tempo (`segura` com de/ate): arredondar os tempos para quadros inteiros, senao a peca some por alguns quadros; contar uma peca por quadro antes do render.
 - Close com objeto no peito: alvo y 1,08 e vista final 1,15 ou mais, para a legenda nao cobrir o objeto.
+
+## Episodio O BOTAO DE VOLUME (V3.4): aprovado e publicado em 27/12/2026
+- TikTok e Facebook, por pedido do usuario (YouTube nao). https://www.tiktok.com/@nesse_word/video/7724026955347021064 e https://www.facebook.com/reel/1492805222297232 . Episodio finalizado: nao mexer.
