@@ -29,3 +29,5 @@ Cuidados: `corpo` usa o personagem parado (`em` fixo); quem anda e o quadril. Ro
 - Portal com material proprio (`PORT` em `materiais35.py`: `m22_portal` fundo, `m22_halo` fios e brilho); pecas `portal35` e `espiral35` (`aro35` saiu).
 - `barba=0..1` em `T35` pinta a barba no rosto e no maxilar. `FILHO35` mais alto, largo e com barba curta.
 - `som35.py`: tempos da trilha em `CHORO35=vira,para,acaba` (segundos).
+
+Direcao de cena, portal que mexe na sala e recursos da previa de 8 s: ver `DIRECAO.md` (candidata).
