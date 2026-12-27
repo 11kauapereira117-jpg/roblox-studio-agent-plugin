@@ -7,7 +7,7 @@ Episodio novo usa o padrao 3.5. A base V3.4 fica como reserva: pessoas sem `35` 
 Esta e a conversa 1 (cenas, passos 0 a 4). Desenhar e entregar fica para a conversa 2, que le so `ENTREGA.md`. Se o usuario pedir tudo na mesma conversa, usar `P entrega EP` aqui mesmo.
 
 ## Roteiro de trabalho (meta: ate 20 passos). P = `python3 arkidia-3d-engine/mundos3d/prod/prod.py`
-0. Sessao nova: `ls CLAUDE.md arkidia-3d-engine` tem de existir; e `prod/PADRAO35.md` tambem; senao, `git fetch origin claude/epic-pasteur-lfm72m && git checkout claude/epic-pasteur-lfm72m`. Depois `bash arkidia-3d-engine/mundos3d/prod/instalar.sh` (2 min; repetido, 30 s ou menos): tem de terminar com "99 de 99" e "padrao 3.5: 41 de 41". Provar com `testa35.py` (1 min).
+0. Sessao nova: `ls CLAUDE.md arkidia-3d-engine` tem de existir; e `prod/PADRAO35.md` tambem; senao, `git fetch origin claude/epic-pasteur-lfm72m && git checkout claude/epic-pasteur-lfm72m`. Depois `bash arkidia-3d-engine/mundos3d/prod/instalar.sh` (2 min; repetido, 30 s ou menos): tem de terminar com "99 de 99" e "padrao 3.5: 43 de 43". Provar com `testa35.py` (1 min).
 1. `P preparar && P novo EP`; copiar a narracao; `voz/falas.txt` com `arquivo|texto exato`; `P voz EP` devolve cada frase com inicio e fim.
 2. Escrever `EP/ep.py` UMA vez, inteiro, copiando a forma de `v35/exemplo35.py` e usando `v35/presets35.py` (reserva: `v34/direcao34.py`); ele grava `EP/ep.json`. Rodar com `P confere EP` na mesma chamada; corrigir so com trocas pontuais no `ep.py`.
 3. `P cenas EP`: confere + mede + UMA folha (gancho, cenas complexas, climax e sinais), ja com a legenda no lugar. Defeito: juntar TODAS as correcoes numa troca so e `P ver EP planos 7,12`, so os mexidos.

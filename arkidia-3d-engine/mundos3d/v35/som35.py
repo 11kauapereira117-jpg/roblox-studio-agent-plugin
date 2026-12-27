@@ -30,6 +30,31 @@ def choro35():
             if t + q * bt < T_PARA: u = T_(.09); poe(t + q * bt, ru(400 + c, u, 5000, 11000) * np.exp(-u * 55), g)
         me = (76, 79, 81, 79, 77, 74, 71, 72, 76, 74, 72, 69)[c % 12]; poe(t + (bt / 2 if c % 3 else 0), corda(hz(me), .42, .6, 160 + c), .34); t += bt; c += 1
     return H.est(_iguala(_sala(X, .5, .10)))
-S.PROPRIOS.update({f.__name__: (lambda f=f: f() if f.__name__ == "choro35" else _iguala(f())) for f in (portal_abre, portal_ronco, portal_fecha, bolo_cai, chinelada, choro35)})
+C_DUR, C_VAZIO0, C_VAZIO1 = map(float, os.environ.get("CARINHO35", "60,-1,-1").split(","))      # duracao; trecho em que a musica respira (so o fundo)
+def carinho35():                                                            # violao dedilhado com fundo macio: comeca leve, cresce, respira no trecho vazio e fecha em repouso
+    n = int(C_DUR * SR); X = np.zeros(n); F_ = np.zeros(n); bt = 60 / 76; hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    def poe(Y, t, y, g):
+        i = int(t * SR); j = min(n, i + len(y))
+        if i < n: Y[i:j] += g * y[:j - i]
+    A = [(48, 55, 60, 64, 67), (43, 55, 59, 62, 67), (45, 52, 57, 60, 64), (41, 53, 57, 60, 65), (48, 55, 60, 64, 67), (40, 55, 59, 64, 67), (41, 53, 57, 60, 69), (43, 50, 55, 59, 62)]; me = (76, None, 74, 72, 71, None, 72, None, 69, 72, 71, 67, 69, None, 67, None, 76, 77, 76, 72, 74, 71, 67, None, 69, 72, 77, 76, 74, None, 71, None); t = 0; c = 0
+    while t < C_DUR - 3:
+        a = A[c % 8]; v = C_VAZIO0 <= t < C_VAZIO1; g = .55 + .45 * min(1, t / (C_DUR * .5))
+        for q, m in enumerate((0, 2, 3, 4, 3, 2, 4, 3)):
+            if not v or q == 0: poe(X, t + q * bt / 2 + .004 * (q % 3), corda(hz(a[m]), 1.9, .22 if m else .12, 900 + c * 9 + q), (.42 if m == 0 else .27) * g)
+        for q in range(4):
+            m = me[(c * 4 + q) % 32]
+            if m and not v and c > 1 and t + q * bt < C_DUR - 4: u = T_(1.7); poe(X, t + q * bt + .01, osc(hz(m) + 1.1 * np.sin(2 * np.pi * 4.6 * u) * np.minimum(u, 1)) * np.minimum(u * 18, 1) * np.exp(-u * 1.9) + .16 * osc(hz(m) * 2.001 + 0 * u) * np.exp(-u * 5), .13 * g)
+        u = T_(4 * bt + 1.4); e = np.minimum(u / 1.1, 1) * np.minimum((4 * bt + 1.4 - u) / 1.4, 1)
+        for m in a[1:]: poe(F_, t, sum(osc(hz(m) * d + 0 * u) for d in (.998, 1.0, 1.003)) * e, .020 * g)
+        t += 4 * bt; c += 1
+    u = T_(3.0); [poe(X, C_DUR - 3 + .05 * i, corda(hz(m), 2.9, .2, 1300 + i), .34) for i, m in enumerate((48, 55, 60, 64, 72))]
+    return H.est(_iguala(_sala(X + F_, .9, .22)))
+def panela35(): t = T_(5.0); r = R_(361); b = np.zeros(len(t)); [b.__setitem__(slice(i, i + 900), b[i:i + 900] + osc(r.uniform(260, 620) * (1 + np.arange(900) / 2200))[:900] * np.exp(-np.arange(900) / 210) * r.uniform(.2, .7)) if i + 900 < len(b) else None for i in r.integers(0, len(b) - 901, 150)]; return H.est((b + .10 * ru(362, t, 1500, 7000)) * np.minimum(t * 4, 1) * np.minimum((5 - t) * 3, 1))
+def louca35(): t = T_(.9); return H.est(sum(np.exp(-np.maximum(0, t - a) * 14) * (t > a) * sum(osc(f * k_ + 0 * t) for k_ in (1, 2.31, 3.87)) * .3 for a, f in ((0, 1180), (.09, 1430), (.17, 980), (.30, 1610), (.42, 1250))) + .4 * ru(363, t, 2500, 9000) * np.exp(-t * 12))
+def bipe35(): t = T_(.16); return H.est(osc(1480 + 0 * t) * np.minimum(t * 200, 1) * np.exp(-t * 16))
+def clique35(): t = T_(.22); return H.est(ru(364, t, 1800, 9000) * (np.exp(-t * 90) + .8 * np.exp(-np.abs(t - .09) * 160)))
+def some35(): t = T_(2.2); return H.est(sum(osc(f * (1 + .10 * t) + 0 * t) * np.exp(-np.maximum(0, t - a) * 2.4) * (t > a) for a, f in ((0, 660), (.12, 880), (.24, 1108), (.38, 1318), (.55, 1760))) * .25 + .22 * ru(365, t, 3000, 9000) * np.exp(-t * 1.8) * np.minimum(t * 4, 1))
+DIRETO = ("choro35", "carinho35")
+S.PROPRIOS.update({f.__name__: (lambda f=f: f() if f.__name__ in DIRETO else _iguala(f())) for f in (carinho35, panela35, louca35, bipe35, clique35, some35, portal_abre, portal_ronco, portal_fecha, bolo_cai, chinelada, choro35)})
 if __name__ == "__main__":
     fecha30.fecha24.E.update(json.load(open(sys.argv[1])).get("estilo_legenda", {})); fecha30.fecha21.legenda = fecha30.fecha24.legenda; fecha30.fecha21.main(*sys.argv[1:])

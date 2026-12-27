@@ -236,12 +236,12 @@ def folha(P, nome, tam, Q, f, *mais):
 def sinais(P, origem, S):
     e = ler(P + "/estado.json"); e["sinais"] = [s for s in e["sinais"] if s[0] != origem] + [[origem, *s] for s in S]; gravar(P + "/estado.json", e)
 PE_CM, TRANCO_CM = 2.6, 16                                                  # limites do padrao 3.5: pe apoiado escorrega ate 2,6 cm por quadro; mao/cabeca sem salto acima de 16 cm por quadro ao quadrado
-def mede35(P):
+def mede35(P, so=None):
     """Padrao 3.5: todos os quadros, pe apoiado e trancos de cabeca e maos de cada pessoa."""
     import numpy as np; d, f = limpo(P); m = ler(f); O_ = ("peE", "peD", "cabeca", "maoE", "maoD"); T = [round(p["t"] * 30) for p in d["planos"]] + [round(d["dur"] * 30)]
     for p in m["planos"]: p["mede"] = [[k, o, [0, 0, 0]] for k, g in p.get("gente", {}).items() if g["q"].endswith("35") for o in O_]
-    fm = P + "/mede.json"; gravar(fm, m); O, er = folha(P, "mede", "90x160", list(range(T[-1])), fm); S = []; n = 0; pior = 0
-    for i in range(len(T) - 1):
+    fm = P + "/mede.json"; gravar(fm, m); W = sorted(so) if so else list(range(len(T) - 1)); O, er = folha(P, "mede", "90x160", [q for i in W for q in range(T[i], T[i + 1])], fm); S = []; n = 0; pior = 0
+    for i in W:
         D = [{(v[0], v[1]): np.array(v[2:5]) for v in json.loads(open(f"{O}/med_{q}").read().split(" ", 1)[1])} for q in range(T[i] + 1, T[i + 1] - 1) if os.path.exists(f"{O}/med_{q}")]
         if len(D) < 5: continue
         for k in {k for k, _ in D[0]}:
@@ -253,8 +253,8 @@ def mede35(P):
                 a = 100 * np.linalg.norm(np.diff(X[o], 2, axis=0), axis=1)
                 if a.max() > TRANCO_CM: S.append([i, round((T[i] + 2 + int(a.argmax())) / 30, 2), f"{k}: tranco em {o} ({a.max():.0f})"])
     sinais(P, "contato", S); [os.remove(q) for q in glob.glob(O + "/q_*.png")]; diz(f"{n} medidas de corpo, pe pior {pior:.1f} cm, {len(S)} sinais" + (f"; {len(er)} erros do motor" if er else "")); curto(er[:3] + [f"plano {i} ({t} s) {x}" for i, t, x in S]); return int(bool(er) or not n)
-def mede(P, passo=6):
-    if novo35(ler(P + "/ep.json")): return mede35(P)
+def mede(P, passo=6, lista=""):                                             # 3.5: "mede EP planos 32,44" refaz so estes
+    if novo35(ler(P + "/ep.json")): return mede35(P, {int(i) for i in lista.split(",")} if lista else None)
     sys.path[:0] = [V]; import regressao34; d, f = limpo(P); O, er = folha(P, "mede", "90x160", list(range(1, round(d["dur"] * 30), int(passo))), f, "--medir", "1"); A = regressao34.ler(O); X = {}
     for x in regressao34.contato(A):
         m = re.match(r"([\d.]+) s[,:] (.*)", x); t = float(m[1]) if m else 0.0; i = idx(d, t); k = (i, re.sub(r"[\d.]+ cm|\([\d.]+\)", "", m[2] if m else x).strip()); X.setdefault(k, []).append((t, x))
@@ -301,7 +301,7 @@ def render(P, *a):
 def fecha(P):
     d, f = limpo(P); sys.path[:0] = [M + "/v22"]; import render22
     if len(glob.glob(P + "/fim/[0-9]*.mp4")) != len(render22.blocos(ler(f))) and render(P): return 1      # depois de "planos" faltam os outros blocos: voltam do cache
-    n = [P + "/narracao.flac"] if os.path.exists(P + "/narracao.flac") else []; r, o = roda([L["py"], V35 + "/som35.py" if novo35(d) else M + "/v30/fecha30.py", f, P + "/fim", L["fonte"], P + "/final.mp4", *n], P + "/log/fecha.log", CHORO35=",".join(map(str, (d.get("som") or {}).get("choro35", [2.2, d["dur"] - 1, d["dur"]])))); j = re.findall(r'^\{"tela.*', o, re.M)
+    n = [P + "/narracao.flac"] if os.path.exists(P + "/narracao.flac") else []; r, o = roda([L["py"], V35 + "/som35.py" if novo35(d) else M + "/v30/fecha30.py", f, P + "/fim", L["fonte"], P + "/final.mp4", *n], P + "/log/fecha.log", CHORO35=",".join(map(str, (d.get("som") or {}).get("choro35", [2.2, d["dur"] - 1, d["dur"]]))), CARINHO35=",".join(map(str, (d.get("som") or {}).get("carinho35", [60, -1, -1])))); j = re.findall(r'^\{"tela.*', o, re.M)
     if r or not j: diz("ERRO fechamento:"); curto(o.strip().splitlines()[-3:]); return 1
     gravar(P + "/fecho.json", json.loads(j[-1])); return audita(P)
 def varre(v, d):
