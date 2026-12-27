@@ -112,3 +112,4 @@ WORLDS 3D V2.7: vidro, agua e rede TRANSPARENTES somem, porque o desfoque copia 
 
 WORLDS 3D V3.4: pessoa de perna longa flutuando 30 cm -> `perna` da malha diferente da cena; `regressao34.py contato` reprova. Calca furando a barra do casaco -> topo da calca afinado em `gente34.py`; a regua NAO ve isso, olhar a folha. Joelheira rasgada ao esticar a perna -> peca da perna so desce, nao estica.
 Letra das legendas e das placas dos predios so existia na maquina -> agora em `fontes/` com licenca. Kits 25 e 26 usam `FredokaPredios.ttf`; os outros, `Anton-Regular.ttf`: letra trocada muda as placas.
+Backup incompleto: `kit25`, `gente25`, `kit26`, `gente26` estavam escondidos do git e as V3.x dependem deles -> agora no GitHub; dizeres de episodio inedito ficam em `v25/textos25.json` (local; sem ele a placa diz AVISO). Teste reprova arquivo do motor fora do GitHub. Backup so vale depois de refazer a biblioteca a partir de um clone limpo.

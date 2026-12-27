@@ -41,6 +41,8 @@ class V34(unittest.TestCase):
         self.assertEqual(subprocess.run(["bash", "-n", A + "/biblioteca.sh"]).returncode, 0); b = open(A + "/biblioteca.sh").read(); m = json.load(open(A + "/modelo34.json"))
         for k in m["kits"]: self.assertIn(k[:-2], b)
         self.assertEqual(erros(m), ""); self.assertNotIn("voz", m); self.assertLessEqual(json.load(open(A + "/regua34.json"))["contato"]["pe"], .012)
+    def test_nada_do_motor_fora_do_github(self):
+        r = subprocess.run(["git", "-C", A, "ls-files", "-o", "--", ":(glob)../v*/*.py", ":(glob)../v*/*.sh", ":(glob)../v*/projeto/*.gd"], capture_output=True, text=True); self.assertEqual(r.stdout, "")      # -o sem filtro: mostra tambem o que esta escondido do git
     def test_reacoes_nunca_iguais(self):
         x = [D.reacao(.3, "bravo", n, "c.cabeca", [0, 1, 0]) for n in range(4)]; self.assertEqual(len({r["faz"][1][1] for r in x}), 4); self.assertEqual(len({r["olha"][1][0] for r in x}), 4)
         for r in x: self.assertLess(r["olha"][1][0], r["sente"][1][0]); self.assertLess(r["sente"][1][0], r["faz"][1][0])      # olho, rosto, corpo
