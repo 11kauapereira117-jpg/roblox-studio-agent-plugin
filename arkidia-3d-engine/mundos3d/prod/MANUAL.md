@@ -62,3 +62,12 @@ Gerar os dois cenarios: `bash prod/mundo_vivo/kits39.sh EP/lib [EP/placas.json]`
 - `atua39.py`: `surfa` (equilibrio tirado da inclinacao real da jangada), `desespero`, `proa` (frente batendo na agua). Rostos `berro39 panico39 pavor39 uau39 choro39`.
 - `nuvem39.py`: `nuvem` (garoa, chuva forte, com raio; segue a pessoa), `ciclo` (ninguem parado), `Tempo` (corte na palavra) e `legendas` (blocos prontos).
 - YouTube no celular: `legenda_youtube={"tam": 132, "margem": 118}`. A folha do `ver` nao mostra a cor do destaque; o video final mostra. Corte de proposito com a mesma moldura: `casado=1`.
+
+## Coisas gigantes caindo do ceu (v40 e v41; direcao pedida pelo dono em 28/12/2026)
+Abertura de 8 s aprovada pelo dono; o episodio completo ainda espera a nota dele. Pedido fixo dele: **cenario bem exagerado e bonito, camera de cima, de baixo e de lado, boneco bem articulado, expressao exagerada.**
+- `bash prod/mundo_vivo/kits40.sh EP/lib` : rua do Teo (`tardinha`) com terreno vazio, `ceu40` (piscina gigante, onda, coroa de agua, carrinho amarelo). Medidas no topo de `kit_ceu40.py`.
+- `bash prod/mundo_vivo/kits41.sh EP/lib` : sala de aula com janelao aberto (troca a do mundo `aula39`) e `gigantes41` (esponja em 6 fases, prensa, pote, mesa de rei, carrinho de pastel, despertador, lampada, baldes, vassouras, paraquedas, telas de compra). Lista no topo de `kit_gigantes41.py`.
+- `atua41.py`: poses largas prontas (`corre ri vibra treme_ olha_ceu paga abaixa pulo`), `K` (objeto por funcao do tempo do filme, certo em qualquer corte) e `ceu` (encomendas descendo ao fundo).
+- Receita da queda gigante: rosto que apaga com a sombra -> do chao, por tras deles -> de cima do objeto -> batida rente ao chao -> consequencia. `escurece35` faz a sombra.
+- Armadilhas: agua plana nasce virada para cima (senao some); camera de cima so ve o objeto se ele estiver ABAIXO dela (objeto a uns 5 m, camera a 7); braco do lado do amigo sempre baixo (`br`); close com celular: rosto nunca cortado, `alvo` perto de x -.25 com `vista` 1.65; mae brava = `fala_bravo` e `bravo` (`grito` e `berro39` parecem susto); objeto em cima da fonte da praca: centro z .2.
+
