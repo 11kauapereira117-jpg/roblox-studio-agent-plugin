@@ -3,7 +3,7 @@ Mesmo ambiente do kit_ceu40.py:  blender ... -P kit_gigantes41.py -- PASTA aula|
 aula  -> aula20.glb e aula20_mapa.json: troca a sala do mundo "aula39" no episodio que tiver o arquivo em EP/lib. x +-4.6, fundo z -3.5 (lousa), janelao aberto na parede x -4.6 (z -1.9 a 1.5, y .95 a 3.35), carteiras em x -2.2/0/2.2, z .2 e 2.1
          (aluno sentado .55 atras, olhando para -z). Lugar da mesa do professor: (1.7, .06, -1.9). Parede da frente (z +) e a do kit cidade39.
 pecas -> gigantes41.glb: ketchup41 pizza41 (na cabeca) molho41 mancha41 mesa41 mesavelha41 tabua41_0..3 folha41 pastelcart41 esponja41_0..5 (0 = inteira 10x4x3.6; 5 = espremida) prensa41 prato41 copo41 agua41 redemoinho41 jato41
-         chuvisco41 para41_0..2 relogio41 lampada41 cel{ket,esp,pre,bal}41 vassoura41 balde41_0..1 estrela41 poca41."""
+         chuvisco41 para41_0..2 relogio41 lampada41 cel{ket,esp,pre,bal,mes}41 vassoura41 balde41_0..1 estrela41 poca41."""
 import os, sys
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]
 from kit_ceu40 import *
@@ -141,6 +141,7 @@ def pecas():
     tela("celesp41", ("A MAIOR", "ESPONJA"), "R$ 29", "2E7A4E", lambda L: (L.caixa((0, -.015, .02), (.13, .05, .012), "F8CC3A", PP, .008), L.caixa((0, .018, .02), (.13, .02, .013), "2F8A4A", PP, .004)))
     tela("celpre41", ("PRENSA", "DE SUCO"), "R$ 53", "E2571E", lambda L: (L.bola((0, -.01, .018), .045, "F58A1F", PP, 16, (1, 1, .2)), L.caixa((0, .038, .02), (.12, .014, .012), "3F9A54", PP, .003), [L.caixa((s * .055, -.01, .02), (.012, .10, .012), "3F9A54", PP, .003) for s in (-1, 1)]))
     tela("celbal41", ("2 BALDES", "2 VASSOURAS"), "R$ 25", "4F6FB0", lambda L: ([L.caixa((s * .05, -.02, .02), (.045, .055, .012), c, PP, .006) for s, c in ((-1, "E23E2E"), (1, "4F86D8"))], [L.caixa((s * .016, .0, .02), (.008, .10, .010), "C89058", PP, .001) for s in (-1, 1)]))
+    tela("celmes41", ("MESA", "DE REI"), "R$ 35", "7A2436", lambda L: (L.caixa((0, .015, .02), (.14, .022, .012), "9A5630", PP, .004), [L.caixa((s * .05, -.022, .02), (.035, .055, .012), "B56A3C", PP, .003) for s in (-1, 1)]))
     # vassoura (origem embaixo das cerdas) e baldes
     n = "vassoura41"; L = Lug(n, (0, 0, 0)); L.tubo([(0, .40, 0), (0, 2.15, 0)], .038, "D89A5A", "m22_madeira38", 12); L.bola((0, 2.17, 0), .055, "E23E2E", PL, 12); L.caixa((0, .40, 0), (.56, .13, .24), "E23E2E", PL, .04); L.torno([(.10, 0), (.06, .16)], (0, .46, 0), "E23E2E", PL, 16)
     for i in range(11):
