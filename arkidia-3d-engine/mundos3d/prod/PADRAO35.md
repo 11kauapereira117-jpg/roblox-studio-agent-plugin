@@ -4,7 +4,7 @@ Pessoa ou kit terminado em `35` liga este padrao sozinho em `prod.py`. Forma de 
 Direcao permanente (exagero visual, fisica, mundo povoado): `MUNDO_VIVO.md`.
 
 ## Etapas com nota humana (minimo 8,5 em cada; nunca pular)
-1. Abertura de 8 s em 720p. 2. Ate 50 s. 3. Episodio inteiro em 1080x1920. Se o dono mandar ir direto ao completo: conferir por folhas (primeiros 50 s, depois o resto), sem renderizar etapas. Entregar e parar. So refazer os planos criticados.
+1. Abertura de 8 s em 720p. 2. Primeiros 50 s. 3. Episodio inteiro em 1080x1920. Em cada uma, 8,5 na narrativa E 8,5 na execucao: regras em `HISTORIA.md`. So refazer os planos criticados.
 
 ## Personagens
 Quadrados: cabeca retangular de canto macio, olho grande, cabelo em blocos, mao em bloco, roupa lisa. Nada de fio, dobra, poro ou dedo fino. 

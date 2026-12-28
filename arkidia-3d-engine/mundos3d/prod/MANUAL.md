@@ -1,4 +1,5 @@
 # MUNDO DO TEO: manual de PRODUCAO. Ler este, `PADRAO35.md` (personagens, atuacao, etapas com nota, metas do proximo episodio) `CAMERA35.md` (camera), `MUNDO_VIVO.md` (direcao), `ESTILO_BLOCO.md` (bonecos) e `../REFERENCIAS.md` (exemplos e criterios). Mais nada
+**ANTES DE TUDO: `HISTORIA.md`** (historia de verdade, tres aprovacoes e nota minima 8,5 em narrativa E em execucao; vale sobre qualquer outro guia).
 **Direcao obrigatoria de todo episodio novo: `MUNDO_VIVO.md`** (curto; ler junto com os outros dois).
 **Agua, material novo ou video para YouTube (deitado): `AGUA38.md`.**
 **Bonecos em bloco: `ESTILO_BLOCO.md`** (ler tambem; vale sobre os outros onde divergir). Episodio novo usa o padrao 3.5, com o Teo `TEOHN35`. A base V3.4 fica como reserva: pessoas sem `35` no nome.
@@ -6,14 +7,14 @@
 **Nao ler** em producao: memorias, codigo do motor, LEIA de versoes, episodios antigos, logs inteiros. Falta um nome? `grep '"gestos"' prod/catalogo.json` (ou mundos, rostos, pessoas, objetos, na_mao, sons, musicas, coisas). Falta um recurso? Resolver com o que existe; se nao der, anotar para o modo desenvolvimento e seguir.
 
 ## Duas conversas por episodio
-Esta e a conversa 1 (cenas, passos 0 a 4). Desenhar e entregar fica para a conversa 2, que le so `ENTREGA.md`. Se o usuario pedir tudo na mesma conversa, usar `P entrega EP` aqui mesmo.
+Esta e a conversa 1 (cenas, passos 0 a 4). Desenhar e entregar fica para a conversa 2, que le so `ENTREGA.md`. Se o usuario pedir tudo na mesma conversa, usar `P entrega EP` aqui mesmo, sem pular as tres aprovacoes.
 
 ## Roteiro de trabalho (meta: ate 20 passos). P = `python3 arkidia-3d-engine/mundos3d/prod/prod.py`
 0. Sessao nova: `ls CLAUDE.md arkidia-3d-engine` tem de existir; e `prod/ESTILO_BLOCO.md` tambem; senao, `git fetch origin main && git checkout -B bloco FETCH_HEAD` (so para ler; gravar no ramo que a sessao mandar). Depois `bash arkidia-3d-engine/mundos3d/prod/instalar.sh` (2 min; repetido, 30 s ou menos): tem de terminar com "99 de 99" e "padrao 3.5: 62 de 62". Provar com `testa35.py` (1 min) e `testa38.py` (1 min: agua e os dois formatos).
-1. `P preparar && P novo EP`; narracao: sempre pelo Lovable, sempre a mesma voz (ver "Voz oficial"), salva em `EP/voz/`; `voz/falas.txt` com `arquivo|texto exato`; `P voz EP` devolve cada frase com inicio e fim.
+1. `P preparar && P novo EP`; ficha e nota da historia (`HISTORIA.md`) ANTES da voz; narracao: sempre pelo Lovable, sempre a mesma voz (ver "Voz oficial"), salva em `EP/voz/`; `voz/falas.txt` com `arquivo|texto exato`; `P voz EP` devolve cada frase com inicio e fim.
 2. Escrever `EP/ep.py` UMA vez, inteiro, copiando a forma de `v35/exemplo35.py` e usando `v35/presets35.py`, `camera35.py` e `cinema35.py` (reserva: `v34/direcao34.py`); ele grava `EP/ep.json`. Rodar com `P confere EP` na mesma chamada; corrigir so com trocas pontuais no `ep.py`.
 3. `P cenas EP`: confere + mede + UMA folha (gancho, cenas complexas, climax e sinais), ja com a legenda no lugar. Defeito: juntar TODAS as correcoes numa troca so e `P ver EP planos 7,12`, so os mexidos.
-4. Previa do gancho so se o usuario quiser: `P render EP planos 0,1,2...`. Folha aprovada: `P pacote EP`, enviar o arquivo ao usuario e pedir para abrir uma conversa nova, anexar o arquivo e escrever "gerar e entregar". Encerrar.
+4. Paradas obrigatorias do `HISTORIA.md`: 8 s, depois 50 s (`P render EP planos 0,1,2...`), depois o completo; cada uma espera as duas notas. Aprovados os 50 s: `P pacote EP`, enviar o arquivo ao usuario e pedir para abrir uma conversa nova, anexar o arquivo e escrever "gerar e entregar". Encerrar.
 `P etapa EP historia` marca o fim de uma etapa sem comando (historia, cenas). Elenco e feito sozinho; pessoa ja feita e reaproveitada.
 
 ## Gastar pouco
@@ -43,7 +44,7 @@ Olho humano obrigatorio (a maquina nao ve): roupa furando, mao no rosto, rosto c
 ## Detalhes aprovados
 Elenco da reserva V3.4: TEO, CAMILA, DUDU, BRUNA, JULIA, NAMORADO, PORTEIRO; `_F` roupa de festa; `_J` com joelheira. Carro: `esc .82`; plateia da escola `esc .80`, lente ate 35; terno nunca quase preto; maos dadas a distancia original. Contador legivel acima da cabeca, nunca objeto gigante. Mundos ja iluminados: usar pelo nome; `ambiente` so para pedir outra hora do dia.
 Legenda: FredokaForte 92, menta `76E6BC`, contorno `111111`, margem 330, 1 linha de 2 a 4 palavras. Musica muda com a emocao, 1 s de silencio na revelacao.
-Roteiro: um problema que piora em etapas; responder uma pergunta abrindo outra; humor brasileiro; objeto apresentado antes resolve; virada muda o sentido do comeco; piada depois da solucao, sem moral nem pedido de curtida.
+Roteiro (completo em `HISTORIA.md`): um problema que piora em etapas; responder uma pergunta abrindo outra; humor brasileiro; objeto apresentado antes resolve; virada muda o sentido do comeco; piada depois da solucao, sem moral nem pedido de curtida.
 
 ## Entregar e guardar
 Postar so com "sim" do usuario ao rascunho: vidIQ, TikTok e Facebook, em HD, nao marcar como infantil. Ineditos ficam em `.trab/` (fora do GitHub) e somem com a sessao: ao fim, mandar ao usuario `final.mp4` e `P pacote EP` (roteiro, cenas e narracao, para reabrir o episodio). Reabrir: `P abrir ARQUIVO`.
@@ -64,10 +65,13 @@ Gerar os dois cenarios: `bash prod/mundo_vivo/kits39.sh EP/lib [EP/placas.json]`
 - YouTube no celular: `legenda_youtube={"tam": 132, "margem": 118}`. A folha do `ver` nao mostra a cor do destaque; o video final mostra. Corte de proposito com a mesma moldura: `casado=1`.
 
 ## Coisas gigantes caindo do ceu (v40 e v41; direcao pedida pelo dono em 28/12/2026)
-Abertura de 8 s aprovada pelo dono; o episodio completo ainda espera a nota dele. Pedido fixo dele: **cenario bem exagerado e bonito, camera de cima, de baixo e de lado, boneco bem articulado, expressao exagerada.**
+Abertura de 8 s aprovada pelo dono; episodio completo postado por ordem dele, sem nota em numero. Licao dele depois: imagem boa nao basta, e regra absurda repetida em varios casos nao e historia (`HISTORIA.md`). Pedido fixo dele: **cenario bem exagerado e bonito, camera de cima, de baixo e de lado, boneco bem articulado, expressao exagerada.**
 - `bash prod/mundo_vivo/kits40.sh EP/lib` : rua do Teo (`tardinha`) com terreno vazio, `ceu40` (piscina gigante, onda, coroa de agua, carrinho amarelo). Medidas no topo de `kit_ceu40.py`.
 - `bash prod/mundo_vivo/kits41.sh EP/lib` : sala de aula com janelao aberto (troca a do mundo `aula39`) e `gigantes41` (esponja em 6 fases, prensa, pote, mesa de rei, carrinho de pastel, despertador, lampada, baldes, vassouras, paraquedas, telas de compra). Lista no topo de `kit_gigantes41.py`.
 - `atua41.py`: poses largas prontas (`corre ri vibra treme_ olha_ceu paga abaixa pulo`), `K` (objeto por funcao do tempo do filme, certo em qualquer corte) e `ceu` (encomendas descendo ao fundo).
 - Receita da queda gigante: rosto que apaga com a sombra -> do chao, por tras deles -> de cima do objeto -> batida rente ao chao -> consequencia. `escurece35` faz a sombra.
 - Armadilhas: agua plana nasce virada para cima (senao some); camera de cima so ve o objeto se ele estiver ABAIXO dela (objeto a uns 5 m, camera a 7); braco do lado do amigo sempre baixo (`br`); close com celular: rosto nunca cortado, `alvo` perto de x -.25 com `vista` 1.65; mae brava = `fala_bravo` e `bravo` (`grito` e `berro39` parecem susto); objeto em cima da fonte da praca: centro z .2.
 
+
+## Capa (thumbnail)
+Padrao fixo do dono, 3 bonecos com o Teo no meio: ler `capa/LEIA.md` so quando ele pedir a capa. Ferramenta pronta: `capa/capa.py`; tempestade com rosto: `capa/tempestade_rosto.jpg`.

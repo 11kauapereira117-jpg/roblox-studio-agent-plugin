@@ -5,7 +5,7 @@ Esta regra vale so para pedidos do Mundo do Teo. O plugin do Roblox (`skills/`, 
 
 | Pedido | Ler |
 |---|---|
-| Episodio do Mundo do Teo (TikTok vertical ou YouTube deitado, bonecos quadrados) | `arkidia-3d-engine/mundos3d/prod/MANUAL.md` (ele manda ler `PADRAO35.md`, `CAMERA35.md`, `MUNDO_VIVO.md`, `ESTILO_BLOCO.md` e `../REFERENCIAS.md`; e `AGUA38.md` so para agua ou video deitado; mais nada) |
+| Episodio do Mundo do Teo (TikTok vertical ou YouTube deitado, bonecos quadrados) | `arkidia-3d-engine/mundos3d/prod/MANUAL.md` (comecar por `prod/HISTORIA.md`; o manual manda ler `PADRAO35.md`, `CAMERA35.md`, `MUNDO_VIVO.md`, `ESTILO_BLOCO.md` e `../REFERENCIAS.md`; e `AGUA38.md` so para agua ou video deitado; mais nada) |
 | Mudar o motor (so se o usuario pedir) | `arkidia-3d-engine/memoria/ARKIDIA_WORLDS_3D_REGRAS.md` e `ARKIDIA_WORLDS_3D_MEMORY.md` |
 | Hipotiverso, outros YouTube longos, Shorts 3D, 2D | nao estao aqui: ramo `claude/experimento-hibrido-25d` |
 
@@ -16,6 +16,8 @@ Video curto sem dizer o estilo: perguntar.
 **Conversa nova, so com o roteiro:** usar a skill `mundo-do-teo`; o motor se instala sozinho e o `prod/MANUAL.md` diz tudo que ja existe (chuva, nuvens, agua, cidade, atuacao, rostos, legendas). Nao recriar o que esta la. Precisa do conector Lovable ligado para a voz; se faltar, avisar.
 **Economia (pedido do dono):** montar o episodio inteiro de uma vez, uma folha so, corrigir so plano com defeito, nao refazer o aprovado, nao ficar olhando o desenho andar.
 **Ao terminar:** melhoria aprovada e testada fica no ramo da sessao; oferecer passar para a `main`, que e de onde as conversas novas comecam.
+
+**Historia (ordem do dono, 28/12/2026):** qualidade grafica sozinha nao aprova. Todo episodio segue `prod/HISTORIA.md`: historia de verdade, nunca lista de demonstracoes de uma regra absurda. Tres aprovacoes: 8 s, 50 s e completo, com minimo 8,5 na narrativa E na execucao.
 
 **Sempre**
 - Nada pago, sem cartao, sem gastar creditos. Nunca publicar sem aprovacao. Nunca copiar personagem, roteiro ou identidade de outro canal.

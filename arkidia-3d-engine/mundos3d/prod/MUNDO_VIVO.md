@@ -2,7 +2,7 @@
 Nao muda personagem, rig, voz, legenda nem motor. Ajudantes: `mundo_vivo/vivo.py`; lugares e moveis: `mundo_vivo/kit_vivo.py`; faixa do Teo presa ao pano: ja vem nos bonecos `N35` (so com nomes antigos: copiar `mundo_vivo/gente_ep.py` para `EP/`). Prova: `python3 prod/mundo_vivo/vivo.py`.
 
 ## As regras
-1. **Impossivel no primeiro segundo**, ja acontecendo. A regra do mundo e provada em situacoes DIFERENTES (abertura aprovada: 11 planos e 3 desastres em 8,5 s, em 3 lugares).
+1. **Impossivel no primeiro segundo**, ja acontecendo. A regra aparece rapido, dentro do problema do protagonista, e nunca vira lista de demonstracoes (`HISTORIA.md` manda). Lugares variados sim, sempre ligados por causa (abertura aprovada: 11 planos e 3 desastres em 8,5 s, em 3 lugares).
 2. **Fisica, sempre nesta ordem**: cai em tamanho real -> encosta (contato visivel) -> cresce ancorado no ponto de contato -> consequencia -> reacao. Nunca crescer no ar, nunca salto de escala, nunca objeto sumindo.
 3. **Consequencia em cadeia**: o objeto empurra movel, o movel derruba outro, gente desvia, coisa pequena voa. A borda do objeto e que empurra (calcular pela distancia, nao por tempo).
 4. **Cenario povoado**: 2 a 4 secundarios por plano aberto, cada um com reacao, rosto e instante proprios.
