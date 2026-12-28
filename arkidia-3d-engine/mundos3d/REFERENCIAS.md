@@ -10,6 +10,9 @@ So linguagem e principios. Nunca copiar personagem, roupa, historia, frase, obje
 | `78ddadc2` | Gelo, episodio do gigante | escala | NAO abre mais; so anotacoes |
 | `b63dd524` | Gelo, episodio do sofa | plano medio e atuacao | NAO abre mais; so anotacoes |
 | `190320cb` | gigantes arredondados | qualidade de gigante | NAO abre mais; so anotacoes |
+| `78fcab9a` | Gelo, pinguins e pedras no gelo, 130 s (vem deitado de lado no arquivo; 1 imagem a cada 2,7 s) | **agua**, pilhas de objetos, multidao, pelo e penas | aberto |
+| `d063ede0` | Gelo, cidade de brinquedos debaixo do sofa, 8,3 s (1 imagem a cada 0,17 s) | **abertura em plano continuo**, luz quente, cenario cheio | aberto |
+| `550441a7` | Gelo, desenhos do caderno ganham vida, 114 s (1 imagem a cada 2,4 s) | duplicata do heroi, desenho dentro do 3D, luz de casa e de noite | aberto |
 Os arquivos enviados pertencem a conversa em que chegaram: em conversa nova o ID serve de nome, nao de link. Nao servem de referencia visual: boina preta, capuz amarelo com bone, monstro de galhos (outros canais).
 Tempos abaixo = segundos do `c8eeb73c`, com erro de ate 0,5 s. Movimento foi deduzido de imagens em sequencia, nao assistido.
 
@@ -102,3 +105,23 @@ Medido (troca de imagem, aproximado): referencia 48 cortes por minuto, plano do 
 
 ## 9. Voltar atras
 Bonecos em bloco como o dono viu em 28/12/2026 (mao grande): `git show bfebcda:arkidia-3d-engine/mundos3d/v35/anat35.py`. Elenco anterior ao bloco: nomes sem N (`TEOH35`), sempre disponiveis.
+
+## Anexo: tempos dos tres videos de 28/12/2026 (vistos em imagens, nao em movimento; erro de ate 2,7 s no `78fcab9a`, 2,4 s no `550441a7`, 0,2 s no `d063ede0`)
+| ID e tempo | Ver |
+|---|---|
+| `78fcab9a` 62 a 68 | agua: cor funda, manchas claras largas e suaves, pouca espuma e so onde encosta; o fundo aparece perto da margem |
+| `78fcab9a` 73 | pes numa pedra dentro da agua: anel fino de espuma em volta, sem espuma no resto |
+| `78fcab9a` 97 a 106 | reflexo macio e alongado de quem esta na beira |
+| `78fcab9a` 84 e 113 | de cima: multidao numa ilha, um sozinho fora; a escala conta a historia |
+| `78fcab9a` 111 a 125 | mesma agua ao por do sol: muda a luz, nao o material |
+| `78fcab9a` 16, 40, 94 | pilhas de pedras: formas parecidas, cores e tamanhos diferentes |
+| `d063ede0` 0 a 1,9 | abertura: passa por baixo do sofa e a escala se revela sem corte |
+| `d063ede0` 2,1 a 4,0 | heroi no teto do carrinho: tronco dobra, braco abre, depois firma a pose |
+| `d063ede0` 4,2 a 6 | brinquedos passam rente a camera um atras do outro enquanto a fala os nomeia |
+| `d063ede0` inteiro | tapete, madeira riscada, retalho costurado, moeda: cada coisa com relevo proprio; luz quente contra parede roxa |
+| `550441a7` 0 a 7 | desenho riscado (contorno preto) andando no mundo 3D: contraste de material conta a regra |
+| `550441a7` 24, 69 a 74 | dois herois iguais: um acessorio (fone) diz quem e quem |
+| `550441a7` 50 | espuma em montes redondos sobre a pia |
+| `550441a7` 66 | sombra na cortina conta a acao sem mostrar a pessoa |
+
+**Agua aprovada se:** a cor funda manda, a espuma fica so no contato e na crista, o reflexo acompanha a camera, e o que boia sobe e inclina com a onda. **Reprovada se:** espuma cobrindo tudo, onda que nao mexe nos objetos, gotas grandes como bolas.
