@@ -30,6 +30,7 @@ QUAD = not __import__("os").environ.get("REAL35")                          # est
 if QUAD: COD.update({"pano35": LISO(.88, .18), "jaqueta35": LISO(.74, .28, .08), "canelado35": LISO(.90, .14), "jeans35": LISO(.86, .18, .14), "couro35": LISO(.50, .42), "borracha35": LISO(.64, .30), "cabelo35": LISO(.62, .26, .04)})
 
 
+if QUAD: COD["heroi35"] = LISO(.95, .0).replace("RIM = .10", "RIM = .0").replace("ROUGHNESS =", "EMISSION = c*.10; ROUGHNESS =", 1)
 def rosto35(l):
     """Mesmo rosto pintado de 24 numeros da V3.4; o ponto preto vira olho com branco, iris, palpebra e cilio. l = linhas do rosto5 (texto GDScript)."""
     def tr(a, b, n=1):

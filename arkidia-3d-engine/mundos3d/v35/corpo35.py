@@ -52,4 +52,8 @@ tr(at, "			a = Vector2(clampf(atan2(d.x, d.z), -1.35, 1.35), clampf(atan2(d.y, V
 D = os.path.dirname(os.path.abspath(__file__)); cn = open(p + "/cena30.gd").read() + "\n" + open(D + "/cena35.gd").read(); A["cena30.gd"] = cn
 tr("cena30.gd", "	super.pose(t)\n	limite(agora16)\n", "	luz35_antes(t)\n	super.pose(t)\n	limite(agora16)\n	luz35(agora16); mede35(agora16)\n"); tr("cena30.gd", '		x.vida34 = g.get("vida", C.get("vida", 1.0))\n', '		x.vida34 = g.get("vida", C.get("vida", 1.0))\n		veste35(x, g)\n')
 A[at] += "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ator35.gd")).read()
+tr(at, 'const CARAS := {\n', """const CARAS := {
+	"malandro": [1.02, .30, .20, .06, 1.04, 0, .28, .02, -.014, -.20, .062, .26, 1.10, .0, 1.25, 1.5, 0, 0, 0, 0, 0, 0, 0, 0],
+	"malandro_riso": [1.0, .32, .30, .06, 1.04, 0, .28, .02, -.004, -.14, .054, .20, 1.10, .22, 1.10, .85, 1, 0, 0, 0, 0, 0, 0, 0],
+""")
 for k, v in A.items(): open(p + "/" + k, "w").write(v)

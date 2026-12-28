@@ -221,7 +221,7 @@ def confere(P):
     dirigida = any(p["camera"].get("nome") == "DIRIGE" for p in d["planos"]); regra = lambda x: not (dirigida and ("movimentos de camera" in x[2] or "primeiro corte so" in x[2]))      # camera dirigida: vale o ritmo do episodio inteiro, nao a contagem de movimentos
     if not dirigida and any(x[0] == "ERRO" and "movimentos de camera" in x[2] for x in direcao34.conferir(d)):
         n = variar(P, direcao34); diz(f"camera: {n} planos com movimento trocado (camera.json)" if n else "camera: sem solucao automatica; mudar enquadramentos no ep.py"); d, _ = limpo(P)
-    N = [("ERRO", *x) for x in some(d)] + tampa(P, d); sinais(P, "tampa", [[idx(d, t), round(t, 2), m] for _, t, m in N])
+    N = [("ERRO", *x) for x in some(d)] + tampa(P, d); g_ = gente(d); N += [("ERRO", 0, f"turquesa e so do Teo: trocar {a} por {b}") for a, b in (("PEDRO35", "PEDROV35"), ("MAEM35", "MAEMV35"), ("CAMILA35", "CAMILAV35"), ("RAFA35", "RAFAV35")) if a in g_ and any(x.startswith("TEOH") for x in g_)]; sinais(P, "tampa", [[idx(d, t), round(t, 2), m] for _, t, m in N])
     so = d.get("som") or {}; sem_passo = dict(d, som=dict(so, sons=[x for x in so.get("sons", []) if not x[1].startswith("passo")])); X = [f"{g:5} plano {idx(d, max(0, t))} ({t:.2f} s) {m}" for g, t, m in [x for x in direcao34.conferir(d) if regra(x)] + N] + [f"aviso plano {idx(d, max(0, t))} ({t:.1f} s) {m}" for t, m in diretor28.olhar(sem_passo)]; C = ler(AQ + "/catalogo.json", {})
     if novo35(d): sys.path.insert(0, V35); import camera35; X += [f"aviso plano {idx(d, max(0, t))} ({t:.2f} s) ritmo: {m}" for t, m in camera35.ritmo(d)]
     vocab = dict(faz="gestos", sente="rostos")
@@ -374,7 +374,7 @@ def catalogo():
     for f in sorted(glob.glob(L["lib"] + "/*.glb")):
         with open(f, "rb") as g: g.seek(12); n = int.from_bytes(g.read(4), "little"); g.read(4); j = json.loads(g.read(n))
         O[os.path.basename(f)[:-4]] = sorted({x["name"] for x in j["nodes"] if "mesh" in x and not x["name"].startswith("S_")})
-    C["pessoas35"] = re.findall(r'^    "(\w+35)": P35', open(V35 + "/gente35.py").read() + open(V35 + "/quadrado35.py").read(), re.M) + ["MAEM35", "TEOR35"]
+    C["pessoas35"] = re.findall(r'^    "(\w+35)": P35', open(V35 + "/gente35.py").read() + open(V35 + "/quadrado35.py").read(), re.M) + ["MAEM35", "TEOR35", "TEOH35", "TEOG35", "TEOHR35", "PEDROV35", "MAEMV35", "CAMILAV35", "RAFAV35"]
     C["objetos"] = {k: v for k, v in O.items() if v}; open(AQ + "/catalogo.json", "w").write("{\n" + ",\n".join(json.dumps(k) + ": " + json.dumps(v, ensure_ascii=False) for k, v in C.items()) + "\n}\n"); diz({k: len(v) for k, v in C.items()}); return 0
 
 

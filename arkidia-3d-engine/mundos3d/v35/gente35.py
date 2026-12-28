@@ -218,7 +218,8 @@ def corpo35(nome):
             return w
         def solto(vf, c, mat, W, perna=False): v0 = np.asarray(vf[0], float); por((K.abre(v0, l, perna), vf[1]), c, mat, W, np.c_[(v0[:, 0] - (px if perna else ox) * s) * s, v0[:, 2]])
         def tuboz(L, seg=5, rug=0.0, freq=60, cn=None):                     # secoes (altura ao longo do osso, meia largura, meio fundo)
-            if QUAD: mx, my = max(q[1] for q in L), max(q[2] for q in L); L = [(z, a if a < .72 * mx else mx * (.95 + .05 * a / mx), b if b < .72 * my else my * (.95 + .05 * b / my)) for z, a, b in L]; rug = 0
+            if QUAD and f.get("heroi") and cn: rug = 0
+            elif QUAD: mx, my = max(q[1] for q in L), max(q[2] for q in L); L = [(z, a if a < .72 * mx else mx * (.95 + .05 * a / mx), b if b < .72 * my else my * (.95 + .05 * b / my)) for z, a, b in L]; rug = 0
             q = suave([(z, a, b, min(a, b) * .52, (cn or s * ox), 0) for z, a, b in L], max(14, len(L) * 4)); v, F = loft(q, seg=seg)
             if rug: c0 = cn or s * ox; d = v[:, :2] - [c0, 0]; n_ = np.linalg.norm(d, axis=1)[:, None] + 1e-6; g = np.sin(v[:, 2] * freq + 1.8 * np.sin(np.arctan2(d[:, 1], d[:, 0]) + r.uniform(0, 6))) * np.clip(1 - np.abs(v[:, 2] - rug[1]) / rug[2], 0, 1); v[:, :2] += d / n_ * (g * rug[0])[:, None]
             return v, F
@@ -246,7 +247,7 @@ def corpo35(nome):
         zq, zj, zp = .62, .62 - C_, .62 - C_ - D_; cp = f["calca"]; baixo = f.get("baixo", "jeans"); mc = "jeans35" if baixo == "jeans" else "pano35"; tb = lambda L, **k: tuboz(L, cn=s * px, **k)
         solto(tb([(zp - .01, .040, .046), (zp + .05, .042, .048), (zj - .06, .058, .066), (zj + .02, .058, .064), (zj + .10, .070, .076)]), pele, SKIN, dob("coxa", "joelho", "canela", C_, perna=True), True)
         if baixo in ("jeans", "social"):
-            j_ = 1.0 if baixo == "jeans" else .90
+            j_ = 1.0 if baixo == "jeans" else f.get("afina", .90)
             solto(tb([(zp + .012, pw * .74 * j_, pw * .82 * j_), (zp + .016, pw * .84 * j_, pw * .92 * j_), (zp + .055, pw * .85 * j_, pw * .93 * j_), (zp + .12, pw * .84 * j_, pw * .94 * j_), (zj - .02, pw * .88 * j_, pw * .98 * j_), (zj + .08, pw * .93, pw * 1.04), (zq - .07, pw * 1.0, pw * 1.14), (zq - .005, pw * .99, pw * (1.04 if QUAD else 1.13)), (zq + (.005 if QUAD else .035), pw * .92, pw * (.98 if QUAD else 1.05))], rug=(.0070, zp + .075, .10), freq=95), cp, mc, dob("coxa", "joelho", "barra", C_, .070, True), True)
             if baixo == "jeans": solto(tb([(zp + .004, pw * .76, pw * .84), (zp + .008, pw * .885, pw * .965), (zp + .038, pw * .895, pw * .975), (zp + .044, pw * .84, pw * .92)]), np.clip(hx(cp) * 1.55 + .03, 0, 1), mc, rig("barra" + l), True)      # barra dobrada
         elif baixo == "bermuda": solto(tb([(zj + .022, pw * .86, pw * .94), (zj + .026, pw * 1.02, pw * 1.12), (zj + .06, pw * 1.02, pw * 1.13), (zq - .07, pw * 1.02, pw * 1.15), (zq - .005, pw * .99, pw * (1.04 if QUAD else 1.13)), (zq + (.005 if QUAD else .035), pw * .92, pw * (.98 if QUAD else 1.05))], rug=(.004, zj + .08, .08)), cp, mc, rig("coxa" + l), True)
@@ -333,6 +334,7 @@ def limpa35(S):                                                             # so
         for p, a_ in zip(T_, A): p[2] = np.maximum(np.asarray(p[2], float), a_ * .82)
     return R_
 K.escurece = lambda S, r, *a: limpa35(S) if JX else _e35(S, r, *a)
+if QUAD: exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gente_teo35.py")).read(), "gente_teo35.py", "exec"))      # Teo oficial e cores reservadas
 if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:]; os.makedirs(a[0], exist_ok=True); assert len(a) == 2, "um por vez: as juntas mudam por pessoa"; n = a[1]; K.limpar(); G5.medidas(); K.G.CAB = 1.0; f = T35.get(n) or E[n]
     K.exportar(a[0], {n: dict(pele=f["pele"], cabc=f["cabelo"][1] if n in T35 else f["cabc"], tcab=G5.ESC, iris=f.get("iris", "4A2E1A"))}, lambda n: 1.0); j = json.load(open(a[0] + "/atores.json")); g = j["gente"][n]
