@@ -62,3 +62,6 @@ Gerar os dois cenarios: `bash prod/mundo_vivo/kits39.sh EP/lib [EP/placas.json]`
 - `atua39.py`: `surfa` (equilibrio tirado da inclinacao real da jangada), `desespero`, `proa` (frente batendo na agua). Rostos `berro39 panico39 pavor39 uau39 choro39`.
 - `nuvem39.py`: `nuvem` (garoa, chuva forte, com raio; segue a pessoa), `ciclo` (ninguem parado), `Tempo` (corte na palavra) e `legendas` (blocos prontos).
 - YouTube no celular: `legenda_youtube={"tam": 132, "margem": 118}`. A folha do `ver` nao mostra a cor do destaque; o video final mostra. Corte de proposito com a mesma moldura: `casado=1`.
+
+## Capa (thumbnail)
+Padrao fixo do dono, 3 bonecos com o Teo no meio: ler `capa/LEIA.md` so quando ele pedir a capa. Ferramenta pronta: `capa/capa.py`; tempestade com rosto: `capa/tempestade_rosto.jpg`.
