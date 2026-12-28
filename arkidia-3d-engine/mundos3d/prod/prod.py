@@ -5,7 +5,7 @@
 import glob, hashlib, json, math, os, re, shutil, subprocess, sys, time
 AQ = os.path.dirname(os.path.abspath(__file__)); M = os.path.dirname(AQ); R = os.path.dirname(M); V = M + "/v34"; V35 = M + "/v35"; LOCAL = AQ + "/local.json"; MAX = 12
 L = json.load(open(LOCAL)) if os.path.exists(LOCAL) else {}
-FORA = ("olhar", "_")                                                       # chaves so da producao: nunca chegam ao motor, para nao invalidar bloco pronto
+FORA = ("olhar", "cenarios", "_")                                                       # chaves so da producao: nunca chegam ao motor, para nao invalidar bloco pronto
 def diz(*a): print(*a)
 def curto(X, n=MAX):
     for x in X[:n]: diz(" ", str(x)[:170])
@@ -89,8 +89,23 @@ def fonte35():
     """Impressao digital do que gera os modelos 3.5: se mudar, o pacote pronto deixa de valer e a pessoa e refeita."""
     h = hashlib.sha256(); [h.update(open(f, "rb").read()) for f in sorted(glob.glob(M + "/v*/gente*.py") + glob.glob(M + "/v*/corpo1*.py") + [V35 + "/quadrado35.py", V35 + "/base35.py"])]; return h.hexdigest()[:16]
 def pacote35(): f = L["lib"] + "/../elenco35/FONTE"; return os.path.exists(f) and open(f).read().strip() == fonte35()
+def cenarios(P, d):
+    """ep.json "cenarios": ["feira", "padaria", "moveis"] monta os lugares do MUNDO VIVO dentro do episodio (feira troca a rua do mundo "tardinha"). Feito uma vez e guardado; nunca escreve na biblioteca comum."""
+    k = AQ + "/mundo_vivo/kit_vivo.py"; H = hashlib.sha256(open(k, "rb").read() + open(V35 + "/kitbr35.py", "rb").read()).hexdigest()[:10]
+    for q in d.get("cenarios", []):
+        O = f"{L['trab']}/_cenarios/{H}_{q}"
+        if not glob.glob(O + "/*.glb"):
+            os.makedirs(O + ".n", exist_ok=True); b, o = roda([L["blender"], "-b", "--factory-startup", "--python-exit-code", "1", "-P", k, "--", O + ".n", q], f"{P}/log/cenario_{q}.log", V35=V35, FONTE24=L["fonte"], FONTE25=L["fonte"])
+            if b: diz(f"ERRO cenario {q}"); curto(o.strip().splitlines()[-3:]); return 1
+            os.path.isdir(O) and os.rmdir(O); os.rename(O + ".n", O)
+        for x in glob.glob(O + "/*.glb"):
+            y = f"{P}/lib/{os.path.basename(x)}"
+            if os.path.realpath(y) != os.path.realpath(x): os.path.lexists(y) and os.remove(y); os.symlink(os.path.realpath(x), y)
+    return 0
 def elenco(P):
-    d = ler(P + "/ep.json"); N = gente(d); ex = P + "/gente_ep.py"; an = V35 + "/anat35.py"; prog = ex if os.path.exists(ex) else an if any(n.endswith("N35") for n in N) else V35 + "/gente35.py" if novo35(d) else V + "/gente34.py"; h = hashlib.sha256()
+    d = ler(P + "/ep.json")
+    if cenarios(P, d): return 1
+    N = gente(d); ex = P + "/gente_ep.py"; an = V35 + "/anat35.py"; prog = ex if os.path.exists(ex) else an if any(n.endswith("N35") for n in N) else V35 + "/gente35.py" if novo35(d) else V + "/gente34.py"; h = hashlib.sha256()
     for f in sorted(glob.glob(M + "/v*/gente*.py") + glob.glob(M + "/v*/corpo*.py")) + ([prog] if prog in (ex, an) else []) + ([V35 + "/quadrado35.py"] if novo35(d) else []): h.update(open(f, "rb").read())
     K = f"{L['trab']}/_atores/{h.hexdigest()[:10]}"; os.makedirs(K, exist_ok=True); F = [n for n in N if not os.path.exists(f"{K}/{n}/atores.bin")]; Q = [F[i::4] for i in range(4) if F[i::4]]; pr = []
     def um(q):
@@ -115,9 +130,14 @@ def elenco(P):
 
 
 # ---------- conferencias
+FORMATOS = dict(shorts=(1080, 1920), youtube=(1920, 1080))                 # ep.json "formato": sem ele, shorts. Cada formato tem cameras proprias no ep.py: nunca esticar nem recortar o outro
+def formato(d): f = d.get("formato", "shorts"); assert f in FORMATOS, f"formato desconhecido: {f} (usar shorts ou youtube)"; return FORMATOS[f]
+def menor(d, lado): w, h = formato(d); return (lado, lado * h // w) if h > w else (lado * w // h, lado)      # folha pequena na mesma proporcao, lado curto = lado
 def limpo(P):
     """ep.json sem as chaves da producao: e o que o motor le."""
-    global PELE; d = ler(P + "/ep.json"); PELE = d.get("pele", ""); aplica_camera(P, d); m = {k: v for k, v in d.items() if not k.startswith(FORA)}; f = P + "/motor.json"; n = json.dumps(m, ensure_ascii=False)
+    global PELE; d = ler(P + "/ep.json"); PELE = d.get("pele", ""); aplica_camera(P, d); w, h = formato(d)
+    if w > h: d["estilo_legenda"] = {**d.get("estilo_legenda", {}), "tam": 118, "margem": 130, **d.get("legenda_youtube", {})}      # em 1080 de altura: letra de 66 pontos a 73 da borda
+    m = {k: v for k, v in d.items() if not k.startswith(FORA)}; f = P + "/motor.json"; n = json.dumps(m, ensure_ascii=False)
     if not os.path.exists(f) or open(f).read() != n: open(f, "w").write(n)
     return d, f
 # ---------- conferencias que evitam desenhar duas vezes (nao mudam o motor nem o ep.json)
@@ -191,9 +211,10 @@ def caixas(P, kits, nomes):
                 if B: C[o["name"]] = (min(b[0] for b in B), max(b[1] for b in B), max(b[2] for b in B))
     return C
 FOLGA = .07  # a conta erra ate 6% (corpo inclina, lente); abaixo disso so encosta
-LEG = (.785, .83)                                                           # faixa da legenda na altura do quadro (margem 330, tamanho 92)
+LEG = (.785, .83); LEGY = (.868, .932)                                                           # faixa da legenda na altura do quadro (margem 330, tamanho 92)
 def tampa(P, d):
     """Legenda em cima de peca presa ao tronco (botao, numero, placa), pela conta da camera."""
+    fw, fh = formato(d); LG = LEGY if fw > fh else LEG; asp = fw / fh
     T = [p["t"] for p in d["planos"]] + [d["dur"]]; S = [(i, k, g, s) for i, p in enumerate(d["planos"]) for k, g in p.get("gente", {}).items() for s in g.get("segura") or [] if s[1] == "torso"]; C = caixas(P, d.get("kits", []), {s[0] for *_, s in S}); X = {}
     ponto = lambda e, t: e if not isinstance(e[0], list) else [e[0][1:], e[-1][1:]][t > e[-1][0]] if t <= e[0][0] or t > e[-1][0] else next([a[1 + j] + (b[1 + j] - a[1 + j]) * (t - a[0]) / max(1e-6, b[0] - a[0]) for j in (0, 1)] for a, b in zip(e, e[1:]) if a[0] <= t <= b[0])
     for i, k, g, s in S:
@@ -205,16 +226,16 @@ def tampa(P, d):
                 u = t / D; v = c["vista"] + (c["ate"] - c["vista"]) * u; az = math.radians(c["az"] + (c.get("az2", c["az"]) - c["az"]) * u); e = g.get("esc", 1); em = ponto(g["em"], t); gi = g.get("giro", 0); gi = gi[-1][1] if isinstance(gi, list) else gi
                 if math.cos(math.radians(gi) - az) < .3: continue              # de costas: a peca nem aparece
                 me = s[4] if len(s) > 4 else 1; y = g.get("y", 0) + e * (.62 + s[2][1]); a, b, w = C[s[0]]; al = c["alvo"]
-                topo, base = [.5 + (al[1] - y - e * me * h) / v for h in (b, a)]; lado = abs((em[0] - al[0]) * math.cos(az) - (em[1] - al[2]) * math.sin(az)) / (v * .5625)
-                if topo < LEG[0] and base > LEG[0] + FOLGA and lado < .25 + e * me * w / (v * .5625): X[i, k] = (T[i] + t, v, f"{k}: legenda em cima de '{s[0]}'; baixar o alvo da camera para {al[1] - (base - LEG[0] + .01) * v:.2f} ou abrir a vista")
+                topo, base = [.5 + (al[1] - y - e * me * h) / v for h in (b, a)]; lado = abs((em[0] - al[0]) * math.cos(az) - (em[1] - al[2]) * math.sin(az)) / (v * asp)
+                if topo < LG[0] and base > LG[0] + FOLGA and lado < .25 + e * me * w / (v * asp): X[i, k] = (T[i] + t, v, f"{k}: legenda em cima de '{s[0]}'; baixar o alvo da camera para {al[1] - (base - LG[0] + .01) * v:.2f} ou abrir a vista")
     return [("ERRO" if v < 1.6 else "aviso", t, m) for t, v, m in X.values()]
 def poe_legenda(I, Q, d):
     """Mostra a legenda na folha ANTES do desenho final, no lugar em que ela vai sair."""
-    import numpy as np; from PIL import Image, ImageDraw, ImageFont; F = ImageFont.truetype(L["fonte"], 20)
+    import numpy as np; from PIL import Image, ImageDraw, ImageFont; fh, fw = I[0].shape[:2]; F = ImageFont.truetype(L["fonte"], 20 if fh > fw else 17); yl = 387 if fh > fw else round(fh * .90)
     for n, q in enumerate(Q):
         l = next((x for x in d.get("legendas", []) if x[0] <= q / 30 < x[1]), None)
         if not l: continue
-        im = Image.fromarray(I[n][:, :, ::-1].copy()); ImageDraw.Draw(im).text((135, 387), l[2].replace("*", ""), font=F, fill="white", anchor="mm", stroke_width=2, stroke_fill="#111111"); I[n] = np.array(im)[:, :, ::-1].copy()
+        im = Image.fromarray(I[n][:, :, ::-1].copy()); ImageDraw.Draw(im).text((fw // 2, yl), l[2].replace("*", ""), font=F, fill="white", anchor="mm", stroke_width=2, stroke_fill="#111111"); I[n] = np.array(im)[:, :, ::-1].copy()
 def idx(d, t): return max(i for i, p in enumerate(d["planos"]) if p["t"] <= t + 1e-6)
 def confere(P):
     sys.path[:0] = [V, M + "/v28"]; import direcao34, diretor28
@@ -235,7 +256,7 @@ def confere(P):
     for x in X: k = re.sub(r"[\d.]+", "#", re.sub(r"^\w+ +plano \d+ \([\d.]+ s\)", "", x)) if not x.startswith("ERRO") else x; J.setdefault(k, []).append(x)
     X = [v[0] + (f"  (+{len(v) - 1} iguais)" if len(v) > 1 else "") for v in J.values()]; X.sort(key=lambda x: not x.startswith("ERRO")); open(P + "/log/confere.txt", "w").write("\n".join(X)); e = sum(x.startswith("ERRO") for x in X); diz(f"{len(d['planos'])} planos, {d['dur']} s: {e} erros, {len(X) - e} avisos"); curto(X, max(MAX, min(e, 30))); return int(e > 0)
 def folha(P, nome, tam, Q, f, *mais):
-    d35 = ler(f); O = f"{P}/t/{nome}"; subprocess.run(["rm", "-rf", O]); os.makedirs(O); r, o = roda(caixa("LIM=" + str(max(100, len(Q) // 2)), "ARK_MEDE=" + (O + "/med" if nome == "mede" and novo35(d35) else ""), "bash", (V35 if novo35(d35) else V) + "/folha.sh", P + "/lib", O, tam, " ".join([f, *mais]), ",".join(map(str, Q))), f"{P}/log/{nome}.log", 1500); return O, [l for l in o.splitlines() if "ERR" in l]
+    d35 = ler(f); O = f"{P}/t/{nome}"; subprocess.run(["rm", "-rf", O]); os.makedirs(O); r, o = roda(caixa("LIM=" + str(max(100, len(Q))), "ARK_MEDE=" + (O + "/med" if nome == "mede" and novo35(d35) else ""), "bash", (V35 if novo35(d35) else V) + "/folha.sh", P + "/lib", O, tam, " ".join([f, *mais]), ",".join(map(str, Q))), f"{P}/log/{nome}.log", 1500 + len(Q)); return O, [l for l in o.splitlines() if "ERR" in l]
 def sinais(P, origem, S):
     e = ler(P + "/estado.json"); e["sinais"] = [s for s in e["sinais"] if s[0] != origem] + [[origem, *s] for s in S]; gravar(P + "/estado.json", e)
 PE_CM, TRANCO_CM = 2.6, 16                                                  # limites do padrao 3.5: pe apoiado escorrega ate 2,6 cm por quadro; mao/cabeca sem salto acima de 16 cm por quadro ao quadrado
@@ -243,7 +264,7 @@ def mede35(P, so=None):
     """Padrao 3.5: todos os quadros, pe apoiado e trancos de cabeca e maos de cada pessoa."""
     import numpy as np; d, f = limpo(P); m = ler(f); O_ = ("peE", "peD", "cabeca", "maoE", "maoD"); T = [round(p["t"] * 30) for p in d["planos"]] + [round(d["dur"] * 30)]
     for p in m["planos"]: p["mede"] = [[k, o, [0, 0, 0]] for k, g in p.get("gente", {}).items() if g["q"].endswith("35") for o in O_]
-    fm = P + "/mede.json"; gravar(fm, m); W = sorted(so) if so else list(range(len(T) - 1)); O, er = folha(P, "mede", "90x160", [q for i in W for q in range(T[i], T[i + 1])], fm); S = []; n = 0; pior = 0
+    fm = P + "/mede.json"; gravar(fm, m); W = sorted(so) if so else list(range(len(T) - 1)); O, er = folha(P, "mede", "%dx%d" % menor(d, 90), [q for i in W for q in range(T[i], T[i + 1])], fm); S = []; n = 0; pior = 0
     for i in W:
         D = [{(v[0], v[1]): np.array(v[2:5]) for v in json.loads(open(f"{O}/med_{q}").read().split(" ", 1)[1])} for q in range(T[i] + 1, T[i + 1] - 1) if os.path.exists(f"{O}/med_{q}")]
         if len(D) < 5: continue
@@ -258,7 +279,7 @@ def mede35(P, so=None):
     sinais(P, "contato", S); [os.remove(q) for q in glob.glob(O + "/q_*.png")]; diz(f"{n} medidas de corpo, pe pior {pior:.1f} cm, {len(S)} sinais" + (f"; {len(er)} erros do motor" if er else "")); curto(er[:3] + [f"plano {i} ({t} s) {x}" for i, t, x in S]); return int(bool(er) or not n)
 def mede(P, passo=6, lista=""):                                             # 3.5: "mede EP planos 32,44" refaz so estes
     if novo35(ler(P + "/ep.json")): return mede35(P, {int(i) for i in lista.split(",")} if lista else None)
-    sys.path[:0] = [V]; import regressao34; d, f = limpo(P); O, er = folha(P, "mede", "90x160", list(range(1, round(d["dur"] * 30), int(passo))), f, "--medir", "1"); A = regressao34.ler(O); X = {}
+    sys.path[:0] = [V]; import regressao34; d, f = limpo(P); O, er = folha(P, "mede", "%dx%d" % menor(d, 90), list(range(1, round(d["dur"] * 30), int(passo))), f, "--medir", "1"); A = regressao34.ler(O); X = {}
     for x in regressao34.contato(A):
         m = re.match(r"([\d.]+) s[,:] (.*)", x); t = float(m[1]) if m else 0.0; i = idx(d, t); k = (i, re.sub(r"[\d.]+ cm|\([\d.]+\)", "", m[2] if m else x).strip()); X.setdefault(k, []).append((t, x))
     S = [[i, round(v[0][0], 2), f"{k} ({len(v)}x)"] for (i, k), v in sorted(X.items())]; sinais(P, "contato", S); [os.remove(q) for q in glob.glob(O + "/q_*.png")]
@@ -283,13 +304,13 @@ def ver(P, modo="auto", *a):
         c = cv2.VideoCapture(P + "/final.mp4"); I = []
         for q in Q: c.set(1, q); I.append(c.read()[1])
     else:
-        O, er = folha(P, "ver", "360x640", list(Q), f); I = [cv2.imread(f"{O}/q_{q:04d}.png") for q in Q]
+        O, er = folha(P, "ver", "%dx%d" % menor(d, 360), list(Q), f); I = [cv2.imread(f"{O}/q_{q:04d}.png") for q in Q]
         if er: diz(f"{len(er)} erros do motor:"); curto(er, 4)
         if all(x is None for x in I): diz("ERRO: nenhum quadro saiu (caixa parada? rodar instalar.sh de novo); ver log/ver.log"); return 1
-    I = [np.zeros((480, 270, 3), np.uint8) if x is None else cv2.resize(x, (270, 480), interpolation=cv2.INTER_AREA) for x in I]
+    fw, fh = menor(d, 270); I = [np.zeros((fh, fw, 3), np.uint8) if x is None else cv2.resize(x, (fw, fh), interpolation=cv2.INTER_AREA) for x in I]
     if not video: poe_legenda(I, Q, d)
     for x, q in zip(I, Q): cv2.putText(x, f"p{idx(d, q / 30)} q{q}", (6, 18), 0, .5, (0, 0, 0), 3); cv2.putText(x, f"p{idx(d, q / 30)} q{q}", (6, 18), 0, .5, (255, 255, 255), 1)
-    n = min(8, len(I)); I += [np.zeros_like(I[0])] * (-len(I) % n); cv2.imwrite(P + "/ver.jpg", np.vstack([np.hstack(I[i:i + n]) for i in range(0, len(I), n)]), [1, 84]); diz(P + "/ver.jpg", f"{len(Q)} quadros"); return 0
+    n = min(8 if fh > fw else 4, len(I)); I += [np.zeros_like(I[0])] * (-len(I) % n); cv2.imwrite(P + "/ver.jpg", np.vstack([np.hstack(I[i:i + n]) for i in range(0, len(I), n)]), [1, 84]); diz(P + "/ver.jpg", f"{len(Q)} quadros"); return 0
 
 
 # ---------- desenho e fechamento
@@ -298,7 +319,8 @@ def render(P, *a):
     if "planos" in a:                                                       # so estes planos (todos os blocos deles)
         W = {int(i) for i in a[a.index("planos") + 1].split(",")}; sys.path[:0] = [M + "/v22"]; import render22; x = ["--so", ",".join(str(b[0]) for b in render22.blocos(ler(f)) if b[2] in W)]
     if "mesmo-elenco" in a: x += ["--so-cenas"]
-    r, o = roda(caixa("python3", V35 + "/render35.py" if novo35(d) else V + "/render34.py", P + "/lib", f, P + "/fim", "1080x1920", "--np", "4", "--lote", "120", *x), P + "/log/render.log"); j = re.findall(r'^\{"blocos.*', o, re.M)
+    r, o = roda(caixa("python3", V35 + "/render35.py" if novo35(d) else V + "/render34.py", P + "/lib", f, P + "/fim", "%dx%d" % formato(d), "--np", "4", "--lote", "120", *x), P + "/log/render.log", max(3000, round(d["dur"] * 90)))      # episodio longo: ate 3 s por quadro antes de desistir
+    j = re.findall(r'^\{"blocos.*', o, re.M)
     if not j: diz("ERRO render:"); curto(o.strip().splitlines()[-3:]); return 1
     j = json.loads(j[-1]); diz(f"{j['blocos']} blocos: {j['do_cache']} prontos de antes, {j['blocos'] - j['do_cache']} desenhados; {j['quadros']} quadros em {j['total_s']:.0f} s"); er = j["erros"] + ["falta bloco " + str(b) for b in j["faltando"]]; curto(er, 5); return int(bool(er))
 def fecha(P):
@@ -313,7 +335,7 @@ def varre(v, d):
     while True:
         ok, x = c.read()
         if not ok: break
-        G.append(cv2.resize(cv2.cvtColor(x, cv2.COLOR_BGR2GRAY), (72, 128), interpolation=cv2.INTER_AREA).astype(np.float32))
+        G.append(cv2.resize(cv2.cvtColor(x, cv2.COLOR_BGR2GRAY), menor(d, 72), interpolation=cv2.INTER_AREA).astype(np.float32))
     T = [round(p["t"] * 30) for p in d["planos"]] + [len(G)]; S = []
     for i, (a, b) in enumerate(zip(T, T[1:])):
         g = np.stack(G[a:b]) if b > a else np.zeros((1, 1, 1)); m = g.mean((1, 2)); D = np.abs(np.diff(g, axis=0)).mean((1, 2)) if b - a > 1 else np.zeros(1); z = lambda t, s: S.append([i, round((a + t) / 30, 2), s])
@@ -326,13 +348,14 @@ def varre(v, d):
     return S, len(G)
 def audita(P):
     sys.path[:0] = [V, M + "/padrao"]; import padrao, regressao34; d, f = limpo(P); v = P + "/final.mp4"; F = ler(P + "/fecho.json", {}); w, h, r, n = regressao34.arquivo(v); X = []
-    if (w, h, r) != (1080, 1920, "30/1"): X.append(f"formato {w}x{h} {r}")
+    if (w, h, r) != (*formato(d), "30/1"): X.append(f"formato {w}x{h} {r}")
     if n != round(d["dur"] * 30): X.append(f"{n} quadros, esperado {round(d['dur'] * 30)}")
     if subprocess.run(["ffmpeg", "-v", "error", "-i", v, "-f", "null", "-"], capture_output=True, text=True).stderr: X.append("arquivo com defeito de leitura")
     if F.get("preto") or F.get("congelado"): X.append(f"preto {F.get('preto')} congelado {F.get('congelado')}")
     if F and abs(F["LUFS"] + 15) > .7: X.append(f"volume {F['LUFS']} LUFS")
-    S, _ = varre(v, d); sinais(P, "imagem", S); im = padrao.imagem(v, 32); G = padrao.reprova(im, padrao.uso(f)); open(P + "/log/audita.txt", "w").write(json.dumps([X, S, G, im, F], ensure_ascii=False, indent=1))
-    diz(f"{n} quadros {w}x{h}, {F.get('LUFS')} LUFS: " + (f"{len(X)} DEFEITOS" if X else "arquivo sem defeito") + f", {len(S)} trechos para olhar, {len(G)} itens fora da faixa da Geladeira"); curto(X + [f"plano {i} ({t} s) {m}" for i, t, m in S] + ["Geladeira: " + g for g in G]); return int(bool(X))
+    S, _ = varre(v, d); sinais(P, "imagem", S); im = padrao.imagem(v, 32); G = padrao.reprova(im, padrao.uso(f)) if h > w else []      # a faixa da Geladeira foi medida em video vertical: nao vale para o deitado
+    open(P + "/log/audita.txt", "w").write(json.dumps([X, S, G, im, F], ensure_ascii=False, indent=1))
+    diz(f"{n} quadros {w}x{h}, {F.get('LUFS')} LUFS: " + (f"{len(X)} DEFEITOS" if X else "arquivo sem defeito") + f", {len(S)} trechos para olhar" + (f", {len(G)} itens fora da faixa da Geladeira" if h > w else "")); curto(X + [f"plano {i} ({t} s) {m}" for i, t, m in S] + ["Geladeira: " + g for g in G]); return int(bool(X))
 
 
 def pacote(P):

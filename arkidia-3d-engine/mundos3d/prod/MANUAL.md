@@ -1,5 +1,6 @@
 # MUNDO DO TEO: manual de PRODUCAO. Ler este, `PADRAO35.md` (personagens, atuacao, etapas com nota, metas do proximo episodio) `CAMERA35.md` (camera), `MUNDO_VIVO.md` (direcao), `ESTILO_BLOCO.md` (bonecos) e `../REFERENCIAS.md` (exemplos e criterios). Mais nada
 **Direcao obrigatoria de todo episodio novo: `MUNDO_VIVO.md`** (curto; ler junto com os outros dois).
+**Agua, material novo ou video para YouTube (deitado): `AGUA38.md`.**
 **Bonecos em bloco: `ESTILO_BLOCO.md`** (ler tambem; vale sobre os outros onde divergir). Episodio novo usa o padrao 3.5, com o Teo `TEOHN35`. A base V3.4 fica como reserva: pessoas sem `35` no nome.
 
 **Nao ler** em producao: memorias, codigo do motor, LEIA de versoes, episodios antigos, logs inteiros. Falta um nome? `grep '"gestos"' prod/catalogo.json` (ou mundos, rostos, pessoas, objetos, na_mao, sons, musicas, coisas). Falta um recurso? Resolver com o que existe; se nao der, anotar para o modo desenvolvimento e seguir.
@@ -8,7 +9,7 @@
 Esta e a conversa 1 (cenas, passos 0 a 4). Desenhar e entregar fica para a conversa 2, que le so `ENTREGA.md`. Se o usuario pedir tudo na mesma conversa, usar `P entrega EP` aqui mesmo.
 
 ## Roteiro de trabalho (meta: ate 20 passos). P = `python3 arkidia-3d-engine/mundos3d/prod/prod.py`
-0. Sessao nova: `ls CLAUDE.md arkidia-3d-engine` tem de existir; e `prod/ESTILO_BLOCO.md` tambem; senao, `git fetch origin claude/eager-goodall-0uwxxk && git checkout -B bloco FETCH_HEAD` (so para ler; gravar no ramo que a sessao mandar). Depois `bash arkidia-3d-engine/mundos3d/prod/instalar.sh` (2 min; repetido, 30 s ou menos): tem de terminar com "99 de 99" e "padrao 3.5: 61 de 61". Provar com `testa35.py` (1 min).
+0. Sessao nova: `ls CLAUDE.md arkidia-3d-engine` tem de existir; e `prod/ESTILO_BLOCO.md` tambem; senao, `git fetch origin main && git checkout -B bloco FETCH_HEAD` (so para ler; gravar no ramo que a sessao mandar). Depois `bash arkidia-3d-engine/mundos3d/prod/instalar.sh` (2 min; repetido, 30 s ou menos): tem de terminar com "99 de 99" e "padrao 3.5: 62 de 62". Provar com `testa35.py` (1 min) e `testa38.py` (1 min: agua e os dois formatos).
 1. `P preparar && P novo EP`; copiar a narracao; `voz/falas.txt` com `arquivo|texto exato`; `P voz EP` devolve cada frase com inicio e fim.
 2. Escrever `EP/ep.py` UMA vez, inteiro, copiando a forma de `v35/exemplo35.py` e usando `v35/presets35.py`, `camera35.py` e `cinema35.py` (reserva: `v34/direcao34.py`); ele grava `EP/ep.json`. Rodar com `P confere EP` na mesma chamada; corrigir so com trocas pontuais no `ep.py`.
 3. `P cenas EP`: confere + mede + UMA folha (gancho, cenas complexas, climax e sinais), ja com a legenda no lugar. Defeito: juntar TODAS as correcoes numa troca so e `P ver EP planos 7,12`, so os mexidos.
@@ -29,7 +30,7 @@ Esta e a conversa 1 (cenas, passos 0 a 4). Desenhar e entregar fica para a conve
 - Peca que pisca numa troca por tempo e legenda em cima de objeto preso ao tronco: ERRO antes de desenhar, com o valor sugerido. Objeto na mao ou no cenario ele nao ve: olhar na folha.
 
 ## ep.json
-Topo: `dur, planos, legendas [[ini,fim,"texto com *destaque*"]], som, voz, kits, estilo_legenda, porta, desenhos, regra {diz, prova:[chave que esta no plano 0]}`. So da producao: `olhar:[segundos do climax]`. `kits`, `estilo_legenda` e `porta`: iguais aos de `exemplo35.py`. `voz` = abertura da boca, 0 a 1, 30 por segundo.
+Topo: `formato` (shorts ou youtube), `cenarios`, `dur, planos, legendas [[ini,fim,"texto com *destaque*"]], som, voz, kits, estilo_legenda, porta, desenhos, regra {diz, prova:[chave que esta no plano 0]}`. So da producao: `olhar:[segundos do climax]`. `kits`, `estilo_legenda` e `porta`: iguais aos de `exemplo35.py`. `voz` = abertura da boca, 0 a 1, 30 por segundo.
 Plano: `t, mundo, camera, gente{}, desfoque .45, nivel "A" ou "B", coisas [[nome,x,y,z,giro,escala]], fx [{nome,em,t,n,r,e,cor}] (1 por plano), move {k:{peca,chaves}}, plateia, limite`. Dentro do plano o tempo comeca em 0.
 Pessoa: `q` nome do elenco; `em` [x,z] ou [[t,x,z]...]; `giro` graus; `y` do chao; `esc`; `faz`, `sente`, `olha` = valor ou [[t,valor,transicao]]; `olha` aceita ponto, "lente" ou "k.cabeca"; `foco` quem importa; `ouve` boca fechada; `segura` ver `na_mao` no catalogo; `toca [[ini,fim,"D",[x,y,z]]]`; `num` contador sobre a cabeca; `senta`, `danca`, `preso`; `perna`+`fase`+`modo` andar de joelhos.
 Som: `{auto, ambiente, musica [[ini,fim,nome,vol .15 a .24]], sons [[t,nome,vol,lado,tom]], silencio}`; ate 1 efeito a cada 2 s sem contar passos; efeito conhecido no maximo 1 a cada 8 s.

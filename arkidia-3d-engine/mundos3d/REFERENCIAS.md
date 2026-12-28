@@ -28,7 +28,7 @@ Medido em videos do Gelo (erro de uns 5%): cabeca 0,61 da largura do tronco (fig
 
 **Aprovado se:** cabeca de 0,61 a 0,70 do tronco, frente suave e lado arredondado; braco e perna em bloco; a pessoa e reconhecida so pela silhueta e cor.
 **Reprovado se:** cabeca inflada; corpo de borracha; roupa furada; **mao mais larga que o antebraco ou que a manga.**
-**DEFEITO CONHECIDO, nao consolidar:** a primeira versao do bloco (episodio de 28/12/2026) saiu com mao grande demais, apontado pelo dono; bem visivel aos 8 s, com as maos perto da camera. Medida: mao 0,84 da largura do braco contra antebraco 0,74 a 0,82. Correcao candidata, ainda sem o sim do dono: mao 0,62 e antebraco de 0,50 no punho a 0,67 (punho mais largo que a mao vira borda de luva). Perto da camera a mao cresce: em plano com lente 24, mao nunca mais perto da camera que o rosto.
+**DEFEITO CORRIGIDO:** a primeira versao do bloco (episodio de 28/12/2026) saiu com mao grande demais, apontado pelo dono; bem visivel aos 8 s, com as maos perto da camera. Medida: mao 0,84 da largura do braco contra antebraco 0,74 a 0,82. Correcao APROVADA em 28/12/2026 (nota 8,5) e ja no motor: mao 0,62 e antebraco de 0,50 no punho a 0,67 (punho mais largo que a mao vira borda de luva). Perto da camera a mao cresce: em plano com lente 24, mao nunca mais perto da camera que o rosto.
 
 ## 3. Rosto e atuacao
 | Tempo | Ver |
@@ -104,7 +104,7 @@ Medido (troca de imagem, aproximado): referencia 48 cortes por minuto, plano do 
 4. Video novo: ver UMA vez, anotar aqui, nunca mais reanalisar. Repositorio publico: nunca guardar o video, imagem dele, nem roteiro inedito.
 
 ## 9. Voltar atras
-Bonecos em bloco como o dono viu em 28/12/2026 (mao grande): `git show bfebcda:arkidia-3d-engine/mundos3d/v35/anat35.py`. Elenco anterior ao bloco: nomes sem N (`TEOH35`), sempre disponiveis.
+Bonecos em bloco como o dono viu em 28/12/2026 (mao grande): `git show bfebcda:arkidia-3d-engine/mundos3d/v35/anat35.py`. Motor inteiro antes da agua, da mao menor e do formato deitado: ramo `claude/backup-teo-estavel-20261228` (`c99e402`). Elenco anterior ao bloco: nomes sem N (`TEOH35`), sempre disponiveis.
 
 ## Anexo: tempos dos tres videos de 28/12/2026 (vistos em imagens, nao em movimento; erro de ate 2,7 s no `78fcab9a`, 2,4 s no `550441a7`, 0,2 s no `d063ede0`)
 | ID e tempo | Ver |

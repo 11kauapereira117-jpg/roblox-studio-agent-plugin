@@ -14,7 +14,7 @@ if NOVA:
     src = tr(src, "max(pw * 1.05, td * .95)", "td * .90"); src = tr(src, "tw * .87, td * .94, .062", "tw * .87, td * .88, .062")
     # ombro reto: a manga termina em bloco, nao em ponta; braco e canela com a mesma largura do comeco ao fim
     src = tr(src, "bw * .95, bw * 1.08), (zo + .044, bw * .76, bw * .90), (zo + .062, bw * .34, bw * .40)", "bw * .98, bw * 1.08), (zo + .052, bw * .96, bw * 1.06), (zo + .070, bw * .84, bw * .94)"); src = tr(src, "bw * .94, bw * 1.06), (zo + .044, bw * .75, bw * .88), (zo + .062, bw * .34, bw * .40)", "bw * .98, bw * 1.06), (zo + .052, bw * .96, bw * 1.04), (zo + .070, bw * .84, bw * .92)")
-    src = tr(src, "[(zm - .020, .030, .036), (zm + .02, .033, .040), (zm + .08, .044, .050), (zc - .02, .052, .056), (zc + .04, .052, .056), (zo - .06, .058, .062)]", "[(zm - .020, bx_ * .74, bx_ * .78), (zm + .02, bx_ * .76, bx_ * .80), (zm + .08, bx_ * .77, bx_ * .81), (zc - .02, bx_ * .78, bx_ * .82), (zc + .04, bx_ * .78, bx_ * .82), (zo - .06, bx_ * .78, bx_ * .82)]")
+    src = tr(src, "[(zm - .020, .030, .036), (zm + .02, .033, .040), (zm + .08, .044, .050), (zc - .02, .052, .056), (zc + .04, .052, .056), (zo - .06, .058, .062)]", "[(zm - .020, bx_ * .50, bx_ * .54), (zm + .02, bx_ * .55, bx_ * .59), (zm + .08, bx_ * .63, bx_ * .67), (zc - .02, bx_ * .78, bx_ * .82), (zc + .04, bx_ * .78, bx_ * .82), (zo - .06, bx_ * .78, bx_ * .82)]")
     src = tr(src, "[(zp - .01, .040, .046), (zp + .05, .042, .048), (zj - .06, .058, .066), (zj + .02, .058, .064), (zj + .10, .070, .076)]", "[(zp - .01, px_ * .62, px_ * .66), (zp + .05, px_ * .70, px_ * .74), (zj - .06, px_ * .70, px_ * .74), (zj + .02, px_ * .72, px_ * .76), (zj + .10, px_ * .72, px_ * .78)]")
     te = tr(te, ".150)], .040, .012, c, .98", ".170)], .026, .009, c, .98")
     src = tr(src, "        zc = zo - A_; zm = zc - B_\n", "        zc = zo - A_; zm = zc - B_; bx_ = bw * (.76 if longa else 1)\n"); src = tr(src, "ox = tw + bw - .064", "ox = tw + bw - .018"); src = tr(src, "ombro(dob(", "(dob("); src = tr(src, "ombro(rig(", "(rig(")
@@ -38,7 +38,7 @@ def barra(p):                                                               # ci
 LMAO = [.2, .2]
 def maoQ(s, l, cx_, zm, hg, pele, solto, SKIN):                             # mao da referencia: ponta do braco em bloco, sem dedinhos; polegar curto para segurar, e o bloco da frente fecha no objeto
     cx = lambda a, b, z0, z1, x, y, o, r=.014, t=1.0: solto(caixaQ(a, b, z0, z1, r, cx_ + x, y, 4), np.clip(hx(pele) * t, 0, 1), SKIN, rig(o + l))
-    cx(LMAO[0], LMAO[1], zm - .125, zm + .016, 0, 0, "mao", .020)
+    cx(LMAO[0], LMAO[1], zm - .104, zm + .016, 0, 0, "mao", .020)
 def cranioQ(C, w, d, h, r=0, rz=.062):                                      # quase cilindro: lateral em arco, frente macia, topo e base com quina curta e redonda
     a = np.linspace(0, np.pi / 2, 9); N_ = 72; t = np.linspace(0, 2 * np.pi, N_, endpoint=False); L = [(rz * (1 - np.cos(q)), rz * (1 - np.sin(q))) for q in a] + [(rz + (h - 2 * rz) * u, 0) for u in np.linspace(.06, .94, 12)] + [(h - rz * (1 - np.cos(q)), rz * (1 - np.sin(q))) for q in a[::-1]]; V_ = []
     for z, k in L: f = quadro_(np.cos(t), np.sin(t), 5.0); V_.append(np.c_[C[0] + np.cos(t) * f * (w / 2 - k), C[1] + np.sin(t) * f * (d / 2 - k), np.full(N_, C[2] - h / 2 + z)])
@@ -47,8 +47,8 @@ _velho = corpo35
 def corpo35(nome):
     global cw, cd_, ch, FC
     f = T35[nome]; tronco = 2 * .262 * f["largo"] * .97; cw = tronco * .635; cd_ = cw * .97; ch = .362; FC = -cd_ / 2
-    LMAO[:] = [2 * .092 * f['grosso'] * 1.10 * .84, 2 * .092 * f['grosso'] * 1.10 * .88]; S = _velho(nome); PE_ = [I[o + l] for l in 'ED' for o in ('pe', 'bico', 'topo', 'sola', 'nu')]
-    S[:] = [p for p in S if p[3] != 'nariz35' and not (np.asarray(p[4])[:, I['cabeca']].min() > .9 and p[3] in ('pele35', 'm16_metal')) and np.asarray(p[4])[:, PE_].sum(1).mean() < .5]      # sem nariz, orelha nem tenis solto
+    LMAO[:] = [2 * .092 * f['grosso'] * 1.10 * .62, 2 * .092 * f['grosso'] * 1.10 * .66]; S = _velho(nome); PE_ = [I[o + l] for l in 'ED' for o in ('pe', 'bico', 'topo', 'sola', 'nu')]; PERNA_ = PE_ + [I[n] for n in I if n[:-1] in ('canela', 'coxa', 'joelho')]
+    S[:] = [p for p in S if p[3] != 'nariz35' and not (np.asarray(p[4])[:, I['cabeca']].min() > .9 and p[3] in ('pele35', 'm16_metal')) and np.asarray(p[4])[:, PE_].sum(1).mean() < .5 and not (f.get('baixo', 'jeans') != 'bermuda' and p[3] == 'pele35' and np.asarray(p[4])[:, PERNA_].sum(1).mean() > .5)]      # sem nariz, orelha nem tenis solto
     pw = .112 * 1.03 * (1 + (f['largo'] - 1) * .5); kp = f.get('perna', 1.15); zp = .62 - .53 * kp; zs = zp - .09; hero = f.get('heroi'); ctp = 'FBFAF5' if hero else f['cs']; ctp = f['pele'] if f.get('sapato') == 'descalco' else ctp
     for l in 'ED':                                                          # o pe e a ponta da perna: mesmo bloco, sapato pintado e sola de outra cor
         x = J['coxa' + l][0]
