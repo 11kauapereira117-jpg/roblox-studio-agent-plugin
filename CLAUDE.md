@@ -6,7 +6,7 @@ O dono fala portugues, trabalha so pelo celular e quer respostas curtas, sem ter
 
 | Pedido | Ler |
 |---|---|
-| Episodio do Mundo do Teo / WORLDS 3D (TikTok, vertical, bonecos quadrados) | `arkidia-3d-engine/mundos3d/prod/MANUAL.md` (ele manda ler `PADRAO35.md`, `CAMERA35.md`, `MUNDO_VIVO.md` e `ESTILO_BLOCO.md`; mais nada) |
+| Episodio do Mundo do Teo / WORLDS 3D (TikTok, vertical, bonecos quadrados) | `arkidia-3d-engine/mundos3d/prod/MANUAL.md` (ele manda ler `PADRAO35.md`, `CAMERA35.md`, `MUNDO_VIVO.md`, `ESTILO_BLOCO.md` e `../REFERENCIAS.md`; mais nada) |
 | Mudar o motor do WORLDS 3D (so se o usuario pedir) | `arkidia-3d-engine/memoria/ARKIDIA_MASTER_CONTEXT.md`, `ARKIDIA_WORLDS_3D_REGRAS.md`, `ARKIDIA_WORLDS_3D_MEMORY.md` |
 | YouTube longo, Hipotiverso, Shorts 3D, 2D | `arkidia-3d-engine/memoria/ARKIDIA_MASTER_CONTEXT.md` |
 

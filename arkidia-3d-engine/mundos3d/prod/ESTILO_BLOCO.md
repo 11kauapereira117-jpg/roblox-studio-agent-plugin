@@ -19,7 +19,7 @@ Referencia de linguagem: criador Gelo. Nunca usar personagem, roupa, historia, f
 ## Conferencia antes de desenhar tudo
 Automatico: `P confere EP` (0 erros) e `bash prod/confere_lib.sh` (cenario trocado).
 No olho, em uma folha com um quadro por plano (a maquina NAO acha isto):
-1. objeto da piada visivel, nao dentro da mao; 2. mao fora do rosto; 3. roupa sem furo na barra, na axila e no joelho dobrado; 4. cenario e o esperado e nao muda no meio do plano; 5. camera fora de parede e balcao; 6. pe no chao.
+1. objeto da piada visivel, nao dentro da mao; 2. mao fora do rosto e nunca mais larga que o antebraco; 3. roupa sem furo na barra, na axila e no joelho dobrado; 4. cenario e o esperado e nao muda no meio do plano; 5. camera fora de parede e balcao; 6. pe no chao.
 Depois de desenhar: folha com um quadro por segundo do `final.mp4`, abertura de 8 s mais de perto.
 
 ## Armadilha cara

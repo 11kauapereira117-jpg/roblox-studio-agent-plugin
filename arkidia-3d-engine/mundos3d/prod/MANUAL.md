@@ -1,4 +1,4 @@
-# MUNDO DO TEO: manual de PRODUCAO. Ler este, `PADRAO35.md` (personagens, atuacao, etapas com nota, metas do proximo episodio) `CAMERA35.md` (camera), `MUNDO_VIVO.md` (direcao) e `ESTILO_BLOCO.md` (bonecos). Mais nada
+# MUNDO DO TEO: manual de PRODUCAO. Ler este, `PADRAO35.md` (personagens, atuacao, etapas com nota, metas do proximo episodio) `CAMERA35.md` (camera), `MUNDO_VIVO.md` (direcao), `ESTILO_BLOCO.md` (bonecos) e `../REFERENCIAS.md` (exemplos e criterios). Mais nada
 **Direcao obrigatoria de todo episodio novo: `MUNDO_VIVO.md`** (curto; ler junto com os outros dois).
 **Bonecos em bloco: `ESTILO_BLOCO.md`** (ler tambem; vale sobre os outros onde divergir). Episodio novo usa o padrao 3.5, com o Teo `TEOHN35`. A base V3.4 fica como reserva: pessoas sem `35` no nome.
 
