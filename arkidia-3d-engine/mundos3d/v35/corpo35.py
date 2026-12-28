@@ -10,7 +10,7 @@ A["materiais.gd"] = open(p + "/materiais.gd").read(); L = A["materiais.gd"].spli
 while not L[j].startswith('	"'): j += 1
 A["materiais.gd"] = "\n".join(L[:i] + ['	"%s": "%s",' % (k, v) for k, v in M.COD.items()] + M.rosto35("\n".join(L[i:j]) + "\n").rstrip("\n").split("\n") + L[i:])
 tr("palco15.gd", 'if s[2] == "rosto5":', 'if s[2] in ["rosto5", "rosto35"]:')
-tr("palco15.gd", 'm.set_shader_parameter("alt", k[4])', 'm.set_shader_parameter("alt", k[4]); m.set_shader_parameter("idade", g.get("idade", 0.0)); m.set_shader_parameter("mulher", g.get("mulher", 0.0)); m.set_shader_parameter("barba", g.get("barba", 0.0))')
+tr("palco15.gd", 'm.set_shader_parameter("alt", k[4])', 'm.set_shader_parameter("alt", k[4]); m.set_shader_parameter("idade", g.get("idade", 0.0)); m.set_shader_parameter("mulher", g.get("mulher", 0.0)); m.set_shader_parameter("barba", g.get("barba", 0.0)); m.set_shader_parameter("compacto", g.get("compacto", 0.0))')
 tr(at, 'if s[2] in ["m16_cabelo", "m16_plastico"]: continue', 'if s[2] in ["m16_cabelo", "m16_plastico", "cabelo35"]: continue')
 tr("materiais22.gd", "static var COD := {\n", "static var COD := {\n" + "".join('	"%s": "%s",\n' % q for q in M.PORT.items()))
 # ---------- ossos a mais

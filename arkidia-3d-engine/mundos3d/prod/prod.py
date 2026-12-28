@@ -90,8 +90,8 @@ def fonte35():
     h = hashlib.sha256(); [h.update(open(f, "rb").read()) for f in sorted(glob.glob(M + "/v*/gente*.py") + glob.glob(M + "/v*/corpo1*.py") + [V35 + "/quadrado35.py", V35 + "/base35.py"])]; return h.hexdigest()[:16]
 def pacote35(): f = L["lib"] + "/../elenco35/FONTE"; return os.path.exists(f) and open(f).read().strip() == fonte35()
 def elenco(P):
-    d = ler(P + "/ep.json"); N = gente(d); ex = P + "/gente_ep.py"; prog = ex if os.path.exists(ex) else V35 + "/gente35.py" if novo35(d) else V + "/gente34.py"; h = hashlib.sha256()
-    for f in sorted(glob.glob(M + "/v*/gente*.py") + glob.glob(M + "/v*/corpo*.py")) + ([ex] if prog == ex else []) + ([V35 + "/quadrado35.py"] if novo35(d) else []): h.update(open(f, "rb").read())
+    d = ler(P + "/ep.json"); N = gente(d); ex = P + "/gente_ep.py"; an = V35 + "/anat35.py"; prog = ex if os.path.exists(ex) else an if any(n.endswith("N35") for n in N) else V35 + "/gente35.py" if novo35(d) else V + "/gente34.py"; h = hashlib.sha256()
+    for f in sorted(glob.glob(M + "/v*/gente*.py") + glob.glob(M + "/v*/corpo*.py")) + ([prog] if prog in (ex, an) else []) + ([V35 + "/quadrado35.py"] if novo35(d) else []): h.update(open(f, "rb").read())
     K = f"{L['trab']}/_atores/{h.hexdigest()[:10]}"; os.makedirs(K, exist_ok=True); F = [n for n in N if not os.path.exists(f"{K}/{n}/atores.bin")]; Q = [F[i::4] for i in range(4) if F[i::4]]; pr = []
     def um(q):
         for n in q:
@@ -100,7 +100,7 @@ def elenco(P):
             else: os.rename(t, f"{K}/{n}")
     for n in F[:]:                                                          # modelo do padrao ja pronto no pacote: nao refaz
         q = f"{L['lib']}/../elenco35/at_{n}"
-        if novo35(d) and prog != ex and pacote35() and os.path.exists(q + "/atores.bin"): shutil.copytree(q, f"{K}/{n}", dirs_exist_ok=True)
+        if novo35(d) and prog not in (ex, an) and pacote35() and os.path.exists(q + "/atores.bin"): shutil.copytree(q, f"{K}/{n}", dirs_exist_ok=True)
     Q = [[n for n in q if not os.path.exists(f"{K}/{n}/atores.bin")] for q in Q]
     import threading; T = [threading.Thread(target=um, args=(q,)) for q in Q]; [t.start() for t in T]; [t.join() for t in T]
     if pr: diz("ERRO elenco:"); curto(pr); return 1

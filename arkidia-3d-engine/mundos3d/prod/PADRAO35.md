@@ -22,6 +22,9 @@ Quadrados: cabeca retangular de canto macio, olho grande, cabelo em blocos, mao 
 | Adulto | MAE35, MAEMV35 (uniforme), FILHO35 (barba, alto), DUDUF35 (careca), TONHO35 (forte, barba) |
 | Idoso | SEUZE35, SEUPAULO35 (barriga, oculos), NILDA35 (coque branco, baixinha) |
 
+**Boneco em bloco = nome terminado em `N35`** (`TEOHN35`, `DUDUN35`, `JANAN35`, `MAEMVN35`, `SEUPAULON35`...; pedido do dono em 28/12/2026, episodio novo). `v35/anat35.py`, ligado sozinho pelo nome; os nomes sem N continuam iguais. Mesmo esqueleto e mesmas acoes.
+- Cabeca quase cilindrica com ~.64 da largura do tronco, sem nariz nem orelha; olho oval preto pequeno, sobrancelha fina, boca de traco. Tronco, braco e perna em bloco reto; mao e pe sao a ponta do bloco (sem dedos). Tecido fosco com trama fina. Teo segue com turquesa, faixa, bone para tras, oculos brancos e mecha curta.
+- Animacao: pose larga e clara, troca rapida, `mundo_vivo/vida.py` por cima; pes retos (giro ate ~4 graus parado). Mao segura por encostar o bloco no objeto. So a linguagem de formas: nunca personagem, roupa ou cena de outro canal.
 Pessoa nova: uma linha em `ELENCO_Q` (`v35/quadrado35.py`) e `guarda35.sh`. Parentesco: mesma pele, iris e familia de cabelo; muda perna, largo, barba, idade.
 
 ## Metas do proximo episodio (ordem do dono; aplicar juntas na abertura de 8 s, sem teste isolado)
