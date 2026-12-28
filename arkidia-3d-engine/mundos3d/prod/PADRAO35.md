@@ -1,6 +1,8 @@
 # PADRAO 3.5 do Mundo do Teo (ler inteiro; e curto). Situacao: o dono aprovou seguir com estes personagens, cameras e cortes; nota do primeiro episodio completo ainda nao dada
 Pessoa ou kit terminado em `35` liga este padrao sozinho em `prod.py`. Forma de um episodio: copiar `v35/exemplo35.py`. Instalado por `instalar.sh`; provado por `python3 arkidia-3d-engine/mundos3d/prod/testa35.py` (1 min, tem de dar "PADRAO 3.5 OK").
 
+Direcao permanente (exagero visual, fisica, mundo povoado): `MUNDO_VIVO.md`.
+
 ## Etapas com nota humana (minimo 8,5 em cada; nunca pular)
 1. Abertura de 8 s em 720p. 2. Ate 50 s. 3. Episodio inteiro em 1080x1920. Se o dono mandar ir direto ao completo: conferir por folhas (primeiros 50 s, depois o resto), sem renderizar etapas. Entregar e parar. So refazer os planos criticados.
 
