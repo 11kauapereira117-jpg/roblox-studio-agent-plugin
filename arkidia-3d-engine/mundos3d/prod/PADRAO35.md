@@ -9,7 +9,7 @@ Direcao permanente (exagero visual, fisica, mundo povoado): `MUNDO_VIVO.md`.
 ## Personagens
 Quadrados: cabeca retangular de canto macio, olho grande, cabelo em blocos, mao em bloco, roupa lisa. Nada de fio, dobra, poro ou dedo fino. 
 
-**Teo = `TEOH35`** (identidade aprovada pelo dono; vale para vertical e horizontal; nao mudar). Conjunto esportivo turquesa `#00A98F` com faixa branca diagonal, bone para tras inclinado com faixa branca, UMA mecha castanha saindo pela abertura, sobrancelhas desiguais, sorriso de canto, tenis de sola turquesa, oculos de armacao branca fina em TODO episodio.
+**Episodio novo: usar `TEOHN35` (bloco, ver `ESTILO_BLOCO.md`).** **Identidade do Teo = `TEOH35`** (identidade aprovada pelo dono; vale para vertical e horizontal; nao mudar). Conjunto esportivo turquesa `#00A98F` com faixa branca diagonal, bone para tras inclinado com faixa branca, UMA mecha castanha saindo pela abertura, sobrancelhas desiguais, sorriso de canto, tenis de sola turquesa, oculos de armacao branca fina em TODO episodio.
 - **Oculos escuros = `TEOHE35`**: so em ostentacao, humor ou quando ele esta se achando. Piada recorrente do canal: entra num corte (trocar o nome da pessoa entre planos), dura pouco e a realidade derruba a pose; volta o `TEOH35` na reacao. Nunca em cena de emocao: esconde o olhar.
 - Rosto de repouso `malandro`; alegre `malandro_riso`; o resto do catalogo funciona igual. `cintura35` e a pose dele.
 - Transformado (gigante, pequeno, velho, forte, magro): sempre bone, mecha, faixa e turquesa; mudar so `cresce`, `largo`, `grosso`, `perna`, `idade`. `TEOHR35`: tenis que se abre.

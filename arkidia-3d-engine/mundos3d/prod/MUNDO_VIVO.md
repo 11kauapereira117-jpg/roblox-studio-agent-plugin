@@ -1,5 +1,5 @@
 # MUNDO VIVO: direcao permanente do Mundo do Teo (direcao aprovada pelo dono em 28/12/2026). Vale para todo episodio novo, do primeiro ao ultimo segundo
-Nao muda personagem, rig, voz, legenda nem motor. Ajudantes: `mundo_vivo/vivo.py`; lugares e moveis: `mundo_vivo/kit_vivo.py`; faixa do Teo presa ao pano: copiar `mundo_vivo/gente_ep.py` para `EP/`. Prova: `python3 prod/mundo_vivo/vivo.py`.
+Nao muda personagem, rig, voz, legenda nem motor. Ajudantes: `mundo_vivo/vivo.py`; lugares e moveis: `mundo_vivo/kit_vivo.py`; faixa do Teo presa ao pano: ja vem nos bonecos `N35` (so com nomes antigos: copiar `mundo_vivo/gente_ep.py` para `EP/`). Prova: `python3 prod/mundo_vivo/vivo.py`.
 
 ## As regras
 1. **Impossivel no primeiro segundo**, ja acontecendo. A regra do mundo e provada em situacoes DIFERENTES (abertura aprovada: 11 planos e 3 desastres em 8,5 s, em 3 lugares).
