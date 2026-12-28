@@ -54,7 +54,7 @@ Narracao SEMPRE pelo conector Lovable, SEMPRE a mesma voz: modelo `google/gemini
 2. O pedido manda rodar um unico comando (`lovable credits balance`, `lovable audio generate`, converter para FLAC e gravar em base64 com sha256) e diz para nao mexer no app. Tempo esgotado: `get_message`, nunca reenviar.
 3. Baixar com `read_source_code_file`, conferir o sha256 e rodar `P voz EP`. Texto e audio ficam so em `.trab/`.
 
-## Tempestade (v39, abertura aprovada pelo dono)
+## Tempestade (v39, aprovada pelo dono em 28/12/2026: abertura e primeiro minuto)
 Gerar os dois cenarios: `bash prod/mundo_vivo/kits39.sh EP/lib [EP/placas.json]` e por `temporal39` e/ou `cidade39` em `kits`. Texto das placas do episodio fica no json privado, nunca no kit.
 - `temporal39`: mundos `escola39` (corredor alagado) e `escola39f` (rua, temporal). Pecas `jangada39 carteira39 cadeira39 impressora39 sombrinha39 gravata39 mochila39_0..2 papel39 caderno39_0..2`.
 - `cidade39`: `praca39` (dia) `praca39f` (temporal) `quarto39` `aula39` `aula39f` `escola39d` (seca) `escola39n`; medidas e lista de pecas no topo de `kit_cidade39.py`.

@@ -13,6 +13,10 @@ Video curto sem dizer o estilo: perguntar.
 
 **Restaurar o motor numa sessao nova:** `bash arkidia-3d-engine/mundos3d/prod/instalar.sh`, depois `testa35.py`, `testa38.py` e `confere_lib.sh` em `prod/`.
 
+**Conversa nova, so com o roteiro:** usar a skill `mundo-do-teo`; o motor se instala sozinho e o `prod/MANUAL.md` diz tudo que ja existe (chuva, nuvens, agua, cidade, atuacao, rostos, legendas). Nao recriar o que esta la. Precisa do conector Lovable ligado para a voz; se faltar, avisar.
+**Economia (pedido do dono):** montar o episodio inteiro de uma vez, uma folha so, corrigir so plano com defeito, nao refazer o aprovado, nao ficar olhando o desenho andar.
+**Ao terminar:** melhoria aprovada e testada fica no ramo da sessao; oferecer passar para a `main`, que e de onde as conversas novas comecam.
+
 **Sempre**
 - Nada pago, sem cartao, sem gastar creditos. Nunca publicar sem aprovacao. Nunca copiar personagem, roteiro ou identidade de outro canal.
 - Narracao: sempre pelo Lovable, sempre a mesma voz (`prod/MANUAL.md`, "Voz oficial"). Nao perguntar de novo.
