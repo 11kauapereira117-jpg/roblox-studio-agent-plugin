@@ -1,4 +1,5 @@
 """Materiais e olhar da V3.5 (texto dos shaders). Cada material responde a luz da cena; o contorno aceso da V3.4 saiu."""
+import os
 RUI = "uniform sampler2D ruido: repeat_enable, filter_linear_mipmap; varying vec3 r; "
 VT = "void vertex(){ r = vec3(UV.x, UV.y, UV2.x); } "
 REL = "vec3 relevo(vec3 n, vec3 v, float h, float k){ vec3 px=dFdx(v), py=dFdy(v); vec3 a=cross(py,n), b=cross(n,px); float d=dot(px,a); vec3 g=sign(d)*(dFdx(h)*a+dFdy(h)*b); return normalize(abs(d)*n-g*k); } "
@@ -58,4 +59,4 @@ def rosto35(l):
     if QUAD:                                                                # olho maior e mais simples, sem prega, olheira nem poro; sobrancelha em bloco; barba de borda limpa
         tr("vec2(.0365,.0455), gr)", "vec2(.0405,.0500), gr)"); tr("float pr = .0262*clamp(f1.x,.70,1.08);", "float pr = .0325*clamp(f1.x,.70,1.08);"); tr(".62*dentro_*cob(max(abs(q.y-topo_-.0125)", ".0*dentro_*cob(max(abs(q.y-topo_-.0125)"); tr(".50*dentro_*cob(max(abs(q.y+R.y*(1.-1.3*ri)", ".14*dentro_*cob(max(abs(q.y+R.y*(1.-1.3*ri)")
         tr("c = por(c, pele*.62, .60*idade*", "c = por(c, pele*.72, .45*idade*"); tr(".55*idade*clamp(.35+ri", ".30*idade*clamp(.35+ri"); tr("float g = .0098*", "float g = .0128*"); tr("(.62+.60*gr_)", "(.90+.06*gr_)"); tr("*barba*.66)", "*min(1.,barba*1.15)*.74)")
-    i = l.index("ALBEDO = mix(fundo_, c.rgb, c.a);"); return l[:i] + 'float m_ = texture(ruido, r.xy*1.6).r; fundo_ *= mix(vec3(.95,.90,.88), vec3(1.04,1.02,1.0), m_); fundo_ = mix(fundo_, fundo_*vec3(1.10,.80,.74), .30*step(UV2.x,-.05)*(smoothstep(.055,.0,length((abs(p.x)-.0 > 0. ? vec2(abs(p.x),p.y) : p)-vec2(.135,-.058))))); ALBEDO = mix(fundo_, c.rgb, c.a); ROUGHNESS = .60; } ' + MACIA + '",\n'
+    i = l.index("ALBEDO = mix(fundo_, c.rgb, c.a);"); return l[:i] + 'float m_ = texture(ruido, r.xy*1.6).r; fundo_ *= mix(vec3(.95,.90,.88), vec3(1.04,1.02,1.0), m_); fundo_ = mix(fundo_, fundo_*vec3(1.10,.80,.74), .30*step(UV2.x,-.05)*(smoothstep(.055,.0,length((abs(p.x)-.0 > 0. ? vec2(abs(p.x),p.y) : p)-vec2(.135,-.058))))); ALBEDO = mix(fundo_, c.rgb, c.a); ROUGHNESS = .60; } ' + (MACIA.replace('*.10*max(n,0.)', '*.012*max(n,0.)') if os.environ.get('ARK_PELE') == 'fosca' else MACIA) + '",\n'

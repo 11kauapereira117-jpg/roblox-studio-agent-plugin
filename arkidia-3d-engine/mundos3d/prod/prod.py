@@ -17,7 +17,8 @@ def pasta(ep): return ep if os.path.isabs(ep) else L["trab"] + "/" + ep
 def roda(cmd, log, lim=3000, **amb):
     with open(log, "w") as g: r = subprocess.run(cmd, stdout=g, stderr=subprocess.STDOUT, timeout=lim, env=dict(os.environ, **amb))
     return r.returncode, open(log, errors="replace").read()
-def caixa(*c): return ["bash", L["caixa"], "env", "HOME=" + L["casa"], "GODOT=" + L["godot"], *c]
+PELE = ""                                                                   # ep.json "pele": "fosca" tira o brilho de espelho do rosto quadrado (sem isso, tudo igual a antes)
+def caixa(*c): return ["bash", L["caixa"], "env", "HOME=" + L["casa"], "GODOT=" + L["godot"], *(["ARK_PELE=" + PELE] if PELE else []), *c]
 
 
 # ---------- tempo e tokens: so numeros do registro da sessao, nunca o texto
@@ -116,7 +117,7 @@ def elenco(P):
 # ---------- conferencias
 def limpo(P):
     """ep.json sem as chaves da producao: e o que o motor le."""
-    d = ler(P + "/ep.json"); aplica_camera(P, d); m = {k: v for k, v in d.items() if not k.startswith(FORA)}; f = P + "/motor.json"; n = json.dumps(m, ensure_ascii=False)
+    global PELE; d = ler(P + "/ep.json"); PELE = d.get("pele", ""); aplica_camera(P, d); m = {k: v for k, v in d.items() if not k.startswith(FORA)}; f = P + "/motor.json"; n = json.dumps(m, ensure_ascii=False)
     if not os.path.exists(f) or open(f).read() != n: open(f, "w").write(n)
     return d, f
 # ---------- conferencias que evitam desenhar duas vezes (nao mudam o motor nem o ep.json)

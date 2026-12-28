@@ -1,6 +1,6 @@
 """Lugares e moveis soltos do padrao MUNDO VIVO (feito por programa, sem arquivo de terceiros).
 V35=.../v35 FONTE24=F FONTE25=F blender -b --factory-startup --python-exit-code 1 -P kit_vivo.py -- PASTA padaria|feira|moveis
-padaria -> padaria.glb (mundo "mercado35"); feira -> rua24.glb e predios25.glb (mundo "tardinha", ladeira de 13 graus depois de z -6); moveis -> moveis37.glb.
+padaria -> padaria.glb (mundo "mercado35"); feira -> rua24.glb e predios25.glb (mundo "tardinha", ladeira de 13 graus depois de z -6); moveis -> moveis37.glb (barracas, carrinho, bancos, rachadura37, torrao37, empilha37 + garfo37).
 Copiar o .glb para EP/lib/ e por o nome em `kits`."""
 import os, sys, math
 from math import sin, cos
@@ -20,6 +20,25 @@ def toldo24(L, x, y, z, w, cores, d=1.25, n=11):                               #
 def bandeira(ob, V, cor):
     for f in (BAND, [q[::-1] for q in BAND]): poe(ob, "m18_papel", [(a, b, c + (.004 if f is BAND else 0)) for a, b, c in V], f, cor)
 def moveis():
+    # rachadura no asfalto: tiras escuras finas, deitadas
+    r = np.random.default_rng(12); Lug("rachadura37", (0, 0, 0))
+    for i in range(9):
+        a_ = i * 2 * pi / 9 + r.uniform(-.25, .25); p = np.array([.05 * cos(a_), .05 * sin(a_)]); la = .040; ts = [p]
+        for k in range(5): a_ += r.uniform(-.5, .5); p = p + r.uniform(.12, .24) * np.array([cos(a_), sin(a_)]); ts.append(p)
+        for k in range(5):
+            d_ = ts[k + 1] - ts[k]; n_ = np.array([-d_[1], d_[0]]) / np.linalg.norm(d_); w0, w1 = la * (1 - k / 5), la * (1 - (k + 1) / 5)
+            poe("rachadura37", "m22_reboco", [(q[0], 0, q[1]) for q in (ts[k] - n_ * w0, ts[k] + n_ * w0, ts[k + 1] + n_ * w1, ts[k + 1] - n_ * w1)], [(0, 1, 2, 3)], hexa("34373F")); poe("rachadura37", "m22_reboco", [(q[0], .001, q[1]) for q in (ts[k] - n_ * w0, ts[k] + n_ * w0, ts[k + 1] + n_ * w1, ts[k + 1] - n_ * w1)], [(3, 2, 1, 0)], hexa("34373F"))
+    L = Lug("torrao37", (0, 0, 0)); L.caixa((0, .05, 0), (.34, .12, .26), "6A6E78", "m24_asfalto" if 0 else "m22_reboco", .03, G(.4))
+    # empilhadeira: frente = +z, banco no meio, mastro na frente; garfo separado
+    L = Lug("empilha37", (0, 0, 0)); am, pr_, ci = "F2A81E", "23262C", "8A929C"
+    L.caixa((0, .42, -.18), (.92, .40, 1.34), am, "m16_plastico", .06); L.caixa((0, .74, -.66), (.92, .44, .42), am, "m16_plastico", .08); L.caixa((0, .66, -.12), (.52, .12, .46), pr_, "m22_couro", .05); L.caixa((0, .92, -.36), (.52, .46, .10), pr_, "m22_couro", .04)
+    L.caixa((0, .80, .40), (.80, .36, .14), pr_, "m16_plastico", .03); L.tubo([(0, .96, .36), (0, 1.02, .22)], .022, pr_, "m16_metal", 8); L.torno([(.12, 0), (.14, .012), (.12, .024), (.10, .012), (.12, 0)], (0, 1.02, .20), pr_, "m16_plastico", 22)
+    L.torno([(.001, 0), (.030, 0), (.030, .012), (.001, .013)], (.26, .985, .40), "D8DCE2", "m16_metal", 18)
+    [L.tubo([(x, .62, .34), (x, 1.98, .22), (x, 1.98, -.66), (x, .90, -.80)], .028, pr_, "m16_metal", 8) for x in (-.42, .42)]; [L.caixa((0, 2.0, z), (.88, .03, .06), pr_, "m16_metal", .008) for z in (-.60, -.40, -.20, 0, .18)]
+    [L.caixa((x, 1.10, .58), (.07, 2.1, .09), ci, "m16_metal", .01) for x in (-.26, .26)]; [L.caixa((0, y, .58), (.56, .07, .07), ci, "m16_metal", .01) for y in (.18, 1.15, 2.1)]
+    [L.torno([(.001, -.10), (.20, -.10), (.24, -.07), (.24, .07), (.20, .10), (.001, .10)], (x, .24, z), "1C1E22", "m16_plastico", 26, G(pi / 2, "z")) for x in (-.48, .48) for z in (-.62, .34)]; [L.torno([(.001, -.112), (.11, -.112), (.11, .112), (.001, .112)], (x, .24, z), "F4EFE4", "m16_metal", 18, G(pi / 2, "z")) for x in (-.48, .48) for z in (-.62, .34)]
+    [L.bola((x, .84, .49), .055, "FFF3C8", "m16_plastico", 12, (1, 1, .5)) for x in (-.30, .30)]; L.torno([(.001, 0), (.05, 0), (.045, .09), (.001, .10)], (0, 2.015, -.2), "F2602A", "m16_vidrop", 14)
+    L = Lug("garfo37", (0, 0, 0)); [L.caixa((x, .035, .48), (.13, .05, 1.0), "5A6069", "m16_metal", .012) for x in (-.24, .24)]; [L.caixa((x, .36, .02), (.13, .70, .06), "5A6069", "m16_metal", .012) for x in (-.24, .24)]; [L.caixa((0, y, -.02), (.80, .09, .05), "5A6069", "m16_metal", .012) for y in (.20, .62)]
     # barracas soltas: origem no chao, no meio
     for i, (c, f) in enumerate((("D8402F", "F2922A"), ("3568B8", "D8362A"), ("F2B930", "7FB43C"))):
         n = "barraca37_%d" % i; L = Lug(n, (0, 0, 0)); r = np.random.default_rng(i)

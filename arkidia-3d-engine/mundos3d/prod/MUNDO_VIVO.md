@@ -10,6 +10,10 @@ Nao muda personagem, rig, voz, legenda nem motor. Ajudantes: `mundo_vivo/vivo.py
 6. **Rosto muda dentro do plano** (2 ou 3 por pessoa) e nunca duas pessoas com o mesmo rosto. Numa corrida: um com medo, um rindo, um bravo.
 7. Densidade: um acontecimento novo por plano; 0,7 a 1,4 s por plano na acao. Fala repetida do que ja se viu = mostrar OUTRO angulo ou a consequencia, nunca repetir.
 8. Sem caminhada, gesto repetido ou plano sem informacao nova.
+9. **Escalada**: cada crescimento novo traz uma consequencia que ainda nao apareceu, maior que a anterior. O que ja foi provado (cai, cresce, encolhe) nao se mostra de novo do mesmo jeito: a narracao repete, a imagem avanca.
+10. **Peso**: coisa enorme cresce aos trancos (`arrancos`), racha o chao (`racha`), faz tremer o que esta perto (`treme`), acelera devagar e gira so o que anda.
+11. **Corpo com peso**: no fim do ep.py, passar todo `corpo` por `vida(corpo, duracao)` (`mundo_vivo/vida.py`): tronco puxa, cabeca, braco e mao chegam depois e assentam; quadril e pes nao mudam. Pessoa em cima de algo que sobe: `sobe_com`.
+12. **Pele fosca**: `"pele": "fosca"` no ep.json. Sem isso o rosto quadrado vira espelho quando fica reto para a camera (cara lavada, olho cinza). Episodios antigos nao tem a chave e ficam iguais.
 
 ## Armadilhas ja pagas
 - **Quadro em pe mostra pouco dos lados**: largura visivel = vista x 0,56. Duas pessoas a 1 m do centro pedem `vista` 4 ou mais, ou camera de lado (az 30 a 40).
@@ -20,3 +24,5 @@ Nao muda personagem, rig, voz, legenda nem motor. Ajudantes: `mundo_vivo/vivo.py
 - `toca` e olhar so com quem esta no plano (`ve_fora`). Soltar a mao de `toca` 0,2 s antes de mudar o braco.
 - Pessoa e carrinho virados para o mesmo lado: mao E do lado x+ do carrinho.
 - Lentes: so 24, 35, 50, 70.
+- Rua: barraca do cenario fica a 2,5 m do centro; camera de lado com `vista` acima de 5,5 passa para tras dela. Usar az ate 40 ou acima de 140.
+- Rosto antes de tudo: quem empurra ou olha para longe da camera aparece de costas; escolher o lado da camera pelo rosto.

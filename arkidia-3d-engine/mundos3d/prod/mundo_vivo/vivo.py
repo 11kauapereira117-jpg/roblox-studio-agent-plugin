@@ -9,6 +9,15 @@ lerp = lambda a, b, u: a + (b - a) * u; cl = lambda u: max(0, min(1, u)); sm = l
 hz = lambda z: max(0, (-6 - z) * INC)                                       # altura da rua "tardinha" com a ladeira
 def quadros(f, a, b): return [[round(i / FPS, 4), *[round(v, 4) for v in f(i / FPS)]] for i in range(int((a - .1) * FPS), int((b + .1) * FPS) + 1)]
 def cresce(t, toca, dur, vezes, k=2.2): return 1.0 if t < toca else vezes ** (1 - (1 - cl((t - toca) / dur)) ** k)      # so depois do contato; explode e assenta
+def arrancos(t, toca, tamanhos=(3.4, 6.8, 10.6), passo=.49):                 # coisa PESADA cresce aos trancos: cada arranco e uma pancada no chao (som grave + impacto na camera + rachadura maior)
+    e = 1.0
+    for i, e1 in enumerate(tamanhos):
+        k = t - toca - i * passo
+        if k >= 0: e = e + (e1 - e) * (1 - (1 - cl(k / .24)) ** 3) if i == 0 else tamanhos[i - 1] + (e1 - tamanhos[i - 1]) * (1 - (1 - cl(k / .24)) ** 3); e *= 1 - .035 * math.exp(-(k - .2) * 9) * math.sin((k - .2) * 26) if k > .2 else 1
+    return e
+def racha(ts, x, z, e, giro=0, chao=None, incl=0):                          # rachadura37 abre no instante ts embaixo do peso
+    y = (CH if chao is None else chao) + .006; f = lambda t, q: [t, x, y, z, giro, incl, 0, q]; return peca("rachadura37", [f(-9, .001), f(ts, .001), f(ts + .07, e), f(99, e)])
+def treme(t, perto, forca=.05): return forca * cl(perto) * abs(math.sin(t * 8.5))      # altura somada ao que esta em volta; perto = 1 ao lado, 0 longe
 def queda(t, chao, alto):                                                   # altura acima do apoio: gravidade de verdade ate o instante do contato
     k = chao - t; T = math.sqrt(2 * alto / 9.8); return 0 if k <= 0 else alto if k > T else alto - 4.9 * (T - k) ** 2
 def apoia(z, raio):                                                         # centro de uma bola gigante encostada na rua: ladeira, pe da ladeira e plano. Nunca somar quique nem folga
@@ -57,6 +66,7 @@ if __name__ == "__main__":                                                  # pr
     assert cresce(.9, 1, 1, 10) == 1 and abs(cresce(2.1, 1, 1, 10) - 10) < 1e-6
     for i in range(400):
         z = -14 + i * .05; r = 1.5; y = apoia(z, r); d = min(y - CH if z > -6 - r else 9, (y - CH - (-6 - z) * INC) * math.cos(AN)); assert -.12 < d - r < .01, (z, d - r)      # encosta em todo ponto da rua
+    assert arrancos(.9, 1) == 1 and abs(arrancos(4, 1) - 10.6) < .01 and max(abs(arrancos(1 + (i + 1) / 60, 1) - arrancos(1 + i / 60, 1)) for i in range(120)) < 1.2
     f = rola(-14, 0, lambda t: 3, lambda t: 1.5, 0, 3); assert abs(math.radians(f(3)[1]) * 1.5 - 9) < .1
     for K in (recua(.3), espanto(.3), bravo(.3), ombros(.3), agacha(.6), cai_sentado(.3)): T = [q[0] for q in K]; assert all(b - a > .02 for a, b in zip(T, T[1:])), T
     print("MUNDO VIVO OK")
