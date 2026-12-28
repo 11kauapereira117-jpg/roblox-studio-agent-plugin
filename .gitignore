@@ -3,3 +3,5 @@ evals/results/
 Thumbs.db
 desktop.ini
 .trab/
+
+__pycache__/
