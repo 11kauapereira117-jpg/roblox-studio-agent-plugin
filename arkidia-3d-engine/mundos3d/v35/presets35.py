@@ -39,7 +39,7 @@ SENTADO = dict(q=(0, .56, -.02), pE=(.14, .14, .40, 0, 6), pD=(-.14, .14, .38, 0
 def balanca(poses, amp=2.0, vel=1.7, ate=6):                                  # onibus: o corpo inteiro acompanha a curva e o buraco
     b = poses[1] if isinstance(poses[1], dict) else poses[-1][1]; return [k(.25 * i, **{**b, "gira": [amp * .4 * math.sin(i * 1.3), 0, amp * math.sin(i * .25 * vel * 2)], "torso": [b["torso"][0] + amp * .5 * math.sin(i * 1.1), b["torso"][1], b["torso"][2] - amp * .8 * math.sin(i * .25 * vel * 2 - .5)]}) for i in range(int(ate * 4))]
 def lagrima(t0, lado=1, dur=1.1, em=(.085, .235, .205), e=.9, desce=.15):      # vai em segura: uma gota que nasce no olho e escorre pelo rosto, quadro a quadro
-    n = max(2, round(dur * 30)); a = round(t0 * 30); return [["lagrima35", "cabeca", [round(lado * (em[0] + .010 * (i / n)), 4), round(em[1] - desce * (i / n) ** 1.6, 4), round(em[2] + .004 * math.sin(3 * i / n), 4)], [0, 0, 0], round(e * min(1, .4 + 3 * i / n), 3), round((a + i) / 30, 4), round((a + i + 1) / 30 - .001, 4)] for i in range(n)]
+    n = max(2, round(dur * 30)); a = round(t0 * 30); return [["lagrima35", "cabeca", [round(lado * (em[0] + .010 * (i / n)), 4), round(em[1] - desce * (i / n) ** 1.6, 4), round(em[2] + .004 * math.sin(3 * i / n), 4)], [0, 0, 0], round(e * min(1, .4 + 3 * i / n), 3), round((a + i) / 30 - .002, 4), round((a + i + 1) / 30 - .0021, 4)] for i in range(n)]
 def vapor(em, n=7, alto=.75, dur=1.8, ate=6, nome="V", e=1.0):                # vapor da panela em move
     M = {}
     for i in range(n):

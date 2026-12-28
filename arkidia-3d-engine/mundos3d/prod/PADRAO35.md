@@ -20,6 +20,8 @@ Acoes de corpo (`corpo=`), em `v35/acoes35.py` e `presets35.py`: arremessa, rece
 Toda acao tem preparo, golpe e reacao. Ninguem parado nem andando a toa. `ps(t, torso, cab, E, D, q, gira, pE, pD)` escreve uma pose em uma linha; `FRENTE`, `SENTADO`, `balanca` (onibus), `mexe` + `MAO_CONCHA` (panela), `vapor`, `lagrima` (vai em `segura`). Contato: `toca` comeca 0,1 s antes de encostar. Abraco com um braco na frente e outro no ombro. Abraco de frente: `abraco_neto(t, livre=True)`, os dois afastados uns .3 de lado e camera atras do mais baixo: as cabecas nao se atravessam e o rosto aparece. Quem vira o corpo no lugar levanta o pe (pulinho ou passo), senao arrasta. `corpo` declara `quadril` e `gira` em todas as chaves, senao o pe escorrega.
 
 ## Direcao: `from presets35 import *`
+**Candidata (aguarda nota do dono): camera dirigida para o episodio inteiro, em `prod/CAMERA35.md`.** So usar em teste ate ele aprovar.
+
 | Intencao | Camera |
 |---|---|
 | Fato impossivel, caos crescendo | cam_puxado |

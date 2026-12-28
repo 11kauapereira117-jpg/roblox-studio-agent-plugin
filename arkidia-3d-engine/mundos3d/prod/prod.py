@@ -218,10 +218,12 @@ def idx(d, t): return max(i for i, p in enumerate(d["planos"]) if p["t"] <= t + 
 def confere(P):
     sys.path[:0] = [V, M + "/v28"]; import direcao34, diretor28
     d, _ = limpo(P)
-    if any(x[0] == "ERRO" and "movimentos de camera" in x[2] for x in direcao34.conferir(d)):
+    dirigida = any(p["camera"].get("nome") == "DIRIGE" for p in d["planos"]); regra = lambda x: not (dirigida and "movimentos de camera" in x[2])      # camera dirigida: vale o ritmo do episodio inteiro, nao a contagem de movimentos
+    if not dirigida and any(x[0] == "ERRO" and "movimentos de camera" in x[2] for x in direcao34.conferir(d)):
         n = variar(P, direcao34); diz(f"camera: {n} planos com movimento trocado (camera.json)" if n else "camera: sem solucao automatica; mudar enquadramentos no ep.py"); d, _ = limpo(P)
     N = [("ERRO", *x) for x in some(d)] + tampa(P, d); sinais(P, "tampa", [[idx(d, t), round(t, 2), m] for _, t, m in N])
-    so = d.get("som") or {}; sem_passo = dict(d, som=dict(so, sons=[x for x in so.get("sons", []) if not x[1].startswith("passo")])); X = [f"{g:5} plano {idx(d, max(0, t))} ({t:.2f} s) {m}" for g, t, m in direcao34.conferir(d) + N] + [f"aviso plano {idx(d, max(0, t))} ({t:.1f} s) {m}" for t, m in diretor28.olhar(sem_passo)]; C = ler(AQ + "/catalogo.json", {})
+    so = d.get("som") or {}; sem_passo = dict(d, som=dict(so, sons=[x for x in so.get("sons", []) if not x[1].startswith("passo")])); X = [f"{g:5} plano {idx(d, max(0, t))} ({t:.2f} s) {m}" for g, t, m in [x for x in direcao34.conferir(d) if regra(x)] + N] + [f"aviso plano {idx(d, max(0, t))} ({t:.1f} s) {m}" for t, m in diretor28.olhar(sem_passo)]; C = ler(AQ + "/catalogo.json", {})
+    if novo35(d): sys.path.insert(0, V35); import camera35; X += [f"aviso plano {idx(d, max(0, t))} ({t:.2f} s) ritmo: {m}" for t, m in camera35.ritmo(d)]
     vocab = dict(faz="gestos", sente="rostos")
     for i, p in enumerate(d["planos"]):
         if C and p.get("mundo") not in C["mundos"]: X.append(f"aviso plano {i} mundo sem uso anterior: {p.get('mundo')}")

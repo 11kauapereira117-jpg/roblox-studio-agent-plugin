@@ -6,6 +6,7 @@ import cv2, numpy as np
 P = p.L["trab"] + "/_teste35"; X = []; REF = p.AQ + "/padrao35.jpg"; Q = [5, 20, 50, 75, 95, 115, 135, 160]
 if not os.path.exists(P + "/estado.json"): p.novo(P)
 r = subprocess.run(["sha256sum", "--quiet", "-c", p.AQ + "/padrao35.sha256"], cwd=p.L["lib"] + "/..", capture_output=True, text=True); r.returncode and X.append("pacote 3.5 incompleto: rodar instalar.sh"); p.pacote35() or X.append("modelos mudaram e o pacote nao: rodar guarda35.sh")
+subprocess.run([sys.executable, p.V35 + "/camera35.py"], check=True)
 subprocess.run([sys.executable, p.V35 + "/exemplo35.py", P + "/ep.json"], check=True); p.elenco(P) and X.append("elenco"); p.mede(P) and X.append("motor com erro"); X += [f"plano {s[1]} {s[3]}" for s in p.ler(P + "/estado.json")["sinais"] if s[0] == "contato"]
 O, er = p.folha(P, "foto", "270x480", Q, P + "/motor.json"); X += er[:3]; I = [cv2.imread(f"{O}/q_{q:04d}.png") for q in Q]
 if any(i is None for i in I): X.append("quadro sem desenho")
