@@ -1,0 +1,19 @@
+{
+ "imagem": {
+  "brilho": 137.54,
+  "contraste": 57.58,
+  "cor": 102.43,
+  "nitidez": 23.3,
+  "detalhe": 9.52,
+  "neon": 0.76,
+  "sombra": 14.0,
+  "movimento": 12.11
+ },
+ "contato": {
+  "pe": 0.0002,
+  "joelho": 0.0,
+  "mao": 0.0,
+  "corpo": 0.0
+ },
+ "medidas": 382
+}
