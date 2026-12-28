@@ -7,11 +7,12 @@ Pessoa ou kit terminado em `35` liga este padrao sozinho em `prod.py`. Forma de 
 ## Personagens
 Quadrados: cabeca retangular de canto macio, olho grande, cabelo em blocos, mao em bloco, roupa lisa. Nada de fio, dobra, poro ou dedo fino. 
 
-**Teo = `TEOH35`** (identidade V2 definida pelo dono; vale para vertical e horizontal; nao mudar). Conjunto esportivo turquesa `#00A98F` com faixa branca diagonal, bone para tras inclinado com faixa branca, UMA mecha castanha saindo pela abertura, sobrancelhas desiguais, sorriso de canto, tenis de sola turquesa.
+**Teo = `TEOH35`** (identidade aprovada pelo dono; vale para vertical e horizontal; nao mudar). Conjunto esportivo turquesa `#00A98F` com faixa branca diagonal, bone para tras inclinado com faixa branca, UMA mecha castanha saindo pela abertura, sobrancelhas desiguais, sorriso de canto, tenis de sola turquesa, oculos de armacao branca fina em TODO episodio.
+- **Oculos escuros = `TEOHE35`**: so em ostentacao, humor ou quando ele esta se achando. Piada recorrente do canal: entra num corte (trocar o nome da pessoa entre planos), dura pouco e a realidade derruba a pose; volta o `TEOH35` na reacao. Nunca em cena de emocao: esconde o olhar.
 - Rosto de repouso `malandro`; alegre `malandro_riso`; o resto do catalogo funciona igual. `cintura35` e a pose dele.
 - Transformado (gigante, pequeno, velho, forte, magro): sempre bone, mecha, faixa e turquesa; mudar so `cresce`, `largo`, `grosso`, `perna`, `idade`. `TEOHR35`: tenis que se abre.
 - Turquesa vivo e SO dele: nos secundarios, no cenario e nos objetos usar outra cor. `confere` barra PEDRO35, MAEM35, CAMILA35 e RAFA35 junto do Teo novo (tons proximos, guardados para episodio antigo e teste): usar `PEDROV35` (vermelho), `MAEMV35` (avental vinho), `CAMILAV35` (rosa), `RAFAV35` (azul).
-- Restaurar: `TEOG35` = V2 com a mecha grande; `TEO35` = Teo antigo de jaqueta vermelha (episodios ja feitos).
+- Restaurar: `TEOHS35` = sem oculos; `TEOG35` = V2 com a mecha grande; `TEO35` = Teo antigo de jaqueta vermelha (episodios ja feitos).
 | Idade | Nomes |
 |---|---|
 | Crianca | LIA35 (marias-chiquinhas), PEDROV35 (franja reta) |
@@ -23,7 +24,7 @@ Pessoa nova: uma linha em `ELENCO_Q` (`v35/quadrado35.py`) e `guarda35.sh`. Pare
 
 ## Metas do proximo episodio (ordem do dono; aplicar juntas na abertura de 8 s, sem teste isolado)
 Prontas em codigo e conferidas em numeros; **a aparencia ainda nao foi vista**. Depois da nota, trocar aqui "meta" por "aprovado" ou voltar atras.
-0. **Validar o Teo novo em movimento** (so foi visto parado): expressoes extremas, mao no rosto e no bone, abraco, corrida, queda e pelo menos uma deformacao do corpo. Olhar: bone, mecha e gola atravessando ombro ou mao de alguem, faixa nas dobras, sola do `TEOHR35` aberta.
+0. **Validar o Teo novo em movimento** (so foi visto parado): expressoes extremas, mao no rosto e no bone, abraco, corrida, queda e pelo menos uma deformacao do corpo. Olhar: bone, mecha e gola atravessando ombro ou mao de alguem, oculos no abraco e na queda, faixa nas dobras, sola do `TEOHR35` aberta.
 1. Cabelo em mechas nos secundarios: usar o nome com X (`BRUNA35` -> `BRUNAX35`). O Teo ja tem a mecha dele. Mesmo corte e cor; contorno muda ate 1,1 cm. So a abertura: se reprovar, volta o nome sem X. NEGO35, CAMILA35 e NILDA35 quase nao mudam.
 2. Fundo: `lente(plano)` em todo plano. 3. Luz: `**luz35("tenso", rosto, az=, lado=)`; climas casa, alegre, tenso, triste, noite, por_do_sol, magico; `reage=[[t, forca]]` no acontecimento.
 4. Corpo: `corpo=natural([...ps...])` (preparo e assentar) e `reage(t, "susto"|"noticia"|"alivio"|"orgulho", base, lado)`. Quem ve um acontecimento reage.

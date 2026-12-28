@@ -6,6 +6,9 @@ T35.update({
 T35["TEOH35"]["mecha"] = .70                                                 # oficial: mecha 30% menor, assentada na abertura do bone
 T35["TEOG35"] = dict(T35["TEOH35"], cabelo=("teog35", "6E4329"), mecha=1.0)      # restauracao: a V2 com a mecha grande, igual a que o dono viu
 T35["TEOHR35"] = dict(T35["TEOH35"], rompe=1)                                # tenis que se abre: so para transformacao
+T35["TEOHS35"] = dict(T35["TEOH35"])                                         # sem oculos (restauracao)
+T35["TEOHE35"] = dict(T35["TEOH35"], oc="B")                                 # oculos escuros: ostentacao, humor, "se achando"
+for n_ in ("TEOH35", "TEOHR35"): T35[n_]["oc"] = "A"                         # oficial: armacao branca fina, haste turquesa
 # turquesa vivo e so do Teo. O episodio ja finalizado e a foto de teste usam PEDRO35, MAEM35, CAMILA35 e RAFA35: ficam como estao; nos novos, a versao V
 T35["PEDROV35"] = dict(T35["PEDRO35"], cor="C24A42", camisa="C24A42"); T35["MAEMV35"] = dict(T35["MAEM35"], avental="7C3A48"); T35["CAMILAV35"] = dict(T35["CAMILA35"], cor="CF6F86", camisa="CF6F86"); T35["RAFAV35"] = dict(T35["RAFA35"], cor="3F62B5", camisa="3F62B5", friso="3F62B5")
 def bezier(P, n):
@@ -86,4 +89,25 @@ def corpo35(nome):
         for k in (1, -1): por2(tubo([(x + k * eb * 1.08, -.125, zs + .052), (x + k * eb * 1.02, -.035, zs + .100), (x + k * eb * .80, .050, zs + .150)], .017, 6, .35, (k, 0, 0))[:2], TURQ, "couro35", Wt)
         v, F = loft([(zp + .008, .058, .064, .03, x, 0), (zp + .012, .076, .084, .04, x, 0), (zp + .046, .076, .084, .04, x, 0), (zp + .050, .060, .066, .03, x, 0)]); por2((v, F), BRANCO, "canelado35", rig("barra" + l))
         v, F = loft([(zm + .010, bw * .60, bw * .64, .02, ox, 0), (zm + .014, bw * .76, bw * .80, .03, ox, 0), (zm + .050, bw * .76, bw * .80, .03, ox, 0), (zm + .054, bw * .62, bw * .66, .02, ox, 0)]); por2((v, F), BRANCO, "canelado35", rig("manga" + l), False)
+    return S
+_semoc = corpo35
+def corpo35(nome):
+    S = _semoc(nome); oc = T35[nome].get("oc")
+    if not oc: return S
+    def por(vf, c, mat): v = np.asarray(vf[0], float); S.append([v, vf[1], np.broadcast_to(np.clip(hx(c), 0, 1), (len(v), 3)).copy(), mat, TB(v)])
+    gr = .0066 if oc == "A" else .0095; hw = cw / 2; ya = FC - .030; zc = Z0 + (.163 if oc == "A" else .166); kk = 1.10 if oc == "A" else 1.04; MT = "pano35" if oc == "A" else "m16_plastico"
+    def aro(s, k=1.0):                                                      # reto em cima, canto de fora erguido, base mais estreita
+        P = [(-.050, .036), (.000, .042), (.062, .052), (.068, .030), (.056, -.030), (.036, -.044), (-.024, -.044), (-.044, -.030)]; Q = []
+        for i in range(8):
+            a, b, c = (np.array(P[(i + d) % 8]) for d in (-1, 0, 1)); p0, p1 = b + (a - b) * .32, b + (c - b) * .32
+            Q += [(1 - t) ** 2 * p0 + 2 * t * (1 - t) * b + t * t * p1 for t in np.linspace(0, 1, 6)]
+        return [V(s * (.078 + q[0] * k), ya + .010 * max(0, q[0] / .06) ** 2, zc + q[1] * k) for q in Q]
+    COR = "F7F5EE" if oc == "A" else "15181C"
+    for s in (1, -1):
+        L = aro(s, kk); por(tubo(L + L[:1], gr, 8)[:2], COR, MT)
+        if oc == "B":
+            G = aro(s, kk * .97); n = len(G); c0 = np.mean(G, 0) + V(0, -.004, 0); por((np.array(G + [c0, c0 + V(0, .006, 0)]), [(i, (i + 1) % n, n) for i in range(n)] + [((i + 1) % n, i, n + 1) for i in range(n)]), "10312F", "m16_plastico")
+            for dx, w in ((-.012, .010), (.012, .004)): x = s * .078 + dx; q = [(x - w - .012, -.026), (x + w - .012, -.026), (x + w + .012, .028), (x - w + .012, .028)]; por((np.array([(a, ya - .0065, zc + b) for a, b in q]), [(0, 1, 2, 3), (3, 2, 1, 0)]), "5FD6C4", "pano35")
+        por(tubo([(s * .146, ya + .012, zc + .042), (s * (hw - .012), ya + .010, zc + .040), (s * (hw + .016), ya + .050, zc + .036), (s * (hw + .020), -.060, zc + .030), (s * (hw + .018), -.005, zc + .022)], gr * .9, 7)[:2], "00918A", "pano35")
+    por(tubo([(x, ya - .002, zc + .022 + .006 * (1 - (x / .03) ** 2)) for x in np.linspace(-.030, .030, 7)], gr * .9, 7)[:2], COR, MT)
     return S

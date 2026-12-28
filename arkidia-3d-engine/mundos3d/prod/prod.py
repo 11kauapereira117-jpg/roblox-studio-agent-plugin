@@ -374,7 +374,7 @@ def catalogo():
     for f in sorted(glob.glob(L["lib"] + "/*.glb")):
         with open(f, "rb") as g: g.seek(12); n = int.from_bytes(g.read(4), "little"); g.read(4); j = json.loads(g.read(n))
         O[os.path.basename(f)[:-4]] = sorted({x["name"] for x in j["nodes"] if "mesh" in x and not x["name"].startswith("S_")})
-    C["pessoas35"] = re.findall(r'^    "(\w+35)": P35', open(V35 + "/gente35.py").read() + open(V35 + "/quadrado35.py").read(), re.M) + ["MAEM35", "TEOR35", "TEOH35", "TEOG35", "TEOHR35", "PEDROV35", "MAEMV35", "CAMILAV35", "RAFAV35"]
+    C["pessoas35"] = re.findall(r'^    "(\w+35)": P35', open(V35 + "/gente35.py").read() + open(V35 + "/quadrado35.py").read(), re.M) + ["MAEM35", "TEOR35", "TEOH35", "TEOG35", "TEOHR35", "TEOHE35", "TEOHS35", "PEDROV35", "MAEMV35", "CAMILAV35", "RAFAV35"]
     C["objetos"] = {k: v for k, v in O.items() if v}; open(AQ + "/catalogo.json", "w").write("{\n" + ",\n".join(json.dumps(k) + ": " + json.dumps(v, ensure_ascii=False) for k, v in C.items()) + "\n}\n"); diz({k: len(v) for k, v in C.items()}); return 0
 
 
