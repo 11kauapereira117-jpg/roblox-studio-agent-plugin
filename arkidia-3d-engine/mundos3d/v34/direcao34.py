@@ -63,7 +63,7 @@ def conferir(d):
     # camera
     for i in range(1, len(P)):
         a, b = C[i - 1], C[i]; da = abs((a.get("az", 0) - b.get("az", 0) + 180) % 360 - 180); rz = max(a["vista"], b["vista"]) / min(a["vista"], b["vista"])
-        if da < 15 and rz < 1.4 and abs(a.get("el", 0) - b.get("el", 0)) < 10: E(T[i], "corte sem mudar angulo nem tamanho (pulo de imagem)")
+        if not P[i].get("casado") and da < 15 and rz < 1.4 and abs(a.get("el", 0) - b.get("el", 0)) < 10: E(T[i], "corte sem mudar angulo nem tamanho (pulo de imagem)")
         if a.get("quadro") and a.get("quadro") == b.get("quadro"): E(T[i], "mesmo enquadramento duas vezes seguidas")
     for i in range(len(P)):
         J = [c for c, t in zip(C, T) if T[i] <= t < T[i] + 10]
@@ -81,7 +81,7 @@ def conferir(d):
         for v in A.values():
             if len(v) > 1 and not any(G[k].get("danca") for k in v): E(t, "movimento identico: " + ", ".join(v))
         if len({g["q"] for g in G.values()}) < len(G): W(t, "a mesma pessoa aparece duas vezes no plano")
-        if len(p.get("fx", [])) > 1: E(t, "mais de um efeito visual no plano")
+        if len([q for q in p.get("fx", []) if q.get("nome") != "tempestade39"]) > 1: E(t, "mais de um efeito visual no plano")
     for a, b, x in d.get("legendas", []):
         if any(len(l.replace("*", "")) > 22 for l in x.split("|")): W(a, f"legenda comprida: {x}")
         for t in T[1:-1]:

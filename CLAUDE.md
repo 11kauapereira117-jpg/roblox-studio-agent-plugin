@@ -15,6 +15,7 @@ Video curto sem dizer o estilo: perguntar.
 
 **Sempre**
 - Nada pago, sem cartao, sem gastar creditos. Nunca publicar sem aprovacao. Nunca copiar personagem, roteiro ou identidade de outro canal.
+- Narracao: sempre pelo Lovable, sempre a mesma voz (`prod/MANUAL.md`, "Voz oficial"). Nao perguntar de novo.
 - Nao mexer em episodio finalizado nem no motor aprovado. Nao trocar a voz.
 - Repositorio PUBLICO: nada de narracao, roteiro ou video inedito, captura do usuario, chave ou dado pessoal. Tudo do episodio fica em `.trab/`.
 - Dizer so o que foi medido; separar de estimativa; avisar o que nao foi visto em movimento nem ouvido.

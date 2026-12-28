@@ -10,7 +10,7 @@ Esta e a conversa 1 (cenas, passos 0 a 4). Desenhar e entregar fica para a conve
 
 ## Roteiro de trabalho (meta: ate 20 passos). P = `python3 arkidia-3d-engine/mundos3d/prod/prod.py`
 0. Sessao nova: `ls CLAUDE.md arkidia-3d-engine` tem de existir; e `prod/ESTILO_BLOCO.md` tambem; senao, `git fetch origin main && git checkout -B bloco FETCH_HEAD` (so para ler; gravar no ramo que a sessao mandar). Depois `bash arkidia-3d-engine/mundos3d/prod/instalar.sh` (2 min; repetido, 30 s ou menos): tem de terminar com "99 de 99" e "padrao 3.5: 62 de 62". Provar com `testa35.py` (1 min) e `testa38.py` (1 min: agua e os dois formatos).
-1. `P preparar && P novo EP`; copiar a narracao; `voz/falas.txt` com `arquivo|texto exato`; `P voz EP` devolve cada frase com inicio e fim.
+1. `P preparar && P novo EP`; narracao: sempre pelo Lovable, sempre a mesma voz (ver "Voz oficial"), salva em `EP/voz/`; `voz/falas.txt` com `arquivo|texto exato`; `P voz EP` devolve cada frase com inicio e fim.
 2. Escrever `EP/ep.py` UMA vez, inteiro, copiando a forma de `v35/exemplo35.py` e usando `v35/presets35.py`, `camera35.py` e `cinema35.py` (reserva: `v34/direcao34.py`); ele grava `EP/ep.json`. Rodar com `P confere EP` na mesma chamada; corrigir so com trocas pontuais no `ep.py`.
 3. `P cenas EP`: confere + mede + UMA folha (gancho, cenas complexas, climax e sinais), ja com a legenda no lugar. Defeito: juntar TODAS as correcoes numa troca so e `P ver EP planos 7,12`, so os mexidos.
 4. Previa do gancho so se o usuario quiser: `P render EP planos 0,1,2...`. Folha aprovada: `P pacote EP`, enviar o arquivo ao usuario e pedir para abrir uma conversa nova, anexar o arquivo e escrever "gerar e entregar". Encerrar.
@@ -47,3 +47,12 @@ Roteiro: um problema que piora em etapas; responder uma pergunta abrindo outra; 
 
 ## Entregar e guardar
 Postar so com "sim" do usuario ao rascunho: vidIQ, TikTok e Facebook, em HD, nao marcar como infantil. Ineditos ficam em `.trab/` (fora do GitHub) e somem com a sessao: ao fim, mandar ao usuario `final.mp4` e `P pacote EP` (roteiro, cenas e narracao, para reabrir o episodio). Reabrir: `P abrir ARQUIVO`.
+
+## Voz oficial (ordem do dono, 28/12/2026: vale para toda conversa nova)
+Narracao SEMPRE pelo conector Lovable, SEMPRE a mesma voz: modelo `google/gemini-3.8-flash-tts`, voz `Puck`, portugues do Brasil. Nao perguntar, nao trocar. So credito gratis do dia: conferir o saldo antes e parar se nao der.
+1. Usar o projeto do Lovable que ja guarda as narracoes (ver `list_projects`); em `list_messages` esta o ultimo pedido que deu certo: repetir o MESMO formato e o mesmo `speech_style`, mudando so o texto e a frase "Mood".
+2. O pedido manda rodar um unico comando (`lovable credits balance`, `lovable audio generate`, converter para FLAC e gravar em base64 com sha256) e diz para nao mexer no app. Tempo esgotado: `get_message`, nunca reenviar.
+3. Baixar com `read_source_code_file`, conferir o sha256 e rodar `P voz EP`. Texto e audio ficam so em `.trab/`.
+
+## Tempestade (v39, em teste: esperando aprovacao do dono)
+Kit `temporal39` (gerar com `prod/mundo_vivo/kit_tempestade.py`, comando no topo do arquivo; copiar para `EP/lib/` com `cp --remove-destination` e por em `kits`). Mundos `escola39` (corredor alagado) e `escola39f` (rua, luz de temporal). Nuvem, cachoeira e raio: `fx` `tempestade39` junto do `agua38` (formato no topo de `v35/tempestade39.gd`). Pecas: `jangada39`, `carteira39`, `cadeira39`, `impressora39`, `sombrinha39`, `gravata39`, `mochila39_0..2`, `papel39`, `caderno39_0..2`. Corte de proposito com a mesma moldura: `casado=1` no plano.
