@@ -1,5 +1,5 @@
-# Camera dirigida (CANDIDATA; vira padrao so com nota do dono)
-Voltar atras: nao usar `camera35`. Nada antigo mudou de resultado. Versao anterior inteira: commit `a701515`.
+# Camera dirigida (PADRAO, aprovada pelo dono em teste de 16 s)
+Voltar atras: nao usar `camera35`. Versao anterior inteira: commit `a701515`.
 
 `from camera35 import *`
 
@@ -7,7 +7,21 @@ Voltar atras: nao usar `camera35`. Nada antigo mudou de resultado. Versao anteri
 `quem sente ou decide | acontecimento e a palavra dele | tamanho | a camera faz o que, e por que | em quem fica o foco`
 Sem resposta para o "por que", a camera fica quieta.
 
-## Recursos
+## Enquadramentos prontos (preferir estes)
+| Momento | Escrever |
+|---|---|
+| Quadro 0 impossivel e quem sente | `gancho(fato, rosto, quando, "motivo", quem="T")` |
+| Correr, chegar | `corrida("F", chega, "motivo")` |
+| Batida e virada da frase | `golpe(alvo, bate, vira, rosto, "motivo", "F", "T")` |
+| Close de objeto | `objeto(ponto)`; do objeto ao rosto: `objeto_rosto(ponto, rosto, quando, "motivo", "F")` |
+| Conversa e contraplano | `olhaA, olhaB = conversa(a, b, yA, yB)`; depois `olhaA()` e `olhaB(movs=[...])` |
+| Aproximacao emocional | `movs=[aproxima(rosto, quando, "motivo")]` |
+| Respiro | `respiro(rosto, "F")` e `respiro=1` no plano |
+| Corpo que cresce ou deforma | `transforma(parte, corpo, cresce, dur, "motivo", alto=)`: detalhe, depois desce e abre com ele |
+
+`gancho` e `transforma` ainda nao foram vistos em video: olhar com cuidado na abertura.
+
+## Recursos para montar outros
 | Momento | Escrever |
 |---|---|
 | Tempo de uma palavra | `F = Fala(palavras, inicio_do_plano)`; `F("casa")`, `F("casa", 2)` a segunda, `mais=.1`, `fim=True` |

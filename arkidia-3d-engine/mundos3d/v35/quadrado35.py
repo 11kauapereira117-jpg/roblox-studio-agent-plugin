@@ -10,16 +10,23 @@ def cranioQ(C, w, d, h, r=.070, rz=.058):                                   # ca
 def cascaQ(w, b, t):                                                        # casca do cabelo acompanha a cabeca quadrada
     x, y = np.cos(w), np.sin(w); f = quadro_(x, y); k = np.cos(t * np.pi / 2) ** .34 if t < 1 else .02; return x * f * (cw / 2 + .004) * k, y * f * (cd_ / 2 + .004) * k + .002, Z0 + b + (ch + .010 - b) * np.sin(t * np.pi / 2) ** .8
 def ptQ(x, y, sobe=0.0): m = max(abs(x), abs(y)); return np.array([x * (cw / 2 + .004) * .95, y * (cd_ / 2 + .004) * .95, Z0 + ch + .010 - .060 * max(0, m - .70) ** 1.6 * 3 + sobe])
-def blocoQ(P, larg, esp, c, tom=1.0, n=10, ponta=.42, centro=None, cheio=.0):   # tufo de cabelo em bloco: largura quase constante, ponta cortada, quina macia
-    P = np.array(P, float); u = np.linspace(0, 1, n); g = len(P) - 1; from_ = [1, 3, 3, 1] if g == 3 else [1, 2, 1]; X = sum((from_[i] * (u ** i) * (1 - u) ** (g - i))[:, None] * P[i] for i in range(g + 1))
+def blocoQ(P, larg, esp, c, tom=1.0, n=10, ponta=.42, centro=None, cheio=.0, lado=0.0, abre=0.0, comp=1.0):   # tufo de cabelo em bloco: largura quase constante, ponta cortada, quina macia
+    P = np.array(P, float); u = np.linspace(0, comp, n); g = len(P) - 1; from_ = [1, 3, 3, 1] if g == 3 else [1, 2, 1]; X = sum((from_[i] * (u ** i) * (1 - u) ** (g - i))[:, None] * P[i] for i in range(g + 1))
     T = np.gradient(X, axis=0); T /= np.linalg.norm(T, axis=1)[:, None] + 1e-9; ce = np.array(centro if centro is not None else (0, .01, Z0 + ch * .45)); L = []
     k = np.interp(u, [0, .12, .62, .90, 1], [.80, .96, 1, .5 + ponta * .5, ponta]); S = np.array([(-1, -.55), (-1, .55), (-.72, 1), (.72, 1), (1, .55), (1, -.55), (.72, -1), (-.72, -1)])
-    for i in range(n): N = X[i] - ce; N -= T[i] * (N @ T[i]); N /= np.linalg.norm(N) + 1e-9; B = np.cross(T[i], N); L.append(X[i] + S[:, :1] * B * larg * k[i] + S[:, 1:] * N * esp * k[i])
+    for i in range(n): N = X[i] - ce; N -= T[i] * (N @ T[i]); N /= np.linalg.norm(N) + 1e-9; B = np.cross(T[i], N); L.append(X[i] + B * lado * (1 + abre * u[i]) + S[:, :1] * B * larg * k[i] + S[:, 1:] * N * esp * k[i])
     m = len(S); F = [(i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j) for i in range(n - 1) for j in range(m)] + [tuple(range(m))[::-1], tuple((n - 1) * m + j for j in range(m))]
     co = np.repeat(np.clip(hx(c)[None] * ((.90 + .20 * u) * tom)[:, None], 0, 1), m, 0); return np.concatenate(L), F, co, np.c_[np.tile(np.linspace(0, 1, m), n), np.repeat(u, m)], np.repeat(u, m)
+MECHA = False                                                               # ligado por pessoa: "mechas" na ficha (nomes terminados em X35)
+MECHAS = [[(-.58, .47, .94, .93, .95, 1.1), (.02, .50, 1.10, 1.0, 1.05, 1.0), (.58, .45, .90, .88, .98, 1.25)], [(-.56, .50, 1.06, 1.0, 1.04, 1.0), (.05, .46, .92, .90, .95, 1.2), (.60, .44, .98, .96, 1.0, 1.1)], [(-.60, .43, .92, .87, .97, 1.25), (-.04, .50, 1.08, .97, 1.03, 1.0), (.56, .48, .96, 1.0, .96, 1.1)]]      # lado, largura, espessura, comprimento, tom, balanco
 def cabeloQ(q, c, por):
     topo = Z0 + ch; hw, hd = cw / 2, cd_ / 2
-    def m(P, l, e, tom=1.0, solto=.5, cor_=None, **k): v, F, cc, uv, u = blocoQ(P, l, e, cor_ or c, tom, **k); por((v, F), cc, "cabelo35", pesa_cab(u, solto), uv)
+    conta = [0]
+    def m(P, l, e, tom=1.0, solto=.5, cor_=None, **k):
+        conta[0] += 1
+        for lado, larg, esp, comp, claro, sol in MECHAS[conta[0] % 3] if MECHA else ((0, 1, 1, 1, 1, 1),):      # MECHA: o mesmo tufo vira 3 mechas que nascem juntas e se separam na ponta; silhueta, corte e cor iguais
+            kk = dict(k, lado=l * lado, abre=.22, comp=comp, ponta=.16, n=14) if MECHA else k
+            v, F, cc, uv, u = blocoQ(P, l * larg, e * esp, cor_ or c, tom * claro, **kk); por((v, F), cc, "cabelo35", pesa_cab(u, min(1, solto * sol)), uv)
     def capa(frente_, lado, nuca, esp=.022, tom=.92, cor_=None):
         li = lambda w: (lado + (frente_ - lado) * R29.sv(R29.frente(w)) if np.sin(w) < .10 else lado + (nuca - lado) * R29.sv(min(1, (np.sin(w) - .10) / .55))); R29.volume(por, np.clip(hx(cor_ or c) * tom, 0, 1), cascaQ, li, lambda w, t: esp + .010 * t, TB, mat="cabelo35")
     def topo_(xs, ys, d, alt, l, e, solto=.4):                              # fileiras de blocos no alto da cabeca, todas penteadas para d

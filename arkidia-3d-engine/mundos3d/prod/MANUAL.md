@@ -1,4 +1,4 @@
-# MUNDO DO TEO: manual de PRODUCAO. Ler este e `PADRAO35.md` (personagens, atuacao, direcao, etapas com nota). Mais nada
+# MUNDO DO TEO: manual de PRODUCAO. Ler este, `PADRAO35.md` (personagens, atuacao, etapas com nota, metas do proximo episodio) e `CAMERA35.md` (direcao). Mais nada
 Episodio novo usa o padrao 3.5. A base V3.4 fica como reserva: pessoas sem `35` no nome.
 
 **Nao ler** em producao: memorias, codigo do motor, LEIA de versoes, episodios antigos, logs inteiros. Falta um nome? `grep '"gestos"' prod/catalogo.json` (ou mundos, rostos, pessoas, objetos, na_mao, sons, musicas, coisas). Falta um recurso? Resolver com o que existe; se nao der, anotar para o modo desenvolvimento e seguir.
@@ -9,7 +9,7 @@ Esta e a conversa 1 (cenas, passos 0 a 4). Desenhar e entregar fica para a conve
 ## Roteiro de trabalho (meta: ate 20 passos). P = `python3 arkidia-3d-engine/mundos3d/prod/prod.py`
 0. Sessao nova: `ls CLAUDE.md arkidia-3d-engine` tem de existir; e `prod/PADRAO35.md` tambem; senao, `git fetch origin claude/epic-pasteur-lfm72m && git checkout claude/epic-pasteur-lfm72m`. Depois `bash arkidia-3d-engine/mundos3d/prod/instalar.sh` (2 min; repetido, 30 s ou menos): tem de terminar com "99 de 99" e "padrao 3.5: 43 de 43". Provar com `testa35.py` (1 min).
 1. `P preparar && P novo EP`; copiar a narracao; `voz/falas.txt` com `arquivo|texto exato`; `P voz EP` devolve cada frase com inicio e fim.
-2. Escrever `EP/ep.py` UMA vez, inteiro, copiando a forma de `v35/exemplo35.py` e usando `v35/presets35.py` (reserva: `v34/direcao34.py`); ele grava `EP/ep.json`. Rodar com `P confere EP` na mesma chamada; corrigir so com trocas pontuais no `ep.py`.
+2. Escrever `EP/ep.py` UMA vez, inteiro, copiando a forma de `v35/exemplo35.py` e usando `v35/presets35.py`, `camera35.py` e `cinema35.py` (reserva: `v34/direcao34.py`); ele grava `EP/ep.json`. Rodar com `P confere EP` na mesma chamada; corrigir so com trocas pontuais no `ep.py`.
 3. `P cenas EP`: confere + mede + UMA folha (gancho, cenas complexas, climax e sinais), ja com a legenda no lugar. Defeito: juntar TODAS as correcoes numa troca so e `P ver EP planos 7,12`, so os mexidos.
 4. Previa do gancho so se o usuario quiser: `P render EP planos 0,1,2...`. Folha aprovada: `P pacote EP`, enviar o arquivo ao usuario e pedir para abrir uma conversa nova, anexar o arquivo e escrever "gerar e entregar". Encerrar.
 `P etapa EP historia` marca o fim de uma etapa sem comando (historia, cenas). Elenco e feito sozinho; pessoa ja feita e reaproveitada.
@@ -23,7 +23,8 @@ Esta e a conversa 1 (cenas, passos 0 a 4). Desenhar e entregar fica para a conve
 - Uma sessao nova por episodio, so com os conectores usados (vidIQ apenas para postar). Correcao do mesmo episodio: mesma sessao. Meta: contexto medio ate 50 mil por passo; `P consumo EP` mostra entrada nova, saida, cache lido e cache gravado.
 
 ## O que `confere` ja resolve ou barra
-- Falta de variedade de camera: troca sozinho os movimentos (grava `camera.json`, sem mexer no `ep.py`). Nao corrigir a mao.
+- Camera dirigida: avisa quando um trecho fica parado, agitado ou igual (`ritmo`). So na camera antiga ele troca movimentos sozinho.
+- `Cannot connect to the Docker daemon`: o servico parou; rodar `instalar.sh` de novo.
 - Peca que pisca numa troca por tempo e legenda em cima de objeto preso ao tronco: ERRO antes de desenhar, com o valor sugerido. Objeto na mao ou no cenario ele nao ve: olhar na folha.
 
 ## ep.json
@@ -34,7 +35,7 @@ Som: `{auto, ambiente, musica [[ini,fim,nome,vol .15 a .24]], sons [[t,nome,vol,
 Rua: mundo `rua25`, chao y -.062. Perna longa: a MESMA `perna` na cena e no elenco. Pessoa nova: `EP/gente_ep.py` que importa `gente34` e acrescenta linhas em `E`; objeto novo, so se a piada depender dele.
 
 ## Qualidade que nao se negocia
-Quadro 0: fato impossivel ja acontecendo, alguem se mexendo. Primeiro corte ate 2,2 s; 6 a 9 planos em 10 s; cada corte traz informacao, reacao ou piada. 8 ou mais enquadramentos por episodio, nunca dois iguais seguidos, sem tremor. Ninguem parado. Mundo proprio por historia, com frente, meio e fundo cheios. Reacao: olho, rosto, corpo. Boneco quadrado sem redesenho. Legenda branca com palavra em menta, fora do rosto. Nunca mostrar a resposta antes da fala. Narracao intacta, -15 LUFS. Um degrau por episodio: primeiro segundo, contato de mao (2 por minuto), reacao em cadeia, recuo nas acoes fortes.
+Quadro 0: fato impossivel ja acontecendo, alguem se mexendo. Todo corte tem funcao na historia (informacao, reacao ou piada); nunca cortar para cumprir numero, e emocao segura o plano. 8 ou mais enquadramentos por episodio, nunca dois iguais seguidos, sem tremor. Ninguem parado. Mundo proprio por historia, com frente, meio e fundo cheios. Reacao: olho, rosto, corpo. Boneco quadrado sem redesenho. Legenda branca com palavra em menta, fora do rosto. Nunca mostrar a resposta antes da fala. Narracao intacta, -15 LUFS. Um degrau por episodio: primeiro segundo, contato de mao (2 por minuto), reacao em cadeia, recuo nas acoes fortes.
 Olho humano obrigatorio (a maquina nao ve): roupa furando, mao no rosto, rosto cortado, piada que nao se entende. Dizer o que nao foi visto em movimento nem ouvido.
 
 ## Detalhes aprovados

@@ -1,4 +1,4 @@
-"""CAMERA DIRIGIDA do padrao 3.5 (candidata). from camera35 import *
+"""CAMERA DIRIGIDA do padrao 3.5 (aprovada pelo dono). from camera35 import *
 Toda viagem tem hora e motivo: mov(quando, dur, "porque", ...). Sem acontecimento, a camera fica quieta (so respira). Nada de tremor."""
 import math
 TAM = dict(mundo=4.6, aberto=3.0, medio=2.0, close=1.15, detalhe=.62)          # metros de cima a baixo no alvo
@@ -32,6 +32,25 @@ def ombro(de, para, y_para=1.35, lado=1, lente=50, atras=.90, afasta=.80, el=5, 
     ax, az_ = para[0] - px * mostra, para[1] - pz * mostra; D = math.hypot(cx - ax, cz - az_); fov = {24: 73.7, 35: 54.4, 50: 39.6, 70: 28.8}[lente]
     q.setdefault("foco", [[0, [para[0], y_para, para[1]], 0]]); q.setdefault("vista", round(2 * D * math.tan(math.radians(fov) / 2), 3))
     return dirige([round(ax, 3), y_para, round(az_, 3)], az=round(math.degrees(math.atan2(cx - ax, cz - az_)), 2), el=el, lente=lente, **q)
+# ---------- enquadramentos prontos (aprovados no teste de camera): cada um ja traz lente, distancia, altura e foco
+def corrida(quem, chega, porque, y=1.02, **q):                              # abre na frente de quem corre, deixa passar e termina atras dele, olhando para onde ele vai. chega = instante em que ele para
+    return dirige(segue(quem, y), 3.0, az=46, el=9, lente=24, movs=[mov(chega * .55, max(.7, chega * .8), porque, alvo=segue(quem, y + .32), vista=2.35, az=-20, el=12)], foco=[quem + ".cabeca"], faixa=.8, **q)
+def golpe(alvo, quando, reage, rosto, porque, quem, outro, vira=.6, **q):    # aberto medio na batida; quando a frase vira, sai de quem bateu e fecha em quem sente
+    return dirige(alvo, 2.7, az=-32, el=4, lente=35, movs=[mov(reage, vira, porque, alvo=rosto, vista=1.5, az=-14)], foco=[quem + ".cabeca", foca(reage, outro + ".cabeca", .4)], impacto=[[quando, .6, .96]], **q)
+def objeto(p, vista=.66, foco=None, **q): return dirige(p, vista, **{**dict(az=-16, el=12, lente=70, foco=[foco or (list(p) if isinstance(p, tuple) else p)]), **q})      # detalhe parado: a prova que o publico precisa ver
+def objeto_rosto(p, rosto, quando, porque, quem, foco=None, dur=.95):       # do objeto para quem sente, na palavra
+    return objeto(p, foco=None, movs=[mov(quando, dur, porque, alvo=rosto, vista=1.12, az=-6, el=3)]) | dict(foco35=[[0, foco or list(p), 0], foca(quando + .1, quem + ".cabeca", .6)])
+def conversa(a, b, ya, yb, lado=1):                                         # (camera que olha A por cima do ombro de B, contraplano que olha B por cima do ombro de A), sempre do mesmo lado da linha. a, b = [x,z]; y = altura do rosto
+    f = lambda de, para, y, l, el: (lambda **q: ombro(de, para, y, lado=l, **{**dict(el=el, mostra=.17), **q})); d = lambda y, o: 9 if o - y > .15 else 1
+    return f(b, a, ya, lado, d(ya, yb)), f(a, b, yb, -lado, d(yb, ya))
+def aproxima(rosto, quando, porque, dur=1.5, de=1.65, ate=1.25):            # para juntar ao `ombro` ou a um medio: a emocao pesa e a camera chega perto. movs=[aproxima(...)]
+    return mov(quando, dur, porque, alvo=rosto, vista=ate)
+def respiro(rosto, quem, **q): return dirige(rosto, .98, **{**dict(az=-18, el=0, lente=70, deriva=.03, foco=[quem + ".cabeca"]), **q})      # close longo quase parado; no plano: respiro=1
+def transforma(parte, corpo, cresce, dur, porque, alto=2.6, az=-24, incha=None):
+    """Transformacao fisica: detalhe da parte que muda (mao, pe) e, quando o corpo cresce, a camera desce e abre junto com ele. cresce/dur = os mesmos tempos das chaves `cresce` da pessoa; alto = altura final em metros."""
+    return dirige(parte, .75, az=az, el=6, lente=35, movs=[mov(cresce + dur * .38, dur, porque, alvo=(corpo[0], alto * .56, corpo[2]), vista=round(alto * 1.34, 2), az=az + 16, el=-12, lente=24)], impacto=[[incha, .35, .97]] if incha else None)
+def gancho(fato, rosto, quando, porque, quem=None, vista=2.9, az=-52):      # quadro 0: o impossivel ja acontecendo e inteiro na tela, camera baixa; quando ele tem consequencia, vai para quem sente
+    return dirige(fato, vista, az=az, el=-4, lente=24, movs=[mov(quando, .8, porque, alvo=rosto, vista=1.45, az=az + 34, el=2)], foco=[fato, foca(quando, (quem + ".cabeca") if quem else rosto, .5)])
 # ---------- conferencia do episodio inteiro: avisa, nunca obriga a cortar
 def tamanho(v): return "mundo" if v > 3.7 else "aberto" if v > 2.45 else "medio" if v > 1.5 else "close" if v > .85 else "detalhe"
 def _acoes(p, du):
@@ -65,4 +84,8 @@ def _prova():
     base = lambda v, nome="FIXA_VIVA", **x: dict(camera=dict(nome=nome, vista=v, ate=v, az=0), gente=dict(A=dict(sente=[[0, "a"], [1, "b"]])), **x)
     boa = [dict(base([3, 1.9, 1.1, 2.1, .6][i % 5], "ORBITA" if i % 3 == 0 else "FIXA_VIVA"), t=i * 2.0) for i in range(21)]; ruim = [dict(base(1.9), t=i * 2.0) for i in range(21)]; parado = [dict(base(1.9), t=0)]
     assert not ritmo(dict(dur=42, planos=boa)), ritmo(dict(dur=42, planos=boa)); assert ritmo(dict(dur=42, planos=ruim)); assert ritmo(dict(dur=9, planos=parado)); assert not ritmo(dict(dur=9, planos=[dict(parado[0], respiro=1)]))
-if __name__ == "__main__": _prova(); print("CAMERA 3.5 OK")
+def _prova2():
+    A, B = conversa([0, 0], [1.2, -.5], 1.25, 1.5); a, b = A(), B(movs=[aproxima((1.2, 1.5, -.5), 1.0, "pesa")]); s = lambda c: math.sin(math.radians(c["az"]) - math.atan2(1.2, -.5)); assert s(a) * s(b) > 0 and b["ate"] == 1.25      # os dois do mesmo lado da linha
+    T = transforma((0, .1, 0), (0, 0, 0), 1.0, 1.2, "cresce"); assert T["ate"] > T["vista"] * 3 and T["movs"][0][0] == 1.0 and T["movs"][0][1] == 1.2
+    for c in (corrida("P", 1.6, "x"), golpe((0, 1, 0), .5, 1.2, (0, 1.3, 0), "x", "A", "B"), objeto_rosto((0, 1, 0), (0, 1.5, 0), 1, "x", "A"), respiro((0, 1.5, 0), "A"), gancho((0, 1, 0), (0, 1.4, 0), 1.2, "x")): assert c["nome"] == "DIRIGE" and c["foco35"] and all(len(f) == 3 for f in c["foco35"])
+if __name__ == "__main__": _prova(); _prova2(); print("CAMERA 3.5 OK")

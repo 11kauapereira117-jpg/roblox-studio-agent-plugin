@@ -304,7 +304,7 @@ def corpo35(nome):
     if f.get("oculos"):
         for s in (1, -1): por(tubo([(s * .074 + .054 * np.sign(np.cos(u)) * abs(np.cos(u)) ** .6, FC - .022, Z0 + .176 + .044 * np.sign(np.sin(u)) * abs(np.sin(u)) ** .6) for u in np.linspace(0, 6.284, 33)], .0062, 7)[:2], f["oculos"], "m16_plastico", T); por(tubo([(s * .128, FC - .018, Z0 + .186), (s * (cw / 2 + .010), .0, Z0 + .190)], .0055, 6)[:2], f["oculos"], "m16_plastico", T)
         por(tubo([(-.020, FC - .026, Z0 + .188), (.020, FC - .026, Z0 + .188)], .0058, 6)[:2], f["oculos"], "m16_plastico", T)
-    cabelo35(*f["cabelo"], por)
+    globals()["MECHA"] = bool(f.get("mechas")); cabelo35(*f["cabelo"], por)
     JX.update({"tufo": ["cabeca", 0, float(ch + .02), 0.0], "tufo2": ["tufo", 0, .075, 0.0], "abaE": ["torso", .06, float(1.0 - .62), .12], "abaD": ["torso", -.06, float(1.0 - .62), .12]}); return S
 
 
@@ -324,6 +324,7 @@ if QUAD: exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__
 T35["MAEM35"] = dict(T35["MAE35"], cor="F0ECE2", camisa="F0ECE2", avental="2F6E57", cracha=1, calca="2E3444")                                   # a mesma mae, uniforme do mercado
 T35["TEOR35"] = dict(T35["TEO35"], rompe=1)                                                                                                 # tenis que se abre: so para transformacao
 _a35 = K.ator; J0 = {k: np.array(v) for k, v in J.items()}
+if QUAD: T35.update({n[:-2] + "X35": dict(f, mechas=1) for n, f in list(T35.items()) if n.endswith("35")})      # TEO35 -> TEOX35: a mesma pessoa com o cabelo em mechas
 def ator35(n, f, d=1.0): return corpo35(n) if n in T35 else _a35(n, f, d)
 K.ator = ator35; _e35 = K.escurece; 
 def limpa35(S):                                                             # sombra de contato suave: no estilo quadrado nenhuma quina fica encardida

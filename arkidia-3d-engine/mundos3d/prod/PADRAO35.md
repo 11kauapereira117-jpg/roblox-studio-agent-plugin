@@ -15,12 +15,20 @@ Quadrados: cabeca retangular de canto macio, olho grande, cabelo em blocos, mao 
 
 Pessoa nova: uma linha em `ELENCO_Q` (`v35/quadrado35.py`) e `guarda35.sh`. Parentesco: mesma pele, iris e familia de cabelo; muda perna, largo, barba, idade.
 
+## Metas do proximo episodio (ordem do dono; aplicar juntas na abertura de 8 s, sem teste isolado)
+Prontas em codigo e conferidas em numeros; **a aparencia ainda nao foi vista**. Depois da nota, trocar aqui "meta" por "aprovado" ou voltar atras.
+1. Cabelo em mechas: usar o nome com X (`TEO35` -> `TEOX35`). Mesmo corte e cor; contorno muda ate 1,1 cm. So a abertura: se reprovar, volta o nome sem X. NEGO35, CAMILA35 e NILDA35 quase nao mudam.
+2. Fundo: `lente(plano)` em todo plano. 3. Luz: `**luz35("tenso", rosto, az=, lado=)`; climas casa, alegre, tenso, triste, noite, por_do_sol, magico; `reage=[[t, forca]]` no acontecimento.
+4. Corpo: `corpo=natural([...ps...])` (preparo e assentar) e `reage(t, "susto"|"noticia"|"alivio"|"orgulho", base, lado)`. Quem ve um acontecimento reage.
+5. Acao e transformacao: `corrida`, `golpe`, `transforma` com os mesmos tempos de `cresce`. 6. Quadro 0: `gancho(...)` com o impossivel inteiro na tela e ja se mexendo.
+Tudo em `from cinema35 import *` e `from camera35 import *`. Ajuste de numero nesses dois arquivos e permitido durante a abertura; o resto de `v*` nao. Identidade dos personagens nao muda.
+
 ## Atuacao
 Acoes de corpo (`corpo=`), em `v35/acoes35.py` e `presets35.py`: arremessa, recebe_tropeca, agacha_pega, tropeca_cai_levanta, sai_do_portal, abraca_erguendo, agarra_por_tras, agarrado_na_mesa. Gestos `faz`: conversa35 cobra35 cintura35 cruzados35 recuo35 gelou35 olha_pe35 encolhe35 mostra_mao35 cansado35 disfarca35. Rostos: `catalogo.json`.
 Toda acao tem preparo, golpe e reacao. Ninguem parado nem andando a toa. `ps(t, torso, cab, E, D, q, gira, pE, pD)` escreve uma pose em uma linha; `FRENTE`, `SENTADO`, `balanca` (onibus), `mexe` + `MAO_CONCHA` (panela), `vapor`, `lagrima` (vai em `segura`). Contato: `toca` comeca 0,1 s antes de encostar. Abraco com um braco na frente e outro no ombro. Abraco de frente: `abraco_neto(t, livre=True)`, os dois afastados uns .3 de lado e camera atras do mais baixo: as cabecas nao se atravessam e o rosto aparece. Quem vira o corpo no lugar levanta o pe (pulinho ou passo), senao arrasta. `corpo` declara `quadril` e `gira` em todas as chaves, senao o pe escorrega.
 
 ## Direcao: `from presets35 import *`
-**Candidata (aguarda nota do dono): camera dirigida para o episodio inteiro, em `prod/CAMERA35.md`.** So usar em teste ate ele aprovar.
+**Camera dirigida: padrao do episodio inteiro (aprovada pelo dono). Ler `prod/CAMERA35.md` antes de escrever os planos.** A tabela abaixo e a reserva antiga.
 
 | Intencao | Camera |
 |---|---|
