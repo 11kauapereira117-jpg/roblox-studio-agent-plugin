@@ -18,8 +18,14 @@ M["JAN"] = em_J("jangada38", (0, 0, 0)); M["PANO"] = em_J("pano38", (-.46, 1.84,
 def cx(t):
     k = BATE - t; T0 = 1.02; y = NV + .30 + 4.9 * min(max(k, 0), T0) ** 2 + (2.6 * (k - T0) if k > T0 else 0) - (1.5 * (t - BATE) if t > BATE else 0); return [CXC[0], y, CXC[1], 24 + 30 * k, 14 * k, 9 - 10 * k, 1 if t < BATE + .06 else .001]
 M["CAIXA"] = peca("caixote38", quadros(cx, -.1, DUR), True)
+CACOS = []
 for i in range(9):
-    an = i * .74 + .3; p = [CXC[0] + .3 * math.cos(an), NV + .32, CXC[1] + .3 * math.sin(an)]; K, _ = boia(p, [1.5 * math.cos(an) + .3, 3.3 + R.random() * 1.6, 1.2 * math.sin(an) + .5], BATE + .05, GO, NV - .01, .035, DUR + .2, (R.uniform(-200, 200), R.uniform(-420, 420), R.uniform(-420, 420)), .9, True, balsa_=JF); M["K%d" % i] = peca("caco38_%d" % (i % 5), [[-9, *p, 0, 0, 0, .001], [BATE + .049, *p, 0, 0, 0, .001]] + K, True)
+    vy, gi = 3.3 + R.random() * 1.6, (R.uniform(-200, 200), R.uniform(-420, 420), R.uniform(-420, 420))
+    for n in range(40):                                                     # dois pedacos boiando nunca ocupam o mesmo lugar: muda a direcao ate sobrar .7 m entre eles
+        an = i * .74 + .3 + (n + 1) // 2 * .17 * (-1) ** n; p = [CXC[0] + .3 * math.cos(an), NV + .32, CXC[1] + .3 * math.sin(an)]; K, _ = boia(p, [1.5 * math.cos(an) + .3, vy, 1.2 * math.sin(an) + .5], BATE + .05, GO, NV - .01, .035, DUR + .2, gi, .9, True, balsa_=JF)
+        if all(math.hypot(a[1] - b[1], a[3] - b[3]) > .7 for L in CACOS for a, b in zip(K, L) if a[0] > BATE + .7): break
+    else: continue                                                          # sem lugar livre: este pedaco nao entra
+    CACOS.append(K); M["K%d" % i] = peca("caco38_%d" % (i % 5), [[-9, *p, 0, 0, 0, .001], [BATE + .049, *p, 0, 0, 0, .001]] + K, True)
 RL = []
 for i in range(16):
     an = i * .3927 + .1; f_ = .6 + 1.3 * R.random(); p = [CXC[0] + .22 * math.cos(an), NV + .25, CXC[1] + .22 * math.sin(an)]; K, tq = boia(p, [1.35 * f_ * math.cos(an) + .55, 3.6 + 2.6 * R.random(), 1.35 * f_ * math.sin(an) + .35], BATE + .06, GO, NV, .078, DUR + .2, (300, R.uniform(-500, 500), 200), .75, balsa_=JF); M["R%d" % i] = peca("laranja38", [[-9, *p, 0, 0, 0, .001], [BATE + .059, *p, 0, 0, 0, .001]] + K, True)
