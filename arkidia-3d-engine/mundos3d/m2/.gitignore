@@ -1,0 +1,3 @@
+__pycache__/
+cenas2/*
+!cenas2/base_.py
