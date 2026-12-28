@@ -54,5 +54,11 @@ Narracao SEMPRE pelo conector Lovable, SEMPRE a mesma voz: modelo `google/gemini
 2. O pedido manda rodar um unico comando (`lovable credits balance`, `lovable audio generate`, converter para FLAC e gravar em base64 com sha256) e diz para nao mexer no app. Tempo esgotado: `get_message`, nunca reenviar.
 3. Baixar com `read_source_code_file`, conferir o sha256 e rodar `P voz EP`. Texto e audio ficam so em `.trab/`.
 
-## Tempestade (v39, em teste: esperando aprovacao do dono)
-Kit `temporal39` (gerar com `prod/mundo_vivo/kit_tempestade.py`, comando no topo do arquivo; copiar para `EP/lib/` com `cp --remove-destination` e por em `kits`). Mundos `escola39` (corredor alagado) e `escola39f` (rua, luz de temporal). Nuvem, cachoeira e raio: `fx` `tempestade39` junto do `agua38` (formato no topo de `v35/tempestade39.gd`). Pecas: `jangada39`, `carteira39`, `cadeira39`, `impressora39`, `sombrinha39`, `gravata39`, `mochila39_0..2`, `papel39`, `caderno39_0..2`. Corte de proposito com a mesma moldura: `casado=1` no plano.
+## Tempestade (v39, abertura aprovada pelo dono)
+Gerar os dois cenarios: `bash prod/mundo_vivo/kits39.sh EP/lib [EP/placas.json]` e por `temporal39` e/ou `cidade39` em `kits`. Texto das placas do episodio fica no json privado, nunca no kit.
+- `temporal39`: mundos `escola39` (corredor alagado) e `escola39f` (rua, temporal). Pecas `jangada39 carteira39 cadeira39 impressora39 sombrinha39 gravata39 mochila39_0..2 papel39 caderno39_0..2`.
+- `cidade39`: `praca39` (dia) `praca39f` (temporal) `quarto39` `aula39` `aula39f` `escola39d` (seca) `escola39n`; medidas e lista de pecas no topo de `kit_cidade39.py`.
+- `fx` `tempestade39` junto do `agua38` (formato no topo de `v35/tempestade39.gd`): nuvem gigante, raio (6o numero = largura; .16 = raio pequeno dentro de casa), `quedas` = gotas no pe das cascatas.
+- `atua39.py`: `surfa` (equilibrio tirado da inclinacao real da jangada), `desespero`, `proa` (frente batendo na agua). Rostos `berro39 panico39 pavor39 uau39 choro39`.
+- `nuvem39.py`: `nuvem` (garoa, chuva forte, com raio; segue a pessoa), `ciclo` (ninguem parado), `Tempo` (corte na palavra) e `legendas` (blocos prontos).
+- YouTube no celular: `legenda_youtube={"tam": 132, "margem": 118}`. A folha do `ver` nao mostra a cor do destaque; o video final mostra. Corte de proposito com a mesma moldura: `casado=1`.

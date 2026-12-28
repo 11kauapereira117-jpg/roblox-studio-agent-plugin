@@ -10,11 +10,11 @@ from kit22 import arvore
 import bpy
 from mathutils import noise, Vector
 O = forma17.O; G = giro; MD, MT, PL, PP, RB = "m16_madeira", "m16_metal", "m16_plastico", "m18_papel", "m22_reboco"
-def queda(S, x0, x1, y0, y1, zf, sai, eixo="z", s=1, n=10, m=16):            # lencol de agua: sai de y0 para fora e cai em y1. eixo z: cai para +z na frente de zf; eixo x: cai da parede x=zf para dentro (s = sinal)
+def queda(S, x0, x1, y0, y1, zf, sai, eixo="z", s=1, n=26, m=26):            # lencol de agua: sai de y0 para fora e cai em y1. eixo z: cai para +z na frente de zf; eixo x: cai da parede x=zf para dentro (s = sinal)
     V, C, F = [], [], []
     for i in range(n + 1):
         for j in range(m + 1):
-            u, v = i / n, j / m; d = sai * v ** .45 * (1 + .10 * math.sin(u * 9)); y = y0 + (y1 - y0) * v ** 1.35; a = x0 + (x1 - x0) * u; V.append((a, y, zf + d) if eixo == "z" else (zf + s * d, y, a)); C.append((u, v, 0))
+            u, v = i / n, j / m; d = sai * v ** .55 * (1 + .07 * math.sin(u * 9) + .05 * math.sin(u * 23 + 1)) + .03; y = y0 + (y1 - y0) * v ** 1.45 + .05 * (1 - v) * math.sin(u * 14); a = x0 + (x1 - x0) * (.5 + (u - .5) * (1 - .16 * math.sin(pi * v) + .10 * v)); V.append((a, y, zf + d) if eixo == "z" else (zf + s * d, y, a)); C.append((u, v, 0))
     for i in range(n):
         for j in range(m): k = i * (m + 1) + j; F.append((k, k + 1, k + m + 2, k + m + 1))
     poe(S, "m22_queda39", V, F, A(C, float), True)
@@ -36,7 +36,7 @@ def corredor():
         L.caixa((s * (X + .06), 1.65, Z0 / 2), (.12, 3.4, -Z0), "F3E4BE", RB, .004); L.caixa((s * (X - .005), .68, Z0 / 2), (.03, 1.30, -Z0), "4E8FA0", RB, .004); L.caixa((s * (X - .02), 1.35, Z0 / 2), (.05, .07, -Z0), "FFF6E4", MD, .01)
     L.caixa((0, 1.65, Z0 - .06), (4.4, 3.4, .12), "F3E4BE", RB, .004); L.caixa((0, .68, Z0 + .02), (4.2, 1.30, .04), "4E8FA0", RB, .004); L.caixa((0, 2.15, Z0 + .03), (2.1, 1.2, .06), "FFF6E4", MD, .02); L.caixa((0, 2.15, Z0 + .07), (1.9, 1.0, .03), "BCD6EA", "m22_tela", .005); [L.caixa((q, 2.15, Z0 + .10), (.05, 1.0, .03), "FFF6E4", MD, .005) for q in (-.48, 0, .48)]
     for z, s, n, c in ((-2.4, 1, "DIRETORIA", "8A3E34"), (-5.6, 1, "SALA 5B", "2F6FA8"), (-9.0, 1, "SALA 6B", "2F6FA8"), (-3.6, -1, "SALA 5A", "2F6FA8"), (-7.2, -1, "SALA 6A", "2F6FA8"), (-10.4, -1, "CIÊNCIAS", "3E8F5A")): porta(L, z, s, n, c)
-    queda(S, -5.95, -5.05, 2.55, .56, 2.02, .62, "x", -1); queda(S, -7.7, -6.7, 2.55, .56, -2.02, .62, "x", 1); queda(S, -9.4, -8.6, 2.55, .56, 2.02, .55, "x", -1); queda(S, -.95, .95, 2.62, .56, Z0 + .1, .7)
+    S_ = "S_39_quedas"; queda(S_, -5.95, -5.05, 2.55, .56, 2.02, .62, "x", -1); queda(S_, -7.7, -6.7, 2.55, .56, -2.02, .62, "x", 1); queda(S_, -9.4, -8.6, 2.55, .56, 2.02, .55, "x", -1); queda(S_, -.95, .95, 2.62, .56, Z0 + .1, .7)
     # mural de cortica, cartazes, bebedouro, extintor, relogio, faixa
     M = Lug(S, (-2.08, 0, -1.55), pi / 2); M.caixa((0, 2.05, .02), (1.7, 1.0, .06), "8A5A34", MD, .02); M.caixa((0, 2.05, .05), (1.56, .86, .03), "C89A62", PP, .005)
     for i in range(8): M.caixa((-.60 + .40 * (i % 4), 2.24 - .40 * (i // 4), .075), (.27, .32, .008), ("FFF8EA", "F2C14E", "8CD0F0", "F2A0B4", "A8D48A")[i % 5], PP, .002, G(.08 * math.sin(i * 3), "z")); M.bola((-.60 + .40 * (i % 4), 2.37 - .40 * (i // 4), .085), .016, "D8483E", PL, 8)
@@ -56,7 +56,7 @@ def fachada():
     for i, x in enumerate((-10.2, -7.6, -5.0, -2.4, 2.4, 5.0, 7.6, 10.2)):
         for y in ((5.15,) if abs(x) < 3 else (2.15, 5.15)):
             L.caixa((x, y, .37), (1.72, 1.32, .10), "FFF6E4", MD, .02); L.caixa((x, y, .41), (1.52, 1.12, .06), "2A4A62" if (i + int(y)) % 3 else "FFD98A", "m16_vidrop" if (i + int(y)) % 3 else "m16_janela", .005); [L.caixa((x + q, y, .46), (.05, 1.12, .05), "3E6FB0", MT, .008) for q in (-.38, 0, .38)]; L.caixa((x, y, .46), (1.52, .05, .05), "3E6FB0", MT, .008); L.caixa((x, y - .72, .48), (1.86, .10, .28), "FFF6E4", RB, .02)
-    for x0, x1, y, sa in ((-5.7, -4.3, 4.75, 1.0), (4.35, 5.65, 4.75, 1.0), (-10.8, -9.6, 4.75, .9), (7.0, 8.2, 4.75, .9)): queda(S, x0, x1, y, .56, .5, sa)
+    for x0, x1, y, sa in ((-5.7, -4.3, 4.75, 1.0), (4.35, 5.65, 4.75, 1.0), (-10.8, -9.6, 4.75, .9), (7.0, 8.2, 4.75, .9)): queda("S_39_quedas", x0, x1, y, .56, .5, sa)
     L.caixa((0, H + .10, .0), (2 * W + .5, .22, 1.0), "FFF6E4", RB, .03)
     n = 46
     for i in range(n): x = -W - .1 + (2 * W + .2) * (i + .5) / n; L.tubo([(x, H + .20, .62), (x, H + 1.75, -3.4)], .30, ("C8603A", "B5532F", "D8764A")[(i * 7) % 3], "m16_ceramica", 7)
