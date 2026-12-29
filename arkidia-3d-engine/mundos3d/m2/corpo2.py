@@ -49,6 +49,8 @@ class Corpo:
         s.dobra = {}
         for l in "ED":
             for t_, a, b, d in (("braco", "braco", "ante", s.dd[l]), ("perna", "coxa", "canela", -Z)): u = un(M[a + l] @ d); v = un(M[b + l] @ d); s.dobra[l, t_] = (np.arccos(np.clip(u @ v, -1, 1)), un(v - u + 1e-9 * Y), T[b + l])
+        if "mundo" in q:                                                     # vira o boneco inteiro no ar: (giro 3x3, pivo, destino)
+            A, pv, de = q["mundo"]; A = np.asarray(A, float); mv = lambda p: A @ (p - pv) + de; T.update({n: mv(p) for n, p in T.items()}); M.update({n: A @ m for n, m in M.items()}); s.R = {n: A @ m for n, m in s.R.items()}; s.dobra = {n: (a, A @ d, mv(c)) for n, (a, d, c) in s.dobra.items()}
         s.G = np.stack([np.c_[M[n], T[n] - M[n] @ J[n]] for n in OSSOS]); s.falta = max(np.linalg.norm(np.zeros(1)), 0); return s
     def infla(s, p):                                                         # encher de ar: tronco vira bola, bracos e pernas viram linguica, tudo por pontos e sem degrau
         k = s.q.get("incha", 0.); v = p["v"]; n = p["nome"]

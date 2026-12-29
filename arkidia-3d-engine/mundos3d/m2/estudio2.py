@@ -61,6 +61,7 @@ class Ator:
         vis = set()
         for n, v, f, m, c, r in O:
             vis.add(n); ob = s.o.get(n)
+            if getattr(s, "corta", None): v = s.corta(v)                        # ex.: metade do corpo ainda do outro lado do portal
             if ob is None: s.o[n] = objeto(s.nome + "_" + n, v, f, olho_mat(s.f["iris"]) if m == "olho" else MAT[m], c, r); s.o[n].hide_render = False
             else: encha(ob, v, f, c, r); ob.hide_render = False
         for n, ob in s.o.items():
