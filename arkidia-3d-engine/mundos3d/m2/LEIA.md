@@ -47,3 +47,8 @@ Referencia de ritmo do dono: um corte a cada 1 a 1,5 s, nunca o mesmo enquadrame
 - Som: `som3.py` com `/opt/arkidia/py/bin/python`. A cena declara tambem `CORTES` (segundos) e, se houver musica do dono, `TRILHA = "/caminho.wav"`; o nivel abaixo da voz ja vem acertado.
 - Medido: 1.502 quadros em cerca de 2 h (`.75`, 4 amostras); fechar som e legenda, cerca de 20 min. Fazer uma folha previa, corrigir de uma vez e desenhar.
 - A melhorar: explosao parece bolas lisas; pincel quase nao aparece na mao.
+
+## PACOTE 4: FESTA DE ANO NOVO (29/12/2026, ainda sem aprovacao do dono)
+- `festa3.py`: `praca()` (o arraial da serie na virada do ano, com torre e relogio gigante; devolve `vive, hora`), `Beico` + `beija(...)` (boca gigante de beijo do Cobrador, encosta no ponto pedido com os pes no chao), `Bico_` e rosto `BICO` (biquinho do Teo), `Fogos`, `Calend` (12 meses voando).
+- Quadros engracados: `quadro_(nome, x, y, z, altura)` na parede ou `cavalete(nome, x, y)` na rua. Nomes: `caramelo susto sextou chinelo bilete pave`. Desenho em `quadros_desenha.py`; usar 1 ou 2 por cena.
+- Licoes: rosto do Teo e do monstro a 45-55 graus (de perfil some a expressao); primeiro rosto do plano 0 entra com chave em -3; luz de area precisa de `visible_camera = False`; papel voando nao pode chegar perto da lente.
