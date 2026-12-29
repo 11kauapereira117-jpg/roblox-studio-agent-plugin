@@ -46,6 +46,9 @@ Encenacao: um gesto por plano, rosto a 3/4 (olhar "trapaceado" para a camera), c
 5. Rosto sempre livre: nem legenda nem objeto em cima da boca ou dos olhos.
 6. No maximo 2 pulos por video. Quadros engracados no fundo, 1 ou 2 por cena, legiveis.
 7. Antes do video inteiro, previa de 8 segundos do trecho que o dono escolher.
+8. **Conferir atravessamento antes do desenho final:** a cena devolve `corpos=lambda t: {nome: [bonecos ou objetos]}` e `M2=... QS="0 1 2" blender -b -t 1 -P toca3.py -- CENA` lista cada par de malhas cruzadas por quadro. So desenhar com "NINGUEM ATRAVESSA". Dividir os quadros em 4 processos juntos.
+
+**Pecas novas (sem aprovacao ainda):** `vivos3.py` = objetos com rosto, cachorro, mesa e comidas. Fios de bandeirinha da praca cortam o rosto em camera alta: esconder so os da frente nesses planos.
 
 ## PACOTE 3: RITMO RAPIDO (episodio aprovado e postado em 29/12/2026) - usar por padrao nos verticais
 Referencia de ritmo do dono: um corte a cada 1 a 1,5 s, nunca o mesmo enquadramento duas vezes seguidas (rosto, corpo, de cima, de baixo, bem aberto), lugar novo a cada ~8 s, figurante sempre reagindo, algo na frente da camera, coisa gigante ao lado do Teo, legenda grande o tempo todo com uma palavra colorida.
