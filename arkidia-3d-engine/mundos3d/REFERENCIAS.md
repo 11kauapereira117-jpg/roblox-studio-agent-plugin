@@ -125,3 +125,19 @@ Bonecos em bloco como o dono viu em 28/12/2026 (mao grande): `git show bfebcda:a
 | `550441a7` 66 | sombra na cortina conta a acao sem mostrar a pessoa |
 
 **Agua aprovada se:** a cor funda manda, a espuma fica so no contato e na crista, o reflexo acompanha a camera, e o que boia sobe e inclina com a onda. **Reprovada se:** espuma cobrindo tudo, onda que nao mexe nos objetos, gotas grandes como bolas.
+
+## Auditoria para o motor 2 (28/12)
+Alvo de estilo: `d6a63f82` (124 s) e `773575e7` (114 s): gente em BLOCO, nunca os gigantes de cabeca redonda. So tecnica; nada de personagem, historia ou cena deles. Visto em quadros e tiras, nao em reproducao nem ouvido. Sem acesso: `c8eeb73c`, `78fcab9a`, `d063ede0`, `550441a7`.
+
+| Onde | O que fazem | Nossa falha na 1a prova | Correcao no motor 2 |
+|---|---|---|---|
+| d6a 0:09-0:10 | porta abre, um personagem por vez entra no MESMO quadro parado | camera girava o tempo todo | camera so chega devagar; quem se move e o ator |
+| d6a 0:34-0:36 | corpo inteiro torcido na escada, membros em tempos diferentes | bracos espelhados | cada membro com fase propria |
+| d6a 1:02 | objeto da historia segura o centro do quadro | braco e bone tapavam o rosto | `confere2.py` acusa rosto tapado |
+| d6a 1:32-1:34 | mesma composicao, muda roupa/tempo | nao tinhamos | por fazer |
+| 773 0:08-0:09 | coisa cresce sem corte e empurra a composicao | crescimento por degrau | `incha` continuo, em trancos |
+| 773 0:34-0:35 | uma acao so (cheirar) com pausa e repeticao comica | varias acoes juntas | uma acao por tomada + pausa |
+| 773 1:32 | multidao com variacao | rua vazia | por fazer |
+| medias | 93 cortes em 124 s e 88 em 114 s (detector) | 10 em 12 s, confuso | corte por acontecimento |
+
+Desempenho medido (4 nucleos, 504x896): 7 amostras 5,8 s/quadro, 3 amostras 2 a 5 s com imagem quase igual; dois processos juntos rendem menos que um; material e luz pesam pouco, o custo e a quantidade de amostras.

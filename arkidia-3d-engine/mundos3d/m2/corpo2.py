@@ -23,10 +23,10 @@ class Corpo:
         def liga(n, R): a = PAI[n]; T[n] = T[a] + M[a] @ (J[n] - J[a]); M[n] = R
         Rr = eu([0, g("gira", 0), 0]); Rb = Rr @ eu(g("bacia", (0, 0, 0))); E = np.diag(esc); T["bacia"] = np.asarray(g("raiz", (0, 0, 0)), float) + J["bacia"] * [1, 1, 1]; M["bacia"] = Rb @ E
         Rc = Rb @ eu(g("cintura", (0, 0, 0))); liga("cintura", Rc @ E); Rp = Rc @ eu(g("peito", (0, 0, 0))); liga("peito", Rp @ E); Rn = Rp @ eu(np.array(g("cabeca", (0, 0, 0)), float) * .35); liga("pescoco", Rn); Rh = Rp @ eu(g("cabeca", (0, 0, 0))); liga("cabeca", Rh @ np.diag(g("esc_cab", (1, 1, 1.))))
-        s.R = dict(peito=Rp, cabeca=Rh, bacia=Rb, raiz=Rr); s.T = T; s.M = M
+        T["cabeca"] = T["cabeca"] + Rp @ np.array([0, 0, .055 * g("incha", 0.)]); s.R = dict(peito=Rp, cabeca=Rh, bacia=Rb, raiz=Rr); s.T = T; s.M = M
         for l, sg in (("E", 1.), ("D", -1.)):
             sob, fre = g("ombro" + l, (0, 0)); Rcl = Rp @ rot(np.radians(-sg * sob), Y) @ rot(np.radians(sg * fre), -Z); T["clav" + l] = T["peito"] + M["peito"] @ (J["clav" + l] - J["peito"]); M["clav" + l] = Rcl @ E; liga("braco" + l, Rcl)
-            inf = g("incha", 0.); T["braco" + l] = T["braco" + l] + Rp @ np.array([sg * .125 * inf, 0, .02 * inf]); o = T["braco" + l]; h = g("mao" + l); D_ = {"m": np.eye(3), "p": Rp, "c": Rh}                      # "m" mundo, "p" a partir do ombro no espaco do peito, "c" cabeca, "mix" soma pesada de alvos
+            inf = g("incha", 0.); T["braco" + l] = T["braco" + l] + Rp @ np.array([sg * .085 * inf, 0, .01 * inf]); o = T["braco" + l]; h = g("mao" + l); D_ = {"m": np.eye(3), "p": Rp, "c": Rh}                      # "m" mundo, "p" a partir do ombro no espaco do peito, "c" cabeca, "mix" soma pesada de alvos
             def onde(esp, v): v = np.asarray(v(), float) if callable(v) else np.asarray(v, float); return v if esp == "m" else (o + Rp @ (v * [sg, 1, 1])) if esp == "p" else T["cabeca"] + Rh @ (v * [sg, 1, 1])
             if h[0] == "mix": esp = max(h[1], key=lambda z: z[0])[1]; alvo = sum(w_ * onde(e_, v_) for w_, e_, v_ in h[1])
             else: esp = h[0]; alvo = onde(*h)
@@ -54,11 +54,12 @@ class Corpo:
         k = s.q.get("incha", 0.); v = p["v"]; n = p["nome"]
         if k < .003: return v
         J = s.J; h = J["bacia"][2]
-        if n in ("tronco", "barra", "quadril"):
-            c = np.array([0, -.015, h + .155]); d = v - c; r = np.linalg.norm(d, axis=1)[:, None]; e = d / r; R = .30 * s.f["lar"] ** .4; topo = np.clip((v[:, 2] - J["pescoco"][2] + .06) / .06, 0, 1)[:, None]; al = c + e * R * [1, .96, .90]; return v + (al - v) * k * (.94 - .55 * topo) if n != "quadril" else v * [1, 1, 1] + [0, 0, .0]
+        cost = n.split("_")[0] in ("num", "num2", "gola", "golab", "bolso", "ziper", "puxador", "cord", "botao")
+        if n in ("tronco", "barra", "quadril") or cost:
+            c = np.array([0, -.015, h + .195]); d = v - c; r = np.linalg.norm(d, axis=1)[:, None]; e = d / r; R = .335 * s.f["lar"] ** .4 + .006 * cost; topo = np.clip((v[:, 2] - J["pescoco"][2] + .06) / .06, 0, 1)[:, None]; al = c + e * R * [1, .96, .90]; return v + (al - v) * k * (.94 - .55 * topo) if n != "quadril" else v * [1, 1, 1] + [0, 0, .0]
         for l in "ED":
-            if n in ("manga" + l, "anteb" + l, "punho" + l): o, d, g = J["braco" + l], s.dd[l], 1.0
-            elif n in ("calca" + l, "perna" + l): o, d, g = J["coxa" + l], np.array([0, 0, -1.]), .75
+            if n in ("manga" + l, "anteb" + l, "punho" + l, "lista" + l): o, d, g = J["braco" + l], s.dd[l], .62
+            elif n in ("calca" + l, "perna" + l, "bainha" + l): o, d, g = J["coxa" + l], np.array([0, 0, -1.]), .75
             elif n == "mao" + l: o, d, g = J["mao" + l], s.dd[l], .45
             else: continue
             u = (v - o) @ d; r = v - o - np.outer(u, d); L_ = .30; b = np.exp(-((u / L_ - .42) / .42) ** 2) if g > .5 else 1.0; return v + r * (k * g * (.35 + .75 * b))[:, None] if g > .5 else v + r * k * g
