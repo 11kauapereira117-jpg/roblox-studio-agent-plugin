@@ -1,6 +1,16 @@
 # HISTORIA: padrao obrigatorio de todo episodio (ordem do dono, 28/12/2026). Ler ANTES da voz e das cenas
 **Imagem bonita nao aprova episodio.** Sao duas notas separadas, narrativa e execucao audiovisual, e as DUAS precisam de 8,5 ou mais. Uma nao compensa a outra, nao se faz media.
 
+## REGRAS DA SERIE (ordem do dono, 29/12/2026: valem para todo episodio novo; onde outro texto disser diferente, vale isto)
+1. **Mundo novo em cada episodio**, sem repetir monstro. O Cobrador ja foi usado: nao volta.
+2. **O Teo narra em 1a pessoa** ("eu corri", nunca "o Teo correu"). Roteiro que chegar em 3a pessoa: avisar e oferecer a versao em 1a antes de gravar a voz.
+3. **Em qualquer transformacao o Teo mantem o bone verde e os oculos.**
+4. **O prefeito e personagem fixo** (`PREF` em `m2/festa3.py`: careca, cabelo e bigode grisalhos, terno azul; faixa verde e amarela quando transformado) e se transforma junto.
+5. **Corte a cada 1,5 s**, alternando camera de cima, do chao, ponto de vista, close e plano aberto.
+6. **Cenario detalhado**, com objetos vivos e figurantes que reagem.
+7. **Regra da cidade no comeco** (uma frase curta, ja com o problema na imagem), **historia com sentimento** (o que o Teo quer e teme perder) e **virada no final**.
+8. **Inspirar-se so no estilo** das referencias: nunca copiar personagens nem cenas.
+
 ## Historia de verdade, nao demonstracao de regra
 A regra absurda e o MUNDO, nunca o assunto. O assunto e alguem que quer uma coisa e tem algo a perder.
 - **Reprovado:** "nesse mundo acontece X; aconteceu com fulano; aconteceu com beltrano; aconteceu maior". Se da para trocar a ordem dos acontecimentos ou tirar um deles sem quebrar o resto, e lista, nao historia.

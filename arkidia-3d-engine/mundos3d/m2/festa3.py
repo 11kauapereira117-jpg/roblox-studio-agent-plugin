@@ -65,3 +65,5 @@ class Calend:                                                                # c
             u = (t - t0) / d * 11.2 - i; o = s.o + [0, -.012 - .001 * (11 - i), 0]
             if i == 11 or u < 1: v = 0 if i == 11 else max(0, u); m.poe(o + np.array([0, -.25, .10]) * v, RX_(-42 * v), i < 11 and u > -1.5 or i == 11)
             else: w = (u - 1) / 3.6; m.poe(o + np.array([(-1) ** i * 1.15 * w, -.25 - .95 * w, .1 + .55 * w - 1.9 * w * w]), RZ_(50 * w * (-1) ** i) @ RX_(-42 - 170 * w) @ RY_(60 * w) * (1 - .45 * w), w < 1)
+
+GENTE.update(PREF=("SEUPAULO", dict(pele="E8AC84", cabelo="C9C6BF", blusa="2B3F78", calca="26304F", tenis="1D1A22")))                # o prefeito, personagem fixo da serie

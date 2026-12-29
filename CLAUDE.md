@@ -20,7 +20,9 @@ Video curto sem dizer o estilo: perguntar.
 
 **Historia (ordem do dono, 28/12/2026):** qualidade grafica sozinha nao aprova. Todo episodio segue `prod/HISTORIA.md`: historia de verdade, nunca lista de demonstracoes de uma regra absurda. Tres aprovacoes: 8 s, 50 s e completo, com minimo 8,5 na narrativa E na execucao.
 
-**Edicao (ordem do dono, 29/12/2026):** corte a cada 1 s com som, camera diferente a cada corte, nenhum personagem atravessando outro, nada voando na frente dos quadros. Lista completa: "REGRAS FIXAS" em `m2/LEIA.md`.
+**Serie (ordem do dono, 29/12/2026):** cada episodio tem mundo novo, sem repetir monstro; Teo narra em 1a pessoa e mantem bone verde e oculos em qualquer transformacao; o prefeito e fixo e se transforma junto. Lista completa: "REGRAS DA SERIE" em `prod/HISTORIA.md`.
+
+**Edicao (ordem do dono, 29/12/2026):** corte a cada 1,5 s com som, camera diferente a cada corte, nenhum personagem atravessando outro, nada voando na frente dos quadros. Lista completa: "REGRAS FIXAS" em `m2/LEIA.md`.
 
 **Sempre**
 - Nada pago, sem cartao, sem gastar creditos. Nunca publicar sem aprovacao. Nunca copiar personagem, roteiro ou identidade de outro canal.
