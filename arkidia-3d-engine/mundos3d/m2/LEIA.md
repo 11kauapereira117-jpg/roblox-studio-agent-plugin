@@ -38,6 +38,15 @@ Encenacao: um gesto por plano, rosto a 3/4 (olhar "trapaceado" para a camera), c
 - Efeitos (`efeitos2.py`): `Portal`, `Estrelas`, `cai_de_cara`, `prato` (cara achatada), `desamassa`, `sanfona` (peso na cabeca).
 - A melhorar: camera colada no rosto na hora da batida; de frente o achatado ainda parece cabeca grande.
 
+## REGRAS FIXAS DE EDICAO E CENA (ordem do dono, 29/12/2026: valem para todo video novo, acima dos pacotes)
+1. **Corte a cada 1 segundo**, com efeito sonoro em cada corte.
+2. **Camera diferente a cada corte**, nunca o mesmo tipo duas vezes seguidas: do chao, de cima, de lado, close extremo, ponto de vista de objeto, giro rapido, zoom seco. Escrever o tipo de cada plano antes de montar.
+3. **Nenhum personagem atravessa outro** (nem mao, braco ou boca entrando em corpo, chao ou movel). Conferir quadro a quadro nos planos com contato; na duvida, afastar.
+4. **Nada voando na frente dos quadros** da parede: objeto solto passa por baixo ou pelo lado, e a legenda tambem nao cobre.
+5. Rosto sempre livre: nem legenda nem objeto em cima da boca ou dos olhos.
+6. No maximo 2 pulos por video. Quadros engracados no fundo, 1 ou 2 por cena, legiveis.
+7. Antes do video inteiro, previa de 8 segundos do trecho que o dono escolher.
+
 ## PACOTE 3: RITMO RAPIDO (episodio aprovado e postado em 29/12/2026) - usar por padrao nos verticais
 Referencia de ritmo do dono: um corte a cada 1 a 1,5 s, nunca o mesmo enquadramento duas vezes seguidas (rosto, corpo, de cima, de baixo, bem aberto), lugar novo a cada ~8 s, figurante sempre reagindo, algo na frente da camera, coisa gigante ao lado do Teo, legenda grande o tempo todo com uma palavra colorida.
 - `fis_.py`: `Move` (qualquer objeto anda, gira e estica com borrao), `Fig` (figurante), poses `SUSTO APONTA CABECA FESTA`, bigorna, bichos, poeira `Po`, `papel_` (Teo panqueca), `roda` (pernas girando), `porta` com furo no formato dele, `quarto()`, `relogio()`.
