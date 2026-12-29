@@ -37,3 +37,13 @@ Encenacao: um gesto por plano, rosto a 3/4 (olhar "trapaceado" para a camera), c
 - Cenarios: `arraial2.arraial()`, `mirante2.mirante()`, `lugar2.cozinha()`, `lugar2.quarto_vo()`, `mundo2.rua()`.
 - Efeitos (`efeitos2.py`): `Portal`, `Estrelas`, `cai_de_cara`, `prato` (cara achatada), `desamassa`, `sanfona` (peso na cabeca).
 - A melhorar: camera colada no rosto na hora da batida; de frente o achatado ainda parece cabeca grande.
+
+## PACOTE 3: RITMO RAPIDO (episodio aprovado e postado em 29/12/2026) - usar por padrao nos verticais
+Referencia de ritmo do dono: um corte a cada 1 a 1,5 s, nunca o mesmo enquadramento duas vezes seguidas (rosto, corpo, de cima, de baixo, bem aberto), lugar novo a cada ~8 s, figurante sempre reagindo, algo na frente da camera, coisa gigante ao lado do Teo, legenda grande o tempo todo com uma palavra colorida.
+- `fis_.py`: `Move` (qualquer objeto anda, gira e estica com borrao), `Fig` (figurante), poses `SUSTO APONTA CABECA FESTA`, bigorna, bichos, poeira `Po`, `papel_` (Teo panqueca), `roda` (pernas girando), `porta` com furo no formato dele, `quarto()`, `relogio()`.
+- `pecas3.py`: `Cob` (monstro Cobrador de 3,2 m; `Cob(True)` = queimado; `est` estica o olho), `Noiva` (Julia), PADRE e VOVO em `GENTE`, `Bal` (vovo balao), `grava` (gravata), boleto, nota, maquininha, presente, bomba, coracao, `ceu_g`, `nuvem`.
+- `cenarios3.py`: `beco()` (`beco(False)` = parede sem tunel), `telhados()`, `nuvens()`, `ceu_escola()`, `casamento_no_ar()`; ajudas `plano` (indice do plano), `esconde`, `poe`, `chuva` de papel, `ventos`/`sopra`, `suor`.
+- Teste: `LUGAR=telhados M2=DADOS QS="0" blender -b -P anima3.py -- exemplo3 PASTA 0 24 1 .4 4`. `anima3.py` desenha so os quadros de `QS` e pula os prontos; `folha3.py PASTA SAIDA.jpg 12` = folha unica; `roda3.sh` = final em 4 frentes.
+- Som: `som3.py` com `/opt/arkidia/py/bin/python`. A cena declara tambem `CORTES` (segundos) e, se houver musica do dono, `TRILHA = "/caminho.wav"`; o nivel abaixo da voz ja vem acertado.
+- Medido: 1.502 quadros em cerca de 2 h (`.75`, 4 amostras); fechar som e legenda, cerca de 20 min. Fazer uma folha previa, corrigir de uma vez e desenhar.
+- A melhorar: explosao parece bolas lisas; pincel quase nao aparece na mao.
