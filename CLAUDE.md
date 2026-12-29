@@ -5,7 +5,8 @@ Esta regra vale so para pedidos do Mundo do Teo. O plugin do Roblox (`skills/`, 
 
 | Pedido | Ler |
 |---|---|
-| Episodio do Mundo do Teo (TikTok vertical ou YouTube deitado, bonecos quadrados) | `arkidia-3d-engine/mundos3d/prod/MANUAL.md` (comecar por `prod/HISTORIA.md`; o manual manda ler `PADRAO35.md`, `CAMERA35.md`, `MUNDO_VIVO.md`, `ESTILO_BLOCO.md` e `../REFERENCIAS.md`; e `AGUA38.md` so para agua ou video deitado; mais nada) |
+| Episodio, cena ou previa do Mundo do Teo (bonecos quadrados) | **motor principal:** `arkidia-3d-engine/mundos3d/m2/LEIA.md`, mais `prod/HISTORIA.md` e a parte "Voz oficial" de `prod/MANUAL.md` |
+| O dono pedir o motor ANTIGO, ou corrigir episodio antigo | `arkidia-3d-engine/mundos3d/prod/MANUAL.md` |
 | Mudar o motor (so se o usuario pedir) | `arkidia-3d-engine/memoria/ARKIDIA_WORLDS_3D_REGRAS.md` e `ARKIDIA_WORLDS_3D_MEMORY.md` |
 | Hipotiverso, outros YouTube longos, Shorts 3D, 2D | nao estao aqui: ramo `claude/experimento-hibrido-25d` |
 
@@ -13,7 +14,7 @@ Video curto sem dizer o estilo: perguntar.
 
 **Restaurar o motor numa sessao nova:** `bash arkidia-3d-engine/mundos3d/prod/instalar.sh`, depois `testa35.py`, `testa38.py` e `confere_lib.sh` em `prod/`.
 
-**Conversa nova, so com o roteiro:** usar a skill `mundo-do-teo`; o motor se instala sozinho e o `prod/MANUAL.md` diz tudo que ja existe (chuva, nuvens, agua, cidade, atuacao, rostos, legendas). Nao recriar o que esta la. Precisa do conector Lovable ligado para a voz; se faltar, avisar.
+**Conversa nova, so com o roteiro:** usar a skill `mundo-do-teo`; o motor se instala sozinho e o `m2/LEIA.md` diz o que ja existe. Nao recriar o que esta la. Precisa do conector Lovable ligado para a voz; se faltar, avisar.
 **Economia (pedido do dono):** montar o episodio inteiro de uma vez, uma folha so, corrigir so plano com defeito, nao refazer o aprovado, nao ficar olhando o desenho andar.
 **Ao terminar:** melhoria aprovada e testada fica no ramo da sessao; oferecer passar para a `main`, que e de onde as conversas novas comecam.
 

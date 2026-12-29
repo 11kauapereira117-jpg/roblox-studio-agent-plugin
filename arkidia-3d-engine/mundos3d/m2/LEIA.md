@@ -1,5 +1,20 @@
-# Motor 2 - bonecos, animacao e estilo SALVOS a pedido do dono em 29/12/2026 (ramo separado; a versao principal nao mudou)
-**Comecar:** `./instala.sh PASTA` e `export M2=PASTA`.
+# MOTOR 2 = MOTOR PRINCIPAL do Mundo do Teo (ordem do dono, 29/12/2026). O antigo (V3.x, `prod/`) ficou so como seguranca
+**Comecar:** `bash ../prod/instalar.sh` (traz Blender e Python), `./instala.sh PASTA`, `export M2=PASTA`, `/opt/arkidia/blender/blender -b --python-exit-code 1 -P anima2.py -- exemplo2 PASTA/t 0 99 24 .4 2` tem de gerar 2 quadros.
+
+## VISUAL OFICIAL (ja ligado sozinho em toda cena; `VISUAL_ANTIGO` escrito na cena desliga)
+- Boneco LISO de brinquedo: sem grao, trama, pelo ou prega. "Parece massinha" foi reprovado pelo dono. Textura so no cenario (madeira, reboco, pedra).
+- Cor viva e limpa: curva `Standard`, sombra funda e quente, preto de verdade, branco quente. Alvo medido nas referencias (luz em p2/p10/p50/p90 = .05/.10/.40/.72). `cor2.py` fecha a cor.
+- Luz: principal quente de lado, contraluz e recorte de outra cor, lampadas que aparecem na cena.
+- Fundo exagerado em camadas ate o ceu, com coisa viva em cada camada (modelo: `arraial2.arraial()`).
+- Camera: angulo baixo, lente aberta perto do boneco, leve inclinacao, plano de cima e queda acompanhada. Um plano a cada 0,6 a 1,7 s nas partes de acao.
+- Corte sempre em multiplo de 1/24 s: fora disso o borrao mistura dois planos.
+- Atuacao: corpo inteiro no gesto, bracos altos fora da frente do rosto, contato calculado (a mao segue o objeto ou o pe do outro).
+- Falta fazer: agua, multidao, chuva. Usar o que ha e avisar.
+
+## Narracao
+Na cena: `VOZ = [(inicio, "/caminho/absoluto.wav", .8)]`. Voz oficial em `../prod/MANUAL.md` ("Voz oficial"). Musica e efeitos abaixam sozinhos na fala. Historia: `../prod/HISTORIA.md` continua valendo.
+
+## Uso
 Personagens: `python bloco2.py SAIDA` (nunca `gente2.py`, que gera o corpo recusado). Cena: `cenas2/NOME.py` com `LEG`, `SOM`, `CALA` e `monta(D)`.
 1. `M2=SAIDA blender -b -P anima2.py -- NOME PASTA 0 FIM 14 .34 2` previa
 2. `M2=SAIDA blender -b -P confere2.py -- NOME` conferente
@@ -16,9 +31,9 @@ Mixamo: nao usado; exige conta Adobe do dono e os arquivos soltos nao podem ir p
 Encenacao: um gesto por plano, rosto a 3/4 (olhar "trapaceado" para a camera), camera so aproxima devagar.
 
 ## ESTILO SALVO (referencia: previa do portal) - nao mudar sem pedido
-- Bonecos: `base/*.npz` (gerados por `bloco2.py`) + rosto de `rosto2.py`. Blocos pequenos de cantos macios, maos com dedos, roupa com pregas. Nao refazer nem trocar por outro corpo.
+- Bonecos: `base/*.npz` (gerados por `bloco2.py`) + rosto de `rosto2.py`. Blocos pequenos de cantos macios, maos com dedos, roupa lisa. Nao refazer nem trocar por outro corpo.
 - Animacao: exagero de desenho com massa: antecipa, bate, achata, balanca e assenta. Uma acao por plano, rosto visivel, camera chega devagar e so treme na pancada.
-- Visual: cor viva, sol quente, sombra macia, fundo em camadas com vida (petalas, bandeirinhas), legenda curta com uma palavra colorida. Final `1 .75 3`.
-- Cenarios: `mirante2.mirante()`, `lugar2.cozinha()`, `lugar2.quarto_vo()`, `mundo2.rua()`.
+- Visual: cor viva, sol quente, sombra macia, fundo em camadas com vida (petalas, bandeirinhas), legenda curta com uma palavra colorida. Final `1 .75 4`.
+- Cenarios: `arraial2.arraial()`, `mirante2.mirante()`, `lugar2.cozinha()`, `lugar2.quarto_vo()`, `mundo2.rua()`.
 - Efeitos (`efeitos2.py`): `Portal`, `Estrelas`, `cai_de_cara`, `prato` (cara achatada), `desamassa`, `sanfona` (peso na cabeca).
 - A melhorar: camera colada no rosto na hora da batida; de frente o achatado ainda parece cabeca grande.

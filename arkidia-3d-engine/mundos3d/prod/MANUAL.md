@@ -1,3 +1,5 @@
+> **MOTOR ANTIGO (seguranca).** Desde 29/12/2026 o principal e o motor 2: ler `../m2/LEIA.md`. Daqui valem a historia, a "Voz oficial" e as regras de entrega; usar o resto so se o dono pedir o motor antigo.
+
 # MUNDO DO TEO: manual de PRODUCAO. Ler este, `PADRAO35.md` (personagens, atuacao, etapas com nota, metas do proximo episodio) `CAMERA35.md` (camera), `MUNDO_VIVO.md` (direcao), `ESTILO_BLOCO.md` (bonecos) e `../REFERENCIAS.md` (exemplos e criterios). Mais nada
 **ANTES DE TUDO: `HISTORIA.md`** (historia de verdade, tres aprovacoes e nota minima 8,5 em narrativa E em execucao; vale sobre qualquer outro guia).
 **Direcao obrigatoria de todo episodio novo: `MUNDO_VIVO.md`** (curto; ler junto com os outros dois).

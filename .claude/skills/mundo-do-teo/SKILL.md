@@ -3,6 +3,8 @@ name: mundo-do-teo
 description: Produz episodio do WORLDS 3D / Mundo do Teo (TikTok vertical ou YouTube deitado, bonecos em bloco) do roteiro ao video final, com poucas perguntas. Usar quando o usuario mandar roteiro ou narracao, pedir episodio novo, previa ou correcao de plano desse perfil. Nao serve para outros perfis de YouTube, Hipotiverso, Shorts 3D, 2D nem para mudar o motor.
 ---
 
+**MOTOR PRINCIPAL desde 29/12/2026: motor 2. Ler `arkidia-3d-engine/mundos3d/m2/LEIA.md` e `prod/HISTORIA.md`, e fazer as cenas por ele (passos 1 e 3 abaixo trocam `prod.py`/`N35` pelos comandos do `m2/LEIA.md`; historia, voz e paradas continuam iguais).** O texto a seguir sobre `prod/` vale para o motor antigo, so se o dono pedir.
+
 Modo PRODUCAO. Ler primeiro `HISTORIA.md` (obrigatorio, vale sobre os outros) e SO mais `MANUAL.md`, `ESTILO_BLOCO.md`, `MUNDO_VIVO.md`, `PADRAO35.md` e `CAMERA35.md` em `arkidia-3d-engine/mundos3d/prod/`, e `arkidia-3d-engine/mundos3d/REFERENCIAS.md` (referencias com tempo e criterio: usar no lugar de rever videos). Video para YouTube, agua ou material novo: ler tambem `prod/AGUA38.md` (o YouTube e `"formato": "youtube"`, com cameras proprias). Nao abrir memorias, codigo do motor nem episodios antigos. Nao editar `mundos3d/v*`. Falta de recurso no motor: resolver com o que existe, anotar e avisar.
 
 ## So com o roteiro ja basta. Seguir sozinho, sem perguntar o que da para decidir

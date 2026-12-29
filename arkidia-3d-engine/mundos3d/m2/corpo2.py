@@ -2,7 +2,7 @@
 Angulos em graus: [frente+, vira para a esquerda dele+, tomba para a esquerda dele+]."""
 import numpy as np
 from gente2 import OSSOS, I, PAI
-X, Y, Z = np.eye(3)
+X, Y, Z = np.eye(3); PREGA = [1.]                                            # 0 = roupa lisa, sem ruga na dobra
 def rot(e, w):
     w = np.asarray(w, float); w = w / (np.linalg.norm(w) + 1e-12); c, s = np.cos(e), np.sin(e); K = np.array([[0, -w[2], w[1]], [w[2], 0, -w[0]], [-w[1], w[0], 0]]); return np.eye(3) + s * K + (1 - c) * K @ K
 def eu(a): p, y, r = np.radians(a); return rot(y, Z) @ rot(r, Y) @ rot(p, X)
@@ -70,7 +70,7 @@ class Corpo:
         v0 = s.infla(p) if forma is None else forma; G = np.tensordot(p["w_"], s.G[p["o"]], 1); v = np.einsum("nij,nj->ni", G[:, :, :3], v0) + G[:, :, 3]
         if "tubo" in p:                                                      # pano junta em pregas do lado de dentro da dobra
             a, dentro, c = s.dobra[p["tubo"]]
-            if a > .25:
+            if a > .25 and PREGA[0]:
                 r = v - c; d = np.linalg.norm(r, axis=1); k = np.exp(-(d / .075) ** 2) * min(a, 2.2) * .5; lado = r @ dentro; eixo = v0 @ (s.dd[p["tubo"][0]] if p["tubo"][1] == "braco" else -Z)
                 q = np.sin(eixo * 330) * .0042 + np.sin(eixo * 210 + 1) * .002; c0 = v - (r - np.outer(r @ dentro, dentro)); n_ = r / (d[:, None] + 1e-6); v = v + n_ * (k * q * np.clip(.35 + lado / .05, 0, 1.2))[:, None]
         return v
