@@ -14,7 +14,7 @@ def mat(h, r=.62, trama=0., brilho=0., luz=0.):
         t = n.new("ShaderNodeTexNoise"); t.inputs["Scale"].default_value = 90; t.inputs["Detail"].default_value = 2; q = n.new("ShaderNodeTexCoord"); bp = n.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = trama; bp.inputs["Distance"].default_value = .01; L = m.node_tree.links; L.new(q.outputs["Object"], t.inputs["Vector"]); L.new(t.outputs[0], bp.inputs["Height"]); L.new(bp.outputs[0], b.inputs["Normal"])
     _M[k] = m; return m
 def obj(nome, V, F, m, pai=None):
-    me = bpy.data.meshes.new(nome); me.from_pydata([tuple(v) for v in V], [], F); me.materials.append(m); [setattr(p, "use_smooth", True) for p in me.polygons]
+    me = bpy.data.meshes.new(nome); me.from_pydata([tuple(v) for v in V], [], F); m and me.materials.append(m); [setattr(p, "use_smooth", True) for p in me.polygons]
     bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new(nome, me); bpy.context.scene.collection.objects.link(o); o.parent = pai; return o
 def contorno(w, d, r, n=6, e=None):                                             # retangulo de canto redondo, ou superelipse (e)
@@ -35,22 +35,41 @@ def tubo(nome, P, r, m, pai=None, n=12):
     return obj(nome, V, [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(K - 1) for j in range(n)] + [tuple(range(n)), tuple(range((K - 1) * n, K * n))], m, pai)
 def vazio(nome, p, pai=None): o = bpy.data.objects.new(nome, None); bpy.context.scene.collection.objects.link(o); o.location = p; o.parent = pai; o.rotation_mode = "XYZ"; return o
 sm = lambda a, b, x: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, (x - a) / (b - a))))
+OM = (.49, 0, 1.625); AB = math.radians(40); DB = (sin(AB), 0, -cos(AB)); LB, LA = .43, .43   # ombro, abertura dos bracos no descanso, tamanho do braco e do antebraco
+PL, PW, PT, FT = .185, .135, .052, .038; DX = (.090, 0, -.090); FL = ((.100, .085), (.108, .090), (.096, .080))      # palma (comprimento, meia largura, meia grossura), dedos
+None_ = None
+def funde(nome, P, voxel, alisa, m):                                             # varias pecas viram uma pele continua
+    bpy.context.view_layer.update(); V, F = [], []
+    for o in P: k = len(V); V += [o.matrix_world @ v.co for v in o.data.vertices]; F += [tuple(k + i for i in p.vertices) for p in o.data.polygons]; bpy.data.objects.remove(o)
+    o = obj(nome, V, F, m); a = o.modifiers.new("r", "REMESH"); a.mode = "VOXEL"; a.voxel_size = voxel; a.use_smooth_shade = True; b = o.modifiers.new("s", "SMOOTH"); b.iterations = alisa; b.factor = .5; me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); o.modifiers.clear(); o.data = me; [setattr(p, "use_smooth", True) for p in me.polygons]; return o
 class Boneco:
     HB = 1.795                                                                   # base da cabeca
     def __init__(s, nome, pele, blusa, calca, sapato, cabelo, detalhe="FFFFFF"):
-        s.n = nome; s.c = dict(pele=mat(pele, .60), blusa=mat(blusa, .78, .25), calca=mat(calca, .80, .30), sapato=mat(sapato, .5), cabelo=mat(cabelo, .42), preto=mat("0B0908", .45), det=mat(detalhe, .55)); s.esqueleto(); s.corpo(); s.cara()
+        s.n = nome; s.c = dict(pele=mat(pele, .60), blusa=mat(blusa, .78, .25), calca=mat(calca, .80, .30), sapato=mat(sapato, .5), cabelo=mat(cabelo, .42), preto=mat("0B0908", .45), det=mat(detalhe, .55)); s.maos = {}; s.ultq = {}; s.esqueleto(); s.corpo(); s.cara()
     def esqueleto(s):
-        a = bpy.data.armatures.new(s.n); s.rig = o = bpy.data.objects.new(s.n, a); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.objects.active = o; bpy.ops.object.mode_set(mode="EDIT"); E = a.edit_bones
+        a = bpy.data.armatures.new(s.n); s.rig = o = bpy.data.objects.new(s.n, a); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.objects.active = o; s.eixo = {}; bpy.ops.object.mode_set(mode="EDIT"); E = a.edit_bones
         def osso(n, h, t, pai=None, lig=False): b = E.new(n); b.head, b.tail = h, t; b.parent = E[pai] if pai else None; b.use_connect = lig; return b
         osso("raiz", (0, .3, 0), (0, .6, 0)); osso("quadril", (0, 0, .90), (0, 0, 1.12), "raiz"); osso("tronco", (0, 0, 1.12), (0, 0, 1.80), "quadril", True); osso("cabeca", (0, 0, 1.80), (0, 0, 2.45), "tronco", True)
-        for l, g in (("E", 1), ("D", -1)): osso("braco" + l, (g * .695, 0, 1.755), (g * .705, .015, 1.29), "tronco"); osso("ante" + l, (g * .705, .015, 1.29), (g * .695, 0, .86), "braco" + l, True); osso("coxa" + l, (g * .255, 0, .88), (g * .255, -.015, .48), "quadril"); osso("canela" + l, (g * .255, -.015, .48), (g * .255, 0, .10), "coxa" + l, True); osso("pe" + l, (g * .255, 0, .10), (g * .255, -.25, .10), "raiz")
-        for b in E: b.roll = 0
+        for l, g in (("E", 1), ("D", -1)):
+            d = Vector((g * DB[0], 0, DB[2])); o0 = Vector((g * OM[0], 0, OM[2])); co = o0 + d * LB + Vector((g * .012, -.030, -.012)); pu = o0 + d * (LB + LA); N = Vector((g * DB[2], 0, -DB[0])); N = Vector((-g * abs(DB[2]), 0, -DB[0]))      # N = para onde a palma olha
+            osso("clav" + l, (g * .12, 0, OM[2]), o0, "tronco"); osso("braco" + l, o0, co, "clav" + l); osso("ante" + l, co, pu, "braco" + l, True); m = osso("mao" + l, pu, pu + d * PL, "ante" + l, True); T = d.cross(N) * -g; s.eixo[l] = (pu.copy(), d.copy(), N.copy(), T.copy())
+            H = [m]
+            for q, x in enumerate(DX): a = pu + d * PL + T * x; k = FL[q]; H += [osso(f"d{q}a{l}", a, a + d * k[0], "mao" + l), osso(f"d{q}b{l}", a + d * k[0], a + d * (k[0] + k[1]), f"d{q}a{l}", True)]
+            td = (T * .80 + d * .60).normalized(); a = pu + d * .062 + T * .115; H += [osso("pola" + l, a, a + td * .085, "mao" + l), osso("polb" + l, a + td * .085, a + td * .160, "pola" + l, True)]
+            for b in H: b.align_roll(N); b["mao"] = 1
+            osso("coxa" + l, (g * .255, 0, .88), (g * .255, -.015, .48), "quadril"); osso("canela" + l, (g * .255, -.015, .48), (g * .255, 0, .10), "coxa" + l, True); osso("pe" + l, (g * .255, 0, .10), (g * .255, -.25, .10), "raiz")
+        for b in E:
+            if "mao" not in b: b.roll = 0
+            if b.name[:4] in ("clav", "cabe"): b.inherit_scale = "NONE"                # a respiracao do tronco nao estica braco nem cabeca
         bpy.ops.object.mode_set(mode="OBJECT"); s.alvo = {}
         for p in o.pose.bones: p.rotation_mode = "XYZ"
         for l, g in (("E", 1), ("D", -1)):
-            for t, b, p, q in (("mao", "ante", (g * .695, 0, .86), (g * 1.5, .9, .7)), ("pe", "canela", (g * .255, 0, .10), (g * .30, -3, .5))):
-                s.alvo[t + l] = vazio(t + l, p, o); s.alvo[t + "P" + l] = vazio(t + "P" + l, q, o); k = o.pose.bones[b + l].constraints.new("IK"); k.target = s.alvo[t + l]; k.chain_count = 2; k.pole_target = s.alvo[t + "P" + l]; k.pole_angle = 0; k.use_stretch = False
+            for t, b, p, q in (("mao", "ante", s.eixo[l][0], (g * 2.1, -1.0, .35)), ("pe", "canela", (g * .255, 0, .10), (g * .30, -3, .5))):
+                s.alvo[t + l] = vazio(t + l, p, o); s.alvo[t + "P" + l] = vazio(t + "P" + l, q, o); k = o.pose.bones[b + l].constraints.new("IK"); k.target = s.alvo[t + l]; k.chain_count = 2; k.pole_target = s.alvo[t + "P" + l]; k.pole_angle = 0; k.use_stretch = False; k.iterations = 500
+            k = o.pose.bones["mao" + l].constraints.new("COPY_ROTATION"); k.target = s.alvo["mao" + l]; s.alvo["mao" + l].rotation_mode = "QUATERNION"       # o punho segue o alvo: Y = dedos, Z = palma
             k = o.pose.bones["pe" + l].constraints.new("COPY_LOCATION"); k.target = s.alvo["pe" + l]       # o pe fica reto no chao, nao gira com a canela
+        s.ctl = {}; s.treme = {}
+        for l in "ED": a = s.alvo["mao" + l]; c = s.ctl[l] = vazio("ctl" + l, a.location, o); c.rotation_mode = "QUATERNION"; t = s.treme[l] = vazio("treme" + l, (0, 0, 0), c); a.parent = t; a.location = (0, 0, 0)
         s.polos()
     def polos(s):                                                                # acha o angulo do polo que deixa o osso reto na pose de descanso
         for b in s.rig.data.bones:
@@ -64,14 +83,47 @@ class Boneco:
         k = o.modifiers.new("esqueleto", "ARMATURE"); k.object = s.rig; return o
     def corpo(s):
         c = s.c; tr = lambda v: {"tronco": sm(1.0, 1.24, v.z), "quadril": 1 - sm(1.0, 1.24, v.z)}
-        s.pele(bloco("tronco", .985, .50, .90, 1.835, c["blusa"], .075, nz=14), tr); s.pele(bloco("cos", 1.012, .525, .86, 1.20, c["calca"], .075, nz=5), tr); s.pele(bloco("peitilho", .60, .06, 1.12, 1.62, c["calca"], .028, y=-.250, nz=6), tr); s.pele(bloco("bolso", .30, .03, 1.30, 1.50, c["calca"], .014, y=-.284, nz=3), tr)
+        s.blusa(); s.pele(bloco("cos", 1.012, .525, .86, 1.20, c["calca"], .075, nz=5), tr); s.pele(bloco("peitilho", .60, .06, 1.12, 1.62, c["calca"], .028, y=-.250, nz=6), tr); s.pele(bloco("bolso", .30, .03, 1.30, 1.50, c["calca"], .014, y=-.284, nz=3), tr)
         for g in (1, -1): s.pele(bloco("alca", .11, .05, 1.50, 1.855, c["calca"], .02, x=g * .245, y=-.245, nz=4), tr); s.pele(bloco("alcac", .11, .50, 1.815, 1.858, c["calca"], .018, x=g * .245, y=0, nz=1), tr); o = bola("botao", (0, 0, 0), (.045, .018, .045), c["det"]); s.pele_mover(o, (g * .245, -.292, 1.575), tr)
         for l, g in (("E", 1), ("D", -1)):
-            f = lambda v, l=l: {"braco" + l: sm(1.19, 1.39, v.z), "ante" + l: 1 - sm(1.19, 1.39, v.z)}
-            s.pele(bloco("manga", .40, .42, 1.00, 1.845, c["blusa"], .070, x=g * .705, nz=18), f); s.pele(bloco("punho", .418, .438, .985, 1.05, c["det"], .055, x=g * .705, nz=1, rz=.022), f); s.pele(bloco("mao", .365, .385, .80, 1.20, c["pele"], .070, x=g * .705, nz=8), f)
-            o = tubo("polegar", [(0, 0, 0), (-g * .04, -.02, -.04), (-g * .055, -.03, -.10), (-g * .056, -.03, -.125)], lambda u: .062 * math.sqrt(max(.02, 1 - max(0, (u - .55) / .46) ** 2)), c["pele"], n=16); s.pele_mover(o, (g * .705 - g * .150, -.10, .985), f)
+            s.mao(l, g)
             f = lambda v, l=l: {"coxa" + l: sm(.36, .60, v.z), "canela" + l: 1 - sm(.36, .60, v.z)}
             s.pele(bloco("perna", .485, .49, .10, .98, c["calca"], .065, x=g * .255, nz=18), f); s.pele(bloco("sapato", .50, .62, 0, .17, c["sapato"], .07, x=g * .255, y=-.055, nz=2, rz=.05), lambda v, l=l: {"pe" + l: 1}); s.pele(bloco("solado", .52, .64, -.005, .05, c["det"], .07, x=g * .255, y=-.055, nz=1, rz=.018), lambda v, l=l: {"pe" + l: 1})
+    def blusa(s):                                                                # tronco e bracos numa malha so: o ombro nunca abre vao
+        P = [bloco("t", .985, .50, .90, 1.835, None_, .085, nz=4)]
+        for l, g in (("E", 1), ("D", -1)): o = bloco("b", .236, .236, -(LB + LA - .085), .150, None_, .055, nz=4, taper=1.44); o.matrix_world = Matrix.Translation((g * OM[0], 0, OM[2])) @ Matrix.Rotation(-g * AB, 4, "Y"); P.append(o)
+        o = funde("blusa", P, .017, 7, s.c["blusa"]); me = o.data; W = []
+        for v in me.vertices:
+            g = 1 if v.co.x > 0 else -1; q = v.co - Vector((g * OM[0], 0, OM[2])); d = Vector((g * DB[0], 0, DB[2])); t = q.dot(d); p = (q - d * t).length; W.append([(1 - sm(.24, .31, p)) * sm(-.03, .17, t), sm(LB - .10, LB + .10, t), g])
+        viz = [[] for _ in W]; [(viz[a].append(b), viz[b].append(a)) for a, b in (e.vertices for e in me.edges)]; A = [w[0] for w in W]
+        for _ in range(14): A = [.4 * A[i] + .6 * sum(A[k] for k in viz[i]) / len(viz[i]) for i in range(len(A))]
+        D = {}
+        for v, a, w in zip(me.vertices, A, W): l = "E" if w[2] > 0 else "D"; h = sm(1.0, 1.24, v.co.z); D[tuple(v.co)] = {"braco" + l: a * (1 - w[1]), "ante" + l: a * w[1], "tronco": (1 - a) * h, "quadril": (1 - a) * (1 - h)}
+        s.pele(o, lambda c_: D[tuple(c_)]); o.modifiers["esqueleto"].use_deform_preserve_volume = True; s.tr = o
+    def mao(s, l, g):                                                            # palma, 3 dedos e polegar, cada um com duas dobras, numa pele so
+        pu, d, N, T = s.eixo[l]; M = Matrix((T, d, N)).transposed().to_4x4(); M.translation = pu; P = []                                                    # local: x polegar, y dedos, z palma
+        def pc(w, h, a, b, r, x=0, z=0): o = bloco("p", w, h, a, b, None_, r, nz=2); [setattr(v, "co", (v.co.x + x, v.co.z, v.co.y + z)) for v in o.data.vertices]; P.append(o); return o
+        pc(2 * PW, 2 * PT, -.02, PL + .012, .045); pc(.185, .115 - .012, -.17, .03, .045)
+        for q, x in enumerate(DX): pc(.078, 2 * FT, PL - .05, PL + sum(FL[q]) + .012, .034, x)
+        a = Vector((.115, .062, 0)); u = Vector((.80, .60, 0)); o = bloco("p", .086, 2 * FT + .004, -.06, .172, None_, .036, nz=2); [setattr(v, "co", a + u * v.co.z + Vector((-.6, .8, 0)) * v.co.x + Vector((0, 0, 1)) * v.co.y) for v in o.data.vertices]; P.append(o)
+        o = funde("mao" + l, P, .0085, 3, s.c["pele"]); D = {}
+        for v in o.data.vertices:
+            x, y, z = v.co; W = {}; pt = (Vector((x, y, 0)) - a); t = pt.dot(u); lado = abs(pt.dot(Vector((-.6, .8, 0))))
+            tp = sm(-.030, .030, t) * (1 - sm(.050, .075, lado)) if x > .10 and y < PL + .02 else 0
+            if tp: b = sm(.060, .110, t); W = {"pola" + l: tp * (1 - b), "polb" + l: tp * b, "mao" + l: 1 - tp}
+            elif y > PL - .03: q = min(range(3), key=lambda k: abs(DX[k] - x)); e = sm(PL - .03, PL + .025, y); b = sm(PL + FL[q][0] - .025, PL + FL[q][0] + .025, y); W = {"mao" + l: 1 - e, f"d{q}a{l}": e * (1 - b), f"d{q}b{l}": e * b}
+            else: b = sm(-.05, .02, y); W = {"mao" + l: b, "ante" + l: 1 - b}
+            v.co = M @ v.co; D[tuple(v.co)] = W
+        if M.determinant() < 0: o.data.flip_normals()
+        s.pele(o, lambda c_: D[tuple(c_)]); o.modifiers["esqueleto"].use_deform_preserve_volume = True; s.maos[l] = o
+        p = bloco("punho", .262, .262, -.033, .033, s.c["det"], .065, nz=1, rz=.026); p.data.transform(Matrix.Translation(pu - d * .090) @ Matrix.Rotation(-g * AB, 4, "Y")); s.pele(p, lambda v: {"ante" + l: 1})
+    def dedos(s, f, l, a, b, pol=None, abre=0.):                                 # a, b = dobra das juntas em graus (numero, ou um por dedo) ; pol = (levanta, dobra, junta)
+        for q in range(3): s.osso(f, f"d{q}a{l}", (a if isinstance(a, (int, float)) else a[q], 0, (q - 1) * abre * (1 if l == "D" else -1))); s.osso(f, f"d{q}b{l}", (b if isinstance(b, (int, float)) else b[q], 0, 0))
+        if pol: s.osso(f, "pola" + l, (pol[0], 0, (pol[2] if len(pol) > 2 else 0) * (1 if l == "D" else -1))); s.osso(f, "polb" + l, (pol[1], 0, 0))
+    def pega(s, f, l, pt, F, N):                                                 # leva o CENTRO DA PALMA a pt; F = para onde vao os dedos, N = para onde olha a palma
+        F = Vector(F).normalized(); N = Vector(N); N = (N - F * N.dot(F)).normalized(); e = s.ctl[l]; q = Matrix((F.cross(N), F, N)).transposed().to_quaternion(); u = s.ultq.get(l)
+        if u and u.dot(q) < 0: q.negate()
+        s.ultq[l] = q.copy(); e.rotation_quaternion = q; e.location = Vector(pt) - F * (PL / 2); e.keyframe_insert("location", frame=f); e.keyframe_insert("rotation_quaternion", frame=f)
     def pele_mover(s, o, p, f): [setattr(v, "co", v.co + Vector(p)) for v in o.data.vertices]; return s.pele(o, f)
     def cara(s):
         c = s.c; s.cab = K = vazio("cab" + s.n, (0, 0, 0)); K.parent = s.rig; K.parent_type = "BONE"; K.parent_bone = "cabeca"; K.matrix_parent_inverse = Matrix.Identity(4); K.location = (0, 0, 0); K.rotation_mode = "XYZ"; bpy.context.view_layer.update(); K.matrix_world = Matrix.Translation((0, 0, s.HB)); W = .70; H = .66
@@ -100,12 +152,13 @@ class Boneco:
         for l, g in (("E", 1), ("D", -1)): s.olho[l] = disco("olho", .0265, .046, c["preto"], g * .112, 0, .0035); s.bri[l] = disco("brilho", .0068, .0095, mat("FFFFFF", .4, luz=.25), g * .112 - .007, .018, .0055); s.fecho[l] = fita("fecho", [(-.038 + .076 * u, .016 * sin(pi * u)) for u in (i / 16 for i in range(17))], .0065, g * .112, -.01); s.sob[l] = fita("sobr", [(-.044 + .088 * u, .017 * sin(pi * u)) for u in (i / 16 for i in range(17))], .0075, g * .115, .082)
         zb = -.125; s.boca = dict(sorri=fita("b1", [(-.064 + .128 * u, -.036 * sin(pi * u)) for u in (i / 20 for i in range(21))], .0080, 0, zb), oh=disco("b2", .027, .037, mat("2A0E10", .6), 0, zb, .0035), grito=disco("b3", .060, .072, mat("2A0E10", .6), 0, zb - .012, .0035), torta=fita("b4", [(-.058 + .116 * u, .011 * sin(3 * pi * u) + .010 * sin(pi * u)) for u in (i / 24 for i in range(25))], .0070, 0, zb)); s.lin = disco("lingua", .038, .025, mat("C4545A", .6), 0, zb - .052, .0052)
     # ---- atuacao: chaves de verdade na linha do tempo
-    def rosto_em(s, f, boca, olhos="aberto", sob=(0, 0), olha=(0, 0), tam=1.):  # sob = (altura, inclina) ; olha = desvio do olhar ; troca seca, como na referencia
+    def rosto_em(s, f, boca, olhos="aberto", sob=(0, 0), olha=(0, 0), tam=1., aperta=1., sobs=None):  # sob = (altura, inclina) ; olha = desvio do olhar ; troca seca, como na referencia
         for n, o in s.boca.items(): mostra(o, f, n == boca)
         mostra(s.lin, f, boca == "grito")
         for l, g in (("E", 1), ("D", -1)):
             [mostra(o, f, olhos == "aberto") for o in (s.olho[l], s.bri[l])]; mostra(s.fecho[l], f, olhos != "aberto"); s.fecho[l].scale = (1, 1, -1 if olhos == "piscada" else 1); s.fecho[l].keyframe_insert("scale", frame=f)
-            for o, x, z in ((s.olho[l], g * .112, 0), (s.bri[l], g * .112 - .007, .018 * tam)): o.location = (x + olha[0], 0, z + olha[1]); o.scale = (tam, 1, tam); o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
+            for o, x, z in ((s.olho[l], g * .112, 0), (s.bri[l], g * .112 - .007, .018 * tam)): o.location = (x + olha[0], 0, z + olha[1]); o.scale = (tam, 1, tam * aperta); o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
+            if sobs: sob = sobs[l]                                              # uma sobrancelha de cada jeito
             b = s.sob[l]; b.location = (g * .115 + olha[0] * .4, 0, .082 + sob[0] + olha[1] * .4); b.rotation_euler = (0, -g * sob[1] * -1, 0); b.keyframe_insert("location", frame=f); b.keyframe_insert("rotation_euler", frame=f)
     def osso(s, f, n, rot=None, loc=None, esc=None):
         p = s.rig.pose.bones[n]

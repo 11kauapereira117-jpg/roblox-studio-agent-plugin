@@ -8,7 +8,7 @@ Ver em `quadros/`: `folha_video1..7` (40 quadros de cada video), `sequencia_*_5s
 ## Boneco
 - Bloco com canto redondo, estilo brinquedo: cabeca = 0,65 a 0,70 da largura do tronco, quase cilindro de topo reto; braco = 0,40; perna = 0,49; pernas quase da altura do tronco; pescoco nenhum.
 - Braco reto e grosso, com ombro, cotovelo e joelho dobrando de leve e macio (`mao_segura_cabo`, `corpo_joelho_dobrado`).
-- **Mao:** a propria ponta do braco, em cor de pele, bloco de canto redondo. A referencia nao tem polegar; o nosso tem um polegar fixo pequeno (regra do dono). O objeto encosta na mao; nenhum dedo dobra (`mao_bloco_perto`).
+- **Mao:** na referencia e a propria ponta do braco, em bloco (`mao_bloco_perto`). **No nosso, por ordem do dono (30/12/2026), tem polegar e dedos separados que fecham no objeto com contato real.**
 - Roupa: cor chapada com um detalhe (listra, botao, suspensorio, xadrez), trama quase invisivel. Cabelo = uma peca lisa e grossa, com um pouco mais de brilho que o resto.
 
 ## Rosto (`rosto_*`)

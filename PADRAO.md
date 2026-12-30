@@ -5,10 +5,13 @@ Onde outro texto disser diferente, vale este. So para o Mundo do Teo; o plugin d
 - **Historia:** comeca em "Nessa cidade", 1a pessoa, regra absurda, transformacoes visiveis, coracao e virada no fim, humor brasileiro, 1min40 a 2min. O protagonista mantem chapeu e oculos mesmo transformado.
 - **Gancho:** ja no quadro 0, a imagem absurda em acao, entendivel sem som.
 - **Boneco:** cotovelo, joelho, punho, pescoco e cintura articulados; liso, cantos redondos. Ninguem duro nem pulando igual. Cada um reconhecivel pela silhueta (cabelo, acessorio, cor unica).
-- **Mao:** bloco arredondado, UMA peca so, com polegar fixo, igual em todos os bonecos. Nunca dedos separados. Para segurar, a mao encaixa no objeto, sem dobrar dedo.
+- **Mao (ordem nova, 30/12/2026):** polegar e dedos separados, que fecham em volta do objeto com contato real, sem atravessar. Pronto em `arkidia-3d-engine/mundos3d/g1/` (`boneco.py` e `pegada.py`).
+- **Braco:** esqueleto com ombro, cotovelo e punho; blusa e bracos numa malha so, sem vao no ombro. Ao segurar algo, cotovelo para baixo e a frente.
+- **Conferencia obrigatoria:** `g1/confere.sh CENA.py 0 FIM 1` tem de dar 0 ruins em todos os quadros antes de desenhar; depois, olhar 4 quadros por segundo antes de enviar.
 - **Rosto:** olhos ovais simples, sobrancelha fina, boca grande que muda em toda fala (sorriso, "o" de susto, olhos fechados rindo).
 - **Atuacao:** uma pose clara por emocao, bracos grandes, cabeca inclinada, reage ANTES de falar. Segura a pose um instante, sem tremer.
-- **Animacao:** movimento rapido no comeco e suave no fim.
+- **Animacao:** antecipacao, aceleracao suave e acomodacao no fim. Sempre piscar e respirar. Nunca pose frontal parada.
+- **Fundo:** desfoque suave, parede contrastando com o boneco, 1 quadro com meme famoso em desenho proprio.
 - **Visual:** plastico macio (pouco brilho), cor viva, uma paleta por cenario, luz quente e de contorno, sombra de contato, fundo desfocado. **Luz contida: amarelo e branco nunca estouram.** Cenario lotado (minimo 15 objetos e 6 figurantes reagindo).
 - **Figurantes:** cada um faz uma coisa diferente (conversa, varre, come, corre, aponta, tira foto), virado para lados diferentes, em tempos diferentes. Quando algo absurdo acontece, reagem um apos o outro, olhando para a acao. Nunca em fila nem olhando para a camera.
 - **Som:** nada de efeito sintetico. So gravacoes reais CC0, poucas e baixas (vento, porta, passos, plop), no maximo uma a cada 3 s. Se nao conseguir baixar, avisar antes. (Vale sobre qualquer "efeito em cada acao/corte" de outro texto.)
