@@ -12,7 +12,7 @@ Ja esta pronto em `arkidia-3d-engine/mundos3d/m2/`. **Nao refazer, nao trocar, n
 - **Cenario:** `cidade4.py`, dia claro e detalhado; mundo, cores, lojas e monstro novos em cada episodio.
 - **Historia:** 1a pessoa, comeca com "Nessa cidade" e o absurdo no primeiro segundo, humor brasileiro, sentimento, virada, "Parte 2?" sobre a cena. De 1:30 a 2:00 (minimo 1 min).
 - **Som:** voz Fenrir pelo Lovable, sem respiro e um pouco acelerada; musica que o dono anexar; efeito em corte, passo, queda, porta, vento. Legenda branca com uma palavra colorida, sem cobrir a acao.
-- **Imagem:** 1080x1920, 24 quadros por segundo, desenho em 720p com 1 amostra (`faz4.sh final`).
+- **Imagem:** 1080x1920, 24 quadros por segundo, modo RAPIDO (opcao 2, aprovada em 30/12/2026): sem borrao de movimento, ~29 min por minuto de video (estimativa). E o padrao do `faz4.sh`. Se o dono pedir a configuracao antiga: `MODO=antigo ./faz4.sh ...` (pasta de quadros nova, ~66 min por minuto).
 
 ## Passo a passo de um video novo
 1. `bash arkidia-3d-engine/mundos3d/prod/instalar.sh`; em `m2/`: `./instala.sh PASTA` (dentro de `.trab/`) e `export M2=PASTA`.

@@ -3,6 +3,7 @@ A cena declara LEG = [(ini, fim, "TEXTO", palavra colorida[, altura em pontos, 1
 import sys, os, re, subprocess, multiprocessing as mp, numpy as np
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQ)
 EXTRA = '''
+RAP = os.environ.get('MODO') == 'rapido'                                       # cor antes de ampliar e gravacao mais leve
 def _env(t, a, b): return np.minimum(1, t / a) * np.exp(-t * b)
 def chuva_(d=1.5): t = T(d); x = fb(r.normal(size=len(t)), 1400, 9000) * .5 + fb(r.normal(size=len(t)), 300, 1200) * .25; return x * np.minimum(1, np.minimum(t / .08, (d - t) / .12))
 def rasgo_(d=.55): t = T(d); g = np.repeat(r.uniform(.2, 1, int(d * 170) + 2), int(SR / 170) + 1)[:len(t)]; return fb(r.normal(size=len(t)), 1800, 11000) * g * (.4 + .9 * t / d) * np.minimum(1, (d - t) / .03)
@@ -23,9 +24,9 @@ def acha(s, n, p=None): m = re.search(rf"^{n} = (.+)$", s, re.M); return eval(m.
 def parte(a):
     import cor2; from PIL import Image, ImageDraw, ImageFont
     Q, LEG, GR, f0, f1, sai, FT = a; W, H = 1080, 1920; COR = ["#FFD23F", "#5AD1FF", "#FF7AB0", "#7DE36B", "#FF9A3D", "#B98CFF"]; fo = ImageFont.truetype(FT, 86)
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "24", "-i", "-", "-c:v", "libx264", "-threads", "1", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-video_track_timescale", "24000", sai], stdin=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "24", "-i", "-", "-c:v", "libx264", "-threads", "1", "-crf", "16" if RAP else "17", "-preset", "veryfast" if RAP else "medium", "-pix_fmt", "yuv420p", "-video_track_timescale", "24000", sai], stdin=subprocess.PIPE)
     for f in range(f0, f1):
-        I = np.asarray(Image.open(f"{Q}/{f:05d}.png").convert("RGB").resize((W, H), Image.LANCZOS)).astype(np.float32) / 255; I = Image.fromarray((cor2.fecha(I) * 255).astype(np.uint8)); t = f / 24; d = ImageDraw.Draw(I)
+        I = np.asarray(Image.open(f"{Q}/{f:05d}.png").convert("RGB") if RAP else Image.open(f"{Q}/{f:05d}.png").convert("RGB").resize((W, H), Image.LANCZOS)).astype(np.float32) / 255; I = Image.fromarray((cor2.fecha(I) * 255).astype(np.uint8)); I = I.resize((W, H), Image.LANCZOS) if RAP else I; t = f / 24; d = ImageDraw.Draw(I)
         for n, (i, b, tx, k, *yy) in enumerate(LEG):
             if not tx or not i <= t < b: continue
             g = tx in GR; e = min(1, .86 + (t - i) * 2.4); base = 190 if g else 86; fz = ImageFont.truetype(FT, base); pal = tx.split(); L = fz.getlength(tx); fz = ImageFont.truetype(FT, max(8, int(base * min(1, 960 / L) * e))); L = fz.getlength(tx); x = (W - L) / 2; y = yy[0] if yy else 1010 if g else 1405

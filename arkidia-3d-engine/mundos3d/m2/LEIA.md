@@ -1,7 +1,7 @@
 # MOTOR 2 = MOTOR PRINCIPAL do Mundo do Teo (ordem do dono, 29/12/2026). O antigo (V3.x, `prod/`) ficou so como seguranca
 **Comecar:** `bash ../prod/instalar.sh` (traz Blender e Python), `./instala.sh PASTA`, `export M2=PASTA`, `/opt/arkidia/blender/blender -b --python-exit-code 1 -P anima2.py -- exemplo2 PASTA/t 0 99 24 .4 2` tem de gerar 2 quadros.
 
-> **PADRAO PERMANENTE = PACOTE 5, "CIDADE VIVA" (aprovado pelo dono em 30/12/2026), no fim deste arquivo. Onde ele divergir das secoes antigas, vale o PACOTE 5** (mao sem dedos, movimento do pacote pronto, 720p com 1 amostra, `faz4.sh`).
+> **PADRAO PERMANENTE = PACOTE 5, "CIDADE VIVA" (aprovado pelo dono em 30/12/2026), no fim deste arquivo. Onde ele divergir das secoes antigas, vale o PACOTE 5** (mao sem dedos, movimento do pacote pronto, `faz4.sh` no modo rapido).
 
 ## VISUAL OFICIAL (ja ligado sozinho em toda cena; `VISUAL_ANTIGO` escrito na cena desliga)
 - Boneco LISO de brinquedo: sem grao, trama, pelo ou prega. "Parece massinha" foi reprovado pelo dono. Textura so no cenario (madeira, reboco, pedra).
@@ -89,4 +89,6 @@ Referencias do dono medidas: corte a cada 1,1 a 1,4 s, dia claro, rua funda e de
 - Rosto: `PA.k["cara"] = [(t, "malandro")]`; nomes em `rosto2.RX` (leve riso gargalha surpresa susto medo triste choro desconfia bravo nojo alivio forca). Fala: `Voz(wav).boca(cara, t)`.
 - Voz: `python voz4.py CRUA.ogg TEXTO.txt SAIDA.wav` tira respiro, acelera 6% e ja devolve a `LEG` pronta. Legenda fora da frente da acao: 5o numero da `LEG` = altura (1560 embaixo, 480 em cima).
 - Musica: `TRILHA = "/caminho/musica.wav"` (a que o dono anexar; ela nunca entra no repositorio).
-- Tempo medido: 10 s = 11 min 38 s de desenho + 1 min de fechamento (estimativa: 1 min de video perto de 1h15). Mais rapido e um pouco menos nitido: escala .85 no `faz4.sh`.
+- **Render: modo RAPIDO e o padrao** (`leve4.py`, opcao 2 aprovada em 30/12/2026): desenho 540x960, 1 amostra, sem borrao, 1 rebatida de luz, sem sombra de canto. Medido em 3 s de video: 83 s contra 189 s; fechamento de 10 s: 29 s contra 69 s. Estimativa: ~29 min por minuto de video; cena mais cheia pode passar.
+- **Voltar ao anterior:** `MODO=antigo ./faz4.sh final ...` (720x1280 com borrao), em pasta nova. Rodar `anima3.py`/`fecha4.py` direto, sem MODO, tambem e o antigo.
+- Ja testado e reprovado: fundo parado reaproveitado (89% da tela muda, emendas), metade dos quadros (pe fantasma), limpeza sem pre-filtro com borrao (contorno serrilhado).
