@@ -76,3 +76,9 @@ Referencias do dono medidas: corte a cada 1,1 a 1,4 s, dia claro, rua funda e de
 - Material barato: `liso(nome, aspero, brilho, luz)`. Os antigos (`reboco`, `concreto`, `madeira`) custam mais do dobro por calcularem sombra de canto: usar pouco.
 - Conferir com `toca3.py`; a cena devolve `corpos` com `[g.corpo.o]` de cada figurante.
 - Medido no mesmo trecho de 3 s do episodio antigo, 4 processos: 540p/4 amostras 442 s; 2 amostras 294 s; 1 amostra 153 s; 12 quadros/s 210 s (mexe travado); 720p/4 amostras acima de 10 min. Render leve (EEVEE) sem placa de video: 17 s por quadro com a maquina inteira, descartado.
+
+### Correcao do dono em 30/12/2026 (primeiro teste do pacote 5 REPROVADO: flutuava, andava em esteira, posava de frente, bonecos longe do Gelo). Ainda aguarda aprovacao
+- **Piso:** asfalto em z -.07, calcada em .02 (`CHAO(x)`). Boneco em z 0 no asfalto flutua. Conferir sempre com `pisa4.py` (sola x piso e escorregao) alem do `toca3.py`.
+- `simples4.py`: `limpa()` antes de criar bonecos; `troca(Ator(...))` = bloco liso fosco, mao sem dedos, olho pequeno. `Trilha(U, corpo, x, y, [(t0, "Walk_Loop", giro, ritmo)])` anda, vira e agacha; `vive_pac(T, t)` para figurantes.
+- `ual4.py`: movimentos da Universal Animation Library (Quaternius, CC0), extraidos uma vez para um .npz privado. Nunca animar caminhada a mao.
+- Camera: no maximo 2 planos de frente em 10 s; variar costas, lado, cima, rente ao chao, olhos do Teo e close na mao. Teo sempre fazendo algo.
