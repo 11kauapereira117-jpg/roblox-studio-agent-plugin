@@ -1,0 +1,17 @@
+Run the script below EXACTLY as is, in ONE shell call in the project root (timeout 600, foreground). It is complete: do not read skills or files, do not plan, do not rewrite it, do not edit the app, do not listen or validate, do not retry for taste. It only uses the lovable audio CLI with free daily credits; never enable paid usage, never top up. If credits run out, stop. Reply only with the output of the script.
+
+```bash
+T=/tmp/vosNN; D=media/vosNN; mkdir -p $T $D/b64
+R=$(lovable credits balance --json | grep -o '"daily_remaining_hundredths": *[0-9]*' | grep -o '[0-9]*$'); echo "free $R"
+if [ "${R:-0}" -lt 8 ]; then echo "NO FREE CREDIT, nothing generated"; exit 0; fi
+cat > $T/01.txt <<'FIM'
+TEXTO DO EPISODIO AQUI
+FIM
+B="Native Brazilian Portuguese. Young confident charismatic male, age 20 to 28, telling friends an absurd and funny story that happened to him, in a viral TikTok. Perfectly clear, expressive, varied intonation, natural irony, only very short pauses before jokes and reveals. Real and spontaneous, never robotic, childish, advertising, documentary or like an audiobook. Same voice, same person and same microphone distance in every file. Read exactly the text, no additions."
+gera() { n=$1; E="$B $2"; for k in 1 2 3; do lovable audio generate --model google/gemini-3.8-flash-tts --prompt-file $T/$n.txt --set voice=Fenrir --set speech_style="$E" --out $T/$n.wav >$T/$n.log 2>&1 && break; sleep 6; done
+ffmpeg -y -loglevel error -i $T/$n.wav -map_metadata -1 -ac 1 -c:a libopus -b:a 96k $T/$n.ogg && base64 -w 100000 $T/$n.ogg > $D/b64/$n.txt || tail -c 300 $T/$n.log; }
+F="Fast, about 190 to 200 words per minute, continuous, no pauses between sentences, no audible breaths."
+gera 01 "$F Mood: EMOCAO DE CADA PARTE AQUI."
+for n in 01; do echo "$n $(sha256sum $T/$n.ogg | cut -c1-16) $(stat -c %s $D/b64/$n.txt) $(ffprobe -v error -show_entries format=duration -of csv=p=0 $T/$n.wav)"; done
+git add $D && git commit -qm "Narration vosNN"; lovable credits balance --json | head -c 120
+```

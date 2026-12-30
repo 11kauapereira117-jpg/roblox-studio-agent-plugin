@@ -52,7 +52,7 @@ Roteiro (completo em `HISTORIA.md`): um problema que piora em etapas; responder 
 Postar so com "sim" do usuario ao rascunho: vidIQ, TikTok e Facebook, em HD, nao marcar como infantil. Ineditos ficam em `.trab/` (fora do GitHub) e somem com a sessao: ao fim, mandar ao usuario `final.mp4` e `P pacote EP` (roteiro, cenas e narracao, para reabrir o episodio). Reabrir: `P abrir ARQUIVO`.
 
 ## Voz oficial (ordem do dono, 28/12/2026: vale para toda conversa nova)
-Narracao SEMPRE pelo conector Lovable, SEMPRE a mesma voz: modelo `google/gemini-3.8-flash-tts`, voz `Puck`, portugues do Brasil. Nao perguntar, nao trocar. So credito gratis do dia: conferir o saldo antes e parar se nao der.
+Narracao SEMPRE pelo conector Lovable, SEMPRE a mesma voz: modelo `google/gemini-3.8-flash-tts`, voz `Fenrir` (trocada pelo dono em 30/12/2026; antes era Puck), portugues do Brasil, sem respiro. Nao perguntar, nao trocar. Pedido pronto: `pedido_voz_fenrir.txt` (trocar so NN, texto e Mood); depois `m2/voz4.py`. So credito gratis do dia: conferir o saldo antes e parar se nao der.
 1. Usar o projeto do Lovable que ja guarda as narracoes (ver `list_projects`); em `list_messages` esta o ultimo pedido que deu certo: repetir o MESMO formato e o mesmo `speech_style`, mudando so o texto e a frase "Mood".
 2. O pedido manda rodar um unico comando (`lovable credits balance`, `lovable audio generate`, converter para FLAC e gravar em base64 com sha256) e diz para nao mexer no app. Tempo esgotado: `get_message`, nunca reenviar.
 3. Baixar com `read_source_code_file`, conferir o sha256 e rodar `P voz EP`. Texto e audio ficam so em `.trab/`.

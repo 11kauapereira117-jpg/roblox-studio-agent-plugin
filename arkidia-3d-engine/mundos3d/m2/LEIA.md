@@ -1,6 +1,8 @@
 # MOTOR 2 = MOTOR PRINCIPAL do Mundo do Teo (ordem do dono, 29/12/2026). O antigo (V3.x, `prod/`) ficou so como seguranca
 **Comecar:** `bash ../prod/instalar.sh` (traz Blender e Python), `./instala.sh PASTA`, `export M2=PASTA`, `/opt/arkidia/blender/blender -b --python-exit-code 1 -P anima2.py -- exemplo2 PASTA/t 0 99 24 .4 2` tem de gerar 2 quadros.
 
+> **PADRAO PERMANENTE = PACOTE 5, "CIDADE VIVA" (aprovado pelo dono em 30/12/2026), no fim deste arquivo. Onde ele divergir das secoes antigas, vale o PACOTE 5** (mao sem dedos, movimento do pacote pronto, 720p com 1 amostra, `faz4.sh`).
+
 ## VISUAL OFICIAL (ja ligado sozinho em toda cena; `VISUAL_ANTIGO` escrito na cena desliga)
 - Boneco LISO de brinquedo: sem grao, trama, pelo ou prega. "Parece massinha" foi reprovado pelo dono. Textura so no cenario (madeira, reboco, pedra).
 - Cor viva e limpa: curva `Standard`, sombra funda e quente, preto de verdade, branco quente. Alvo medido nas referencias (luz em p2/p10/p50/p90 = .05/.10/.40/.72). `cor2.py` fecha a cor.
@@ -51,7 +53,7 @@ Encenacao: um gesto por plano, rosto a 3/4 (olhar "trapaceado" para a camera), c
 
 **Pecas novas (sem aprovacao ainda):** `vivos3.py` = objetos com rosto, cachorro, mesa e comidas. Fios de bandeirinha da praca cortam o rosto em camera alta: esconder so os da frente nesses planos.
 
-## PACOTE 3: RITMO RAPIDO (episodio aprovado e postado em 29/12/2026) - usar por padrao nos verticais
+## PACOTE 3: RITMO RAPIDO (episodio aprovado e postado em 29/12/2026) - reserva; o padrao agora e o PACOTE 5
 Referencia de ritmo do dono: um corte a cada 1,5 s, nunca o mesmo enquadramento duas vezes seguidas (rosto, corpo, de cima, de baixo, bem aberto), lugar novo a cada ~8 s, figurante sempre reagindo, algo na frente da camera, coisa gigante ao lado do Teo, legenda grande o tempo todo com uma palavra colorida.
 - `fis_.py`: `Move` (qualquer objeto anda, gira e estica com borrao), `Fig` (figurante), poses `SUSTO APONTA CABECA FESTA`, bigorna, bichos, poeira `Po`, `papel_` (Teo panqueca), `roda` (pernas girando), `porta` com furo no formato dele, `quarto()`, `relogio()`.
 - `pecas3.py`: `Cob` (monstro Cobrador de 3,2 m; `Cob(True)` = queimado; `est` estica o olho), `Noiva` (Julia), PADRE e VOVO em `GENTE`, `Bal` (vovo balao), `grava` (gravata), boleto, nota, maquininha, presente, bomba, coracao, `ceu_g`, `nuvem`.
@@ -66,7 +68,8 @@ Referencia de ritmo do dono: um corte a cada 1,5 s, nunca o mesmo enquadramento 
 - Quadros engracados: `quadro_(nome, x, y, z, altura)` na parede ou `cavalete(nome, x, y)` na rua. Nomes: `caramelo susto sextou chinelo bilete pave`. Desenho em `quadros_desenha.py`; usar 1 ou 2 por cena.
 - Licoes: rosto do Teo e do monstro a 45-55 graus (de perfil some a expressao); primeiro rosto do plano 0 entra com chave em -3; luz de area precisa de `visible_camera = False`; papel voando nao pode chegar perto da lente.
 
-## PACOTE 5: CIDADE VIVA (30/12/2026, AGUARDANDO aprovacao do dono; ate la o padrao e o PACOTE 3)
+## PACOTE 5: CIDADE VIVA - PADRAO PERMANENTE (aprovado pelo dono em 30/12/2026)
+**Partir de `exemplo5.py`** (7 planos, 7 cameras) e copiar para `cenas2/EPISODIO.py`. Comandos: `faz4.sh previa|confere|final` (uso no topo do arquivo).
 Referencias do dono medidas: corte a cada 1,1 a 1,4 s, dia claro, rua funda e detalhada, multidao ocupada, uma acao clara por corte, legenda branca com uma palavra colorida. Copiar so o nivel, nunca personagem ou cena.
 - `cidade4.py`: `cidade(tema, sem, lojas, monumento)`; temas `dia tarde praia noite` ou um dict proprio. **Trocar tema, sem, lojas e monumento a cada episodio.** Rua no eixo y, 9 lojas por lado, vitrines, toldos, ar condicionado, caixa d'agua, orelhao, arvores, quadros. `clone()` repete objeto de graca. Lugar fechado: usar os de `lugar2`/`cenarios3` ou criar.
 - `turma4.py`: `Turma(n, sem, evita)` sorteia figurantes sem gemeos (pele, cabelo, penteado, roupa, altura, chapeu, oculos). `T.g[i].ato(t0)` abre um papel novo por plano: `.anda .para .conversa .celular .acena .aponta .foge .segura .cara`; `ato(t0).p = None` esconde; `.desl` = leva pelo ar. So figurante: monstro, cenario e personagem da historia sao novos em cada episodio.
@@ -77,8 +80,13 @@ Referencias do dono medidas: corte a cada 1,1 a 1,4 s, dia claro, rua funda e de
 - Conferir com `toca3.py`; a cena devolve `corpos` com `[g.corpo.o]` de cada figurante.
 - Medido no mesmo trecho de 3 s do episodio antigo, 4 processos: 540p/4 amostras 442 s; 2 amostras 294 s; 1 amostra 153 s; 12 quadros/s 210 s (mexe travado); 720p/4 amostras acima de 10 min. Render leve (EEVEE) sem placa de video: 17 s por quadro com a maquina inteira, descartado.
 
-### Correcao do dono em 30/12/2026 (primeiro teste do pacote 5 REPROVADO: flutuava, andava em esteira, posava de frente, bonecos longe do Gelo). Ainda aguarda aprovacao
+### O que fez o primeiro teste ser reprovado (nao repetir): flutuava, andava em esteira, posava de frente, bonecos longe da referencia
 - **Piso:** asfalto em z -.07, calcada em .02 (`CHAO(x)`). Boneco em z 0 no asfalto flutua. Conferir sempre com `pisa4.py` (sola x piso e escorregao) alem do `toca3.py`.
 - `simples4.py`: `limpa()` antes de criar bonecos; `troca(Ator(...))` = bloco liso fosco, mao sem dedos, olho pequeno. `Trilha(U, corpo, x, y, [(t0, "Walk_Loop", giro, ritmo)])` anda, vira e agacha; `vive_pac(T, t)` para figurantes.
-- `ual4.py`: movimentos da Universal Animation Library (Quaternius, CC0), extraidos uma vez para um .npz privado. Nunca animar caminhada a mao.
+- `ual4.py`: movimentos da Universal Animation Library (Quaternius, CC0), ja em `base/ual.npz` (46: andar, correr, parado, conversar, agachar, sentar, pegar, empurrar, dancar, cair, rolar, nadar, soco...; lista: chaves `P|NOME` do arquivo). Nunca animar caminhada a mao.
 - Camera: no maximo 2 planos de frente em 10 s; variar costas, lado, cima, rente ao chao, olhos do Teo e close na mao. Teo sempre fazendo algo.
+- `papel5.folha(png, ("LINHA", "cor"), ...)` = folha de caderno para `Papel4`. Braco e curto (.27): quem pega algo tem de estar perto; mao vai com `agarra`.
+- Rosto: `PA.k["cara"] = [(t, "malandro")]`; nomes em `rosto2.RX` (leve riso gargalha surpresa susto medo triste choro desconfia bravo nojo alivio forca). Fala: `Voz(wav).boca(cara, t)`.
+- Voz: `python voz4.py CRUA.ogg TEXTO.txt SAIDA.wav` tira respiro, acelera 6% e ja devolve a `LEG` pronta. Legenda fora da frente da acao: 5o numero da `LEG` = altura (1560 embaixo, 480 em cima).
+- Musica: `TRILHA = "/caminho/musica.wav"` (a que o dono anexar; ela nunca entra no repositorio).
+- Tempo medido: 10 s = 11 min 38 s de desenho + 1 min de fechamento (estimativa: 1 min de video perto de 1h15). Mais rapido e um pouco menos nitido: escala .85 no `faz4.sh`.

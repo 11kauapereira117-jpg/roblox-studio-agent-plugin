@@ -38,7 +38,7 @@ if __name__ == "__main__":
     A = open(AQ + "/som3.py").read(); A = A[:A.index("\nW, H = ")]; m = "\nfor t_, n_, g_, *r_ in SOM:"; assert A.count(m) == 1; A = A.replace(m, "\n" + EXTRA + m)
     if len(sys.argv) > 4: v = f'[(0.0, "{sys.argv[4]}", .9)]'; A = A.replace(m, f"\nVOZ = {v}" + m)
     tmp = SAI + ".p"; os.makedirs(tmp, exist_ok=True); sys.argv = ["som3.py", CE, Q, tmp + "/som"]; exec(compile(A, AQ + "/som3.py", "exec"), {"__file__": AQ + "/som3.py", "__name__": "som"})
-    from glob import glob; FT = next(q for q in glob(AQ + "/../../fontes/Montserrat-Black.ttf") + ["/usr/share/fonts/opentype/inter/Inter-Black.otf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"] if os.path.exists(q))
+    from glob import glob; FT = next(q for q in glob(AQ + "/../../fontes/Inter-Black.otf") + ["/usr/share/fonts/opentype/inter/Inter-Black.otf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"] if os.path.exists(q))
     z = [round(N * i / 4) for i in range(5)]; J = [(Q, LEG, GR, z[i], z[i + 1], f"{tmp}/{i}.mp4", FT) for i in range(4) if z[i] < z[i + 1]]
     with mp.get_context("spawn").Pool(4) as P: R = P.map(parte, J)
     assert not any(R), "um pedaco do video falhou"; open(tmp + "/l.txt", "w").write("".join(f"file '{os.path.abspath(j[5])}'\n" for j in J)); ff = lambda *a: subprocess.run(["ffmpeg", "-y", "-v", "error", *a], check=True)

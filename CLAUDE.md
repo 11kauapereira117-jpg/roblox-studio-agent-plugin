@@ -3,6 +3,26 @@
 O dono fala portugues, trabalha so pelo celular e quer respostas curtas, sem termos tecnicos.
 Esta regra vale so para pedidos do Mundo do Teo. O plugin do Roblox (`skills/`, `evals/`, `assets/`, `README.md`) e outro projeto: nao mexer nele por causa do Teo.
 
+## PADRAO PERMANENTE (aprovado pelo dono em 30/12/2026): "Cidade Viva"
+Ja esta pronto em `arkidia-3d-engine/mundos3d/m2/`. **Nao refazer, nao trocar, nao "melhorar" o motor sem pedido.** So criar a cena do episodio.
+- **Bonecos:** bloco liso e fosco, mao = ponta do braco (sem dedos), olho pequeno (`simples4.py`). Teo sempre de bone verde e oculos; prefeito recorrente. Figurantes de `turma4.py`, sem gemeos, cada um fazendo algo.
+- **Movimento:** sempre do pacote pronto (`ual4.py`, `Trilha`), nunca caminhada feita a mao. Pe no piso real (asfalto -.07, calcada .02), joelho dobra, ninguem flutua nem atravessa.
+- **Atuacao:** Teo anda, vira, agacha, pega coisas; nao posa nem olha sempre para a camera. Rosto muda com a acao, boca mexe na fala.
+- **Camera:** corte a cada 1,5 s, angulo diferente em cada corte (costas, lado, de cima, rente ao chao, olhos do Teo, close na mao); no maximo 2 de frente a cada 10 s.
+- **Cenario:** `cidade4.py`, dia claro e detalhado; mundo, cores, lojas e monstro novos em cada episodio.
+- **Historia:** 1a pessoa, comeca com "Nessa cidade" e o absurdo no primeiro segundo, humor brasileiro, sentimento, virada, "Parte 2?" sobre a cena. De 1:30 a 2:00 (minimo 1 min).
+- **Som:** voz Fenrir pelo Lovable, sem respiro e um pouco acelerada; musica que o dono anexar; efeito em corte, passo, queda, porta, vento. Legenda branca com uma palavra colorida, sem cobrir a acao.
+- **Imagem:** 1080x1920, 24 quadros por segundo, desenho em 720p com 1 amostra (`faz4.sh final`).
+
+## Passo a passo de um video novo
+1. `bash arkidia-3d-engine/mundos3d/prod/instalar.sh`; em `m2/`: `./instala.sh PASTA` (dentro de `.trab/`) e `export M2=PASTA`.
+2. Ler `prod/HISTORIA.md` e o "PACOTE 5" do `m2/LEIA.md`. Historia abaixo de 8,5: mostrar versao melhor antes da voz.
+3. Voz: `prod/pedido_voz_fenrir.txt` pelo Lovable (so credito gratis), depois `m2/voz4.py`, que ja devolve a legenda.
+4. Copiar `m2/exemplo5.py` para `m2/cenas2/EPISODIO.py` (fica fora do Git) e montar o episodio inteiro.
+5. `./faz4.sh previa` (uma folha), corrigir tudo de uma vez; `./faz4.sh confere` tem de dar "NINGUEM ATRAVESSA" e nenhum defeito de pe.
+6. Mandar 4 imagens paradas, depois um teste de 10 s, e esperar o ok do dono em cada um.
+7. `./faz4.sh final` em segundo plano, conferir a folha do video e enviar o arquivo. Postar so com "sim".
+
 | Pedido | Ler |
 |---|---|
 | Episodio, cena ou previa do Mundo do Teo (bonecos quadrados) | **motor principal:** `arkidia-3d-engine/mundos3d/m2/LEIA.md`, mais `prod/HISTORIA.md` e a parte "Voz oficial" de `prod/MANUAL.md` |
