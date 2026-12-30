@@ -1,13 +1,31 @@
-"""BRINCA 6: padrao do PADRAO.md (30/12/2026): boneco brilhante com DEDOS articulados e corpo mole, planos em lista, fundo desfocado, objetos com rosto, caramelo que corre, barraca, chuva.
+"""BRINCA 6: padrao do PADRAO.md (30/12/2026): boneco de plastico macio, mao de bloco com polegar fixo, planos em lista, fundo desfocado, objetos com rosto, caramelo que corre, barraca, chuva.
 Cena: P6 = Palco(D); P6.lugar(nome, origem, fn); planos = [(inicio_s, fn(t, u, i))]; tudo que nao for posto no quadro some sozinho. Coordenadas de cada plano sao locais ao lugar."""
 import gc
 from simples4 import *; import turma4 as T4
 import simples4 as S4
 HEAD = np.array([0, 0, .136])
-def toy(n, r=.30, coat=.35, emi=0.):                                          # plastico brilhante de brinquedo
-    m = liso(n, r, .5, emi); b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Coat Weight"].default_value = coat; b.inputs["Coat Roughness"].default_value = .12; return m
-def brilha(): [toy(n, r) for n, r in (("pele", .42), ("blusa", .34), ("calca", .38), ("malha", .36), ("tenis", .28), ("borracha", .30), ("cabelo", .30), ("bone", .34), ("plast2", .22), ("plastico", .22), ("metal6", .16))]; [liso(n, .75, .2) for n in ("reboco", "concreto", "pano")]; toy("madeira", .45, .15); toy("po6", .8, 0, .35); toy("luz6", .5, 0, 2.2); toy("agua6", .08, .8, .25)
-FORA6 = ("cad", "cord", "puxador", "num", "bolso")
+rosto2.Rosto.bocao, rosto2.Rosto.fina = 1.30, .62                              # boca grande, sobrancelha fina (ordem do dono, 30/12/2026)
+for _r in rosto2.RX.values(): _r.pop("treme", None)                            # pose segura, sem tremer
+import atua2 as A2
+if not hasattr(A2, "_d5"):                                                     # gesto rapido no comeco e suave no fim, sem mola nem vaivem
+    A2._d5 = A2.d_; A2.d_ = lambda m, dur, t: 0. if t <= 0 else 1 - (1 - min(1., t / (1.9 * dur))) ** 3
+def toy(n, r=.30, coat=.16, emi=0.):                                          # plastico brilhante de brinquedo
+    m = liso(n, r, .5, emi); b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Coat Weight"].default_value = coat; b.inputs["Coat Roughness"].default_value = .22; return m
+def brilha(): [toy(n, r) for n, r in (("pele", .52), ("blusa", .46), ("calca", .48), ("malha", .48), ("tenis", .40), ("borracha", .42), ("cabelo", .42), ("bone", .46), ("plast2", .36), ("plastico", .36), ("metal6", .26))]; [liso(n, .75, .2) for n in ("reboco", "concreto", "pano")]; toy("madeira", .45, .15); toy("po6", .8, 0, .35); toy("luz6", .5, 0, 2.2); toy("agua6", .08, .8, .25)
+FORA6 = ("dedo", "cad", "cord", "puxador", "num", "bolso")
+def mao6(J, l):                                                                # mao de bloco arredondado, uma peca so, com polegar fixo; a mesma em todos os bonecos (ordem do dono, 30/12/2026)
+    c = np.array([J["mao" + l][0], 0., J["mao" + l][2] - .056]); p0 = np.asarray(J["pola" + l], float); d = np.asarray(J["polb" + l], float) - p0; d = d / np.linalg.norm(d); p0 = p0 - d * .012; p1 = p0 + d * .078; n, m = 34, 26
+    a, b = np.linspace(0, 2 * np.pi, n, endpoint=False), np.linspace(.02, np.pi - .02, m); D = np.array([(np.sin(v) * np.cos(u), np.sin(v) * np.sin(u), np.cos(v)) for v in b for u in a]); meia = np.array([.044, .064, .078])
+    def dist(P):
+        q = np.abs(P - c) - (meia - .034); cx = np.linalg.norm(np.maximum(q, 0), axis=-1) + np.minimum(q.max(-1), 0) - .034; t = np.clip((P - p0) @ d / .078, 0, 1); po = np.linalg.norm(P - p0 - t[..., None] * d, axis=-1) - .0265; k = .020; h = np.clip(.5 + .5 * (po - cx) / k, 0, 1); return po * (1 - h) + cx * h - k * h * (1 - h)
+    R = np.linspace(.0, .20, 401); I_ = dist(c + D[:, None] * R[None, :, None]) < 0; r = R[400 - I_[:, ::-1].argmax(1)]; g = r.reshape(m, n)
+    for _ in range(2): g = g * .5 + (np.roll(g, 1, 1) + np.roll(g, -1, 1) + np.r_[g[:1], g[:-1]] + np.r_[g[1:], g[-1:]]) * .125
+    V = c + D * g.reshape(-1)[:, None]; F = [(i * n + j, (i + 1) * n + j, (i + 1) * n + (j + 1) % n, i * n + (j + 1) % n) for i in range(m - 1) for j in range(n)] + [(m * n, j, (j + 1) % n, (j + 1) % n) for j in range(n)] + [(m * n + 1, (m - 1) * n + (j + 1) % n, (m - 1) * n + j, (m - 1) * n + j) for j in range(n)]; return np.r_[V, [V[:n].mean(0), V[-n:].mean(0)]], F
+def maos6(P, J):
+    for p in P:
+        if p["nome"][:4] == "maob": l = p["nome"][-1]; v, f = mao6(J, l); w = np.zeros((len(v), np.shape(p["w"])[1])); w[:, OI["mao" + l]] = 1; p.pop("tubo", None); p.update(v=v, f=f, w=w)
+    return P
+if not hasattr(T4, "_leve5"): T4._leve5 = T4.corpo_leve; T4.corpo_leve = lambda b, c: (lambda f, J, P: (f, J, maos6([dict(p) for p in P if not p["nome"].startswith("dedo")], J)))(*T4._leve5(b, c))
 def bloco6(P):
     O = []
     for p in P:
@@ -25,7 +43,7 @@ def boneco(D, nome, base, cores, pente=None, chapeu=None, cor2="E4483E", extra=N
     for p in a.c.P:
         for k in cores:
             if isinstance(v0.get(k), str) and np.ndim(p["cor"]) == 1 and np.allclose(p["cor"], hx(v0[k]), atol=.004): p["cor"] = hx(cores[k]); break
-    P = bloco6([p for p in a.c.P if not p["nome"].startswith(sem_)] if sem_ else a.c.P)
+    P = bloco6([p for p in a.c.P if not p["nome"].startswith(sem_)] if sem_ else a.c.P); maos6(P, a.c.J)
     if saia:
         h = a.c.J["bacia"][2]; v, F = B2.caixa(2 * a.c.J["coxaE"][0] * 2 + .034, .250, h - .15, h + .045, 0, 0, .022, 72, 10, 8); w = np.zeros((len(v), P[0]["w"].shape[1])); w[:, OI["bacia"]] = 1; P.append(dict(nome="saia", v=v * [1, 1, 1], f=F, w=w, mat="blusa", cor=hx(saia)))
     if avental:
@@ -69,7 +87,9 @@ class Palco:
         for m in s.mal: m.o.hide_render = True
         for a in s.at:
             for o in a.o.values(): o.hide_render = True
+    expo = {}                                                                  # clareza por lugar; a cor "Neutral" segura o claro sem estourar
     def vai(s, n):
+        v = bpy.context.scene.view_settings; v.view_transform = "Khronos PBR Neutral"; v.exposure = s.expo.get(n, -.55)
         s.org = s.L[n][0]
         if s.lu != n:
             for k, (_, L, _) in s.L.items(): [setattr(o, "hide_render", h or k != n) for o, h in L]

@@ -108,7 +108,8 @@ Referencias do dono medidas: corte a cada 1,1 a 1,4 s, dia claro, rua funda e de
 
 ## PACOTE 7: POVO VIVO E SOM REAL (`brinca6.py`, `sons/`, 30/12/2026) - soma com o PACOTE 6; figurantes e efeitos sao sempre daqui
 - `from brinca6 import *`; `w = Palco(M2)`; `W.lugar(nome, origem, funcao)` monta varios cenarios de uma vez e `W.vai(nome)` troca; `W.pronto()` depois de criar tudo; `W.limpa()` no comeco de cada quadro.
-- Boneco com dedos: `boneco(D, NOME, BASE, cores, pente, chapeu, oculos, avental, saia, extra)`; `balde()` = chapeu de aba; `a.k` = tamanho. `W.ator(a, papel, t, trilha, canais, esc=, cab=, voz=, tg=, sem_=)`: esc e cab amassam corpo e cabeca, `sem_` esconde pecas (mao que virou objeto).
+- Mao de bloco com polegar fixo (`mao6`), rosto de boca grande, gesto rapido-e-suave e sem tremor ja vem ligados ao importar `brinca6`. Clareza por lugar: `w.expo = dict(rua=-.36)`; `cor2.suave` segura o claro no fechamento (`COR=antiga` volta ao de antes).
+- Boneco: `boneco(D, NOME, BASE, cores, pente, chapeu, oculos, avental, saia, extra)`; `balde()` = chapeu de aba; `a.k` = tamanho. `W.ator(a, papel, t, trilha, canais, esc=, cab=, voz=, tg=, sem_=)`: esc e cab amassam corpo e cabeca, `sem_` esconde pecas (mao que virou objeto).
 - Mole: `mole(t, t0, forca)` balanca e assenta; `salto(t, t0)` cresce do nada e passa do ponto. `na_mao(a, "D", objeto)` prende no pulso; `Coisa` = objeto com rosto; `Caramelo` = cachorro; `Gotas`, `Chuva6`, `barraca`.
 - Figurantes: `Povo().poe(W, turma, t, l, L, alvo, ev, z)`: tarefa diferente para cada um e, no segundo `ev`, reagem um apos o outro virados para `alvo`; os pes trocam de passo, nao giram no lugar. Cara "normal" = segue na tarefa.
 - Som real: pasta `sons/` (CC0, ver `sons/CREDITOS.md`), nomes `real_...` na `SOM`. Com eles, o `fecha4.py` desliga sozinho o som de corte e de passo antigos e recusa mais de um a cada 3 s.

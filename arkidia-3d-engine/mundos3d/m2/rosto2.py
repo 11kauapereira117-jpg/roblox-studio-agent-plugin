@@ -19,6 +19,7 @@ A0, B0, C0 = .130, .125, .135
 E1, E2 = 2.5, 5.0                                                          # contorno visto de cima (2 = cilindro) e de lado (alto = bloco)
 def norma(D): D = np.abs(D); return ((D[..., 0] ** E1 + D[..., 1] ** E1) ** (E2 / E1) + D[..., 2] ** E2) ** (-1 / E2)
 class Rosto:
+    bocao, fina, treme_ = 1., 1., 1.                                         # tamanho da boca, espessura da sobrancelha (brinca6 muda; episodios antigos ficam iguais)
     def __init__(s, f):
         s.f = f; s.nome = "TEO" if f["bone"] else "DUDU"; s.cx = np.array([0, 0, .136]); s.la, s.al = f["larg"], f["alto"]; s.A, s.B, s.C = A0 * s.la, B0, C0 * s.al; nt, nf = 150, 110
         # malha mais fina na frente
@@ -53,9 +54,9 @@ class Rosto:
         for i, a in enumerate(np.linspace(0, 1, m)): V.append(s.noolho(u * (ex - (ex - 1) * a), top * (1 - a) + lin * a, g, .0020 * sm(0, .35, a) + .0013))
         V.append(s.noolho(u, lin + (.012 if cima else -.012), g, .0002)); F = [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j) for i in range(m) for j in range(n - 1)]; return np.concatenate(V), F, s.noolho(u, lin, g, .0036)
     def sobr(s, l, q):
-        g = 1 if l == "E" else -1; t = np.linspace(-1, 1, 14); x = g * (s.ex + .002) + t * .027 * g; dentro = -t; z = s.ez + s.eh + .013 + .018 * q["sob" + l] + .0135 * q["ang" + l] * dentro + .011 * q["arco"] * (1 - t * t) - .003; C = np.c_[x, s.frente(x, z, q, False) - .0035, z]; R = .0062 * (1 - .45 * sm(.1, 1, t)) * np.sqrt(np.clip(1.06 - np.abs(t) ** 6, .02, 1)); E = [(np.array([0, 0, 1.]), np.array([0, -1., 0]))] * 14; return loft(C, R, R * .62, E, 12, 2.3)
+        g = 1 if l == "E" else -1; t = np.linspace(-1, 1, 14); x = g * (s.ex + .002) + t * .027 * g; dentro = -t; z = s.ez + s.eh + .013 + .018 * q["sob" + l] + .0135 * q["ang" + l] * dentro + .011 * q["arco"] * (1 - t * t) - .003; C = np.c_[x, s.frente(x, z, q, False) - .0035, z]; R = .0062 * s.fina * (1 - .45 * sm(.1, 1, t)) * np.sqrt(np.clip(1.06 - np.abs(t) ** 6, .02, 1)); E = [(np.array([0, 0, 1.]), np.array([0, -1., 0]))] * 14; return loft(C, R, R * .62, E, 12, 2.3)
     def boca(s, q):                                                          # devolve pecas: fundo, dentes, lingua, contorno
-        n = 40; t = np.sin(np.linspace(-1, 1, n) * np.pi / 2); ab = max(q["abre"], 0); bi = q["bico"]; w = .031 * q["larg"] * (1 - .42 * bi) * (1 + .10 * max(q["sorri"], 0)); x0 = .006 * q["torto"]; x = x0 + w * t; so = q["sorri"] + q["torto"] * .55 * t; ca = .017 * so * (np.abs(t) ** 1.8 - .35); a = np.clip(1 - t * t, 0, 1); z0 = s.mz + .010 * q["boca_y"] + .004 * max(q["sorri"], 0)
+        n = 40; t = np.sin(np.linspace(-1, 1, n) * np.pi / 2); ab = max(q["abre"], 0) * (1 + (s.bocao - 1) * .8); bi = q["bico"]; w = .031 * s.bocao * q["larg"] * (1 - .42 * bi) * (1 + .10 * max(q["sorri"], 0)); x0 = .006 * q["torto"]; x = x0 + w * t; so = q["sorri"] + q["torto"] * .55 * t; ca = .017 * s.bocao * so * (np.abs(t) ** 1.8 - .35); a = np.clip(1 - t * t, 0, 1); z0 = s.mz + .010 * q["boca_y"] + .004 * max(q["sorri"], 0)
         zu = z0 + ca + ab * (.010 + .014 * bi) * a ** .6; zl = z0 + ca - ab * (.040 - .008 * bi) * a ** (.52 if q["sorri"] > -.2 else .75); P = []; Y_ = lambda x, z, e: s.frente(x, z, q) - e
         if ab > .02:
             def faixa(a_, b_, e, m=10): V = np.concatenate([np.c_[x, Y_(x, a_ + (b_ - a_) * k, e), a_ + (b_ - a_) * k] for k in np.linspace(0, 1, m)]); return V, [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j) for i in range(m - 1) for j in range(n - 1)]
