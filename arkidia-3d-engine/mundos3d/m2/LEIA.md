@@ -1,7 +1,7 @@
 # MOTOR 2 = MOTOR PRINCIPAL do Mundo do Teo (ordem do dono, 29/12/2026). O antigo (V3.x, `prod/`) ficou so como seguranca
 **Comecar:** `bash ../prod/instalar.sh` (traz Blender e Python), `./instala.sh PASTA`, `export M2=PASTA`, `/opt/arkidia/blender/blender -b --python-exit-code 1 -P anima2.py -- exemplo2 PASTA/t 0 99 24 .4 2` tem de gerar 2 quadros.
 
-> **PADRAO PERMANENTE = PACOTE 5, "CIDADE VIVA" (aprovado pelo dono em 30/12/2026), no fim deste arquivo. Onde ele divergir das secoes antigas, vale o PACOTE 5** (mao sem dedos, movimento do pacote pronto, `faz4.sh` no modo rapido).
+> **PADRAO PERMANENTE = PACOTE 6, "BRINQUEDO MACIO", logo antes do PACOTE 5 (regras do dono em `PADRAO.md`, raiz). Onde divergir do PACOTE 5 ou das secoes antigas, vale o 6.**
 
 ## VISUAL OFICIAL (ja ligado sozinho em toda cena; `VISUAL_ANTIGO` escrito na cena desliga)
 - Boneco LISO de brinquedo: sem grao, trama, pelo ou prega. "Parece massinha" foi reprovado pelo dono. Textura so no cenario (madeira, reboco, pedra).
@@ -67,6 +67,18 @@ Referencia de ritmo do dono: um corte a cada 1,5 s, nunca o mesmo enquadramento 
 - `festa3.py`: `praca()` (o arraial da serie na virada do ano, com torre e relogio gigante; devolve `vive, hora`), `Beico` + `beija(...)` (boca gigante de beijo do Cobrador, encosta no ponto pedido com os pes no chao), `Bico_` e rosto `BICO` (biquinho do Teo), `Fogos`, `Calend` (12 meses voando).
 - Quadros engracados: `quadro_(nome, x, y, z, altura)` na parede ou `cavalete(nome, x, y)` na rua. Nomes: `caramelo susto sextou chinelo bilete pave`. Desenho em `quadros_desenha.py`; usar 1 ou 2 por cena.
 - Licoes: rosto do Teo e do monstro a 45-55 graus (de perfil some a expressao); primeiro rosto do plano 0 entra com chave em -3; luz de area precisa de `visible_camera = False`; papel voando nao pode chegar perto da lente.
+
+## PACOTE 6: BRINQUEDO MACIO (padrao novo do dono, 30/12/2026; regras em `PADRAO.md` na raiz)
+Episodio = lista de planos. Nada de caminhada, camera ou rosto feito a mao. Modulos: `macio6.py` (materiais, bonecos), `direcao6.py` (`Palco`: planos, camera, luz, cola), `lugares6.py` (lugares prontos), `legenda6.py` (legenda por frases).
+1. `cenas2/EP.py` (fora do Git): `from lugares6 import *; import os`, `BL = int(os.environ.get("BL", 0))`, `INI` = inicio de cada lugar, `FIM`, `INICIO`/`TERMINO` do lugar, uma funcao `bN(D, U)` por lugar que devolve cenario, elenco, figurantes, planos e o "a cada quadro"; `monta(D)` monta SO o lugar `BL`.
+2. Boneco novo: `Boneco(nome, "TEO" ou "SEUPAULO", dict(cores), cabelo_(R), extra(J), tamanho, tira=(pecas,), manga, labio)`. Pecas do corpo: `peca(...)`. Pijama ou roupa que troca em onda: `listra(boneco, 0..1 ou funcao)`.
+3. Plano: `dict(a=inicio, cam=(volta, altura em graus, distancia, lente, alvo, aproxima, gira), quem={"T": A(x, y, giro, clipe, ritmo, cara=[(t, nome)], gesto=[(t, "E"/"D"/"ED", nome)], pulso=[t], olha="G"/"cam"/ponto, pose=funcao(q, u, S))}, cola=(quem, mao, outro, mao, ponto, afasta), frente=(objeto, lado, alto, dist), f=nitidez do fundo)`. A ordem em `quem` importa: quem puxa vem antes de quem e puxado.
+   Rostos: os de `rosto2` e `ROSTO6` (grude, grita, aperta, beijo, terno, oco). Gestos: `GESTO`. Mao num ponto exato: `pega(q, "E"/"D", ponto, tamanho)`. Corpo voando ou arrastado: `deita`, `rumo`, `solta`. Chiclete: `Goma`. Objeto borrado na frente: folha, balao, flor, urso, copo, bobe.
+   Lugares: `mundo6` + `sala6(P)` com `cozinha6`, `beliche`, `relogio6`, `mesa6`, `janela6`, `prateleira`, `quadrinho`, `tapete6`; `quintal6(P)`; rua = `cidade(TEMA6...)` com `outdoor`, `cartaz`, `barraca6`, `caramelo()`.
+4. `./ver6.sh EP PASTA meio .3` = folha com 1 quadro por plano (~1 min para 4 lugares; `BLOCOS="0 3"` escolhe; `tres` ou `seis` = mais quadros por plano). Corrigir tudo aqui, nao no final.
+5. `./confere6.sh EP "0 8 17 ... FIM" 9` = quem atravessa quem. Mao com mao colada da ate ~900 faces e e contato, nao defeito. Dois bonecos em pe precisam de .65 entre os centros (Teo), .80 (adultos).
+6. `./faz6.sh EP PASTA_QUADROS` = quadros finais 540x960, 4 lugares por vez, retoma de onde parou. Plano corrigido: apagar so os quadros dele e rodar de novo. Depois `MODO=macio python fecha4.py EP PASTA SAIDA.mp4 [VOZ.wav]`.
+Armadilhas medidas: brilho de contorno nos materiais NAO pode ser tratado como lampada (dobrava o tempo; `macio6.liga` ja desliga). Camera acima do teto: o teto some sozinho. Cabeca da mae na frente do sapato: afastar o corpo .3 e desentortar as costas (`q["bacia"] * .4`).
 
 ## PACOTE 5: CIDADE VIVA - PADRAO PERMANENTE (aprovado pelo dono em 30/12/2026)
 **Partir de `exemplo5.py`** (7 planos, 7 cameras) e copiar para `cenas2/EPISODIO.py`. Comandos: `faz4.sh previa|confere|final` (uso no topo do arquivo).

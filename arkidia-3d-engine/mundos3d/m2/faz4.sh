@@ -2,8 +2,8 @@
 # faz4.sh previa  CENA PASTA "quadros"      folha unica em PASTA/f.jpg (rapida)
 # faz4.sh confere CENA DURACAO              ninguem atravessa + pe no piso, todos os quadros
 # faz4.sh final   CENA PASTA SAIDA.mp4 DURACAO [VOZ.wav]   desenho em 4 frentes (retoma de onde parou; plano corrigido = apagar so os quadros dele) + som e legenda
-# MODO: rapido (padrao, opcao 2 aprovada em 30/12/2026: 540x960 sem borrao, ~29 a 34 min por minuto) ou antigo (720x1280 com borrao, ~66 min): MODO=antigo ./faz4.sh final ...
-set -u; cd "$(dirname "$0")"; : "${M2:?rodar antes: ./instala.sh PASTA e export M2=PASTA}"; B="/opt/arkidia/blender/blender -b -t 1 --python-exit-code 1"; PY=/opt/arkidia/py/bin/python; Q=$1; C=$2; export MODO=${MODO:-rapido}; case $MODO in rapido) ES=.75;; antigo) ES=1;; *) echo 'MODO: rapido ou antigo'; exit 1;; esac
+# MODO: macio (padrao desde o PACOTE 6: 540x960, desfoque, contorno quente, 12 amostras; AMOSTRAS=n muda), rapido (opcao 2 aprovada em 30/12/2026: 540x960 sem borrao, ~29 a 34 min por minuto) ou antigo (720x1280 com borrao, ~66 min): MODO=antigo ./faz4.sh final ...
+set -u; cd "$(dirname "$0")"; : "${M2:?rodar antes: ./instala.sh PASTA e export M2=PASTA}"; B="/opt/arkidia/blender/blender -b -t 1 --python-exit-code 1"; PY=/opt/arkidia/py/bin/python; Q=$1; C=$2; export MODO=${MODO:-macio}; case $MODO in rapido|macio) ES=.75;; antigo) ES=1;; *) echo 'MODO: macio, rapido ou antigo'; exit 1;; esac
 case $Q in
 previa) mkdir -p "$3"; A=($4); for j in 0 1 2 3; do q=""; for ((k=j;k<${#A[@]};k+=4)); do q="$q ${A[k]}"; done; [ -n "$q" ] && { QS="$q" $B -P anima3.py -- $C "$3" 0 99999 1 .45 1 >"$3/l$j.log" 2>&1 || grep Error "$3/l$j.log" | tail -2; } & done; wait
  $PY - "$3" <<'P'

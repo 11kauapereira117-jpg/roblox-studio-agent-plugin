@@ -1,0 +1,3 @@
+#!/bin/bash
+# confere6.sh CENA "INICIOS dos lugares ... FIM" (segundos) [passo em quadros 5]: ninguem atravessa + pe no piso, lugar por lugar. Contato de mao com mao aparece com poucas faces: olhar so numero alto
+cd "$(dirname "$0")"; A=($2); for ((b=0;b<${#A[@]}-1;b++)); do [ -n "${BLOCOS:-}" ] && [[ " $BLOCOS " != *" $b "* ]] || echo "$b ${A[b]} ${A[b+1]}"; done | xargs -P ${J:-2} -L1 sh -c 'Q=$(python3 -c "print(*range(int($2*24)+1,int($3*24)-1,'${3:-5}'))"); for s in ${SO:-toca3 pisa4}; do BL=$1 QS="$Q" MODO=macio /opt/arkidia/blender/blender -b -t 1 -P $s.py -- '$1' 2>&1 | grep -A40 -E "CONFERIDO|^PISO|^[A-Za-z]*Error" | grep -v "Blender\|^$\|^--" | cut -c1-170 | sed "s/^/L$1 /"; done' _
