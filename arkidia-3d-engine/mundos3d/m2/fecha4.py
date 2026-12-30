@@ -1,5 +1,5 @@
 """FECHA 4: som + legenda + video final, em 4 partes ao mesmo tempo. python fecha4.py CENA PASTA_QUADROS SAIDA.mp4 [VOZ.wav]
-A cena declara LEG = [(ini, fim, "TEXTO", palavra colorida)], SOM, CALA, CORTES (segundos), PASSOS = [(ini, fim, passos/s, volume, lado)], TRILHA e, se quiser, GRANDE = {"PARTE 2?"} (letra maior no meio). Sai em -14 LUFS e mais uma copia _leve."""
+A cena declara LEG = [(ini, fim, "TEXTO", palavra colorida[, altura em pontos, 1405 se faltar])], SOM, CALA, CORTES (segundos), PASSOS = [(ini, fim, passos/s, volume, lado)], TRILHA e, se quiser, GRANDE = {"PARTE 2?"} (letra maior no meio). Sai em -14 LUFS e mais uma copia _leve."""
 import sys, os, re, subprocess, multiprocessing as mp, numpy as np
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQ)
 EXTRA = '''
@@ -26,9 +26,9 @@ def parte(a):
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "24", "-i", "-", "-c:v", "libx264", "-threads", "1", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-video_track_timescale", "24000", sai], stdin=subprocess.PIPE)
     for f in range(f0, f1):
         I = np.asarray(Image.open(f"{Q}/{f:05d}.png").convert("RGB").resize((W, H), Image.LANCZOS)).astype(np.float32) / 255; I = Image.fromarray((cor2.fecha(I) * 255).astype(np.uint8)); t = f / 24; d = ImageDraw.Draw(I)
-        for n, (i, b, tx, k) in enumerate(LEG):
+        for n, (i, b, tx, k, *yy) in enumerate(LEG):
             if not tx or not i <= t < b: continue
-            g = tx in GR; e = min(1, .86 + (t - i) * 2.4); base = 190 if g else 86; fz = ImageFont.truetype(FT, base); pal = tx.split(); L = fz.getlength(tx); fz = ImageFont.truetype(FT, max(8, int(base * min(1, 960 / L) * e))); L = fz.getlength(tx); x = (W - L) / 2; y = 1010 if g else 1405
+            g = tx in GR; e = min(1, .86 + (t - i) * 2.4); base = 190 if g else 86; fz = ImageFont.truetype(FT, base); pal = tx.split(); L = fz.getlength(tx); fz = ImageFont.truetype(FT, max(8, int(base * min(1, 960 / L) * e))); L = fz.getlength(tx); x = (W - L) / 2; y = yy[0] if yy else 1010 if g else 1405
             for j, q in enumerate(pal): d.text((x, y), q, font=fz, fill=COR[n % 6] if j == min(k, len(pal) - 1) else "white", stroke_width=14 if g else 9, stroke_fill="#14141A", anchor="ls"); x += fz.getlength(q + " ")
         p.stdin.write(np.asarray(I).tobytes())
     p.stdin.close(); return p.wait()
