@@ -1,6 +1,7 @@
 # PADRAO DO MUNDO DO TEO (ordem do dono, 30/12/2026). Vale para todo episodio, sem ele repetir
 Onde outro texto disser diferente, vale este. So para o Mundo do Teo; o plugin do Roblox nao usa.
 
+- **ANTES DE TUDO:** ler `referencias/gelo/ESTILO.md` e olhar os quadros da pasta. E o estilo de todo video novo; nao pedir para o dono anexar de novo. Onde ele e outra linha daqui discordarem no visual, vale o `ESTILO.md`.
 - **Historia:** comeca em "Nessa cidade", 1a pessoa, regra absurda, transformacoes visiveis, coracao e virada no fim, humor brasileiro, 1min40 a 2min. O protagonista mantem chapeu e oculos mesmo transformado.
 - **Gancho:** ja no quadro 0, a imagem absurda em acao, entendivel sem som.
 - **Boneco:** cotovelo, joelho, punho, pescoco e cintura articulados; liso, cantos redondos. Ninguem duro nem pulando igual. Cada um reconhecivel pela silhueta (cabelo, acessorio, cor unica).
