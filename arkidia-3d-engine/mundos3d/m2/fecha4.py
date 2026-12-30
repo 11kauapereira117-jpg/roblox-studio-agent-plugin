@@ -1,9 +1,9 @@
 """FECHA 4: som + legenda + video final, em 4 partes ao mesmo tempo. python fecha4.py CENA PASTA_QUADROS SAIDA.mp4 [VOZ.wav]
 A cena declara LEG = [(ini, fim, "TEXTO", palavra colorida[, altura em pontos, 1405 se faltar])], SOM, CALA, CORTES (segundos), PASSOS = [(ini, fim, passos/s, volume, lado)], TRILHA e, se quiser, GRANDE = {"PARTE 2?"} (letra maior no meio). Sai em -14 LUFS e mais uma copia _leve."""
 import sys, os, re, subprocess, multiprocessing as mp, numpy as np
+RAP = os.environ.get('MODO') == 'rapido'                                       # cor antes de ampliar e gravacao mais leve
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQ)
 EXTRA = '''
-RAP = os.environ.get('MODO') == 'rapido'                                       # cor antes de ampliar e gravacao mais leve
 def _env(t, a, b): return np.minimum(1, t / a) * np.exp(-t * b)
 def chuva_(d=1.5): t = T(d); x = fb(r.normal(size=len(t)), 1400, 9000) * .5 + fb(r.normal(size=len(t)), 300, 1200) * .25; return x * np.minimum(1, np.minimum(t / .08, (d - t) / .12))
 def rasgo_(d=.55): t = T(d); g = np.repeat(r.uniform(.2, 1, int(d * 170) + 2), int(SR / 170) + 1)[:len(t)]; return fb(r.normal(size=len(t)), 1800, 11000) * g * (.4 + .9 * t / d) * np.minimum(1, (d - t) / .03)

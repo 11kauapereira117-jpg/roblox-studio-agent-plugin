@@ -75,7 +75,7 @@ Referencias do dono medidas: corte a cada 1,1 a 1,4 s, dia claro, rua funda e de
 - `turma4.py`: `Turma(n, sem, evita)` sorteia figurantes sem gemeos (pele, cabelo, penteado, roupa, altura, chapeu, oculos). `T.g[i].ato(t0)` abre um papel novo por plano: `.anda .para .conversa .celular .acena .aponta .foge .segura .cara`; `ato(t0).p = None` esconde; `.desl` = leva pelo ar. So figurante: monstro, cenario e personagem da historia sao novos em cada episodio.
 - `gestos4.py`: `tomada(tipo, alvo, u, dist, g, mm, z)` = `chao aerea close aberto lado`; `Voz(wav).boca(cara, t)` = boca pela narracao; `Papel4(png)` + `agarra` = segura e rasga; `Chuva` = nuvem particular.
 - `fecha4.py CENA QUADROS SAIDA.mp4 [VOZ.wav]`: som, legenda e video em 4 partes juntas, ja em -14 LUFS e com copia `_leve`. A cena declara `CORTES` (som de corte sozinho), `PASSOS`, `GRANDE = {"PARTE 2?"}`, `TRILHA`. Sons novos: `chuva_ rasgo motor latido pisada porta papel grito corte vozes`.
-- Desenho: `anima3.py -- CENA PASTA 0 N 1 1 1` (720p, 1 amostra) em 4 processos com os quadros intercalados.
+- Desenho: `faz4.sh final` (4 processos, quadros intercalados, modo rapido). No modo antigo era `anima3.py -- CENA PASTA 0 N 1 1 1` (720p, 1 amostra).
 - Material barato: `liso(nome, aspero, brilho, luz)`. Os antigos (`reboco`, `concreto`, `madeira`) custam mais do dobro por calcularem sombra de canto: usar pouco.
 - Conferir com `toca3.py`; a cena devolve `corpos` com `[g.corpo.o]` de cada figurante.
 - Medido no mesmo trecho de 3 s do episodio antigo, 4 processos: 540p/4 amostras 442 s; 2 amostras 294 s; 1 amostra 153 s; 12 quadros/s 210 s (mexe travado); 720p/4 amostras acima de 10 min. Render leve (EEVEE) sem placa de video: 17 s por quadro com a maquina inteira, descartado.
@@ -89,6 +89,6 @@ Referencias do dono medidas: corte a cada 1,1 a 1,4 s, dia claro, rua funda e de
 - Rosto: `PA.k["cara"] = [(t, "malandro")]`; nomes em `rosto2.RX` (leve riso gargalha surpresa susto medo triste choro desconfia bravo nojo alivio forca). Fala: `Voz(wav).boca(cara, t)`.
 - Voz: `python voz4.py CRUA.ogg TEXTO.txt SAIDA.wav` tira respiro, acelera 6% e ja devolve a `LEG` pronta. Legenda fora da frente da acao: 5o numero da `LEG` = altura (1560 embaixo, 480 em cima).
 - Musica: `TRILHA = "/caminho/musica.wav"` (a que o dono anexar; ela nunca entra no repositorio).
-- **Render: modo RAPIDO e o padrao** (`leve4.py`, opcao 2 aprovada em 30/12/2026): desenho 540x960, 1 amostra, sem borrao, 1 rebatida de luz, sem sombra de canto. Medido em 3 s de video: 83 s contra 189 s; fechamento de 10 s: 29 s contra 69 s. Estimativa: ~29 min por minuto de video; cena mais cheia pode passar.
+- **Render: modo RAPIDO e o padrao** (`leve4.py`, opcao 2 aprovada em 30/12/2026): desenho 540x960, 1 amostra, sem borrao, 1 rebatida de luz, sem sombra de canto. Medido em 3 s de video: 83 e 95 s (duas medidas) contra 189 s; fechamento de 10 s: 29 s contra 69 s. Estimativa: ~29 a 34 min por minuto de video; cena mais cheia pode passar.
 - **Voltar ao anterior:** `MODO=antigo ./faz4.sh final ...` (720x1280 com borrao), em pasta nova. Rodar `anima3.py`/`fecha4.py` direto, sem MODO, tambem e o antigo.
 - Ja testado e reprovado: fundo parado reaproveitado (89% da tela muda, emendas), metade dos quadros (pe fantasma), limpeza sem pre-filtro com borrao (contorno serrilhado).
