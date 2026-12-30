@@ -3,6 +3,8 @@
 O dono fala portugues, trabalha so pelo celular e quer respostas curtas, sem termos tecnicos.
 Esta regra vale so para pedidos do Mundo do Teo. O plugin do Roblox (`skills/`, `evals/`, `assets/`, `README.md`) e outro projeto: nao mexer nele por causa do Teo.
 
+**PRIMEIRO: ler `PADRAO.md` (raiz). E a regra mais nova do dono (30/12/2026) e vale sobre tudo abaixo, inclusive as paradas para aprovacao, os dedos e o visual fosco.**
+
 ## PADRAO PERMANENTE (aprovado pelo dono em 30/12/2026): "Cidade Viva"
 Ja esta pronto em `arkidia-3d-engine/mundos3d/m2/`. **Nao refazer, nao trocar, nao "melhorar" o motor sem pedido.** So criar a cena do episodio.
 - **Bonecos:** bloco liso e fosco, mao = ponta do braco (sem dedos), olho pequeno (`simples4.py`). Teo sempre de bone verde e oculos; prefeito recorrente. Figurantes de `turma4.py`, sem gemeos, cada um fazendo algo.
