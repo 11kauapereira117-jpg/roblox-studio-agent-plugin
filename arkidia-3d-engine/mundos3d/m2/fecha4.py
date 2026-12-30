@@ -17,7 +17,11 @@ def corte_(d=.24): t = T(d); x = r.normal(size=len(t)); k = (t / d)[:]; return (
 def vozes_(d=2.): t = T(d); return sum(fb(r.normal(size=len(t)), a, a * 1.5) * (.5 + .5 * np.sin(2 * np.pi * v * t + a)) ** 2 for a, v in ((260, 3.1), (420, 4.3), (640, 5.2), (900, 3.7))) * np.minimum(1, np.minimum(t / .2, (d - t) / .2)) * .5
 SONS.update(chuva_=chuva_, rasgo=rasgo_, motor=motor_, latido=latido_, pisada=pisada_, porta=porta_, papel=papel_, grito=grito_, corte=corte_, vozes=vozes_)
 _a = lambda n, v: acha(n) if re.search(rf"^{n} = ", s, re.M) else v
-SOM = list(SOM) + [(max(0, c - .10), "corte", .55, (-.35, .35)[i % 2]) for i, c in enumerate(_a("CORTES", [])) if c > 0] + [(t_, "passo", v_, l_) for a_, b_, n_, v_, l_ in _a("PASSOS", []) for t_ in np.arange(a_, b_, 1 / n_)]
+import glob as gl_
+def real_(q): x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", q, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).astype(float); return x / max(1e-6, np.abs(x).max())
+SONS.update({"real_" + os.path.basename(q)[:-4]: (lambda q=q: real_(q)) for q in gl_.glob(AQ + "/sons/*.ogg")}); REAL = any(z[1][:5] == "real_" for z in SOM)   # regra do dono (30/12/2026): so gravacao real CC0, no maximo uma a cada 3 s
+if REAL: Z_ = sorted(z[0] for z in SOM); assert all(z[1][:5] == "real_" for z in SOM) and all(b - a >= 3 for a, b in zip(Z_, Z_[1:])), "SOM: so real_, com 3 s ou mais entre um e outro"
+else: SOM = list(SOM) + [(max(0, c - .10), "corte", .55, (-.35, .35)[i % 2]) for i, c in enumerate(_a("CORTES", [])) if c > 0] + [(t_, "passo", v_, l_) for a_, b_, n_, v_, l_ in _a("PASSOS", []) for t_ in np.arange(a_, b_, 1 / n_)]
 '''
 def pega(cena): return open(next(q for q in (f"{AQ}/cenas2/{cena}.py", f"{AQ}/{cena}.py") if os.path.exists(q))).read()
 def acha(s, n, p=None): m = re.search(rf"^{n} = (.+)$", s, re.M); return eval(m.group(1)) if m else p

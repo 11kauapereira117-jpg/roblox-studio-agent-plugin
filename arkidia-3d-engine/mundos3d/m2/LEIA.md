@@ -92,3 +92,11 @@ Referencias do dono medidas: corte a cada 1,1 a 1,4 s, dia claro, rua funda e de
 - **Render: modo RAPIDO e o padrao** (`leve4.py`, opcao 2 aprovada em 30/12/2026): desenho 540x960, 1 amostra, sem borrao, 1 rebatida de luz, sem sombra de canto. Medido em 3 s de video: 83 e 95 s (duas medidas) contra 189 s; fechamento de 10 s: 29 s contra 69 s. Estimativa: ~29 a 34 min por minuto de video; cena mais cheia pode passar.
 - **Voltar ao anterior:** `MODO=antigo ./faz4.sh final ...` (720x1280 com borrao), em pasta nova. Rodar `anima3.py`/`fecha4.py` direto, sem MODO, tambem e o antigo.
 - Ja testado e reprovado: fundo parado reaproveitado (89% da tela muda, emendas), metade dos quadros (pe fantasma), limpeza sem pre-filtro com borrao (contorno serrilhado).
+
+## PACOTE 7: POVO VIVO E SOM REAL (`brinca6.py`, `sons/`, 30/12/2026) - soma com o PACOTE 6; figurantes e efeitos sao sempre daqui
+- `from brinca6 import *`; `w = Palco(M2)`; `W.lugar(nome, origem, funcao)` monta varios cenarios de uma vez e `W.vai(nome)` troca; `W.pronto()` depois de criar tudo; `W.limpa()` no comeco de cada quadro.
+- Boneco com dedos: `boneco(D, NOME, BASE, cores, pente, chapeu, oculos, avental, saia, extra)`; `balde()` = chapeu de aba; `a.k` = tamanho. `W.ator(a, papel, t, trilha, canais, esc=, cab=, voz=, tg=, sem_=)`: esc e cab amassam corpo e cabeca, `sem_` esconde pecas (mao que virou objeto).
+- Mole: `mole(t, t0, forca)` balanca e assenta; `salto(t, t0)` cresce do nada e passa do ponto. `na_mao(a, "D", objeto)` prende no pulso; `Coisa` = objeto com rosto; `Caramelo` = cachorro; `Gotas`, `Chuva6`, `barraca`.
+- Figurantes: `Povo().poe(W, turma, t, l, L, alvo, ev, z)`: tarefa diferente para cada um e, no segundo `ev`, reagem um apos o outro virados para `alvo`; os pes trocam de passo, nao giram no lugar. Cara "normal" = segue na tarefa.
+- Som real: pasta `sons/` (CC0, ver `sons/CREDITOS.md`), nomes `real_...` na `SOM`. Com eles, o `fecha4.py` desliga sozinho o som de corte e de passo antigos e recusa mais de um a cada 3 s.
+- `toca3.py` acusa abraco e mao encostada como atravessamento: olhar na imagem.
